@@ -115,9 +115,11 @@ function initDataDiscoveryPatchHook() {
   window.DD_WEIGHTED_PREP_READY = true;
 }
 
-window.VOLTAN_INCLUDES_VERSION = "2026-12-01-header-1.3";
+window.VOLTAN_INCLUDES_VERSION = "2026-12-01-header-1.5";
 
-(async function boot() {
+async function bootVoltanIncludes() {
+  if (window.__vlIncludesBooted) return;
+  window.__vlIncludesBooted = true;
   const mount = document.getElementById("vl-header");
   const footerReady = inject("#vl-footer", "/partials/footer.html");
   const headerReady = mount && mount.dataset.vlPrerendered === "true"
@@ -129,7 +131,6 @@ window.VOLTAN_INCLUDES_VERSION = "2026-12-01-header-1.3";
   }
   initDataDiscoveryPatchHook();
   await footerReady;
-})();
 
 // Optional analytics is isolated from header and game initialization.
 if (!document.querySelector('script[data-vl-analytics]')) {
@@ -138,4 +139,11 @@ if (!document.querySelector('script[data-vl-analytics]')) {
   analytics.async = true;
   analytics.dataset.vlAnalytics = '1';
   document.head.append(analytics);
+}
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', bootVoltanIncludes, { once: true });
+} else {
+  bootVoltanIncludes();
 }
