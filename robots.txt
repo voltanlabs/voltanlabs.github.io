@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /archive/
+Disallow: /docs/
+Disallow: /tests/
+Disallow: /.github/
+
+Sitemap: https://voltanlabs.com/sitemap.xml

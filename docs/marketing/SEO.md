@@ -1,0 +1,2 @@
+# SEO baseline — 2026-12-01
+15 reviewed public entry pages in sitemap; legacy redirects excluded. Canonicals and missing descriptions added; JSON-LD for organization, website, artist, album, games and tools. Studio landing and two legacy pages use noindex; remaining Studio subpages require audit. Robots crawl exclusions are not access control or guaranteed deindexing. Do not block runtime assets. VoltStock and Technology Vault deferred pending content review. Submit sitemap in Search Console, inspect live URLs and link GA4. No ranking guarantees. No runtime changes.
