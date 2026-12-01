@@ -1,5 +1,5 @@
 import {readFileSync,writeFileSync} from 'node:fs';
-const pages=["about.html","contact.html","features.html","index.html","music.html","privacy.html","tools.html","technology-vault/index.html","sprites-battle.html","voltanquest.html","character-forge/index.html","gif-forge/index.html","sprite-sheet-forge/index.html","databyte-admin-briefing.html","voltarcade.html"];
+const pages=["about.html","contact.html","features.html","index.html","music.html","privacy.html","tools.html","technology-vault/index.html","sprites-battle.html","voltanquest.html","character-forge/index.html","gif-forge/index.html","sprite-sheet-forge/index.html","databyte-admin-briefing.html","voltarcade.html","databytedex.html"];
 const header=readFileSync('partials/header.html','utf8').trim();
 const mount=/<div id=["']vl-header["'](?: data-vl-prerendered="true")?>\s*(?:<header\b[\s\S]*?<\/header>\s*)?<\/div>/;
 let stale=false;
