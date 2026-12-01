@@ -9,80 +9,79 @@
   <link rel="shortcut icon" href="/images/favicon.png">
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&family=Roboto&display=swap" rel="stylesheet">
-  <style>body{font-family:'Roboto',sans-serif}h1,h2,h3,h4{font-family:'Orbitron',sans-serif}</style>
+  <style>body{font-family:'Roboto',sans-serif}h1,h2,h3,h4{font-family:'Orbitron',sans-serif} .home-rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 3px 12px;scrollbar-color:#9d8030 #202a35}.home-rail>a{flex:0 0 clamp(155px,65%,240px);min-width:0;scroll-snap-align:start}.rail-arrow{min-width:44px;min-height:44px;border:1px solid #b99a42;border-radius:8px;color:#ffd700;font-size:22px;vertical-align:middle}a:focus-visible,button:focus-visible,.home-rail:focus-visible{outline:3px solid #ffd700;outline-offset:2px}@media(min-width:768px){.home-rail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;gap:16px}.home-rail#tools-rail{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(min-width:1100px){#destination-rail{grid-template-columns:repeat(4,minmax(0,1fr))}}</style>
   <link rel="canonical" href="https://voltanlabs.com/">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://voltanlabs.com/#organization","name":"VoltanLabs","url":"https://voltanlabs.com/"},{"@type":"WebSite","@id":"https://voltanlabs.com/#website","name":"VoltanLabs","url":"https://voltanlabs.com/","publisher":{"@id":"https://voltanlabs.com/#organization"}}]}</script>
 </head>
 <body class="bg-[#1A1A1A] text-white">
   <div id="vl-header"></div>
 
-  <section class="text-center py-24 bg-gradient-to-b from-[#2C3E50] to-[#1A1A1A] px-4">
+  <section class="text-center py-8 sm:py-14 bg-gradient-to-b from-[#2C3E50] to-[#1A1A1A] px-4">
     <div class="max-w-5xl mx-auto">
-      <span class="inline-block mb-5 text-[11px] px-4 py-2 rounded-full bg-[#FFD700]/10 text-[#FFD700] border border-[#FFD700]/40 tracking-wide uppercase">VoltanLabs Digital Universe</span>
-      <h1 class="text-4xl sm:text-6xl font-bold mb-5 text-[#007BFF]">Build. Discover. Create.</h1>
-      <p class="text-lg sm:text-xl mb-8 text-gray-200 max-w-3xl mx-auto">VoltanLabs is home to VoltArcade, DataByteSprites, creator tools, original music, and original worlds built through hands-on experiments.</p>
-      <div class="flex flex-col sm:flex-row flex-wrap gap-4 items-center justify-center">
-        <a href="/voltarcade.html" class="px-8 py-4 bg-[#FFD700] text-[#1A1A1A] rounded-xl hover:bg-yellow-300 transition font-bold">Enter VoltArcade</a>
-        <a href="/three-battle/index.html?from=home" class="px-8 py-4 bg-[#007BFF] text-white rounded-xl hover:bg-[#005FCC] transition font-bold">Start Data Discovery</a>
-        <a href="/databytedex.html" class="px-8 py-4 border border-emerald-300 text-emerald-200 rounded-xl hover:bg-emerald-300 hover:text-[#1A1A1A] transition font-bold">Open DataByteDex</a>
-        <a href="/tools.html" class="px-8 py-4 border border-white rounded-xl hover:bg-white hover:text-[#1A1A1A] transition">Creator Suite</a>
-      </div>
+      <span class="inline-block mb-3 text-[11px] px-4 py-2 rounded-full bg-[#FFD700]/10 text-[#FFD700] border border-[#FFD700]/40 tracking-wide uppercase">VoltanLabs Digital Universe</span>
+      <h1 class="text-3xl sm:text-6xl font-bold mb-3 text-[#007BFF]">Build. Discover. Create.</h1>
+      <p class="text-base sm:text-xl mb-4 text-gray-200 max-w-3xl mx-auto">VoltanLabs is home to VoltArcade, DataByteSprites, creator tools, original music, and original worlds built through hands-on experiments.</p>
+      <a href="#destinations" class="inline-block px-6 py-3 bg-[#FFD700] text-[#1A1A1A] rounded-xl font-bold">Explore VoltanLabs ↓</a>
     </div>
   </section>
 
-  <section class="py-20 bg-[#1A1A1A] px-4">
+  <section id="destinations" class="py-6 sm:py-12 bg-[#1A1A1A] px-4">
     <div class="max-w-7xl mx-auto">
-      <div class="text-center mb-12">
-        <h2 class="text-3xl sm:text-4xl mb-4 text-[#FFD700]">Main Destinations</h2>
-        <p class="text-gray-300 max-w-3xl mx-auto">The site is organized around games, worldbuilding, and the tools that power the creative pipeline.</p>
+      <div class="text-center mb-5">
+        <h2 class="text-2xl sm:text-4xl mb-3 text-[#FFD700]">Main Destinations</h2>
+        <p class="text-gray-300 max-w-3xl mx-auto">Explore our games, digital worlds, music and creative tools.</p>
       </div>
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
-        <a href="/voltarcade.html" class="block bg-[#2C3E50] p-6 rounded-2xl shadow-lg border border-[#FFD700]/40 hover:-translate-y-1 hover:border-[#FFD700] transition"><div class="text-5xl mb-4">🎮</div><h3 class="text-xl mb-2 text-[#FFD700]">VoltArcade</h3><p class="text-gray-300 text-sm">The game hub for Data Discovery, Databyte Arena, Voltan's Quest, and future playable worlds.</p><span class="inline-block mt-4 text-sm text-[#FFD700]">Enter game hub →</span></a>
-        <a href="/three-battle/index.html?from=home-card" class="block bg-[#2C3E50] p-6 rounded-2xl shadow-lg border border-[#007BFF]/50 hover:-translate-y-1 hover:border-[#007BFF] transition"><div class="text-5xl mb-4">📡</div><h3 class="text-xl mb-2 text-[#FFD700]">Data Discovery</h3><p class="text-gray-300 text-sm">Scan codes, discover DataByte Sprites, capture them in ByteCoins, and grow your Admin profile.</p><span class="inline-block mt-4 text-sm text-[#FFD700]">Begin scan →</span></a>
-        <a href="/databytedex.html" class="block bg-[#2C3E50] p-6 rounded-2xl shadow-lg border border-emerald-300/40 hover:-translate-y-1 hover:border-emerald-300 transition"><div class="text-5xl mb-4">📖</div><h3 class="text-xl mb-2 text-[#FFD700]">DataByteDex</h3><p class="text-gray-300 text-sm">Browse the Rev 5 canon roster, track Seen and Captured sprites, and review sprite lore.</p><span class="inline-block mt-4 text-sm text-[#FFD700]">Open codex →</span></a>
-        <a href="/sprites-battle.html" class="block bg-[#2C3E50] p-6 rounded-2xl shadow-lg border border-white/10 hover:-translate-y-1 hover:border-[#FFD700] transition"><div class="text-5xl mb-4">⚔️</div><h3 class="text-xl mb-2 text-[#FFD700]">Databyte Arena</h3><p class="text-gray-300 text-sm">Battle prototype for Admins, sprite matchups, and future DataByteSprites combat systems.</p><span class="inline-block mt-4 text-sm text-[#FFD700]">Enter arena →</span></a>
+      <p class="md:hidden text-xs text-gray-300 mb-2">Swipe to explore · <button type="button" data-rail="destination-rail" data-direction="-1" aria-label="Previous Main destinations" class="rail-arrow">‹</button> <button type="button" data-rail="destination-rail" data-direction="1" aria-label="Next Main destinations" class="rail-arrow">›</button></p><div id="destination-rail" tabindex="0" role="region" aria-label="Main destinations" class="home-rail">
+        <a href="/voltarcade.html" class="block bg-[#2C3E50] p-4 rounded-2xl shadow-lg border border-[#FFD700]/40 hover:-translate-y-1 hover:border-[#FFD700] transition"><div class="text-3xl mb-2">🎮</div><h3 class="text-xl mb-2 text-[#FFD700]">VoltArcade</h3><p class="text-gray-300 text-sm">The game hub for Data Discovery, Databyte Arena, Voltan's Quest, and future playable worlds.</p><span class="inline-block mt-3 text-sm text-[#FFD700]">Enter game hub →</span></a>
+        <a href="/three-battle/index.html?from=home-card" class="block bg-[#2C3E50] p-4 rounded-2xl shadow-lg border border-[#007BFF]/50 hover:-translate-y-1 hover:border-[#007BFF] transition"><div class="text-3xl mb-2">📡</div><h3 class="text-xl mb-2 text-[#FFD700]">Data Discovery</h3><p class="text-gray-300 text-sm">Scan codes, discover DataByte Sprites, capture them in ByteCoins, and grow your Admin profile.</p><span class="inline-block mt-3 text-sm text-[#FFD700]">Begin scan →</span></a>
+        <a href="/databytedex.html" class="block bg-[#2C3E50] p-4 rounded-2xl shadow-lg border border-emerald-300/40 hover:-translate-y-1 hover:border-emerald-300 transition"><div class="text-3xl mb-2">📖</div><h3 class="text-xl mb-2 text-[#FFD700]">DataByteDex</h3><p class="text-gray-300 text-sm">Browse the Rev 5 canon roster, track Seen and Captured sprites, and review sprite lore.</p><span class="inline-block mt-3 text-sm text-[#FFD700]">Open codex →</span></a>
+        <a href="/sprites-battle.html" class="block bg-[#2C3E50] p-4 rounded-2xl shadow-lg border border-white/10 hover:-translate-y-1 hover:border-[#FFD700] transition"><div class="text-3xl mb-2">⚔️</div><h3 class="text-xl mb-2 text-[#FFD700]">Databyte Arena</h3><p class="text-gray-300 text-sm">Battle prototype for Admins, sprite matchups, and future DataByteSprites combat systems.</p><span class="inline-block mt-3 text-sm text-[#FFD700]">Enter arena →</span></a>
+<a href="/tools.html" class="block bg-[#2C3E50] p-4 rounded-2xl border border-[#FFD700]/40 hover:border-[#FFD700] transition"><div class="text-3xl mb-2">🎨</div><h3 class="text-lg mb-2 text-[#FFD700]">Creator Suite</h3><p class="text-gray-300 text-sm">Create characters, sprites and animations.</p><span class="inline-block mt-3 text-sm text-[#FFD700]">Open tools →</span></a>
+<a href="/music.html" class="block bg-[#2C3E50] p-4 rounded-2xl border border-[#FFD700]/40 hover:border-[#FFD700] transition"><div class="text-3xl mb-2">🎧</div><h3 class="text-lg mb-2 text-[#FFD700]">Music Hub</h3><p class="text-gray-300 text-sm">Discover LowRezSolutions, albums and cinematic Shorts.</p><span class="inline-block mt-3 text-sm text-[#FFD700]">Explore music →</span></a>
+<a href="/technology-vault/" class="block bg-[#2C3E50] p-4 rounded-2xl border border-[#FFD700]/40 hover:border-[#FFD700] transition"><div class="text-3xl mb-2">⚡</div><h3 class="text-lg mb-2 text-[#FFD700]">Technology Vault</h3><p class="text-gray-300 text-sm">Explore VoltanLabs technology and experiments.</p><span class="inline-block mt-3 text-sm text-[#FFD700]">Open vault →</span></a>
       </div>
     </div>
   </section>
 
-  <section class="py-16 px-4 bg-gradient-to-br from-[#172b40] to-[#1A1A1A]">
-    <div class="max-w-6xl mx-auto rounded-2xl border border-[#FFD700]/40 p-8 sm:p-12">
+  <section class="py-6 sm:py-10 px-4 bg-gradient-to-br from-[#172b40] to-[#1A1A1A]">
+    <div class="max-w-6xl mx-auto rounded-2xl border border-[#FFD700]/40 p-4 sm:p-6">
       <p class="text-[#FFD700] uppercase tracking-widest text-sm mb-3">VoltanLabs • Music &amp; Entertainment</p>
-      <h2 class="text-3xl sm:text-4xl text-white mb-4">LowRezSolutions</h2>
-      <p class="text-gray-200 max-w-2xl mb-6">Original lyrics, cinematic music videos and digital storytelling. Discover Decode Humanity, our debut album, and explore our latest releases.</p>
-      <a href="/music.html" class="inline-block px-8 py-4 bg-[#FFD700] text-[#1A1A1A] rounded-xl font-bold hover:bg-yellow-300 transition">Explore Music →</a>
+      <h2 class="text-2xl sm:text-3xl text-white mb-2">LowRezSolutions</h2>
+      <p class="text-gray-200 max-w-2xl mb-3">Latest release: Fearless Wanderer. Discover our cinematic Shorts and debut album, Decode Humanity.</p>
+      <a href="/music.html" class="inline-block px-8 py-4 bg-[#FFD700] text-[#1A1A1A] rounded-xl font-bold hover:bg-yellow-300 transition">Watch latest release →</a>
     </div>
   </section>
 
-  <section class="py-20 bg-black/20 px-4">
+  <section class="py-6 sm:py-12 bg-black/20 px-4">
     <div class="max-w-6xl mx-auto">
-      <div class="text-center mb-12">
+      <div class="text-center mb-5">
         <span class="inline-block mb-4 text-[11px] px-4 py-2 rounded-full bg-emerald-400/10 text-emerald-200 border border-emerald-200/40 tracking-wide uppercase">Supporting Tool Layer</span>
-        <h2 class="text-3xl sm:text-4xl mb-4 text-[#FFD700]">Creator Suite</h2>
+        <h2 class="text-2xl sm:text-4xl mb-3 text-[#FFD700]">Creator Suite</h2>
         <p class="text-gray-300 max-w-3xl mx-auto">Character Forge, Gif Forge, Draw, and Sprite Sheet Forge stay available as production tools instead of crowding the main game entry points.</p>
       </div>
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+      <p class="md:hidden text-xs text-gray-300 mb-2">Swipe to explore · <button type="button" data-rail="tools-rail" data-direction="-1" aria-label="Previous Creator tools" class="rail-arrow">‹</button> <button type="button" data-rail="tools-rail" data-direction="1" aria-label="Next Creator tools" class="rail-arrow">›</button></p><div id="tools-rail" tabindex="0" role="region" aria-label="Creator tools" class="home-rail">
         <a href="/draw.html" class="bg-[#2C3E50] p-5 rounded-2xl border border-white/10 hover:border-[#FFD700] transition"><div class="text-4xl mb-3">✏️</div><h3 class="text-xl font-bold text-[#FFD700]">Draw Parts</h3><p class="text-gray-300 mt-2 text-sm">Draw transparent PNG parts with layers and references.</p></a>
         <a href="/character-forge/index.html" class="bg-[#2C3E50] p-5 rounded-2xl border border-white/10 hover:border-[#FFD700] transition"><div class="text-4xl mb-3">🧩</div><h3 class="text-xl font-bold text-[#FFD700]">Character Forge</h3><p class="text-gray-300 mt-2 text-sm">Assemble parts, save poses, and create animation frames.</p></a>
         <a href="/gif-forge/index.html" class="bg-[#2C3E50] p-5 rounded-2xl border border-white/10 hover:border-[#FFD700] transition"><div class="text-4xl mb-3">🎞️</div><h3 class="text-xl font-bold text-[#FFD700]">Gif Forge</h3><p class="text-gray-300 mt-2 text-sm">Arrange, time, preview, and export animation loops.</p></a>
         <a href="/sprite-sheet-forge/index.html" class="bg-[#2C3E50] p-5 rounded-2xl border border-white/10 hover:border-[#FFD700] transition"><div class="text-4xl mb-3">🗂️</div><h3 class="text-xl font-bold text-[#FFD700]">Sheet Forge</h3><p class="text-gray-300 mt-2 text-sm">Convert frames into transparent sprite sheets.</p></a>
       </div>
-      <div class="text-center mt-10"><a href="/tools.html" class="inline-block px-8 py-4 bg-[#007BFF] text-white rounded-xl hover:bg-[#005FCC] transition font-bold">Open Full Creator Suite</a></div>
+      <div class="text-center mt-4"><a href="/tools.html" class="inline-block px-8 py-4 bg-[#007BFF] text-white rounded-xl hover:bg-[#005FCC] transition font-bold">Open Full Creator Suite</a></div>
     </div>
   </section>
 
-  <section class="py-20 bg-[#1A1A1A] px-4">
+  <section class="py-6 sm:py-12 bg-[#1A1A1A] px-4">
     <div class="max-w-6xl mx-auto text-center">
-      <h2 class="text-3xl sm:text-4xl mb-4 text-[#FFD700]">Built for Momentum</h2>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12 text-left">
-        <div class="bg-[#2C3E50] p-6 rounded-2xl shadow-lg"><div class="text-5xl mb-4">⚡</div><h3 class="text-2xl mb-2">Fast Prototypes</h3><p class="text-gray-300">Build small working systems quickly, test them, improve them, and connect them into larger experiences.</p></div>
-        <div class="bg-[#2C3E50] p-6 rounded-2xl shadow-lg"><div class="text-5xl mb-4">🔒</div><h3 class="text-2xl mb-2">Local-First</h3><p class="text-gray-300">Many tools run directly in the browser, keeping files on your device and reducing server dependency.</p></div>
-        <div class="bg-[#2C3E50] p-6 rounded-2xl shadow-lg"><div class="text-5xl mb-4">🚀</div><h3 class="text-2xl mb-2">Project Driven</h3><p class="text-gray-300">Each tool supports real creative projects, from DataByteSprites to games, stories, workflows, and experiments.</p></div>
+      <h2 class="text-2xl sm:text-4xl mb-3 text-[#FFD700]">Built for Momentum</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-4 text-left">
+        <div class="bg-[#2C3E50] p-4 rounded-2xl shadow-lg"><div class="text-3xl mb-2">⚡</div><h3 class="text-lg mb-2">Fast Prototypes</h3><p class="text-gray-300">Build small working systems quickly, test them, improve them, and connect them into larger experiences.</p></div>
+        <div class="bg-[#2C3E50] p-4 rounded-2xl shadow-lg"><div class="text-3xl mb-2">🔒</div><h3 class="text-lg mb-2">Local-First</h3><p class="text-gray-300">Many tools run directly in the browser, keeping files on your device and reducing server dependency.</p></div>
+        <div class="bg-[#2C3E50] p-4 rounded-2xl shadow-lg"><div class="text-3xl mb-2">🚀</div><h3 class="text-lg mb-2">Project Driven</h3><p class="text-gray-300">Each tool supports real creative projects, from DataByteSprites to games, stories, workflows, and experiments.</p></div>
       </div>
     </div>
   </section>
 
   <div id="vl-footer"></div>
   <script src="/assets/includes.js?v=analytics-1.2"></script>
+<script src="/assets/home-carousel.js?v=1" defer></script>
 </body>
 </html>
