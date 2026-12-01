@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "0.4.0",
+  "schemaVersion": "0.4.1",
   "generatedBy": "VoltanLabs Studio Diagnostics",
   "description": "Registry of live Studio, DataByteSprites, recovery infrastructure, game bridge, documentation, Studio Intelligence, ownership audits, and runtime sources that Diagnostics should validate for the Data Discovery 4.4.3 recovery and governance state.",
   "sources": [
@@ -37,7 +37,7 @@
       "path": "/studio/databytesprites/species.json",
       "kind": "species",
       "collection": "species",
-      "status": "reconstructed-71-species"
+      "status": "synchronized-83-species"
     },
     {
       "id": "dbs-lore",
@@ -96,14 +96,6 @@
       "kind": "recoveryTool",
       "collection": "file",
       "status": "active-tool"
-    },
-    {
-      "id": "species-reconstruction-workflow",
-      "label": "Species Reconstruction Workflow",
-      "path": "/.github/workflows/reconstruct-species-index.yml",
-      "kind": "workflow",
-      "collection": "file",
-      "status": "active-workflow"
     },
     {
       "id": "phase-1-2-completion",
@@ -469,7 +461,7 @@
     {
       "id": "dd-product-app-v3-5-js",
       "label": "Data Discovery Product App v3.5 Legacy Reference",
-      "path": "/assets/js/databyte-discovery-product-app-v3-5.js",
+      "path": "/archive/databyte-discovery/product-app-history/databyte-discovery-product-app-v3-5.js",
       "kind": "legacyScript",
       "collection": "file",
       "status": "legacy-reference",
@@ -642,8 +634,9 @@
     "species": [
       "id",
       "name",
-      "battleStats",
-      "configuration"
+      "sprite",
+      "configurations",
+      "alignment"
     ],
     "move": [
       "id",
@@ -727,5 +720,13 @@
     "DD_ADMIN_SCREEN"
   ],
   "knownGovernanceIssues": [],
-  "nextStep": "Synchronize DataByteSprites source-files and mechanics-graph indexes with the recovered battle helper and canonical status runtime."
+  "nextStep": "Synchronize DataByteSprites source-files and mechanics-graph indexes with the recovered battle helper and canonical status runtime.",
+  "scope": "legacy-v4-registry",
+  "repositoryOnlySources": [
+    {
+      "id": "species-reconstruction-workflow",
+      "path": "/.github/workflows/reconstruct-species-index.yml",
+      "verification": "repository-only; not served by Pages"
+    }
+  ]
 }

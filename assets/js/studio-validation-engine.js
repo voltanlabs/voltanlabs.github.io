@@ -4,7 +4,7 @@
 (function () {
   const SOURCE_REGISTRY = "/studio/diagnostics/sources.json";
   const RULES_MANIFEST = "/studio/validation/rules.json";
-  const ENGINE_VERSION = "1.2.3";
+  const ENGINE_VERSION = "1.2.4";
   let latestReport = null;
 
   function asArray(value) { return Array.isArray(value) ? value : []; }
@@ -155,7 +155,7 @@
 
   function validateDocumentationDrift(sources, rules) {
     const required = asArray(rules.documentationDrift && rules.documentationDrift.requiredReadmePhrases);
-    const readme = sources.find((source) => source.kind === "documentation" && source.ok && source.text);
+    const readme = sources.find((source) => source.id === "readme" && source.ok && source.text);
     if (!required.length) return [];
     if (!readme) return [finding("warning", "documentation-drift", "README documentation source is not registered or failed to load", { path: "/README.md" })];
     const text = normalize(readme.text);
@@ -164,18 +164,31 @@
       .map((phrase) => finding("warning", "documentation-drift", `README missing current milestone phrase: ${phrase}`, { sourcePath: readme.path, phrase }));
   }
 
-  function validateRequiredFields(records) {
+  function validateRequiredFields(records, rules) {
     const findings = [];
     records.forEach((record) => record.items.forEach((item) => {
       const id = idOf(item);
       const title = titleOf(item);
-      if (!id) findings.push(finding("error", "required-fields", `${record.label}: record missing id-like field`));
+      if (!id) findings.push(finding("error", "required-fields", `${record.label}: record missing id-like field`, {path:record.path,item}));
       if (!title) findings.push(finding("error", "required-fields", `${record.label}: ${id || "record"} missing title-like field`));
-      if (record.kind === "species" && !item.battleStats) findings.push(finding("error", "required-fields", `${title} missing battleStats`));
-      if (record.kind === "species" && !asArray(item.elements).length) findings.push(finding("error", "required-fields", `${title} missing elements`));
+      if (record.kind === "species") {
+        const contract = rules.recordContracts.species;
+        for (const field of contract.required) {
+          if (item[field] == null || item[field] === "" || (field === "configurations" && !Array.isArray(item[field]))) findings.push(finding("error","required-fields", `${title} invalid or missing ${field}`,{path:record.path,id}));
+        }
+        if (Array.isArray(item.configurations) && !item.configurations.length && item.configurationStatus !== "pending") findings.push(finding("error","required-fields", `${title} has no configurations and is not marked pending`,{path:record.path,id}));
+        for (const value of asArray(item.configurations)) if (!asArray(record.data.allowedValues?.configurations).includes(value)) findings.push(finding("error","required-fields", `${title} unknown configuration: ${value}`,{path:record.path,id}));
+        if (!asArray(record.data.allowedValues?.alignments).includes(item.alignment)) findings.push(finding("error","required-fields", `${title} unknown alignment: ${item.alignment}`,{path:record.path,id}));
+      }
       if (record.kind === "move" && !asArray(item.learnedBy).length) findings.push(finding("error", "required-fields", `${title} missing learnedBy`));
       if (record.kind === "ability" && !asArray(item.assignedTo).length) findings.push(finding("error", "required-fields", `${title} missing assignedTo`));
-      if (record.kind === "typeChart" && !item.attackingElement) findings.push(finding("error", "required-fields", `${title} missing attackingElement`));
+      if (record.kind === "typeChart" && asArray(record.data.configurations).includes(item)) {
+        const known = new Set(record.data.configurations.map(x=>x.id));
+        for (const field of rules.recordContracts.typeChart.configurationFields) {
+          if (field === "id" ? !item.id : !Array.isArray(item[field])) findings.push(finding("error","required-fields", `${title} invalid or missing ${field}`,{path:record.path,id}));
+          if (field !== "id") for (const target of asArray(item[field])) if (!known.has(target)) findings.push(finding("error","required-fields", `${title} unknown matchup target: ${target}`,{path:record.path,id,field}));
+        }
+      }
     }));
     return findings;
   }
@@ -370,7 +383,7 @@
     const sources = await Promise.all(asArray(sourceRegistry.sources).map(loadSource));
     const loaded = sources.filter((source) => source.ok && source.data);
     const model = buildRepositoryModel(loaded, rules);
-    const findings = dedupeFindings([...validateAvailability(sources), ...validateSchema(loaded), ...validateDocumentationDrift(sources, rules), ...validateRequiredFields(loaded), ...validateDuplicateIds(model), ...validateReferences(model), ...validateMechanicsGraph(loaded), ...validateRuntime(loaded), ...validateOrphans(loaded, model)]);
+    const findings = dedupeFindings([...validateAvailability(sources), ...validateSchema(loaded), ...validateDocumentationDrift(sources, rules), ...validateRequiredFields(loaded, rules), ...validateDuplicateIds(model), ...validateReferences(model), ...validateMechanicsGraph(loaded), ...validateRuntime(loaded), ...validateOrphans(loaded, model)]);
     const coverage = buildKnowledgeCoverage(loaded, model);
     const dependencyExplorer = buildDependencyExplorer(model);
     const repairSuggestions = buildRepairSuggestions(findings);
