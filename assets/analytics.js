@@ -1,7 +1,7 @@
 /* VoltanLabs analytics: opt-in, disabled until configured. */
 (() => {
   'use strict';
-  const measurementId = ''; // Set to the owner's GA4 web stream ID.
+  const measurementId = 'G-5BPRKDMBR2'; // Set to the owner's GA4 web stream ID.
   if (!/^G-[A-Z0-9]+$/.test(measurementId) || location.hostname !== 'voltanlabs.com' || location.pathname.startsWith('/studio/')) return;
   if (navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
   const key = 'vl_analytics_consent_v1';

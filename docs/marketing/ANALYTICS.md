@@ -1,5 +1,5 @@
 # Analytics setup — phase 1
-Status: staged, disabled until owner supplies GA4 measurement ID.
+Status: production measurement ID configured (G-5BPRKDMBR2); live consent and GA4 receipt tests pending.
 1. Create free GA4 property and web stream for https://voltanlabs.com at https://analytics.google.com/.
 2. Copy G- measurement ID; no password or secret needed. Set measurementId in assets/analytics.js.
 3. Disable enhanced measurement (to avoid automatic URL/search collection), Google signals and ads personalization in property settings. Review privacy disclosure and consent requirements before activation.
