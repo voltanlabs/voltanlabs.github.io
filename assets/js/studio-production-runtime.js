@@ -15,7 +15,7 @@
     const source=await read(url);node.status='reachable';
     if(/^\s*(?:<!doctype html|<html)/i.test(source))throw Error('HTML returned instead of script');
     const imports=[...source.matchAll(/(?:\bfrom\s*|\bimport\s*(?:\(\s*)?)["'](\.{1,2}\/[^"']+)["']/g)].map(m=>new URL(m[1],url).href);
-    for(const target of imports)edges.push({from:url,to:target});
+    for(const target of new Set(imports))edges.push({from:url,to:target});
     await Promise.all(imports.map(visit));
    }catch(e){node.status='failed';failures.push({url,error:String(e)});}
   }

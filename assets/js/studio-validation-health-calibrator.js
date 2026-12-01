@@ -21,7 +21,7 @@
     const errorPenalty = clamp((report.errorCount || 0) * 18, 0, 45);
     const warningPenalty = clamp((report.warningCount || 0) * 1.5, 0, 25);
     const infoPenalty = clamp((report.infoCount || 0) * 0.25, 0, 10);
-    const coveragePenalty = clamp((100 - (report.coverageScore || 100)) * 0.2, 0, 20);
+    const coveragePenalty = clamp((100 - (report.coverageScore ?? 100)) * 0.2, 0, 20);
     const rawScore = 100 - errorPenalty - warningPenalty - infoPenalty - coveragePenalty;
     return {
       version: VERSION,
@@ -40,7 +40,7 @@
     const summary = document.getElementById("summary");
     if (!summary || !report) return;
     const cards = [
-      ["Health", `${report.healthScore}%`],
+      ["Legacy health", `${report.healthScore}%`],
       ["Status", report.healthStatus || "unknown"],
       ["Sources", report.sources ? report.sources.length : 0],
       ["Records", report.recordCount || 0],

@@ -23,22 +23,23 @@
       <button id="saveReport" class="px-4 py-2 rounded-xl border border-[#FFD700] text-[#FFD700] font-bold">Save Master Report</button>
     </div>
     <p class="text-gray-400 text-sm mt-3">Copy and Save export the Master Studio Report. Most panels collapse automatically so the page is faster to scroll.</p>
-    <section id="summary" class="grid md:grid-cols-5 gap-4 mt-10">
+    <section class="rounded-2xl border border-blue-400/40 p-5 mt-8"><h2 class="text-2xl font-bold">Production source validation</h2><p id="productionValidationStatus" role="status">Waiting for validation…</p><p class="text-gray-400 text-sm mt-2">Separate from legacy registry health; static availability only.</p></section><h2 class="text-xl font-bold mt-8">Historical registry diagnostics</h2><section id="summary" class="grid md:grid-cols-5 gap-4 mt-10">
       <div class="rounded-2xl border border-white/10 bg-[#2C3E50] p-5"><p class="text-gray-300 text-sm">Status</p><strong class="text-3xl text-[#FFD700]">Loading</strong></div>
     </section>
     <section id="diagnostics" class="grid lg:grid-cols-2 gap-5 mt-8">
       <article class="rounded-2xl border border-white/10 bg-black/25 p-5"><h2 class="text-2xl font-bold text-[#FFD700]">Validation Engine</h2><p class="text-gray-300 mt-3">Loading diagnostics...</p></article>
     </section>
   </main>
-  <script src="/assets/js/studio-validation-engine.js?v=phase4-3-validation-1"></script>
-  <script src="/assets/js/studio-validation-health-calibrator.js?v=phase1-health-calibration-1"></script>
+  <script src="/assets/js/studio-production-runtime.js?v=2"></script>
+  <script src="/assets/js/studio-validation-engine.js?v=production-scope-1"></script>
+  <script src="/assets/js/studio-validation-health-calibrator.js?v=scope-2"></script>
   <script src="/assets/js/studio-diagnostics-intelligence.js?v=phase2-repository-intelligence-1"></script>
   <script src="/assets/js/studio-health-history.js?v=phase2-health-history-1"></script>
   <script src="/assets/js/studio-diagnostics-snapshot-system.js?v=snapshot-system-1"></script>
   <script src="/assets/js/studio-ui-layout-audit.js?v=ui-layout-audit-1"></script>
   <script src="/assets/js/studio-module-ownership-audit.js?v=module-ownership-audit-1"></script>
   <script src="/assets/js/studio-runtime-audit.js?v=runtime-audit-1"></script>
-  <script src="/assets/js/studio-runtime-dependency-validator.js?v=runtime-dependency-validator-1"></script>
+  <script src="/assets/js/studio-runtime-dependency-validator.js?v=runtime-dependency-validator-2"></script>
   <script src="/assets/js/studio-documentation-synchronizer.js?v=documentation-synchronizer-1"></script>
   <script src="/assets/js/studio-auto-repair-engine.js?v=phase2-auto-repair-1"></script>
   <script src="/assets/js/studio-dependency-graph-viewer.js?v=phase2-dependency-graph-1"></script>

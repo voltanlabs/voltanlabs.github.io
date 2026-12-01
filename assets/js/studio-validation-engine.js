@@ -313,7 +313,7 @@
     const summary = document.getElementById("summary");
     if (!summary) return;
     summary.className = "grid md:grid-cols-4 xl:grid-cols-8 gap-4 mt-10";
-    const cards = [["Health", report.healthScore + "%"], ["Sources", report.sources.length], ["Records", report.recordCount], ["IDs", report.idCount], ["Links", report.linkCount], ["Errors", report.errorCount], ["Warnings", report.warningCount], ["Coverage", report.coverageScore + "%"]];
+    const cards = [["Legacy health", report.healthScore + "%"], ["Sources", report.sources.length], ["Records", report.recordCount], ["IDs", report.idCount], ["Links", report.linkCount], ["Errors", report.errorCount], ["Warnings", report.warningCount], ["Coverage", report.coverageScore + "%"]];
     summary.innerHTML = cards.map(([label, value]) => `<div class="rounded-2xl border border-white/10 bg-[#2C3E50] p-5"><p class="text-gray-300 text-sm">${label}</p><strong class="text-3xl text-[#FFD700]">${value}</strong></div>`).join("");
   }
 
@@ -380,16 +380,29 @@
     const recordCount = sources.reduce((sum, source) => sum + source.count, 0);
     const coverageScore = coverage.length ? Math.round(coverage.reduce((sum, item) => sum + item.score, 0) / coverage.length) : 100;
     const healthScore = Math.max(0, Math.round(100 - errorCount * 10 - warningCount * 4 - infoCount * 1 - Math.max(0, 100 - coverageScore) * 0.15));
-    latestReport = { generatedAt: new Date().toISOString(), engineVersion: ENGINE_VERSION, rulesVersion: rules.schemaVersion, healthScore, coverageScore, errorCount, warningCount, infoCount, recordCount, idCount: model.ids.size, linkCount: model.references.length, sources, findings, coverage, dependencyExplorer, repairSuggestions };
+    latestReport = { scope: 'legacy-v4-registry', generatedAt: new Date().toISOString(), engineVersion: ENGINE_VERSION, rulesVersion: rules.schemaVersion, healthScore, coverageScore, errorCount, warningCount, infoCount, recordCount, idCount: model.ids.size, linkCount: model.references.length, sources, findings, coverage, dependencyExplorer, repairSuggestions };
+    latestReport.productionSource = {status:"pending",executionVerified:false};
     latestReport.milestones = buildMilestoneStatus(latestReport);
     window.VOLTAN_VALIDATION_REPORT = latestReport;
     renderSummary(latestReport);
     renderSources(latestReport);
+    const report = latestReport;
+    try {
+      if (!window.VoltanProductionRuntime) throw new Error("Production inspector unavailable");
+      const graph = await window.VoltanProductionRuntime.inspect();
+      const unchecked = graph.nodes.filter(n=>n.status!=="reachable").length;
+      report.productionSource = {...graph,status:graph.failures.length||graph.duplicateEntries.length?"failed":!graph.entries.length||unchecked?"incomplete":"passed",reachableCount:graph.nodes.filter(n=>n.status==="reachable").length};
+    } catch(error) {
+      report.productionSource = {status:"unavailable",error:String(error),executionVerified:false};
+    }
+    const panel=document.getElementById("productionValidationStatus");
+    if(panel){const result=report.productionSource;panel.textContent="Static source check: "+result.status+(result.nodes?" — "+result.reachableCount+"/"+result.nodes.length+" reachable; "+result.edges.length+" unique import relationships; "+result.failures.length+" failed requests; "+result.duplicateEntries.length+" duplicate entries.":" — "+(result.error||""))+" Gameplay execution not verified.";}
+    document.dispatchEvent(new CustomEvent("studio:production-validation-ready",{detail:report.productionSource}));
   }
 
   function wireCopyButton() {
     const copyButton = document.getElementById("copyReport");
-    if (!copyButton) return;
+    if (!copyButton || window.VoltanMasterReportBridge) return;
     copyButton.addEventListener("click", async () => {
       await navigator.clipboard.writeText(JSON.stringify(latestReport || window.VOLTAN_VALIDATION_REPORT || {}, null, 2));
       copyButton.textContent = "Copied";
