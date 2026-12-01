@@ -1,0 +1,11 @@
+# Three.js dependency and regression audit
+
+Baseline: 3358dfc22a29a1250b77161c2b9e4e758f08156f
+
+Run `node --test tests/three-battle-runtime.test.mjs` from repository root. The new CI workflow runs independently of legacy runtime tests.
+
+Coverage: HTML entry references, recursive static relative imports, module syntax, canonical species IDs and sprite existence, service worker precache existence, isolated reward settlement and UID dispatch. Static import matching is heuristic, not a full JavaScript parser. Dynamic URLs, CSS references, browser event ordering and actual persistence are not covered yet.
+
+Confirmed source findings in sw.js: activation deletes all caches except its own current cache, including unrelated origin caches; failed asset requests can fall back to HTML; precache query versions differ from HTML (dex-ui, dex-details, pwa, styles). pwa badge and registration versions also differ. Do not change caches until scope and offline regression tests exist.
+
+Next: test actual instance storage with duplicate species, save namespace isolation, capture spending and reward UI transitions; then consolidate owners. No runtime behavior changed by this milestone.
