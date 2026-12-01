@@ -5,7 +5,7 @@ async function inject(selector, url) {
   if (!mount) return false;
 
   try {
-    const res = await fetch(url, { cache: "no-store" });
+    const res = await fetch(url, { cache: "default" });
 
     if (!res.ok) {
       throw new Error(`Failed ${url}: ${res.status}`);
@@ -91,7 +91,7 @@ function highlightActiveNav() {
 
     if (
       normalizedCurrent === normalizedHref ||
-      normalizedCurrent.startsWith(normalizedCompare)
+      (normalizedCompare !== "/" && normalizedCurrent.startsWith(normalizedCompare))
     ) {
       link.classList.add(
         "bg-white/15",
@@ -115,26 +115,20 @@ function initDataDiscoveryPatchHook() {
   window.DD_WEIGHTED_PREP_READY = true;
 }
 
-window.VOLTAN_INCLUDES_VERSION = "2026-06-12-c2";
+window.VOLTAN_INCLUDES_VERSION = "2026-12-01-header-1.3";
 
 (async function boot() {
-  const headerInjected = await inject(
-    "#vl-header",
-    "/partials/header.html"
-  );
-
-  await inject(
-    "#vl-footer",
-    "/partials/footer.html"
-  );
-
-  // Initialize after header loads
-  if (headerInjected) {
+  const mount = document.getElementById("vl-header");
+  const footerReady = inject("#vl-footer", "/partials/footer.html");
+  const headerReady = mount && mount.dataset.vlPrerendered === "true"
+    ? true
+    : await inject("#vl-header", "/partials/header.html");
+  if (headerReady) {
     initVoltanHeader();
     highlightActiveNav();
   }
-
   initDataDiscoveryPatchHook();
+  await footerReady;
 })();
 
 // Optional analytics is isolated from header and game initialization.
