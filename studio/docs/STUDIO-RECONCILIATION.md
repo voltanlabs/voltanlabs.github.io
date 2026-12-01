@@ -1,0 +1,34 @@
+# Studio reconciliation register
+
+Baseline: 1bebb1b51d2cc2c141edf2fd8a7117ba829203c4. Production Data Discovery: /three-battle/index.html. Gameplay authority: /three-battle/THREE-BATTLE-RULEBOOK.md. Observed ownership: /three-battle/OWNERSHIP-MAP.md.
+
+## Registry path audit
+
+23 missing absolute file-reference occurrences across seven JSON registries. This is not a count of unique missing files or confirmed runtime failures.
+
+| Registry | Missing references | Review |
+|---|---:|---|
+| knowledge/index.v2.json | 12 | seven module/asset manifests, four old runtime owner paths, one migration source |
+| knowledge/studio-operations.json | 2 | module manifests |
+| diagnostics/sources.json | 1 | old product app v3.5 |
+| runtime/load-order.json | 5 | historical bridge scripts |
+| databytesprites/source-files.json | 3 | historical app scripts |
+| intelligence/core.manifest.json | 0 | paths exist; ownership still outdated |
+| databytesprites/game-data.v1.json | 0 | paths exist; semantics pending |
+
+## Engine review
+
+Validation Engine reads sources.json and rules.json. Phase 3.7 ownership validator also directly reads legacy load-order, source-files and knowledge registry; it has fallback EXPECTED owners. Asset search hardcodes Studio species/move preview paths. Changing JSON alone is insufficient. Runtime Visualizer reads the legacy manifest and emits local visualizer events; not evidence of a live production session.
+
+## Migration gates
+
+1. Label historical diagnostics and visualizer explicitly (this commit).
+2. Inspect full engine contracts and map every consumer before switching registries.
+3. Build production manifest from actual entry scripts/imports, distinguish document order from execution order.
+4. Reconcile authored Studio data against effective production data without overwriting lore or assets.
+5. Scope legacy rules and repair suggestions; preserve historical reports.
+6. Integrate existing CI results with provenance, not simulated passes.
+7. Update dashboard and knowledge search; verify all paths.
+8. Run browser diagnostics and export fresh report; compare F: drive before final sign-off.
+
+No game code, validation scores, registry data or repair behavior changed in this milestone. Warning banners do not disable legacy engines. Audit is incomplete.
