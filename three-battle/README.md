@@ -24,3 +24,7 @@ retain the embedded chart if that refresh is unavailable.
 `session.js` is the single owner of the Three.js profile boundary. Inventory, progression, missions, regions, events, discovery codes, reward history, party slots, repository, HP, Dex records, and coins use the `DataByteSession` API and the `vl_three_battle_*` namespace. `resetSave()` clears every key in that namespace without touching the original DataByteSprites game.
 
 The retired non-canonical enemy loop has been removed. The page uses the canonical battle loop in `main.js` with the imported `battle-ai.js`, `battle-rules.js`, `battle-state.js`, and `battle-render.js` modules.
+
+## Runtime architecture audit
+
+See [Runtime Ownership Map v1.0](./OWNERSHIP-MAP.md) for the observed current owners, compatibility overrides, script order and unresolved architecture risks. The rulebook remains the gameplay authority.

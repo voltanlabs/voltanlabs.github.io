@@ -1,0 +1,100 @@
+# Three.js Runtime Ownership Map v1.0
+
+Status: observed baseline; not a certification of architectural compliance.
+Audited source: 7b380b2e8361495d7fc59892a6f6aee45647355e
+Gameplay authority: [THREE-BATTLE-RULEBOOK.md](./THREE-BATTLE-RULEBOOK.md).
+Production entry: `three-battle/index.html`. The original v4 runtime is a separate historical architecture. Preserve its documentation and save namespace.
+
+## Ownership contracts
+
+| Responsibility | Observed implementation / API | Status |
+|---|---|---|
+| Battle coordination | main.js / DataByteBattle | confirmed entry; inspect turn callers |
+| Damage and configuration | battle-rules.js / playerDamage, enemyDamage, configurationMatchup | confirmed exports |
+| Enemy decisions | battle-ai.js / chooseEnemyMove | imported by main |
+| Battle state | battle-state.js / createBattleState | imported by main |
+| Battle status | battle-status.js; status-effects.js | boundary requires audit |
+| Battle rendering | battle-render.js / renderBattleView | imported by main |
+| Profile boundary | session.js / DataByteSession | documented owner; overrides below |
+| Instance persistence and stats | instance-storage.js / session overrides | active implementation |
+| Evolution timing | species-progression.js / DataByteProgressionData | confirmed API |
+| Evolution transaction | evolution-gate.js / evolutionPreview, evolve | overrides session; direct writes |
+| Party handoff | party-handoff.js / setStarter | compatibility override; direct writes |
+| Slot reconciliation | storage-sync.js / slots | compatibility override; read writes storage |
+| Profile cleanup | profile-normalizer.js | startup direct repository write |
+| Encounter selection | session.js, encounter-levels.js, region-encounters.js | competing layers; trace final call |
+| Reward settlement | battle-rewards.js / DataByteBattleRewards | confirmed API |
+| Reward presentation | reward-flow.js | polling compatibility layer; conflict |
+| Coin spending | capture-coins.js / spendCoin wrapper | compatibility guard plus modal observer |
+| Species data | data/runtime-data.js + roster-loader.js + data/species.json | merged; existing sprite wins |
+| Move data | data/moves.json, authored-moves.js, move-catalog.js | precedence audit pending |
+| Configuration chart | studio/databytesprites/type-chart.json; data/type-chart.generated.js | documented source and offline fallback |
+| Public Dex | ../assets/public-dex.js | separate read-only consumer of species.json; compare effective game sprites |
+| Offline deployment | pwa.js, sw.js, manifest.json | version alignment pending |
+
+## Confirmed architecture risks
+
+- A 40 ms interval in reward-flow.js rewrites the capture modal based on visible text and changes multiple screen hosts. Conflicts with original architecture rules 3–6. Replace only after tracing the canonical reward presentation path and adding regression coverage.
+- storage-sync.js writes party and slot data from a read method. party-handoff.js, evolution-gate.js and profile-normalizer.js write profile keys outside the documented session boundary. Consolidation must preserve existing saves and UID identity.
+- instance-storage.js and evolution-gate.js accept species ID fallbacks alongside UIDs. Verify duplicate-species operations before removing compatibility.
+- capture-coins.js wraps spending and polls installation every 250 ms, plus observes modal mutations. Verify single-spend transaction ownership before retirement.
+- roster-loader.js uses synchronous requests and prefers bundled sprite values over catalog sprite values. Public Dex may differ from effective game art. Do not replace art until F: source comparison.
+- pwa.js badge 0.1.5 differs from registration query release-0.1.14. Audit actual service worker cache before changing release.
+- Legacy Studio runtime manifest describes v4, not this entry point. Do not activate v4 modules to satisfy its diagnostics.
+
+## Observed HTML script order
+
+1. `data/runtime-data.js` (classic)
+2. `status-effects.js?v=status-runtime-2` (classic)
+3. `authored-moves.js?v=authored-family-moves-1` (classic)
+4. `move-catalog.js?v=move-catalog-62` (classic)
+5. `move-effects.js?v=battle-flow-2` (classic)
+6. `battle-guards.js?v=fainted-capture-1` (classic)
+7. `reward-flow.js?v=reward-flow-1` (classic)
+8. `roster-loader.js?v=roster-v3` (classic)
+9. `session.js?v=profile-session-1` (classic)
+10. `species-progression.js?v=wild-form-gates-1` (classic)
+11. `instance-storage.js?v=save-normalization-1` (classic)
+12. `evolution-gate.js?v=upgrade-result-1` (classic)
+13. `party-handoff.js?v=preserve-hp-handoff-1` (classic)
+14. `storage-sync.js?v=party-xp-merge-2` (classic)
+15. `profile-normalizer.js?v=profile-normalizer-1` (classic)
+16. `progression.js?v=progression-balance-1` (classic)
+17. `inventory.js?v=battle-item-turns-1` (classic)
+18. `capture-pressure.js?v=pressure-loop-3` (classic)
+19. `environment.js?v=signal-environments` (classic)
+20. `combat-effects.js?v=combat-motion-3` (classic)
+21. `feedback.js?v=feedback-1` (classic)
+22. `capture-control.js?v=live-capture-2` (classic)
+23. `capture-coins.js?v=capture-balance-1` (classic)
+24. `encounter-code.js?v=code-identity-1` (classic)
+25. `stability-normalizer.js?v=stability-floor-1` (classic)
+26. `encounter-levels.js?v=admin-signal-level-1` (classic)
+27. `battle-levels.js?v=admin-signal-level-2` (classic)
+28. `battle-rewards.js?v=reward-xp-stages-1` (classic)
+29. `missions.js?v=profile-missions-1` (classic)
+30. `main.js?v=type-chart-runtime-1` (module)
+31. `move-info.js?v=long-press-info-3` (classic)
+32. `recovery.js?v=signal-reboot-3` (classic)
+33. `encounter.js?v=discovery-sprite-path-1` (classic)
+34. `dex-ui.js?v=dex-instance-count-1` (classic)
+35. `dex-details.js?v=dex-grid-search-1` (classic)
+36. `regions.js?v=region-level-gates-1` (classic)
+37. `region-encounters.js?v=pristine-grove-pool-1` (classic)
+38. `events.js?v=profile-events-1` (classic)
+39. `reward-history.js?v=reward-xp-stages-1` (classic)
+40. `world-map.js?v=region-level-gates-1` (classic)
+41. `discovery-codes.js?v=profile-discovery-codes-1` (classic)
+42. `starter.js?v=starter-preview-1` (classic)
+43. `slots-ui.js?v=instance-deploy-3` (classic)
+44. `switch-ui.js?v=switch-instance-4` (classic)
+45. `os-nav.js?v=items-popup` (classic)
+46. `save-tools.js?v=save-safety-1` (classic)
+47. `pwa.js?v=release-0.1.14` (classic)
+48. `scanner-effect.js?v=particle-portal-9` (module)
+
+This is document order, not guaranteed execution order: module scripts defer, and callbacks can install overrides later. Imported dependencies and dynamic requests require a separate graph audit.
+
+## Change gates
+
+Retain one owner per responsibility, separate presentation and calculations, avoid polling-based layout fixes, preserve save namespace and UID, update rulebook with gameplay changes. Before refactoring, test duplicate-species XP/HP/evolution, capture spending, reward settlement, forced switching, recovery, import/export, and offline cache upgrades. No gameplay changes in this documentation milestone.
