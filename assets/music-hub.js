@@ -19,6 +19,26 @@
     document.getElementById('music-search').hidden = false;
     filter();
   }
+  const rail = document.getElementById('shorts-track');
+  const prev = document.getElementById('shorts-prev');
+  const next = document.getElementById('shorts-next');
+  if (rail && prev && next) {
+    const update = () => {
+      prev.disabled = rail.scrollLeft <= 2;
+      next.disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 2;
+    };
+    const move = direction => {
+      const card = rail.querySelector('.shorts-card');
+      const distance = card ? card.getBoundingClientRect().width + 14 : rail.clientWidth;
+      rail.scrollBy({left: direction * distance, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+    };
+    prev.addEventListener('click', () => move(-1));
+    next.addEventListener('click', () => move(1));
+    rail.addEventListener('scroll', update, {passive:true});
+    window.addEventListener('resize', update);
+    document.getElementById('shorts-controls').hidden = false;
+    update();
+  }
   // One player owns playback. Add confirmed video IDs to track links using data-video-id.
   const player = document.getElementById('music-player');
   const frameHost = document.getElementById('player-frame');
@@ -32,6 +52,7 @@
     if (!/^[A-Za-z0-9_-]{11}$/.test(id)) continue;
     control.hidden = false;
     control.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       previousControl = control;
       const title = control.dataset.videoTitle || 'LowRezSolutions';
