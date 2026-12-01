@@ -1,5 +1,3 @@
 # Shared header first paint
 
-VoltArcade includes a static snapshot of partials/header.html in its header mount. The shared loader recognizes data-vl-prerendered and binds the existing DOM without replacing it. When editing the shared header, regenerate the VoltArcade snapshot as part of the same change. Other pages still fetch the shared partial with normal HTTP caching; footer fetching runs concurrently and no longer blocks menu initialization. No full-page loading overlay is used.
-
-Follow-up: automate snapshot generation across public pages and test first paint on throttled mobile connections.
+Public shared-header pages contain generated snapshots of `partials/header.html`. Run `node scripts/sync-public-headers.mjs` from the repository root after changing the partial, then commit the generated pages. CI checks for drift on pushes and pull requests; it does not modify files or gate the existing Pages deployment. The loader binds the existing DOM without replacing it. Legacy, Studio and standalone game/tool layouts are not migrated by this change. Add new shared-header pages to the generator list. Test on throttled mobile connections.

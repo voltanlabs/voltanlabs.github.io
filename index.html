@@ -14,7 +14,76 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://voltanlabs.com/#organization","name":"VoltanLabs","url":"https://voltanlabs.com/"},{"@type":"WebSite","@id":"https://voltanlabs.com/#website","name":"VoltanLabs","url":"https://voltanlabs.com/","publisher":{"@id":"https://voltanlabs.com/#organization"}}]}</script>
 </head>
 <body class="bg-[#1A1A1A] text-white">
-  <div id="vl-header"></div>
+  <div id="vl-header" data-vl-prerendered="true">
+<header class="bg-[#2C3E50] shadow-lg">
+  <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between gap-3">
+    <a href="/index.html" class="flex items-center gap-3 min-w-0">
+      <img src="/images/voltanlabs_icon.png" alt="VoltanLabs Logo" class="h-10 w-10 shrink-0" />
+      <div class="min-w-0">
+        <div class="text-zinc-100 font-bold text-lg md:text-xl truncate">VoltanLabs</div>
+        <div class="text-zinc-200/80 text-xs md:text-sm truncate">Tools • Games • Music • Worlds</div>
+      </div>
+    </a>
+    <button id="vlMenuBtn" class="inline-flex lg:hidden items-center justify-center w-12 h-12 rounded-xl border border-white/20 bg-black/20 hover:bg-black/30 transition text-white" aria-label="Open menu" aria-expanded="false" aria-controls="vlSiteMenu" type="button">☰</button>
+    <nav class="hidden lg:flex flex-wrap items-center gap-1 text-sm">
+      <a class="px-3 py-2 rounded-lg hover:bg-white/10 text-zinc-100" href="/index.html">Home</a>
+      <a class="px-3 py-2 rounded-lg bg-[#FFD700]/15 border border-[#FFD700]/40 text-[#FFD700]" href="/voltarcade.html">VoltArcade</a>
+      <a class="px-3 py-2 rounded-lg bg-[#007BFF]/20 border border-[#007BFF]/40 text-white" href="/databyte-admin-briefing.html">Data Discovery</a>
+      <a class="px-3 py-2 rounded-lg bg-emerald-400/15 border border-emerald-300/40 text-emerald-200" href="/databytedex.html">DataByteDex</a>
+      <a class="px-3 py-2 rounded-lg hover:bg-white/10 text-zinc-100" href="/sprites-battle.html">Arena</a>
+      <a class="px-3 py-2 rounded-lg hover:bg-white/10 text-zinc-100" href="/voltanquest.html">Quest</a>
+      <a class="px-3 py-2 rounded-lg hover:bg-white/10 text-zinc-100" href="/music.html">Music</a>
+      <span class="mx-1 opacity-40">|</span>
+      <a class="px-3 py-2 rounded-lg hover:bg-white/10 text-zinc-100" href="/tools.html">Creator Suite</a>
+      <a class="px-3 py-2 rounded-lg hover:bg-white/10 text-zinc-100" href="/technology-vault/">Vault</a>
+      <a class="px-3 py-2 rounded-lg hover:bg-white/10 text-zinc-100" href="/features.html">Programs</a>
+      <a class="px-3 py-2 rounded-lg hover:bg-white/10 text-zinc-100" href="/about.html">About</a>
+      <a class="px-3 py-2 rounded-lg hover:bg-white/10 text-zinc-100" href="/contact.html">Contact</a>
+    </nav>
+  </div>
+  <div id="vlSiteMenu" class="hidden lg:hidden border-t border-white/10 bg-black/20">
+    <nav class="max-w-7xl mx-auto px-4 py-4 space-y-3 text-sm">
+      <a href="/index.html" class="block px-4 py-3 rounded-xl bg-black/20 hover:bg-black/30 transition text-white">Home</a>
+      <a href="/music.html" class="block px-4 py-3 rounded-xl bg-[#FFD700]/15 border border-[#FFD700]/40 text-[#FFD700] font-bold">🎵 Music · LowRezSolutions</a>
+      <details open class="rounded-2xl bg-black/20 border border-[#FFD700]/25 overflow-hidden">
+        <summary class="cursor-pointer px-4 py-3 text-[#FFD700] font-bold">🎮 VoltArcade</summary>
+        <div class="grid gap-2 p-3 pt-0">
+          <a href="/voltarcade.html" class="px-4 py-3 rounded-xl bg-[#FFD700]/15 border border-[#FFD700]/40 text-[#FFD700]">Game Hub</a>
+          <a href="/databyte-admin-briefing.html" class="px-4 py-3 rounded-xl bg-[#007BFF]/20 border border-[#007BFF]/40 text-white">Data Discovery</a>
+          <a href="/databytedex.html" class="px-4 py-3 rounded-xl bg-emerald-400/15 border border-emerald-300/40 text-emerald-200">DataByteDex</a>
+          <a href="/sprites-battle.html" class="px-4 py-3 rounded-xl bg-black/20 hover:bg-black/30 transition text-white">Databyte Arena</a>
+          <a href="/voltanquest.html" class="px-4 py-3 rounded-xl bg-black/20 hover:bg-black/30 transition text-white">Voltan’s Quest</a>
+        </div>
+      </details>
+      <details class="rounded-2xl bg-black/20 border border-white/10 overflow-hidden">
+        <summary class="cursor-pointer px-4 py-3 text-sky-200 font-bold">🛠️ Creator Suite</summary>
+        <div class="grid gap-2 p-3 pt-0">
+          <a href="/tools.html" class="px-4 py-3 rounded-xl bg-black/20 hover:bg-black/30 transition text-white">All Tools</a>
+          <a href="/draw.html" class="px-4 py-3 rounded-xl bg-black/20 hover:bg-black/30 transition text-white">Draw Tool</a>
+          <a href="/character-forge/index.html" class="px-4 py-3 rounded-xl bg-black/20 hover:bg-black/30 transition text-white">Character Forge</a>
+          <a href="/gif-forge/index.html" class="px-4 py-3 rounded-xl bg-black/20 hover:bg-black/30 transition text-white">Gif Forge</a>
+          <a href="/sprite-sheet-forge/index.html" class="px-4 py-3 rounded-xl bg-black/20 hover:bg-black/30 transition text-white">Sprite Sheet Forge</a>
+          <a href="/promptcraft.html" class="px-4 py-3 rounded-xl bg-black/20 hover:bg-black/30 transition text-white">PromptCraft</a>
+        </div>
+      </details>
+      <details class="rounded-2xl bg-black/20 border border-white/10 overflow-hidden">
+        <summary class="cursor-pointer px-4 py-3 text-[#FFD700] font-bold">📦 Technology Vault</summary>
+        <div class="grid gap-2 p-3 pt-0">
+          <a href="/technology-vault/" class="px-4 py-3 rounded-xl bg-[#FFD700]/15 border border-[#FFD700]/40 text-[#FFD700]">Open Vault</a>
+        </div>
+      </details>
+      <details class="rounded-2xl bg-black/20 border border-white/10 overflow-hidden">
+        <summary class="cursor-pointer px-4 py-3 text-zinc-100 font-bold">🌐 Site</summary>
+        <div class="grid gap-2 p-3 pt-0">
+          <a href="/features.html" class="px-4 py-3 rounded-xl bg-black/20 hover:bg-black/30 transition text-white">Programs</a>
+          <a href="/about.html" class="px-4 py-3 rounded-xl bg-black/20 hover:bg-black/30 transition text-white">About</a>
+          <a href="/contact.html" class="px-4 py-3 rounded-xl bg-black/20 hover:bg-black/30 transition text-white">Contact</a>
+        </div>
+      </details>
+    </nav>
+  </div>
+</header>
+</div>
 
   <section class="text-center py-8 sm:py-14 bg-gradient-to-b from-[#2C3E50] to-[#1A1A1A] px-4">
     <div class="max-w-5xl mx-auto">
@@ -81,7 +150,7 @@
   </section>
 
   <div id="vl-footer"></div>
-  <script src="/assets/includes.js?v=analytics-1.2"></script>
+  <script src="/assets/includes.js?v=header-1.4"></script>
 <script src="/assets/home-carousel.js?v=1" defer></script>
 </body>
 </html>
