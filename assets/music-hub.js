@@ -19,19 +19,43 @@
     document.getElementById('music-search').hidden = false;
     filter();
   }
-  const button = document.getElementById('load-featured');
-  if (button) {
-    button.hidden = false;
-    button.addEventListener('click', () => {
+  // One player owns playback. Add confirmed video IDs to track links using data-video-id.
+  const player = document.getElementById('music-player');
+  const frameHost = document.getElementById('player-frame');
+  const status = document.getElementById('player-status');
+  const link = document.getElementById('player-youtube');
+  const close = document.getElementById('player-close');
+  let previousControl = null;
+  if (!player || !frameHost || !status || !link || !close) return;
+  for (const control of document.querySelectorAll('[data-video-id]')) {
+    const id = control.dataset.videoId;
+    if (!/^[A-Za-z0-9_-]{11}$/.test(id)) continue;
+    control.hidden = false;
+    control.addEventListener('click', event => {
+      event.preventDefault();
+      previousControl = control;
+      const title = control.dataset.videoTitle || 'LowRezSolutions';
       const frame = document.createElement('iframe');
-      frame.src = 'https://www.youtube-nocookie.com/embed/xMqeVr_QbT0?autoplay=1';
-      frame.title = 'LowRezSolutions — Human Contradictions';
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + id;
+      frame.title = title;
       frame.className = 'w-full h-full border-0';
-      frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      frame.allow = 'encrypted-media; picture-in-picture; fullscreen';
       frame.allowFullscreen = true;
       frame.referrerPolicy = 'strict-origin-when-cross-origin';
-      button.replaceWith(frame);
-      frame.focus();
-    }, { once: true });
+      frameHost.className = control.dataset.videoFormat === 'short'
+        ? 'mx-auto w-full max-w-[270px] aspect-[9/16] bg-black'
+        : 'mx-auto w-full max-w-2xl aspect-video bg-black';
+      frameHost.replaceChildren(frame);
+      status.textContent = title + ' — press play in the YouTube player.';
+      link.href = 'https://www.youtube.com/watch?v=' + id;
+      player.hidden = false;
+      player.scrollIntoView({block: 'nearest'});
+      close.focus({preventScroll: true});
+    });
   }
+  close.addEventListener('click', () => {
+    frameHost.replaceChildren();
+    player.hidden = true;
+    if (previousControl) previousControl.focus();
+  });
 })();
