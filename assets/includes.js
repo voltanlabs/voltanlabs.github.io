@@ -136,3 +136,12 @@ window.VOLTAN_INCLUDES_VERSION = "2026-06-12-c2";
 
   initDataDiscoveryPatchHook();
 })();
+
+// Optional analytics is isolated from header and game initialization.
+if (!document.querySelector('script[data-vl-analytics]')) {
+  const analytics = document.createElement('script');
+  analytics.src = '/assets/analytics.js';
+  analytics.async = true;
+  analytics.dataset.vlAnalytics = '1';
+  document.head.append(analytics);
+}
