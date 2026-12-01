@@ -32,3 +32,7 @@ Validation Engine reads sources.json and rules.json. Phase 3.7 ownership validat
 8. Run browser diagnostics and export fresh report; compare F: drive before final sign-off.
 
 No game code, validation scores, registry data or repair behavior changed in this milestone. Warning banners do not disable legacy engines. Audit is incomplete.
+
+## Legacy retirement gate 1
+
+Removed the manually dispatched v4 runtime rebuild and encoding-repair workflows. Both wrote the retired v4 bundle to main; neither builds Three.js production. Retain their history in Git. The species reconstruction workflow remains because its input is the current three-battle/data/species.json. Its legacy fallback and metadata require separate review. Runtime builder and executable assets remain pending consumer audit; no claim of complete retirement.
