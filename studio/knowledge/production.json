@@ -1,0 +1,368 @@
+{
+  "schemaVersion": "3.0.0",
+  "description": "Production-facing search projection; legacy validation registry remains unchanged pending migration.",
+  "baseline": "586056ba03ece10509139dc7c088f44625cbfd42",
+  "modules": [
+    {
+      "id": "dashboard",
+      "name": "Dashboard",
+      "category": "Core",
+      "status": "active",
+      "entry": "/studio/",
+      "keywords": [
+        "studio",
+        "dashboard",
+        "hub",
+        "navigation"
+      ]
+    },
+    {
+      "id": "studio-diagnostics",
+      "name": "System Diagnostics",
+      "category": "Studio Operations",
+      "status": "legacy-review",
+      "entry": "/studio/diagnostics/",
+      "keywords": [
+        "historical v4",
+        "reconciliation"
+      ]
+    },
+    {
+      "id": "runtime-visualizer",
+      "name": "Runtime Visualizer",
+      "category": "Studio Operations",
+      "status": "legacy-review",
+      "entry": "/studio/runtime/",
+      "keywords": [
+        "historical v4",
+        "reconciliation"
+      ]
+    },
+    {
+      "id": "databytesprites",
+      "name": "DataByteSprites",
+      "category": "Flagship Project",
+      "status": "active",
+      "entry": "/three-battle/",
+      "keywords": [
+        "Data Discovery",
+        "Three.js",
+        "83 catalog entries"
+      ]
+    },
+    {
+      "id": "creator-suite",
+      "name": "Creator Suite",
+      "category": "Production Tools",
+      "status": "active",
+      "entry": "/tools.html",
+      "keywords": [
+        "tools",
+        "draw",
+        "gif",
+        "sprites",
+        "promptcraft"
+      ]
+    },
+    {
+      "id": "technology-vault",
+      "name": "Technology Vault",
+      "category": "Knowledge Base",
+      "status": "active",
+      "entry": "/technology-vault/",
+      "keywords": [
+        "technology",
+        "licenses",
+        "offline first",
+        "local ai"
+      ]
+    },
+    {
+      "id": "knowledge-engine",
+      "name": "Knowledge Engine",
+      "category": "Studio Intelligence",
+      "status": "active-foundation",
+      "entry": "/studio/knowledge/index.v2.json",
+      "manifest": "/studio/knowledge/index.v2.json",
+      "keywords": [
+        "knowledge",
+        "search",
+        "index",
+        "registry",
+        "governance",
+        "recovery infrastructure"
+      ]
+    },
+    {
+      "id": "asset-library",
+      "name": "Asset Library",
+      "category": "Production Assets",
+      "status": "active-foundation",
+      "entry": "#asset-library",
+      "keywords": [
+        "assets",
+        "sprites",
+        "images",
+        "library"
+      ]
+    },
+    {
+      "id": "simulation-lab",
+      "name": "Simulation Lab",
+      "category": "Experimentation",
+      "status": "planned",
+      "entry": "#simulation-lab",
+      "keywords": [
+        "simulation",
+        "sandbox",
+        "testing",
+        "battle simulator",
+        "download simulator"
+      ]
+    },
+    {
+      "id": "public-dex",
+      "name": "DataByteDex",
+      "category": "Flagship Project",
+      "status": "active",
+      "entry": "/databytedex.html",
+      "keywords": [
+        "species",
+        "catalog"
+      ]
+    },
+    {
+      "id": "music-hub",
+      "name": "Music Hub",
+      "category": "Entertainment",
+      "status": "active",
+      "entry": "/music.html",
+      "keywords": [
+        "LowRezSolutions",
+        "Decode Humanity"
+      ]
+    }
+  ],
+  "indexes": [
+    {
+      "id": "databytesprites-game-data",
+      "recordType": "gameData",
+      "name": "DataByteSprites Game Data Manifest",
+      "path": "/studio/databytesprites/game-data.v1.json",
+      "collection": "items,encounterPools,validationTargets,nextSystems",
+      "status": "historical-review",
+      "description": "Shared game-data manifest for current runtime ownership, items, encounter pools, and validation targets."
+    },
+    {
+      "id": "databytesprites-species-index",
+      "recordType": "spriteSpecies",
+      "name": "DataByteSprites Species Index",
+      "path": "/studio/databytesprites/species.json",
+      "collection": "species",
+      "status": "historical-review",
+      "description": "Reconstructed and validated 71-species index with metadata, rarity, evolution lines, Download hooks, lore, and stat seeds."
+    },
+    {
+      "id": "databytesprites-lore-index",
+      "recordType": "lore",
+      "name": "DataByteSprites Lore Index",
+      "path": "/studio/databytesprites/lore.json",
+      "collection": "lore",
+      "status": "authored-review",
+      "description": "Live lore records for origin, characters, artifacts, events, rules, and threat seeds."
+    },
+    {
+      "id": "databytesprites-source-files",
+      "recordType": "sourceFile",
+      "name": "DataByteSprites Source Files Index",
+      "path": "/studio/databytesprites/source-files.json",
+      "collection": "sourceFiles",
+      "status": "historical-review",
+      "description": "Source ownership, active runtime owners, legacy references, compatibility layers, and future module targets."
+    },
+    {
+      "id": "databytesprites-mechanics-graph",
+      "recordType": "mechanicsGraph",
+      "name": "DataByteSprites Mechanics Graph",
+      "path": "/studio/databytesprites/mechanics-graph.json",
+      "collection": "nodes,edges",
+      "status": "historical-review",
+      "description": "Gameplay relationship graph for species, lore, source files, and runtime integrations; pending v4.4.3 ownership review."
+    },
+    {
+      "id": "databytesprites-move-index",
+      "recordType": "move",
+      "name": "DataByteSprites Move Index",
+      "path": "/studio/databytesprites/moves.json",
+      "collection": "moves",
+      "status": "authored-review",
+      "description": "Live move records using the DataByteSprites configuration vocabulary."
+    },
+    {
+      "id": "databytesprites-type-chart",
+      "recordType": "typeChart",
+      "name": "DataByteSprites Configuration Chart",
+      "path": "/studio/databytesprites/type-chart.json",
+      "collection": "configurations,alignments,multipliers",
+      "status": "authored-review",
+      "description": "Authored 20-configuration matchup chart. Alignment remains an independent gameplay axis."
+    },
+    {
+      "id": "databytesprites-ability-index",
+      "recordType": "ability",
+      "name": "DataByteSprites Ability Index",
+      "path": "/studio/databytesprites/abilities.json",
+      "collection": "abilities",
+      "status": "authored-review",
+      "description": "Passive abilities and species ability mappings reserved for a future canonical ability runtime."
+    },
+    {
+      "id": "runtime-manifest",
+      "recordType": "runtime",
+      "name": "Data Discovery v4.4.3 Runtime Manifest",
+      "path": "/studio/runtime/load-order.json",
+      "collection": "modules,phases,legacyModules,verificationTargets,knownValidationIssues,recoveryInfrastructure",
+      "status": "historical-review",
+      "description": "Canonical load-order and ownership manifest for the v4 App Shell, dedicated presentation owners, compatibility layers, and recovery blockers."
+    },
+    {
+      "id": "species-reconstructor",
+      "recordType": "recoveryTool",
+      "name": "Species Index Reconstructor",
+      "path": "/studio/tools/reconstruct-species-index.mjs",
+      "collection": "file",
+      "status": "historical-review",
+      "description": "Repository tool that deterministically rebuilds and validates the 71-species index."
+    },
+    {
+      "id": "species-reconstruction-workflow",
+      "recordType": "workflow",
+      "name": "Species Reconstruction GitHub Action",
+      "path": "/.github/workflows/reconstruct-species-index.yml",
+      "collection": "file",
+      "status": "historical-review",
+      "description": "Manual GitHub Actions workflow that runs the species reconstructor, validates output, and commits species.json."
+    },
+    {
+      "id": "runtime-ownership-audit",
+      "recordType": "documentation",
+      "name": "Data Discovery Runtime Ownership Audit",
+      "path": "/docs/databyte-runtime-ownership-audit.md",
+      "collection": "file",
+      "status": "historical-review",
+      "description": "Ownership audit for active runtime, compatibility layers, and legacy references."
+    },
+    {
+      "id": "gameplay-ownership-audit",
+      "recordType": "documentation",
+      "name": "Data Discovery Gameplay Ownership Audit",
+      "path": "/docs/databyte-gameplay-ownership-audit.md",
+      "collection": "file",
+      "status": "historical-review",
+      "description": "Gameplay canon and responsibility map for HP, Signal, Download pressure, UI, and runtime ownership."
+    },
+    {
+      "id": "ownership-map",
+      "recordType": "documentation",
+      "name": "Data Discovery Ownership Map",
+      "path": "/docs/data-discovery-ownership-map.md",
+      "collection": "file",
+      "status": "historical-review",
+      "description": "Canonical ownership registry for the Data Discovery v4.4.3 modular architecture."
+    },
+    {
+      "id": "runtime-legacy-inventory",
+      "recordType": "documentation",
+      "name": "Phase 3.6 Runtime Legacy Inventory",
+      "path": "/docs/runtime-legacy-inventory.md",
+      "collection": "file",
+      "status": "historical-review",
+      "description": "Historical legacy inventory that predates the v4.4.3 App Shell."
+    },
+    {
+      "id": "runtime-reference-verification",
+      "recordType": "documentation",
+      "name": "Phase 3.6 Reference Verification",
+      "path": "/docs/runtime-reference-verification-phase-3-6.md",
+      "collection": "file",
+      "status": "historical-review",
+      "description": "Historical reference search from the former Product App v3.5 architecture."
+    },
+    {
+      "id": "runtime-variable-ownership-search",
+      "recordType": "documentation",
+      "name": "Phase 3.6 Runtime Variable Ownership Search",
+      "path": "/docs/runtime-variable-ownership-search-phase-3-6.md",
+      "collection": "file",
+      "status": "historical-review",
+      "description": "Historical variable-ownership search retained for migration context."
+    },
+    {
+      "id": "project-state",
+      "recordType": "documentation",
+      "name": "Living Project State",
+      "path": "/PROJECT_STATE.md",
+      "collection": "file",
+      "status": "historical-review",
+      "description": "Current project status for Phase 4.4.3 recovery, governance synchronization, and modular runtime ownership."
+    },
+    {
+      "id": "roadmap",
+      "recordType": "documentation",
+      "name": "VoltanLabs Roadmap",
+      "path": "/ROADMAP.md",
+      "collection": "file",
+      "status": "historical-review",
+      "description": "Current product, Studio, runtime recovery, and machine-governance roadmap."
+    },
+    {
+      "id": "studio-game-integration-roadmap",
+      "recordType": "documentation",
+      "name": "Studio Game Integration Roadmap",
+      "path": "/studio/docs/STUDIO_GAME_INTEGRATION_ROADMAP.md",
+      "collection": "file",
+      "status": "historical-review",
+      "description": "Plan for making Studio the authoritative source for Data Discovery content and exports."
+    },
+    {
+      "id": "production-species",
+      "recordType": "spriteSpecies",
+      "name": "Production species catalog",
+      "path": "/three-battle/data/species.json",
+      "collection": "species",
+      "status": "production-catalog"
+    },
+    {
+      "id": "production-ownership-map.md",
+      "recordType": "documentation",
+      "name": "OWNERSHIP-MAP.md",
+      "path": "/three-battle/OWNERSHIP-MAP.md",
+      "collection": "file",
+      "status": "current"
+    },
+    {
+      "id": "production-three-battle-rulebook.md",
+      "recordType": "documentation",
+      "name": "THREE-BATTLE-RULEBOOK.md",
+      "path": "/three-battle/THREE-BATTLE-RULEBOOK.md",
+      "collection": "file",
+      "status": "current"
+    },
+    {
+      "id": "production-dependency-audit.md",
+      "recordType": "documentation",
+      "name": "DEPENDENCY-AUDIT.md",
+      "path": "/three-battle/DEPENDENCY-AUDIT.md",
+      "collection": "file",
+      "status": "current"
+    },
+    {
+      "id": "studio-reconciliation",
+      "recordType": "documentation",
+      "name": "Studio reconciliation register",
+      "path": "/studio/docs/STUDIO-RECONCILIATION.md",
+      "collection": "file",
+      "status": "current"
+    }
+  ]
+}

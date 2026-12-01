@@ -2,7 +2,7 @@
 // Live Studio search backed by Knowledge Engine v2 and registered DataByteSprites indexes.
 
 (function () {
-  const KNOWLEDGE_INDEX_URL = "/studio/knowledge/index.v2.json";
+  const KNOWLEDGE_INDEX_URL = "/studio/knowledge/production.json";
 
   function asArray(value) { return Array.isArray(value) ? value : []; }
   function normalize(value) { return String(value || "").toLowerCase().trim(); }
@@ -73,7 +73,7 @@
   }
 
   function recordHref(record) {
-    return record.location && !record.location.startsWith("#") ? record.location : "";
+    return /^\/(?!\/)/.test(record.location) ? record.location : "";
   }
 
   function recordTypeLabel(type) {
@@ -87,15 +87,16 @@
     filters.innerHTML = ["all", ...types].map((type) => `<button type="button" data-search-filter="${type}" class="rounded-full border border-white/15 px-4 py-2 text-sm text-gray-200 hover:border-[#FFD700] hover:text-[#FFD700] transition">${type === "all" ? "All" : recordTypeLabel(type)}</button>`).join("");
   }
 
+  function escapeHtml(value) { return String(value ?? "").replace(/[&<>"\x27]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","\x27":"&#39;"}[c])); }
   function renderResults(results, output) {
     if (!output) return;
     if (!results.length) { output.innerHTML = "<p class=\"text-gray-400 text-sm\">No matching Studio records found.</p>"; return; }
     output.innerHTML = results.map((record) => {
       const href = recordHref(record);
       const tag = href ? "a" : "div";
-      const attr = href ? ` href=\"${href}\"` : "";
+      const attr = href ? ` href=\"${escapeHtml(href)}\"` : "";
       const keywords = record.keywords.slice(0, 6).join(" • ");
-      return `<${tag}${attr} class="block rounded-2xl border border-white/10 bg-[#2C3E50] p-4 hover:border-[#FFD700] transition"><div class="flex items-start justify-between gap-3"><div><p class="text-xs uppercase tracking-wide text-[#FFD700]">${record.category || "Studio"}</p><h3 class="text-xl font-bold text-white mt-1">${record.title}</h3></div><span class="shrink-0 text-xs px-3 py-1 rounded-full border border-white/20 text-gray-200">${recordTypeLabel(record.recordType)}</span></div><p class="text-gray-300 text-sm mt-3">${record.description || keywords}</p>${keywords ? `<p class="text-gray-400 text-xs mt-3">${keywords}</p>` : ""}<p class="text-[#FFD700] text-sm mt-3">${href ? "Open" : "Indexed"} →</p></${tag}>`;
+      return `<${tag}${attr} class="block rounded-2xl border border-white/10 bg-[#2C3E50] p-4 hover:border-[#FFD700] transition"><div class="flex items-start justify-between gap-3"><div><p class="text-xs uppercase tracking-wide text-[#FFD700]">${escapeHtml(record.category || "Studio")}</p><h3 class="text-xl font-bold text-white mt-1">${escapeHtml(record.title)}</h3></div><span class="shrink-0 text-xs px-3 py-1 rounded-full border border-white/20 text-gray-200">${recordTypeLabel(record.recordType)}</span></div><p class="text-xs text-gray-400 mt-2">${escapeHtml(record.status)}</p><p class="text-gray-300 text-sm mt-3">${escapeHtml(record.description || keywords)}</p>${keywords ? `<p class="text-gray-400 text-xs mt-3">${escapeHtml(keywords)}</p>` : ""}<p class="text-[#FFD700] text-sm mt-3">${href ? "Open" : "Indexed"} →</p></${tag}>`;
     }).join("");
   }
 
@@ -119,17 +120,31 @@
 
   async function loadDescriptor(descriptor) {
     if (!descriptor.path || descriptor.path === KNOWLEDGE_INDEX_URL) return [];
+    if (descriptor.collection === "file") {
+      const response = await fetch(descriptor.path);
+      if (!response.ok) throw new Error(descriptor.path + " failed");
+      return [makeRecord(descriptor.recordType, descriptor, descriptor.id, {id:descriptor.id,title:descriptor.name,status:descriptor.status,description:descriptor.description,location:descriptor.path})];
+    }
     const adapter = adapters[descriptor.recordType];
-    if (!adapter) return [];
+    if (!adapter) return [makeRecord(descriptor.recordType, descriptor, descriptor.id, {id:descriptor.id,title:descriptor.name,status:descriptor.status,description:descriptor.description,location:descriptor.path})];
     const data = await fetchJson(descriptor.path);
-    return collectionItems(data, descriptor).map((item) => adapter(item, descriptor.id));
+    return collectionItems(data, descriptor).map((item) => {
+      const record = adapter(item, descriptor.id);
+      record.status = descriptor.status || record.status;
+      if (["spriteSpecies","move","typeChart","ability"].includes(descriptor.recordType)) {
+        record.location = descriptor.path;
+        record.preview = descriptor.path;
+      }
+      return record;
+    });
   }
 
   async function buildGlobalIndex() {
     const index = await fetchJson(KNOWLEDGE_INDEX_URL);
     const records = asArray(index.modules).map((item) => adapters.module(item, "studio-modules"));
-    const loaded = await Promise.all(asArray(index.indexes).map(loadDescriptor));
-    loaded.flat().forEach((record) => records.push(record));
+    const loaded = await Promise.allSettled(asArray(index.indexes).map(loadDescriptor));
+    loaded.forEach((result,i) => { if(result.status === "fulfilled") records.push(...result.value); else console.warn("Studio index unavailable",index.indexes[i].path,result.reason); });
+    window.VOLTAN_KNOWLEDGE_FAILED_INDEXES = loaded.flatMap((result,i)=>result.status === "rejected" ? [index.indexes[i].path] : []);
     const seen = new Set();
     return records.filter((record) => {
       const key = record.recordType + ":" + record.id + ":" + record.sourceIndex;
@@ -148,6 +163,8 @@
       const records = await buildGlobalIndex();
       let activeFilter = "all";
       renderFilters(records, filters);
+      const failed = window.VOLTAN_KNOWLEDGE_FAILED_INDEXES || [];
+      if(failed.length){const note=document.createElement("p");note.className="text-yellow-200 text-sm mt-3";note.textContent=failed.length+" index(es) unavailable; results are partial.";output.before(note);}
       renderResults(records, output);
       function update() { renderResults(applySearch(records, input.value, activeFilter), output); }
       input.addEventListener("input", update);
