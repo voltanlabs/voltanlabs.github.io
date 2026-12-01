@@ -132,6 +132,9 @@ Regions are selected through the World Map and live inside the map system.
 
 ## 10. Damage and alignment
 
+- Configuration relationships (strength, weakness, immunity, and capture bonuses) target configurations only, never alignments (Null, Stained, Pristine). Any future cross-system mechanic requires explicit approval and a rulebook update.
+- Authored capture bonus targets: Spectral → Temporal; Celestial → Quantum. The chart retains its capture bonus value of 3; calculation and gameplay integration remain pending.
+
 - Base damage uses `move power × 0.65 × sqrt(attack / defense)`.
 - Level difference uses `clamp(1.03 ^ (attacker level - defender level), 0.45, 2.10)`.
 - Alignment interactions, attack/defense modifiers, guard, status modifiers, and critical hits are applied after the base calculation.

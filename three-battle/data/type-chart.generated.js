@@ -230,7 +230,7 @@ export const EMBEDDED_CONFIGURATION_CHART = Object.freeze({
       ],
       "noEffectAgainst": [],
       "captureBonusAgainst": [
-        "Null"
+        "Temporal"
       ]
     },
     {
@@ -276,7 +276,7 @@ export const EMBEDDED_CONFIGURATION_CHART = Object.freeze({
       ],
       "noEffectAgainst": [],
       "captureBonusAgainst": [
-        "Null"
+        "Quantum"
       ]
     },
     {
