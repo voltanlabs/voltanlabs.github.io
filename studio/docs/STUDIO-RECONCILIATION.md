@@ -40,3 +40,7 @@ Removed the manually dispatched v4 runtime rebuild and encoding-repair workflows
 ## Legacy retirement gate 2
 
 Moved 46 retired v4 executable source descriptors out of the active diagnostics fetch list into historicalExecutableSources. Original status is retained as historicalStatus. These descriptors are reference records, not availability requirements. The legacy runtime manifest remains separately validated for historical structure. No executable files removed in this gate; downstream ownership and knowledge consumers still require migration before deletion.
+
+## Production knowledge registry 3.1
+
+Updated production search registry to reference itself, identify the 83-species metadata projection, separate repository-only workflow descriptors, and expose the 22 observed ownership responsibilities from the production ownership map. All public index paths checked against the repository tree. Legacy index.v2 remains for historical consumers; no gameplay changes or ownership certification.

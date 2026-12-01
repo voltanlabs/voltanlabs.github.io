@@ -1,6 +1,6 @@
 {
-  "schemaVersion": "3.0.0",
-  "description": "Production-facing search projection; legacy validation registry remains unchanged pending migration.",
+  "schemaVersion": "3.1.0",
+  "description": "Production knowledge registry; historical v4 validation remains separately scoped.",
   "baseline": "586056ba03ece10509139dc7c088f44625cbfd42",
   "modules": [
     {
@@ -20,7 +20,7 @@
       "id": "studio-diagnostics",
       "name": "System Diagnostics",
       "category": "Studio Operations",
-      "status": "legacy-review",
+      "status": "production-static-and-legacy-review",
       "entry": "/studio/diagnostics/",
       "keywords": [
         "historical v4",
@@ -82,8 +82,8 @@
       "name": "Knowledge Engine",
       "category": "Studio Intelligence",
       "status": "active-foundation",
-      "entry": "/studio/knowledge/index.v2.json",
-      "manifest": "/studio/knowledge/index.v2.json",
+      "entry": "/studio/knowledge/production.json",
+      "manifest": "/studio/knowledge/production.json",
       "keywords": [
         "knowledge",
         "search",
@@ -151,7 +151,7 @@
       "path": "/studio/databytesprites/game-data.v1.json",
       "collection": "items,encounterPools,validationTargets,nextSystems",
       "status": "historical-review",
-      "description": "Shared game-data manifest for current runtime ownership, items, encounter pools, and validation targets."
+      "description": "Historical v4 game-data contract; not production runtime authority."
     },
     {
       "id": "databytesprites-species-index",
@@ -159,8 +159,8 @@
       "name": "DataByteSprites Species Index",
       "path": "/studio/databytesprites/species.json",
       "collection": "species",
-      "status": "historical-review",
-      "description": "Reconstructed and validated 71-species index with metadata, rarity, evolution lines, Download hooks, lore, and stat seeds."
+      "status": "synchronized-metadata",
+      "description": "83-species Studio metadata projection; unassigned attributes remain pending. Production catalog owns playable roster."
     },
     {
       "id": "databytesprites-lore-index",
@@ -204,8 +204,8 @@
       "name": "DataByteSprites Configuration Chart",
       "path": "/studio/databytesprites/type-chart.json",
       "collection": "configurations,alignments,multipliers",
-      "status": "authored-review",
-      "description": "Authored 20-configuration matchup chart. Alignment remains an independent gameplay axis."
+      "status": "authored-active",
+      "description": "20 configurations; alignment is independent. Source for generated production fallback."
     },
     {
       "id": "databytesprites-ability-index",
@@ -223,7 +223,7 @@
       "path": "/studio/runtime/load-order.json",
       "collection": "modules,phases,legacyModules,verificationTargets,knownValidationIssues,recoveryInfrastructure",
       "status": "historical-review",
-      "description": "Canonical load-order and ownership manifest for the v4 App Shell, dedicated presentation owners, compatibility layers, and recovery blockers."
+      "description": "Historical v4 load order; not the Three.js production entry."
     },
     {
       "id": "species-reconstructor",
@@ -233,15 +233,6 @@
       "collection": "file",
       "status": "historical-review",
       "description": "Repository tool that deterministically rebuilds and validates the 71-species index."
-    },
-    {
-      "id": "species-reconstruction-workflow",
-      "recordType": "workflow",
-      "name": "Species Reconstruction GitHub Action",
-      "path": "/.github/workflows/reconstruct-species-index.yml",
-      "collection": "file",
-      "status": "historical-review",
-      "description": "Manual GitHub Actions workflow that runs the species reconstructor, validates output, and commits species.json."
     },
     {
       "id": "runtime-ownership-audit",
@@ -364,5 +355,128 @@
       "collection": "file",
       "status": "current"
     }
-  ]
+  ],
+  "repositoryOnlySources": [
+    {
+      "id": "species-reconstruction-workflow",
+      "path": "/.github/workflows/reconstruct-species-index.yml",
+      "status": "repository-only"
+    }
+  ],
+  "runtimeOwnership": {
+    "path": "/three-battle/OWNERSHIP-MAP.md",
+    "status": "observed-not-certified",
+    "responsibilities": [
+      {
+        "name": "Battle coordination",
+        "implementation": "main.js / DataByteBattle",
+        "status": "confirmed entry; inspect turn callers"
+      },
+      {
+        "name": "Damage and configuration",
+        "implementation": "battle-rules.js / playerDamage, enemyDamage, configurationMatchup",
+        "status": "confirmed exports"
+      },
+      {
+        "name": "Enemy decisions",
+        "implementation": "battle-ai.js / chooseEnemyMove",
+        "status": "imported by main"
+      },
+      {
+        "name": "Battle state",
+        "implementation": "battle-state.js / createBattleState",
+        "status": "imported by main"
+      },
+      {
+        "name": "Battle status",
+        "implementation": "battle-status.js; status-effects.js",
+        "status": "boundary requires audit"
+      },
+      {
+        "name": "Battle rendering",
+        "implementation": "battle-render.js / renderBattleView",
+        "status": "imported by main"
+      },
+      {
+        "name": "Profile boundary",
+        "implementation": "session.js / DataByteSession",
+        "status": "documented owner; overrides below"
+      },
+      {
+        "name": "Instance persistence and stats",
+        "implementation": "instance-storage.js / session overrides",
+        "status": "active implementation"
+      },
+      {
+        "name": "Evolution timing",
+        "implementation": "species-progression.js / DataByteProgressionData",
+        "status": "confirmed API"
+      },
+      {
+        "name": "Evolution transaction",
+        "implementation": "evolution-gate.js / evolutionPreview, evolve",
+        "status": "overrides session; direct writes"
+      },
+      {
+        "name": "Party handoff",
+        "implementation": "party-handoff.js / setStarter",
+        "status": "compatibility override; direct writes"
+      },
+      {
+        "name": "Slot reconciliation",
+        "implementation": "storage-sync.js / slots",
+        "status": "compatibility override; read writes storage"
+      },
+      {
+        "name": "Profile cleanup",
+        "implementation": "profile-normalizer.js",
+        "status": "startup direct repository write"
+      },
+      {
+        "name": "Encounter selection",
+        "implementation": "session.js, encounter-levels.js, region-encounters.js",
+        "status": "competing layers; trace final call"
+      },
+      {
+        "name": "Reward settlement",
+        "implementation": "battle-rewards.js / DataByteBattleRewards",
+        "status": "confirmed API"
+      },
+      {
+        "name": "Reward presentation",
+        "implementation": "reward-flow.js",
+        "status": "polling compatibility layer; conflict"
+      },
+      {
+        "name": "Coin spending",
+        "implementation": "capture-coins.js / spendCoin wrapper",
+        "status": "compatibility guard plus modal observer"
+      },
+      {
+        "name": "Species data",
+        "implementation": "data/runtime-data.js + roster-loader.js + data/species.json",
+        "status": "merged; existing sprite wins"
+      },
+      {
+        "name": "Move data",
+        "implementation": "data/moves.json, authored-moves.js, move-catalog.js",
+        "status": "precedence audit pending"
+      },
+      {
+        "name": "Configuration chart",
+        "implementation": "studio/databytesprites/type-chart.json; data/type-chart.generated.js",
+        "status": "documented source and offline fallback"
+      },
+      {
+        "name": "Public Dex",
+        "implementation": "../assets/public-dex.js",
+        "status": "separate read-only consumer of species.json; compare effective game sprites"
+      },
+      {
+        "name": "Offline deployment",
+        "implementation": "pwa.js, sw.js, manifest.json",
+        "status": "version alignment pending"
+      }
+    ]
+  }
 }
