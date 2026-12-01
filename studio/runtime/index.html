@@ -9,7 +9,7 @@
 </head>
 <body class="bg-[#1A1A1A] text-white min-h-screen">
   <main class="max-w-6xl mx-auto px-6 py-12">
-    <aside role="note" class="mb-6 rounded-xl border border-yellow-500/60 bg-yellow-950/40 p-4 text-yellow-100"><strong>Architecture reconciliation in progress.</strong> This view still evaluates the historical Data Discovery v4 runtime. Its findings and scores are not production Three.js health results. Do not apply legacy repair recommendations to the current game. <a class="underline" href="/three-battle/OWNERSHIP-MAP.md">Current ownership map</a> · <a class="underline" href="/studio/docs/STUDIO-RECONCILIATION.md">Audit register</a>.</aside>
+    <aside role="note" class="mb-6 rounded-xl border border-yellow-500/60 bg-yellow-950/40 p-4 text-yellow-100"><strong>Architecture reconciliation in progress.</strong> The historical section below evaluates Data Discovery v4; the production section inspects current source files. Its findings and scores are not production Three.js health results. Do not apply legacy repair recommendations to the current game. <a class="underline" href="/three-battle/OWNERSHIP-MAP.md">Current ownership map</a> · <a class="underline" href="/studio/docs/STUDIO-RECONCILIATION.md">Audit register</a>.</aside>
 
     <p class="text-[#FFD700] uppercase tracking-[0.25em] text-xs mb-3">VoltanLabs Studio</p>
     <h1 class="text-4xl md:text-6xl font-bold text-[#007BFF]">Runtime Visualizer</h1>
@@ -21,7 +21,7 @@
       <button id="copyRuntimeEvents" class="px-4 py-2 rounded-xl border border-white/20 font-bold">Copy Event Bus</button>
       <button id="copyRuntimeGraph" class="px-4 py-2 rounded-xl border border-white/20 font-bold">Copy Graph</button>
     </div>
-    <section id="sessionSummary" class="grid md:grid-cols-5 gap-4 mt-10">
+    <section id="productionRuntime" class="rounded-2xl border border-blue-400/40 bg-[#2C3E50] p-5 mt-10"><h2 class="text-2xl font-bold">Production Three.js source graph</h2><p class="text-gray-300 mt-2">Fetches current entry scripts and relative imports without executing them. Static import detection is heuristic; dynamic dependencies and gameplay are not tested.</p><p id="productionRuntimeStatus" role="status" class="mt-4">Inspecting sources…</p><button id="copyProductionGraph" class="border rounded-xl px-4 py-2 mt-3">Copy production graph</button><details class="mt-4"><summary>Source inventory</summary><ul id="productionRuntimeList" class="text-sm break-all mt-2"></ul></details></section><h2 class="text-2xl font-bold mt-10">Historical v4 visualization — not production execution</h2><section id="sessionSummary" class="grid md:grid-cols-5 gap-4 mt-10">
       <div class="rounded-2xl border border-white/10 bg-[#2C3E50] p-5"><p class="text-gray-300 text-sm">Runtime</p><strong class="text-3xl text-[#FFD700]">Loading</strong></div>
     </section>
     <section id="runtimeDependencyGraph" class="grid gap-5 mt-10"></section>
@@ -93,5 +93,6 @@
     init();
     renderEventBus();
   </script>
+<script src="/assets/js/studio-production-runtime.js?v=1"></script>
 </body>
 </html>
