@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "0.4.2",
+  "schemaVersion": "0.4.3",
   "generatedBy": "VoltanLabs Studio Diagnostics",
   "description": "Registry of live Studio, DataByteSprites, recovery infrastructure, game bridge, documentation, Studio Intelligence, ownership audits, and runtime sources that Diagnostics should validate for the Data Discovery 4.4.3 recovery and governance state.",
   "sources": [
@@ -195,375 +195,6 @@
       "status": "active-entry"
     },
     {
-      "id": "dd-roster-js",
-      "label": "Data Discovery Canon Roster",
-      "path": "/assets/js/dd-canon-roster.js",
-      "kind": "script",
-      "collection": "file",
-      "status": "active-owner"
-    },
-    {
-      "id": "dd-studio-data-bridge-js",
-      "label": "Data Discovery Studio Data Bridge",
-      "path": "/assets/js/dd-studio-data-bridge.js",
-      "kind": "script",
-      "collection": "file",
-      "status": "active-owner"
-    },
-    {
-      "id": "dd-status-runtime-js",
-      "label": "Data Discovery Status Runtime",
-      "path": "/assets/js/dd-status-runtime.js",
-      "kind": "script",
-      "collection": "file",
-      "status": "active-owner",
-      "global": "DD_STATUS_RUNTIME"
-    },
-    {
-      "id": "dd-battle-engine-2-4-js",
-      "label": "Data Discovery Battle Helper Runtime",
-      "path": "/assets/js/dd-battle-engine-2-4.js",
-      "kind": "script",
-      "collection": "file",
-      "status": "active-owner"
-    },
-    {
-      "id": "dd-gameplay-rules-2-4-js",
-      "label": "Data Discovery Gameplay Rules Runtime",
-      "path": "/assets/js/dd-gameplay-rules-2-4.js",
-      "kind": "script",
-      "collection": "file",
-      "status": "active-owner"
-    },
-    {
-      "id": "dd-capture-runtime-js",
-      "label": "Data Discovery Capture Runtime",
-      "path": "/assets/js/dd-capture-runtime.js",
-      "kind": "script",
-      "collection": "file",
-      "status": "active-owner"
-    },
-    {
-      "id": "dd-encounter-runtime-js",
-      "label": "Data Discovery Encounter Runtime",
-      "path": "/assets/js/dd-encounter-runtime.js",
-      "kind": "script",
-      "collection": "file",
-      "status": "active-owner"
-    },
-    {
-      "id": "dd-battle-core-runtime-js",
-      "label": "Data Discovery Deterministic Battle Core",
-      "path": "/assets/js/dd-battle-core-runtime.js",
-      "kind": "script",
-      "collection": "file",
-      "status": "active-owner"
-    },
-    {
-      "id": "dd-battle-reward-runtime-js",
-      "label": "Data Discovery Progression and Reward Runtime",
-      "path": "/assets/js/dd-battle-reward-runtime.js",
-      "kind": "script",
-      "collection": "file",
-      "status": "active-owner"
-    },
-    {
-      "id": "dd-battle-reward-presentation-js",
-      "label": "Data Discovery Reward Presentation",
-      "path": "/assets/js/dd-battle-reward-presentation.js",
-      "kind": "presentation",
-      "collection": "file",
-      "status": "active-owner"
-    },
-    {
-      "id": "dd-battle-balance-2-4-js",
-      "label": "Data Discovery Phase 2.4 Battle Balance",
-      "path": "/assets/js/dd-battle-balance-2-4.js",
-      "kind": "script",
-      "collection": "file",
-      "status": "implemented-not-loaded"
-    },
-    {
-      "id": "dd-battle-resolver-js",
-      "label": "Data Discovery Battle Resolver",
-      "path": "/assets/js/dd-battle-resolver.js",
-      "kind": "script",
-      "collection": "file",
-      "status": "implemented-not-loaded"
-    },
-    {
-      "id": "dd-battle-state-runtime-js",
-      "label": "Data Discovery Battle State Runtime",
-      "path": "/assets/js/dd-battle-state-runtime.js",
-      "kind": "script",
-      "collection": "file",
-      "status": "implemented-not-loaded"
-    },
-    {
-      "id": "dd-battle-presentation-runtime-js",
-      "label": "Data Discovery Battle Presentation Runtime",
-      "path": "/archive/databyte-discovery/recovery-diagnostics/dd-battle-presentation-runtime.js",
-      "kind": "script",
-      "collection": "file",
-      "status": "retired-active-load"
-    },
-    {
-      "id": "dd-player-runtime-js",
-      "label": "Data Discovery Player Runtime",
-      "path": "/assets/js/dd-player-runtime.js",
-      "kind": "script",
-      "collection": "file",
-      "status": "active-owner"
-    },
-    {
-      "id": "dd-battle-runtime-js",
-      "label": "Data Discovery Battle Runtime Facade",
-      "path": "/assets/js/dd-battle-runtime.js",
-      "kind": "script",
-      "collection": "file",
-      "status": "implemented-not-loaded"
-    },
-    {
-      "id": "dd-screen-registry-js",
-      "label": "Data Discovery Screen Registry",
-      "path": "/assets/js/dd-screen-registry.js",
-      "kind": "script",
-      "collection": "file",
-      "status": "active-public-facade"
-    },
-    {
-      "id": "dd-app-presentation-runtime-js",
-      "label": "Data Discovery App Presentation Runtime",
-      "path": "/assets/js/dd-app-presentation-runtime.js",
-      "kind": "script",
-      "collection": "file",
-      "status": "active-owner"
-    },
-    {
-      "id": "dd-app-bootstrap-js",
-      "label": "Data Discovery Module Bootstrap",
-      "path": "/assets/js/dd-app-bootstrap.js",
-      "kind": "script",
-      "collection": "file",
-      "status": "active-entrypoint"
-    },
-    {
-      "id": "dd-collection-runtime-js",
-      "label": "Data Discovery Collection Runtime",
-      "path": "/archive/databyte-discovery/runtime-compatibility/dd-collection-runtime.js",
-      "kind": "script",
-      "collection": "file",
-      "status": "archived-recovery-reference"
-    },
-    {
-      "id": "dd-party-runtime-js",
-      "label": "Data Discovery Party Runtime",
-      "path": "/archive/databyte-discovery/runtime-compatibility/dd-party-runtime.js",
-      "kind": "script",
-      "collection": "file",
-      "status": "archived-recovery-reference"
-    },
-    {
-      "id": "dd-party-switch-runtime-js",
-      "label": "Data Discovery Party Switch Runtime",
-      "path": "/archive/databyte-discovery/runtime-compatibility/dd-party-switch-runtime.js",
-      "kind": "script",
-      "collection": "file",
-      "status": "archived-recovery-reference"
-    },
-    {
-      "id": "dd-inventory-runtime-js",
-      "label": "Data Discovery Inventory Runtime",
-      "path": "/archive/databyte-discovery/runtime-compatibility/dd-inventory-runtime.js",
-      "kind": "script",
-      "collection": "file",
-      "status": "archived-recovery-reference"
-    },
-    {
-      "id": "dd-dex-runtime-js",
-      "label": "Data Discovery Dex Runtime",
-      "path": "/archive/databyte-discovery/runtime-compatibility/dd-dex-runtime.js",
-      "kind": "script",
-      "collection": "file",
-      "status": "archived-recovery-reference"
-    },
-    {
-      "id": "dd-collection-dex-runtime-bridge-js",
-      "label": "Data Discovery Collection Dex Runtime Bridge",
-      "path": "/archive/databyte-discovery/runtime-compatibility/dd-collection-dex-runtime-bridge.js",
-      "kind": "script",
-      "collection": "file",
-      "status": "archived-recovery-reference"
-    },
-    {
-      "id": "dd-scanner-screen-js",
-      "label": "Data Discovery Scanner Screen Owner",
-      "path": "/assets/js/dd-scanner-screen.js",
-      "kind": "screen",
-      "collection": "file",
-      "status": "active-screen-owner",
-      "global": "DD_SCANNER_SCREEN"
-    },
-    {
-      "id": "dd-encounter-screen-js",
-      "label": "Data Discovery Encounter Screen Owner",
-      "path": "/assets/js/dd-encounter-screen.js",
-      "kind": "screen",
-      "collection": "file",
-      "status": "active-screen-owner",
-      "global": "DD_ENCOUNTER_SCREEN"
-    },
-    {
-      "id": "dd-battle-screen-js",
-      "label": "Data Discovery Battle Screen Owner",
-      "path": "/assets/js/dd-battle-screen.js",
-      "kind": "screen",
-      "collection": "file",
-      "status": "active-screen-owner",
-      "global": "DD_BATTLE_SCREEN"
-    },
-    {
-      "id": "dd-battle-controls-js",
-      "label": "Data Discovery Battle Controls Owner",
-      "path": "/assets/js/dd-battle-controls.js",
-      "kind": "controls",
-      "collection": "file",
-      "status": "active-controls-owner",
-      "global": "DD_BATTLE_CONTROLS"
-    },
-    {
-      "id": "dd-confirm-screen-js",
-      "label": "Data Discovery Download Confirmation Screen Owner",
-      "path": "/assets/js/dd-confirm-screen.js",
-      "kind": "screen",
-      "collection": "file",
-      "status": "active-screen-owner",
-      "global": "DD_CONFIRM_SCREEN"
-    },
-    {
-      "id": "dd-result-screen-js",
-      "label": "Data Discovery Download Result Screen Owner",
-      "path": "/assets/js/dd-result-screen.js",
-      "kind": "screen",
-      "collection": "file",
-      "status": "active-screen-owner",
-      "global": "DD_RESULT_SCREEN"
-    },
-    {
-      "id": "dd-product-app-v4-shell-js",
-      "label": "Data Discovery Product App v4 Shell",
-      "path": "/assets/js/databyte-discovery-product-app-v4-shell.js",
-      "kind": "shell",
-      "collection": "file",
-      "status": "active-app-shell",
-      "global": "DD_PRODUCT_APP_V4_SHELL"
-    },
-    {
-      "id": "dd-product-app-v3-5-js",
-      "label": "Data Discovery Product App v3.5 Legacy Reference",
-      "path": "/archive/databyte-discovery/product-app-history/databyte-discovery-product-app-v3-5.js",
-      "kind": "legacyScript",
-      "collection": "file",
-      "status": "legacy-reference",
-      "replacement": "dd-product-app-v4-shell-js"
-    },
-    {
-      "id": "dd-scanner-behavior-4-3-js",
-      "label": "Data Discovery Scanner OS Behavior Guard",
-      "path": "/archive/databyte-discovery/runtime-compatibility/dd-scanner-behavior-4-3.js",
-      "kind": "script",
-      "collection": "file",
-      "status": "archived-recovery-reference"
-    },
-    {
-      "id": "dd-party-switch-ui-js",
-      "label": "Data Discovery Party Switch UI",
-      "path": "/archive/databyte-discovery/runtime-compatibility/dd-party-switch-ui.js",
-      "kind": "overlay",
-      "collection": "file",
-      "status": "archived-recovery-reference"
-    },
-    {
-      "id": "dd-party-switch-battle-bridge-js",
-      "label": "Data Discovery Party Switch Battle Bridge",
-      "path": "/archive/databyte-discovery/runtime-compatibility/dd-party-switch-battle-bridge.js",
-      "kind": "script",
-      "collection": "file",
-      "status": "archived-recovery-reference"
-    },
-    {
-      "id": "dd-party-switch-refresh-js",
-      "label": "Data Discovery Party Switch Refresh",
-      "path": "/archive/databyte-discovery/runtime-compatibility/dd-party-switch-refresh.js",
-      "kind": "script",
-      "collection": "file",
-      "status": "archived-recovery-reference"
-    },
-    {
-      "id": "dd-battle-experience-4-2-js",
-      "label": "Data Discovery Battle Experience 4.2",
-      "path": "/archive/databyte-discovery/runtime-compatibility/dd-battle-experience-4-2.js",
-      "kind": "script",
-      "collection": "file",
-      "status": "archived-renderer-freeze-evidence"
-    },
-    {
-      "id": "dd-layout-viewport-lock-4-2-js",
-      "label": "Data Discovery Viewport Lock 4.2",
-      "path": "/archive/databyte-discovery/runtime-compatibility/dd-layout-viewport-lock-4-2.js",
-      "kind": "script",
-      "collection": "file",
-      "status": "archived-recovery-reference"
-    },
-    {
-      "id": "dd-scanner-os-runtime-js",
-      "label": "Data Discovery Scanner OS Runtime",
-      "path": "/archive/databyte-discovery/runtime-compatibility/dd-scanner-os-runtime.js",
-      "kind": "script",
-      "collection": "file",
-      "status": "archived-recovery-reference"
-    },
-    {
-      "id": "dd-mobile-game-tray-4-2-js",
-      "label": "Data Discovery Mobile Game Tray Wrapper Reference",
-      "path": "/assets/js/dd-mobile-game-tray-4-2.js",
-      "kind": "legacyScript",
-      "collection": "file",
-      "status": "retired-active-load"
-    },
-    {
-      "id": "dd-unified-scanner-shell-4-3-once-js",
-      "label": "Data Discovery Unified Scanner Shell Wrapper Reference",
-      "path": "/assets/js/dd-unified-scanner-shell-4-3-once.js",
-      "kind": "legacyScript",
-      "collection": "file",
-      "status": "retired-active-load"
-    },
-    {
-      "id": "dd-battle-centerline-fix-4-3-js",
-      "label": "Data Discovery Battle Centerline Wrapper Reference",
-      "path": "/assets/js/dd-battle-centerline-fix-4-3.js",
-      "kind": "legacyScript",
-      "collection": "file",
-      "status": "retired-active-load"
-    },
-    {
-      "id": "dd-health-signal-bridge-js",
-      "label": "Data Discovery Health Signal Bridge",
-      "path": "/archive/databyte-discovery/runtime-compatibility/dd-health-signal-bridge.js",
-      "kind": "script",
-      "collection": "file",
-      "status": "archived-ownership-violation-evidence"
-    },
-    {
-      "id": "dd-scan-bg-js",
-      "label": "Data Discovery Scanner Background and Scanner OS Bootstrap",
-      "path": "/archive/databyte-discovery/runtime-compatibility/dd-scan-bg.js",
-      "kind": "script",
-      "collection": "file",
-      "status": "archived-renderer-contention-evidence"
-    },
-    {
       "id": "databytedex-renderer-js",
       "label": "DataByteDex Shared Renderer",
       "path": "/assets/js/databytedex-shared-renderer.js",
@@ -612,14 +243,6 @@
       "path": "/assets/js/studio-runtime-health.js",
       "kind": "script",
       "collection": "file"
-    },
-    {
-      "id": "runtime-bridge-checks-js",
-      "label": "Bridge Health Checks Script",
-      "path": "/assets/js/studio-runtime-bridge-checks.js",
-      "kind": "script",
-      "collection": "file",
-      "status": "studio-tooling-only"
     }
   ],
   "validationHints": {
@@ -727,6 +350,477 @@
       "id": "species-reconstruction-workflow",
       "path": "/.github/workflows/reconstruct-species-index.yml",
       "verification": "repository-only; not served by Pages"
+    }
+  ],
+  "historicalExecutableSources": [
+    {
+      "id": "dd-roster-js",
+      "label": "Data Discovery Canon Roster",
+      "path": "/assets/js/dd-canon-roster.js",
+      "kind": "script",
+      "collection": "file",
+      "status": "historical-reference",
+      "historicalStatus": "active-owner",
+      "verification": "git-history-only"
+    },
+    {
+      "id": "dd-studio-data-bridge-js",
+      "label": "Data Discovery Studio Data Bridge",
+      "path": "/assets/js/dd-studio-data-bridge.js",
+      "kind": "script",
+      "collection": "file",
+      "status": "historical-reference",
+      "historicalStatus": "active-owner",
+      "verification": "git-history-only"
+    },
+    {
+      "id": "dd-status-runtime-js",
+      "label": "Data Discovery Status Runtime",
+      "path": "/assets/js/dd-status-runtime.js",
+      "kind": "script",
+      "collection": "file",
+      "status": "historical-reference",
+      "global": "DD_STATUS_RUNTIME",
+      "historicalStatus": "active-owner",
+      "verification": "git-history-only"
+    },
+    {
+      "id": "dd-battle-engine-2-4-js",
+      "label": "Data Discovery Battle Helper Runtime",
+      "path": "/assets/js/dd-battle-engine-2-4.js",
+      "kind": "script",
+      "collection": "file",
+      "status": "historical-reference",
+      "historicalStatus": "active-owner",
+      "verification": "git-history-only"
+    },
+    {
+      "id": "dd-gameplay-rules-2-4-js",
+      "label": "Data Discovery Gameplay Rules Runtime",
+      "path": "/assets/js/dd-gameplay-rules-2-4.js",
+      "kind": "script",
+      "collection": "file",
+      "status": "historical-reference",
+      "historicalStatus": "active-owner",
+      "verification": "git-history-only"
+    },
+    {
+      "id": "dd-capture-runtime-js",
+      "label": "Data Discovery Capture Runtime",
+      "path": "/assets/js/dd-capture-runtime.js",
+      "kind": "script",
+      "collection": "file",
+      "status": "historical-reference",
+      "historicalStatus": "active-owner",
+      "verification": "git-history-only"
+    },
+    {
+      "id": "dd-encounter-runtime-js",
+      "label": "Data Discovery Encounter Runtime",
+      "path": "/assets/js/dd-encounter-runtime.js",
+      "kind": "script",
+      "collection": "file",
+      "status": "historical-reference",
+      "historicalStatus": "active-owner",
+      "verification": "git-history-only"
+    },
+    {
+      "id": "dd-battle-core-runtime-js",
+      "label": "Data Discovery Deterministic Battle Core",
+      "path": "/assets/js/dd-battle-core-runtime.js",
+      "kind": "script",
+      "collection": "file",
+      "status": "historical-reference",
+      "historicalStatus": "active-owner",
+      "verification": "git-history-only"
+    },
+    {
+      "id": "dd-battle-reward-runtime-js",
+      "label": "Data Discovery Progression and Reward Runtime",
+      "path": "/assets/js/dd-battle-reward-runtime.js",
+      "kind": "script",
+      "collection": "file",
+      "status": "historical-reference",
+      "historicalStatus": "active-owner",
+      "verification": "git-history-only"
+    },
+    {
+      "id": "dd-battle-reward-presentation-js",
+      "label": "Data Discovery Reward Presentation",
+      "path": "/assets/js/dd-battle-reward-presentation.js",
+      "kind": "presentation",
+      "collection": "file",
+      "status": "historical-reference",
+      "historicalStatus": "active-owner",
+      "verification": "git-history-only"
+    },
+    {
+      "id": "dd-battle-balance-2-4-js",
+      "label": "Data Discovery Phase 2.4 Battle Balance",
+      "path": "/assets/js/dd-battle-balance-2-4.js",
+      "kind": "script",
+      "collection": "file",
+      "status": "historical-reference",
+      "historicalStatus": "implemented-not-loaded",
+      "verification": "git-history-only"
+    },
+    {
+      "id": "dd-battle-resolver-js",
+      "label": "Data Discovery Battle Resolver",
+      "path": "/assets/js/dd-battle-resolver.js",
+      "kind": "script",
+      "collection": "file",
+      "status": "historical-reference",
+      "historicalStatus": "implemented-not-loaded",
+      "verification": "git-history-only"
+    },
+    {
+      "id": "dd-battle-state-runtime-js",
+      "label": "Data Discovery Battle State Runtime",
+      "path": "/assets/js/dd-battle-state-runtime.js",
+      "kind": "script",
+      "collection": "file",
+      "status": "historical-reference",
+      "historicalStatus": "implemented-not-loaded",
+      "verification": "git-history-only"
+    },
+    {
+      "id": "dd-battle-presentation-runtime-js",
+      "label": "Data Discovery Battle Presentation Runtime",
+      "path": "/archive/databyte-discovery/recovery-diagnostics/dd-battle-presentation-runtime.js",
+      "kind": "script",
+      "collection": "file",
+      "status": "historical-reference",
+      "historicalStatus": "retired-active-load",
+      "verification": "git-history-only"
+    },
+    {
+      "id": "dd-player-runtime-js",
+      "label": "Data Discovery Player Runtime",
+      "path": "/assets/js/dd-player-runtime.js",
+      "kind": "script",
+      "collection": "file",
+      "status": "historical-reference",
+      "historicalStatus": "active-owner",
+      "verification": "git-history-only"
+    },
+    {
+      "id": "dd-battle-runtime-js",
+      "label": "Data Discovery Battle Runtime Facade",
+      "path": "/assets/js/dd-battle-runtime.js",
+      "kind": "script",
+      "collection": "file",
+      "status": "historical-reference",
+      "historicalStatus": "implemented-not-loaded",
+      "verification": "git-history-only"
+    },
+    {
+      "id": "dd-screen-registry-js",
+      "label": "Data Discovery Screen Registry",
+      "path": "/assets/js/dd-screen-registry.js",
+      "kind": "script",
+      "collection": "file",
+      "status": "historical-reference",
+      "historicalStatus": "active-public-facade",
+      "verification": "git-history-only"
+    },
+    {
+      "id": "dd-app-presentation-runtime-js",
+      "label": "Data Discovery App Presentation Runtime",
+      "path": "/assets/js/dd-app-presentation-runtime.js",
+      "kind": "script",
+      "collection": "file",
+      "status": "historical-reference",
+      "historicalStatus": "active-owner",
+      "verification": "git-history-only"
+    },
+    {
+      "id": "dd-app-bootstrap-js",
+      "label": "Data Discovery Module Bootstrap",
+      "path": "/assets/js/dd-app-bootstrap.js",
+      "kind": "script",
+      "collection": "file",
+      "status": "historical-reference",
+      "historicalStatus": "active-entrypoint",
+      "verification": "git-history-only"
+    },
+    {
+      "id": "dd-collection-runtime-js",
+      "label": "Data Discovery Collection Runtime",
+      "path": "/archive/databyte-discovery/runtime-compatibility/dd-collection-runtime.js",
+      "kind": "script",
+      "collection": "file",
+      "status": "historical-reference",
+      "historicalStatus": "archived-recovery-reference",
+      "verification": "git-history-only"
+    },
+    {
+      "id": "dd-party-runtime-js",
+      "label": "Data Discovery Party Runtime",
+      "path": "/archive/databyte-discovery/runtime-compatibility/dd-party-runtime.js",
+      "kind": "script",
+      "collection": "file",
+      "status": "historical-reference",
+      "historicalStatus": "archived-recovery-reference",
+      "verification": "git-history-only"
+    },
+    {
+      "id": "dd-party-switch-runtime-js",
+      "label": "Data Discovery Party Switch Runtime",
+      "path": "/archive/databyte-discovery/runtime-compatibility/dd-party-switch-runtime.js",
+      "kind": "script",
+      "collection": "file",
+      "status": "historical-reference",
+      "historicalStatus": "archived-recovery-reference",
+      "verification": "git-history-only"
+    },
+    {
+      "id": "dd-inventory-runtime-js",
+      "label": "Data Discovery Inventory Runtime",
+      "path": "/archive/databyte-discovery/runtime-compatibility/dd-inventory-runtime.js",
+      "kind": "script",
+      "collection": "file",
+      "status": "historical-reference",
+      "historicalStatus": "archived-recovery-reference",
+      "verification": "git-history-only"
+    },
+    {
+      "id": "dd-dex-runtime-js",
+      "label": "Data Discovery Dex Runtime",
+      "path": "/archive/databyte-discovery/runtime-compatibility/dd-dex-runtime.js",
+      "kind": "script",
+      "collection": "file",
+      "status": "historical-reference",
+      "historicalStatus": "archived-recovery-reference",
+      "verification": "git-history-only"
+    },
+    {
+      "id": "dd-collection-dex-runtime-bridge-js",
+      "label": "Data Discovery Collection Dex Runtime Bridge",
+      "path": "/archive/databyte-discovery/runtime-compatibility/dd-collection-dex-runtime-bridge.js",
+      "kind": "script",
+      "collection": "file",
+      "status": "historical-reference",
+      "historicalStatus": "archived-recovery-reference",
+      "verification": "git-history-only"
+    },
+    {
+      "id": "dd-scanner-screen-js",
+      "label": "Data Discovery Scanner Screen Owner",
+      "path": "/assets/js/dd-scanner-screen.js",
+      "kind": "screen",
+      "collection": "file",
+      "status": "historical-reference",
+      "global": "DD_SCANNER_SCREEN",
+      "historicalStatus": "active-screen-owner",
+      "verification": "git-history-only"
+    },
+    {
+      "id": "dd-encounter-screen-js",
+      "label": "Data Discovery Encounter Screen Owner",
+      "path": "/assets/js/dd-encounter-screen.js",
+      "kind": "screen",
+      "collection": "file",
+      "status": "historical-reference",
+      "global": "DD_ENCOUNTER_SCREEN",
+      "historicalStatus": "active-screen-owner",
+      "verification": "git-history-only"
+    },
+    {
+      "id": "dd-battle-screen-js",
+      "label": "Data Discovery Battle Screen Owner",
+      "path": "/assets/js/dd-battle-screen.js",
+      "kind": "screen",
+      "collection": "file",
+      "status": "historical-reference",
+      "global": "DD_BATTLE_SCREEN",
+      "historicalStatus": "active-screen-owner",
+      "verification": "git-history-only"
+    },
+    {
+      "id": "dd-battle-controls-js",
+      "label": "Data Discovery Battle Controls Owner",
+      "path": "/assets/js/dd-battle-controls.js",
+      "kind": "controls",
+      "collection": "file",
+      "status": "historical-reference",
+      "global": "DD_BATTLE_CONTROLS",
+      "historicalStatus": "active-controls-owner",
+      "verification": "git-history-only"
+    },
+    {
+      "id": "dd-confirm-screen-js",
+      "label": "Data Discovery Download Confirmation Screen Owner",
+      "path": "/assets/js/dd-confirm-screen.js",
+      "kind": "screen",
+      "collection": "file",
+      "status": "historical-reference",
+      "global": "DD_CONFIRM_SCREEN",
+      "historicalStatus": "active-screen-owner",
+      "verification": "git-history-only"
+    },
+    {
+      "id": "dd-result-screen-js",
+      "label": "Data Discovery Download Result Screen Owner",
+      "path": "/assets/js/dd-result-screen.js",
+      "kind": "screen",
+      "collection": "file",
+      "status": "historical-reference",
+      "global": "DD_RESULT_SCREEN",
+      "historicalStatus": "active-screen-owner",
+      "verification": "git-history-only"
+    },
+    {
+      "id": "dd-product-app-v4-shell-js",
+      "label": "Data Discovery Product App v4 Shell",
+      "path": "/assets/js/databyte-discovery-product-app-v4-shell.js",
+      "kind": "shell",
+      "collection": "file",
+      "status": "historical-reference",
+      "global": "DD_PRODUCT_APP_V4_SHELL",
+      "historicalStatus": "active-app-shell",
+      "verification": "git-history-only"
+    },
+    {
+      "id": "dd-product-app-v3-5-js",
+      "label": "Data Discovery Product App v3.5 Legacy Reference",
+      "path": "/archive/databyte-discovery/product-app-history/databyte-discovery-product-app-v3-5.js",
+      "kind": "legacyScript",
+      "collection": "file",
+      "status": "historical-reference",
+      "replacement": "dd-product-app-v4-shell-js",
+      "historicalStatus": "legacy-reference",
+      "verification": "git-history-only"
+    },
+    {
+      "id": "dd-scanner-behavior-4-3-js",
+      "label": "Data Discovery Scanner OS Behavior Guard",
+      "path": "/archive/databyte-discovery/runtime-compatibility/dd-scanner-behavior-4-3.js",
+      "kind": "script",
+      "collection": "file",
+      "status": "historical-reference",
+      "historicalStatus": "archived-recovery-reference",
+      "verification": "git-history-only"
+    },
+    {
+      "id": "dd-party-switch-ui-js",
+      "label": "Data Discovery Party Switch UI",
+      "path": "/archive/databyte-discovery/runtime-compatibility/dd-party-switch-ui.js",
+      "kind": "overlay",
+      "collection": "file",
+      "status": "historical-reference",
+      "historicalStatus": "archived-recovery-reference",
+      "verification": "git-history-only"
+    },
+    {
+      "id": "dd-party-switch-battle-bridge-js",
+      "label": "Data Discovery Party Switch Battle Bridge",
+      "path": "/archive/databyte-discovery/runtime-compatibility/dd-party-switch-battle-bridge.js",
+      "kind": "script",
+      "collection": "file",
+      "status": "historical-reference",
+      "historicalStatus": "archived-recovery-reference",
+      "verification": "git-history-only"
+    },
+    {
+      "id": "dd-party-switch-refresh-js",
+      "label": "Data Discovery Party Switch Refresh",
+      "path": "/archive/databyte-discovery/runtime-compatibility/dd-party-switch-refresh.js",
+      "kind": "script",
+      "collection": "file",
+      "status": "historical-reference",
+      "historicalStatus": "archived-recovery-reference",
+      "verification": "git-history-only"
+    },
+    {
+      "id": "dd-battle-experience-4-2-js",
+      "label": "Data Discovery Battle Experience 4.2",
+      "path": "/archive/databyte-discovery/runtime-compatibility/dd-battle-experience-4-2.js",
+      "kind": "script",
+      "collection": "file",
+      "status": "historical-reference",
+      "historicalStatus": "archived-renderer-freeze-evidence",
+      "verification": "git-history-only"
+    },
+    {
+      "id": "dd-layout-viewport-lock-4-2-js",
+      "label": "Data Discovery Viewport Lock 4.2",
+      "path": "/archive/databyte-discovery/runtime-compatibility/dd-layout-viewport-lock-4-2.js",
+      "kind": "script",
+      "collection": "file",
+      "status": "historical-reference",
+      "historicalStatus": "archived-recovery-reference",
+      "verification": "git-history-only"
+    },
+    {
+      "id": "dd-scanner-os-runtime-js",
+      "label": "Data Discovery Scanner OS Runtime",
+      "path": "/archive/databyte-discovery/runtime-compatibility/dd-scanner-os-runtime.js",
+      "kind": "script",
+      "collection": "file",
+      "status": "historical-reference",
+      "historicalStatus": "archived-recovery-reference",
+      "verification": "git-history-only"
+    },
+    {
+      "id": "dd-mobile-game-tray-4-2-js",
+      "label": "Data Discovery Mobile Game Tray Wrapper Reference",
+      "path": "/assets/js/dd-mobile-game-tray-4-2.js",
+      "kind": "legacyScript",
+      "collection": "file",
+      "status": "historical-reference",
+      "historicalStatus": "retired-active-load",
+      "verification": "git-history-only"
+    },
+    {
+      "id": "dd-unified-scanner-shell-4-3-once-js",
+      "label": "Data Discovery Unified Scanner Shell Wrapper Reference",
+      "path": "/assets/js/dd-unified-scanner-shell-4-3-once.js",
+      "kind": "legacyScript",
+      "collection": "file",
+      "status": "historical-reference",
+      "historicalStatus": "retired-active-load",
+      "verification": "git-history-only"
+    },
+    {
+      "id": "dd-battle-centerline-fix-4-3-js",
+      "label": "Data Discovery Battle Centerline Wrapper Reference",
+      "path": "/assets/js/dd-battle-centerline-fix-4-3.js",
+      "kind": "legacyScript",
+      "collection": "file",
+      "status": "historical-reference",
+      "historicalStatus": "retired-active-load",
+      "verification": "git-history-only"
+    },
+    {
+      "id": "dd-health-signal-bridge-js",
+      "label": "Data Discovery Health Signal Bridge",
+      "path": "/archive/databyte-discovery/runtime-compatibility/dd-health-signal-bridge.js",
+      "kind": "script",
+      "collection": "file",
+      "status": "historical-reference",
+      "historicalStatus": "archived-ownership-violation-evidence",
+      "verification": "git-history-only"
+    },
+    {
+      "id": "dd-scan-bg-js",
+      "label": "Data Discovery Scanner Background and Scanner OS Bootstrap",
+      "path": "/archive/databyte-discovery/runtime-compatibility/dd-scan-bg.js",
+      "kind": "script",
+      "collection": "file",
+      "status": "historical-reference",
+      "historicalStatus": "archived-renderer-contention-evidence",
+      "verification": "git-history-only"
+    },
+    {
+      "id": "runtime-bridge-checks-js",
+      "label": "Bridge Health Checks Script",
+      "path": "/assets/js/studio-runtime-bridge-checks.js",
+      "kind": "script",
+      "collection": "file",
+      "status": "historical-reference",
+      "historicalStatus": "studio-tooling-only",
+      "verification": "git-history-only"
     }
   ]
 }

@@ -36,3 +36,7 @@ No game code, validation scores, registry data or repair behavior changed in thi
 ## Legacy retirement gate 1
 
 Removed the manually dispatched v4 runtime rebuild and encoding-repair workflows. Both wrote the retired v4 bundle to main; neither builds Three.js production. Retain their history in Git. The species reconstruction workflow remains because its input is the current three-battle/data/species.json. Its legacy fallback and metadata require separate review. Runtime builder and executable assets remain pending consumer audit; no claim of complete retirement.
+
+## Legacy retirement gate 2
+
+Moved 46 retired v4 executable source descriptors out of the active diagnostics fetch list into historicalExecutableSources. Original status is retained as historicalStatus. These descriptors are reference records, not availability requirements. The legacy runtime manifest remains separately validated for historical structure. No executable files removed in this gate; downstream ownership and knowledge consumers still require migration before deletion.
