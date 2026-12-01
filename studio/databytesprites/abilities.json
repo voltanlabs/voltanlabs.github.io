@@ -5,23 +5,7 @@
   "model": {
     "configurationField": "configuration",
     "alignmentField": "alignmentInteractions",
-    "compatibilityRule": "legacy visual or mechanic terms may remain in tags, but only canonical Configuration Chart values may appear in configuration."
+    "compatibilityRule": "Only canonical Configuration Chart values may appear in configuration."
   },
-  "abilities": [
-    {
-      "id":"static-spark",
-      "name":"Static Spark",
-      "abilityType":"passive",
-      "trigger":"encounter-start",
-      "configuration":"Voltricity",
-      "effects":{"downloadBonus":2,"powerBonus":3,"chargedChance":10},
-      "alignmentInteractions":{"Pristine":{"powerBonus":1},"Stained":{"stabilityPenalty":1},"Null":{"downloadPenalty":1}},
-      "tags":["voltricity","leovolt-family","download","power"],
-      "description":"Voltricity pressure slightly improves download lock and battle power when the encounter begins.",
-      "assignedTo":["leovolt","leothor","leozues"],
-      "version":"0.2.0"
-    },
-    {
-      "id":"screen-shield",
-      "name":"Screen Shield",
-      "abilityType
+  "abilities": []
+}

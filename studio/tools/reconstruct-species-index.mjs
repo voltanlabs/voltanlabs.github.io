@@ -7,7 +7,7 @@ import vm from "node:vm";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(HERE, "../..");
-const ROSTER_FILE = resolve(REPO_ROOT, "assets/js/dd-canon-roster.js");
+const ROSTER_FILE = resolve(REPO_ROOT, "three-battle/data/species.json");
 const MOVES_FILE = resolve(REPO_ROOT, "studio/databytesprites/moves.json");
 const OUTPUT_FILE = resolve(
   REPO_ROOT,
@@ -137,6 +137,25 @@ function isPlainObject(value) {
 }
 
 function loadRosterFromSource(source) {
+  try {
+    const data = JSON.parse(source);
+    const roster = Array.isArray(data?.species)
+      ? data.species
+      : null;
+    const alignments = Array.isArray(data?.allowedValues?.alignments)
+      ? data.allowedValues.alignments.filter(value => value !== "Unassigned")
+      : null;
+    const configurations = Array.isArray(data?.allowedValues?.configurations)
+      ? data.allowedValues.configurations
+      : null;
+
+    if (roster && alignments && configurations) {
+      return { roster, alignments, configurations };
+    }
+  } catch {
+    // Fall through for legacy JavaScript roster compatibility.
+  }
+
   const sandbox = {
     window: {},
     console: {
@@ -515,31 +534,36 @@ function projectSpeciesRecord(
       "0.3.0"
   };
 
+  const outputRecord =
+    rosterEntry.metadataStatus
+      ? rosterEntry
+      : record;
+
   validateRequiredString(
-    record,
+    outputRecord,
     "id",
     recordLabel
   );
 
   validateRequiredString(
-    record,
+    outputRecord,
     "dex",
     recordLabel
   );
 
   validateRequiredString(
-    record,
+    outputRecord,
     "name",
     recordLabel
   );
 
   validateRequiredString(
-    record,
+    outputRecord,
     "version",
     recordLabel
   );
 
-  return record;
+  return outputRecord;
 }
 
 function validateUniqueSpecies(
@@ -632,11 +656,11 @@ function buildSpeciesRecords({
     moveSpeciesIds
   );
 
-  if (species.length !== 71) {
+  if (species.length !== 83) {
     addDiagnostic(
       "error",
       "UNEXPECTED_SPECIES_COUNT",
-      `Expected 71 species but reconstructed ${species.length}.`
+      `Expected 83 species but reconstructed ${species.length}.`
     );
   }
 
@@ -656,11 +680,11 @@ function buildSpeciesDocument({
       "VoltanLabs Studio DataByteSprites Species Reconstructor",
 
     description:
-      "Canonical DataByteSprites species metadata reconstructed from the active 71-species roster. Unknown Studio metadata remains explicitly pending rather than inferred.",
+      "Canonical DataByteSprites species metadata synchronized with the active 83-species Data Discovery roster. Unknown Studio metadata remains explicitly pending rather than inferred.",
 
     sourceOfTruth: {
       playableRoster:
-        "/assets/js/dd-canon-roster.js",
+        "/three-battle/data/species.json",
 
       moveReferences:
         "/studio/databytesprites/moves.json"

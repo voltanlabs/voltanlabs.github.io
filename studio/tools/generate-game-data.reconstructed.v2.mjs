@@ -512,6 +512,7 @@ function validateSpeciesSource(source) {
 
     if (
       record.battleStats !== undefined &&
+      record.battleStats !== null &&
       !isPlainObject(record.battleStats)
     ) {
       addDiagnostic(

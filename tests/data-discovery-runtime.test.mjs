@@ -404,22 +404,13 @@ test('battle controls and victory screen expose strategy and progression details
   assert.match(victory, /width:50%/);
 });
 
-test('HTML entrypoint and bootstrap imports match the runtime manifest', () => {
-  const html = fs.readFileSync(path.join(root, 'databyte-discovery.html'), 'utf8');
-  const bootstrap = fs.readFileSync(path.join(root, 'assets/js/dd-app-bootstrap.js'), 'utf8');
-  const manifest = JSON.parse(fs.readFileSync(path.join(root, 'studio/runtime/load-order.json'), 'utf8'));
-  const entrypoints = [...html.matchAll(/<script\s+type="module"\s+src="([^"]+)"/g)].map(match => match[1]);
-  const moduleBlock = bootstrap.match(/const modules = Object\.freeze\(\[([\s\S]*?)\]\);/);
-  assert.ok(moduleBlock, 'bootstrap module list is present');
-  const imports = [...moduleBlock[1].matchAll(/'([^']+)'/g)].map(match => match[1]);
-
-  assert.deepEqual(entrypoints, [manifest.entrypoint.script]);
-  assert.deepEqual(imports, manifest.modules.map(module => module.script));
-  assert.equal(new Set(imports).size, imports.length);
-  const shell = fs.readFileSync(path.join(root, 'assets/js/databyte-discovery-product-app-v4-shell.js'), 'utf8');
-  assert.match(shell, /<span>Phase 6\.3\.4<\/span>/);
-  assert.match(shell, /continueToDownload/);
-  assert.match(shell, /Battle complete\. Confirm the Download attempt\./);
+test('public Data Discovery entrypoint forwards to the active Three.js game', () => {
+  const legacy = fs.readFileSync(path.join(root, 'databyte-discovery.html'), 'utf8');
+  const battle = fs.readFileSync(path.join(root, 'three-battle/index.html'), 'utf8');
+  assert.match(legacy, /three-battle\/index\.html\?from=legacy-discovery/);
+  assert.match(battle, /<script type="module" src="\.\/main\.js\?v=type-chart-runtime-1"><\/script>/);
+  assert.ok(fs.existsSync(path.join(root, 'three-battle/main.js')));
+  assert.ok(fs.existsSync(path.join(root, 'three-battle/data/species.json')));
 });
 
 test('legacy resolver and state references remain deterministic when isolated', () => {

@@ -6,6 +6,19 @@ Open `index.html` through a local static server (for example VS Code Live Server
 
 The complete current gameplay rules are documented in [THREE-BATTLE-RULEBOOK.md](./THREE-BATTLE-RULEBOOK.md). The rulebook should be updated in the same commit as any gameplay-rule change.
 
+## Standalone packaging
+
+The editable configuration chart lives at `/studio/databytesprites/type-chart.json`.
+Before packaging an offline or executable build, regenerate and verify the embedded
+runtime fallback:
+
+    node studio/tools/generate-runtime-type-chart.mjs
+    node studio/tools/generate-runtime-type-chart.mjs --check
+
+The packaged game can use `three-battle/data/type-chart.generated.js` without the
+Studio folder. Web builds may refresh from the Studio chart, while standalone builds
+retain the embedded chart if that refresh is unavailable.
+
 ## Ownership and persistence
 
 `session.js` is the single owner of the Three.js profile boundary. Inventory, progression, missions, regions, events, discovery codes, reward history, party slots, repository, HP, Dex records, and coins use the `DataByteSession` API and the `vl_three_battle_*` namespace. `resetSave()` clears every key in that namespace without touching the original DataByteSprites game.

@@ -3,7 +3,6 @@
   "generatedBy": "VoltanLabs Studio DataByteSprites Lore Indexer",
   "description": "Offline-first DataByteSprites lore index synchronized with the canonical alignment, configuration, Version Upgrade, family, and zodiac systems.",
   "sourceDocuments": [
-    "/studio/databytesprites/index.json",
     "/studio/databytesprites/species.json",
     "/assets/js/dd-canon-roster.js",
     "VoltanLabs Studio project canon"
@@ -11,4 +10,15 @@
   "canonSystems": {
     "alignment": {
       "requiredPerSpecies": 1,
-      "values": ["Pristine", "Stained", "Null
+      "values": ["Pristine", "Stained", "Null", "Unassigned"]
+    },
+    "configuration": {
+      "source": "/studio/databytesprites/type-chart.json",
+      "field": "configurations"
+    },
+    "versionUpgrade": {
+      "values": ["Kilobyte", "Megabyte", "Gigabyte", "Terabyte"]
+    }
+  },
+  "lore": []
+}

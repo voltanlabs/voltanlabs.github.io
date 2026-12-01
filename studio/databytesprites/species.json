@@ -1,9 +1,9 @@
 {
   "schemaVersion": "0.3.0",
   "generatedBy": "VoltanLabs Studio DataByteSprites Species Reconstructor",
-  "description": "Canonical DataByteSprites species metadata reconstructed from the active 71-species roster. Unknown Studio metadata remains explicitly pending rather than inferred.",
+  "description": "Canonical DataByteSprites species metadata synchronized with the active 83-species Data Discovery roster. Unknown Studio metadata remains explicitly pending rather than inferred.",
   "sourceOfTruth": {
-    "playableRoster": "/assets/js/dd-canon-roster.js",
+    "playableRoster": "/three-battle/data/species.json",
     "moveReferences": "/studio/databytesprites/moves.json"
   },
   "model": {
@@ -52,17 +52,18 @@
     ]
   },
   "counts": {
-    "species": 71,
+    "species": 83,
     "alignments": 3,
     "configurations": 20,
-    "assignedAlignments": 15,
-    "pendingAlignments": 56,
-    "assignedConfigurations": 33,
-    "pendingConfigurations": 38
+    "assignedAlignments": 24,
+    "pendingAlignments": 59,
+    "assignedConfigurations": 48,
+    "pendingConfigurations": 35
   },
   "species": [
     {
       "id": "leovolt",
+      "sprite": "leovolt.png",
       "dex": "001",
       "name": "Leovolt",
       "status": "canon-roster",
@@ -110,6 +111,7 @@
     },
     {
       "id": "leothor",
+      "sprite": "leothor.png",
       "dex": "002",
       "name": "Leothor",
       "status": "canon-roster",
@@ -157,6 +159,7 @@
     },
     {
       "id": "leozues",
+      "sprite": "leozues.png",
       "dex": "003",
       "name": "Leozues",
       "status": "canon-roster",
@@ -204,6 +207,7 @@
     },
     {
       "id": "crabician",
+      "sprite": "crabician.png",
       "dex": "004",
       "name": "Crabician",
       "status": "canon-roster",
@@ -251,6 +255,7 @@
     },
     {
       "id": "crabizard",
+      "sprite": "crabizard.png",
       "dex": "005",
       "name": "Crabizard",
       "status": "canon-roster",
@@ -298,6 +303,7 @@
     },
     {
       "id": "crabzaster",
+      "sprite": "crabzaster.png",
       "dex": "006",
       "name": "Crabzaster",
       "status": "canon-roster",
@@ -345,6 +351,7 @@
     },
     {
       "id": "scorpyone",
+      "sprite": "scorpyone.png",
       "dex": "007",
       "name": "Scorpyone",
       "status": "canon-roster",
@@ -392,6 +399,7 @@
     },
     {
       "id": "scorpytwo",
+      "sprite": "scorpytwo.png",
       "dex": "008",
       "name": "Scorpytwo",
       "status": "canon-roster",
@@ -439,6 +447,7 @@
     },
     {
       "id": "scorpyus",
+      "sprite": "scorpyus.png",
       "dex": "009",
       "name": "Scorpyus",
       "status": "canon-roster",
@@ -486,6 +495,7 @@
     },
     {
       "id": "kindlekid",
+      "sprite": "kindlekid.png",
       "dex": "010",
       "name": "KindleKid",
       "status": "canon-roster",
@@ -533,6 +543,7 @@
     },
     {
       "id": "gaseousgoat",
+      "sprite": "gaseousgoat.png",
       "dex": "011",
       "name": "GaseousGoat",
       "status": "canon-roster",
@@ -581,6 +592,7 @@
     },
     {
       "id": "reactorram",
+      "sprite": "reactorram.png",
       "dex": "012",
       "name": "ReactorRam",
       "status": "canon-roster",
@@ -629,6 +641,7 @@
     },
     {
       "id": "swimpig",
+      "sprite": "swimpig.png",
       "dex": "013",
       "name": "SwimPig",
       "status": "canon-roster",
@@ -676,6 +689,7 @@
     },
     {
       "id": "diveswine",
+      "sprite": "diveswine.png",
       "dex": "014",
       "name": "DiveSwine",
       "status": "canon-roster",
@@ -723,6 +737,7 @@
     },
     {
       "id": "porkfloat",
+      "sprite": "porkfloat.png",
       "dex": "015",
       "name": "PorkFloat",
       "status": "canon-roster",
@@ -770,6 +785,7 @@
     },
     {
       "id": "coincalf",
+      "sprite": "coincalf.png",
       "dex": "016",
       "name": "CoinCalf",
       "status": "canon-roster",
@@ -817,6 +833,7 @@
     },
     {
       "id": "cash-cow",
+      "sprite": "cash-cow.png",
       "dex": "017",
       "name": "Cash Cow",
       "status": "canon-roster",
@@ -865,6 +882,7 @@
     },
     {
       "id": "bankerbull",
+      "sprite": "bankerbull.png",
       "dex": "018",
       "name": "BankerBull",
       "status": "canon-roster",
@@ -913,6 +931,7 @@
     },
     {
       "id": "crowupt",
+      "sprite": "crowupt.png",
       "dex": "019",
       "name": "Crowupt",
       "status": "canon-roster",
@@ -958,6 +977,7 @@
     },
     {
       "id": "crowuption",
+      "sprite": "crowuption.png",
       "dex": "020",
       "name": "Crowuption",
       "status": "canon-roster",
@@ -1003,6 +1023,7 @@
     },
     {
       "id": "crowtastrophe",
+      "sprite": "crowtastrophe.png",
       "dex": "021",
       "name": "Crowtastrophe",
       "status": "canon-roster",
@@ -1048,6 +1069,7 @@
     },
     {
       "id": "doughdawg",
+      "sprite": "doughdawg.png",
       "dex": "022",
       "name": "DoughDawg",
       "status": "canon-roster",
@@ -1095,6 +1117,7 @@
     },
     {
       "id": "moneymutt",
+      "sprite": "moneymutt.png",
       "dex": "023",
       "name": "MoneyMutt",
       "status": "canon-roster",
@@ -1142,6 +1165,7 @@
     },
     {
       "id": "hundredhound",
+      "sprite": "hundredhound.png",
       "dex": "024",
       "name": "HundredHound",
       "status": "canon-roster",
@@ -1189,6 +1213,7 @@
     },
     {
       "id": "primateicore",
+      "sprite": "primateicore.png",
       "dex": "025",
       "name": "Primateicore",
       "status": "canon-roster",
@@ -1234,6 +1259,7 @@
     },
     {
       "id": "primateican",
+      "sprite": "primateican.png",
       "dex": "026",
       "name": "Primateican",
       "status": "canon-roster",
@@ -1279,6 +1305,7 @@
     },
     {
       "id": "primateicon",
+      "sprite": "primateicon.png",
       "dex": "027",
       "name": "Primateicon",
       "status": "canon-roster",
@@ -1324,6 +1351,7 @@
     },
     {
       "id": "clockadile",
+      "sprite": "clockadile.png",
       "dex": "028",
       "name": "Clockadile",
       "status": "canon-roster",
@@ -1369,6 +1397,7 @@
     },
     {
       "id": "aligatorithm",
+      "sprite": "aligatorithm.png",
       "dex": "029",
       "name": "Aligatorithm",
       "status": "canon-roster",
@@ -1414,6 +1443,7 @@
     },
     {
       "id": "technogatorus",
+      "sprite": "technogatorus.png",
       "dex": "030",
       "name": "Technogatorus",
       "status": "canon-roster",
@@ -1459,6 +1489,7 @@
     },
     {
       "id": "fiscalfish",
+      "sprite": "fiscalfish.png",
       "dex": "031",
       "name": "FiscalFish",
       "status": "canon-roster",
@@ -1506,6 +1537,7 @@
     },
     {
       "id": "loanshark",
+      "sprite": "loanshark.png",
       "dex": "032",
       "name": "LoanShark",
       "status": "canon-roster",
@@ -1554,6 +1586,7 @@
     },
     {
       "id": "afkwhale",
+      "sprite": "afkwhale.png",
       "dex": "033",
       "name": "AFKWHALE",
       "status": "canon-roster",
@@ -1602,6 +1635,7 @@
     },
     {
       "id": "prankcaller",
+      "sprite": "prankcaller.png",
       "dex": "034",
       "name": "PrankCaller",
       "status": "canon-roster",
@@ -1646,21 +1680,544 @@
       "schemaVersion": "0.3.0"
     },
     {
-      "id": "keyboardwarrior",
-      "dex": "035",
-      "name": "KeyboardWarrior",
-      "status": "canon-roster",
+      "id": "nullbot",
+      "sprite": "nullbot.png",
+      "dex": "073",
+      "name": "Nullbot",
+      "status": "sheet-addition",
       "alignment": "Unassigned",
       "configurations": [],
       "primaryConfiguration": null,
       "secondaryConfiguration": null,
       "configurationStatus": "pending",
       "version": "Kilobyte",
+      "familyId": "nullbot-family",
+      "zodiac": null,
+      "rarity": "Uncommon",
+      "lore": "One of the millions of endless nullified bots created by the NullKing.",
+      "description": "One of the millions of endless nullified bots created by the NullKing.",
+      "runtime": {
+        "icon": "◇",
+        "color": "#B58CFF",
+        "captureChance": 80,
+        "stability": 3
+      },
+      "metadataStatus": {
+        "alignment": "pending",
+        "configurations": "pending",
+        "battleStats": "pending",
+        "discovery": "assigned",
+        "download": "pending",
+        "assetRefs": "assigned",
+        "dexRefs": "pending"
+      },
+      "battleStats": null,
+      "discovery": null,
+      "capture": null,
+      "assetRefs": [
+        "./data/sprites/nullbot.png"
+      ],
+      "dexRefs": [],
+      "dependencies": [
+        "/assets/js/dd-canon-roster.js"
+      ],
+      "source": {
+        "path": "DATABYTESPRITESDATA-Current8.10.26v3",
+        "authority": "sprite-data-sheet"
+      },
+      "schemaVersion": "0.3.0"
+    },
+    {
+      "id": "wikiwitch",
+      "sprite": "placeholder.png",
+      "dex": "074",
+      "name": "WikiWitch",
+      "status": "sheet-addition",
+      "alignment": "Unassigned",
+      "configurations": [],
+      "primaryConfiguration": null,
+      "secondaryConfiguration": null,
+      "configurationStatus": "pending",
+      "version": "Kilobyte",
+      "familyId": "wikiwitch-family",
+      "zodiac": null,
+      "rarity": "Uncommon",
+      "lore": "Information Storage Sprite: If information is what you need the WikiWitch has it. She isn't cheap and sometimes asks for unfair trades.",
+      "description": "If information is what you need the WikiWitch has it. She isn't cheap and sometimes asks for unfair trades.",
+      "runtime": {
+        "icon": "◇",
+        "color": "#C084FC",
+        "captureChance": 80,
+        "stability": 3
+      },
+      "metadataStatus": {
+        "alignment": "pending",
+        "configurations": "pending",
+        "battleStats": "pending",
+        "discovery": "assigned",
+        "download": "pending",
+        "assetRefs": "pending",
+        "dexRefs": "pending"
+      },
+      "battleStats": null,
+      "discovery": null,
+      "capture": null,
+      "assetRefs": [],
+      "dexRefs": [],
+      "dependencies": [
+        "/assets/js/dd-canon-roster.js"
+      ],
+      "source": {
+        "path": "DATABYTESPRITESDATA-Current8.10.26v3",
+        "authority": "sprite-data-sheet"
+      },
+      "schemaVersion": "0.3.0"
+    },
+    {
+      "id": "cranurse",
+      "sprite": "placeholder.png",
+      "dex": "075",
+      "name": "CraNurse",
+      "status": "sheet-addition",
+      "alignment": "Pristine",
+      "configurations": [
+        "Mystic"
+      ],
+      "primaryConfiguration": "Mystic",
+      "secondaryConfiguration": null,
+      "configurationStatus": "assigned",
+      "version": "Kilobyte",
+      "familyId": "crabician-family",
+      "zodiac": "Cancer",
+      "rarity": "Uncommon",
+      "lore": "Physician Crustation Sprite.",
+      "description": "A Pristine physician crab trained to stabilize damaged signals.",
+      "runtime": {
+        "icon": "🦀",
+        "color": "#7DD3FC",
+        "captureChance": 80,
+        "stability": 3
+      },
+      "metadataStatus": {
+        "alignment": "assigned",
+        "configurations": "assigned",
+        "battleStats": "pending",
+        "discovery": "assigned",
+        "download": "pending",
+        "assetRefs": "pending",
+        "dexRefs": "pending"
+      },
+      "battleStats": null,
+      "discovery": null,
+      "capture": null,
+      "assetRefs": [],
+      "dexRefs": [],
+      "dependencies": [
+        "/assets/js/dd-canon-roster.js"
+      ],
+      "source": {
+        "path": "DATABYTESPRITESDATA-Current8.10.26v3",
+        "authority": "sprite-data-sheet"
+      },
+      "schemaVersion": "0.3.0"
+    },
+    {
+      "id": "cradocter",
+      "sprite": "placeholder.png",
+      "dex": "076",
+      "name": "CraDocter",
+      "status": "sheet-addition",
+      "alignment": "Pristine",
+      "configurations": [
+        "Mystic"
+      ],
+      "primaryConfiguration": "Mystic",
+      "secondaryConfiguration": null,
+      "configurationStatus": "assigned",
+      "version": "Megabyte",
+      "familyId": "crabician-family",
+      "zodiac": "Cancer",
+      "rarity": "Rare",
+      "lore": "Physician Crustation Sprite.",
+      "description": "A full-fledged Pristine doctor crab carrying advanced healing code.",
+      "runtime": {
+        "icon": "🦀",
+        "color": "#7DD3FC",
+        "captureChance": 72,
+        "stability": 4
+      },
+      "metadataStatus": {
+        "alignment": "assigned",
+        "configurations": "assigned",
+        "battleStats": "pending",
+        "discovery": "assigned",
+        "download": "pending",
+        "assetRefs": "pending",
+        "dexRefs": "pending"
+      },
+      "battleStats": null,
+      "discovery": null,
+      "capture": null,
+      "assetRefs": [],
+      "dexRefs": [],
+      "dependencies": [
+        "/assets/js/dd-canon-roster.js"
+      ],
+      "source": {
+        "path": "DATABYTESPRITESDATA-Current8.10.26v3",
+        "authority": "sprite-data-sheet"
+      },
+      "schemaVersion": "0.3.0"
+    },
+    {
+      "id": "crasurgen",
+      "sprite": "placeholder.png",
+      "dex": "077",
+      "name": "CraSurgen",
+      "status": "sheet-addition",
+      "alignment": "Pristine",
+      "configurations": [
+        "Mystic"
+      ],
+      "primaryConfiguration": "Mystic",
+      "secondaryConfiguration": null,
+      "configurationStatus": "assigned",
+      "version": "Gigabyte",
+      "familyId": "crabician-family",
+      "zodiac": "Cancer",
+      "rarity": "Epic",
+      "lore": "Physician Crustation Sprite.",
+      "description": "A master Pristine surgeon crab capable of rebuilding fractured data.",
+      "runtime": {
+        "icon": "🦀",
+        "color": "#7DD3FC",
+        "captureChance": 62,
+        "stability": 5
+      },
+      "metadataStatus": {
+        "alignment": "assigned",
+        "configurations": "assigned",
+        "battleStats": "pending",
+        "discovery": "assigned",
+        "download": "pending",
+        "assetRefs": "pending",
+        "dexRefs": "pending"
+      },
+      "battleStats": null,
+      "discovery": null,
+      "capture": null,
+      "assetRefs": [],
+      "dexRefs": [],
+      "dependencies": [
+        "/assets/js/dd-canon-roster.js"
+      ],
+      "source": {
+        "path": "DATABYTESPRITESDATA-Current8.10.26v3",
+        "authority": "sprite-data-sheet"
+      },
+      "schemaVersion": "0.3.0"
+    },
+    {
+      "id": "cralyric",
+      "sprite": "placeholder.png",
+      "dex": "078",
+      "name": "CraLyric",
+      "status": "sheet-addition",
+      "alignment": "Stained",
+      "configurations": [
+        "Acoustic"
+      ],
+      "primaryConfiguration": "Acoustic",
+      "secondaryConfiguration": null,
+      "configurationStatus": "assigned",
+      "version": "Kilobyte",
+      "familyId": "crabician-family",
+      "zodiac": "Cancer",
+      "rarity": "Uncommon",
+      "lore": "Musician Crustation Sprite.",
+      "description": "A Stained musician crab that turns corrupted rhythms into signal noise.",
+      "runtime": {
+        "icon": "🦀",
+        "color": "#FB7185",
+        "captureChance": 80,
+        "stability": 3
+      },
+      "metadataStatus": {
+        "alignment": "assigned",
+        "configurations": "assigned",
+        "battleStats": "pending",
+        "discovery": "assigned",
+        "download": "pending",
+        "assetRefs": "pending",
+        "dexRefs": "pending"
+      },
+      "battleStats": null,
+      "discovery": null,
+      "capture": null,
+      "assetRefs": [],
+      "dexRefs": [],
+      "dependencies": [
+        "/assets/js/dd-canon-roster.js"
+      ],
+      "source": {
+        "path": "DATABYTESPRITESDATA-Current8.10.26v3",
+        "authority": "sprite-data-sheet"
+      },
+      "schemaVersion": "0.3.0"
+    },
+    {
+      "id": "crachorus",
+      "sprite": "placeholder.png",
+      "dex": "079",
+      "name": "CraChorus",
+      "status": "sheet-addition",
+      "alignment": "Stained",
+      "configurations": [
+        "Acoustic"
+      ],
+      "primaryConfiguration": "Acoustic",
+      "secondaryConfiguration": null,
+      "configurationStatus": "assigned",
+      "version": "Megabyte",
+      "familyId": "crabician-family",
+      "zodiac": "Cancer",
+      "rarity": "Rare",
+      "lore": "Musician Crustation Sprite.",
+      "description": "A Stained chorus crab whose layered harmonics distort nearby signals.",
+      "runtime": {
+        "icon": "🦀",
+        "color": "#FB7185",
+        "captureChance": 72,
+        "stability": 4
+      },
+      "metadataStatus": {
+        "alignment": "assigned",
+        "configurations": "assigned",
+        "battleStats": "pending",
+        "discovery": "assigned",
+        "download": "pending",
+        "assetRefs": "pending",
+        "dexRefs": "pending"
+      },
+      "battleStats": null,
+      "discovery": null,
+      "capture": null,
+      "assetRefs": [],
+      "dexRefs": [],
+      "dependencies": [
+        "/assets/js/dd-canon-roster.js"
+      ],
+      "source": {
+        "path": "DATABYTESPRITESDATA-Current8.10.26v3",
+        "authority": "sprite-data-sheet"
+      },
+      "schemaVersion": "0.3.0"
+    },
+    {
+      "id": "crasymphony",
+      "sprite": "placeholder.png",
+      "dex": "080",
+      "name": "CraSymphony",
+      "status": "sheet-addition",
+      "alignment": "Stained",
+      "configurations": [
+        "Acoustic"
+      ],
+      "primaryConfiguration": "Acoustic",
+      "secondaryConfiguration": null,
+      "configurationStatus": "assigned",
+      "version": "Gigabyte",
+      "familyId": "crabician-family",
+      "zodiac": "Cancer",
+      "rarity": "Epic",
+      "lore": "Musician Crustation Sprite.",
+      "description": "A Stained symphony crab conducting a full orchestra of corrupted data.",
+      "runtime": {
+        "icon": "🦀",
+        "color": "#FB7185",
+        "captureChance": 62,
+        "stability": 5
+      },
+      "metadataStatus": {
+        "alignment": "assigned",
+        "configurations": "assigned",
+        "battleStats": "pending",
+        "discovery": "assigned",
+        "download": "pending",
+        "assetRefs": "pending",
+        "dexRefs": "pending"
+      },
+      "battleStats": null,
+      "discovery": null,
+      "capture": null,
+      "assetRefs": [],
+      "dexRefs": [],
+      "dependencies": [
+        "/assets/js/dd-canon-roster.js"
+      ],
+      "source": {
+        "path": "DATABYTESPRITESDATA-Current8.10.26v3",
+        "authority": "sprite-data-sheet"
+      },
+      "schemaVersion": "0.3.0"
+    },
+    {
+      "id": "scorpbegin",
+      "sprite": "placeholder.png",
+      "dex": "081",
+      "name": "ScorpBegin",
+      "status": "sheet-addition",
+      "alignment": "Null",
+      "configurations": [],
+      "primaryConfiguration": null,
+      "secondaryConfiguration": null,
+      "configurationStatus": "pending",
+      "version": "Kilobyte",
+      "familyId": "scorpy-family",
+      "zodiac": "Scorpio",
+      "rarity": "Uncommon",
+      "lore": "Null-aligned Scorpy line form.",
+      "description": "A Null scorpion signal at the beginning of its corrupted process.",
+      "runtime": {
+        "icon": "🦂",
+        "color": "#A78BFA",
+        "captureChance": 80,
+        "stability": 3
+      },
+      "metadataStatus": {
+        "alignment": "assigned",
+        "configurations": "pending",
+        "battleStats": "pending",
+        "discovery": "assigned",
+        "download": "pending",
+        "assetRefs": "pending",
+        "dexRefs": "pending"
+      },
+      "battleStats": null,
+      "discovery": null,
+      "capture": null,
+      "assetRefs": [],
+      "dexRefs": [],
+      "dependencies": [
+        "/assets/js/dd-canon-roster.js"
+      ],
+      "source": {
+        "path": "DATABYTESPRITESDATA-Current8.10.26v3",
+        "authority": "sprite-data-sheet"
+      },
+      "schemaVersion": "0.3.0"
+    },
+    {
+      "id": "scorprocess",
+      "sprite": "placeholder.png",
+      "dex": "082",
+      "name": "ScorProcess",
+      "status": "sheet-addition",
+      "alignment": "Null",
+      "configurations": [],
+      "primaryConfiguration": null,
+      "secondaryConfiguration": null,
+      "configurationStatus": "pending",
+      "version": "Megabyte",
+      "familyId": "scorpy-family",
+      "zodiac": "Scorpio",
+      "rarity": "Rare",
+      "lore": "Null-aligned Scorpy line form.",
+      "description": "A Null scorpion signal processing corrupted code into a stronger form.",
+      "runtime": {
+        "icon": "🦂",
+        "color": "#A78BFA",
+        "captureChance": 72,
+        "stability": 4
+      },
+      "metadataStatus": {
+        "alignment": "assigned",
+        "configurations": "pending",
+        "battleStats": "pending",
+        "discovery": "assigned",
+        "download": "pending",
+        "assetRefs": "pending",
+        "dexRefs": "pending"
+      },
+      "battleStats": null,
+      "discovery": null,
+      "capture": null,
+      "assetRefs": [],
+      "dexRefs": [],
+      "dependencies": [
+        "/assets/js/dd-canon-roster.js"
+      ],
+      "source": {
+        "path": "DATABYTESPRITESDATA-Current8.10.26v3",
+        "authority": "sprite-data-sheet"
+      },
+      "schemaVersion": "0.3.0"
+    },
+    {
+      "id": "scorpyend",
+      "sprite": "placeholder.png",
+      "dex": "083",
+      "name": "ScorpyEnd",
+      "status": "sheet-addition",
+      "alignment": "Null",
+      "configurations": [],
+      "primaryConfiguration": null,
+      "secondaryConfiguration": null,
+      "configurationStatus": "pending",
+      "version": "Gigabyte",
+      "familyId": "scorpy-family",
+      "zodiac": "Scorpio",
+      "rarity": "Epic",
+      "lore": "Null-aligned Scorpy line form.",
+      "description": "The terminal Null scorpion signal, where the corrupted process reaches its end state.",
+      "runtime": {
+        "icon": "🦂",
+        "color": "#A78BFA",
+        "captureChance": 62,
+        "stability": 5
+      },
+      "metadataStatus": {
+        "alignment": "assigned",
+        "configurations": "pending",
+        "battleStats": "pending",
+        "discovery": "assigned",
+        "download": "pending",
+        "assetRefs": "pending",
+        "dexRefs": "pending"
+      },
+      "battleStats": null,
+      "discovery": null,
+      "capture": null,
+      "assetRefs": [],
+      "dexRefs": [],
+      "dependencies": [
+        "/assets/js/dd-canon-roster.js"
+      ],
+      "source": {
+        "path": "DATABYTESPRITESDATA-Current8.10.26v3",
+        "authority": "sprite-data-sheet"
+      },
+      "schemaVersion": "0.3.0"
+    },
+    {
+      "id": "keyboardwarrior",
+      "sprite": "keyboardwarrior.png",
+      "dex": "035",
+      "name": "KeyboardWarrior",
+      "status": "canon-roster",
+      "alignment": "Unassigned",
+      "configurations": [
+        "Spam"
+      ],
+      "primaryConfiguration": null,
+      "secondaryConfiguration": null,
+      "configurationStatus": "assigned",
+      "version": "Kilobyte",
       "familyId": "keyboardwarrior-family",
       "zodiac": null,
       "rarity": "Common",
-      "lore": "Internet argument sprite; configurations pending.",
-      "description": "Internet argument sprite; configurations pending.",
+      "lore": "Spam configuration internet argument sprite.",
+      "description": "A Spam configuration sprite born from endless online arguments.",
       "runtime": {
         "icon": "◇",
         "color": "#38BDF8",
@@ -1669,7 +2226,7 @@
       },
       "metadataStatus": {
         "alignment": "pending",
-        "configurations": "pending",
+        "configurations": "assigned",
         "battleStats": "pending",
         "discovery": "pending",
         "download": "pending",
@@ -1692,6 +2249,7 @@
     },
     {
       "id": "troll",
+      "sprite": "troll.png",
       "dex": "036",
       "name": "Troll",
       "status": "canon-roster",
@@ -1737,20 +2295,23 @@
     },
     {
       "id": "landline",
+      "sprite": "landline.png",
       "dex": "037",
       "name": "Landline",
       "status": "canon-roster",
       "alignment": "Unassigned",
-      "configurations": [],
+      "configurations": [
+        "Analog"
+      ],
       "primaryConfiguration": null,
       "secondaryConfiguration": null,
-      "configurationStatus": "pending",
+      "configurationStatus": "assigned",
       "version": "Kilobyte",
       "familyId": "cable-family",
       "zodiac": null,
       "rarity": "Common",
-      "lore": "Cable communication line base form.",
-      "description": "Cable communication line base form.",
+      "lore": "Analog cable communication line base form.",
+      "description": "An Analog communication line sprite from the earliest connected signals.",
       "runtime": {
         "icon": "◇",
         "color": "#38BDF8",
@@ -1759,7 +2320,7 @@
       },
       "metadataStatus": {
         "alignment": "pending",
-        "configurations": "pending",
+        "configurations": "assigned",
         "battleStats": "pending",
         "discovery": "pending",
         "download": "pending",
@@ -1782,20 +2343,23 @@
     },
     {
       "id": "octocable",
+      "sprite": "octocable.png",
       "dex": "038",
       "name": "Octocable",
       "status": "canon-roster",
       "alignment": "Unassigned",
-      "configurations": [],
+      "configurations": [
+        "Analog"
+      ],
       "primaryConfiguration": null,
       "secondaryConfiguration": null,
-      "configurationStatus": "pending",
+      "configurationStatus": "assigned",
       "version": "Megabyte",
       "familyId": "cable-family",
       "zodiac": null,
       "rarity": "Rare",
-      "lore": "Cable cephalopod Version Upgrade.",
-      "description": "Cable cephalopod Version Upgrade.",
+      "lore": "Analog cable cephalopod Version Upgrade.",
+      "description": "An Analog cable cephalopod Version Upgrade with eight signal limbs.",
       "runtime": {
         "icon": "◇",
         "color": "#38BDF8",
@@ -1804,7 +2368,7 @@
       },
       "metadataStatus": {
         "alignment": "pending",
-        "configurations": "pending",
+        "configurations": "assigned",
         "battleStats": "pending",
         "discovery": "pending",
         "download": "pending",
@@ -1827,20 +2391,23 @@
     },
     {
       "id": "fiberoptopus",
+      "sprite": "fiberoptopus.png",
       "dex": "039",
       "name": "Fiberoptopus",
       "status": "canon-roster",
       "alignment": "Unassigned",
-      "configurations": [],
+      "configurations": [
+        "Analog"
+      ],
       "primaryConfiguration": null,
       "secondaryConfiguration": null,
-      "configurationStatus": "pending",
+      "configurationStatus": "assigned",
       "version": "Gigabyte",
       "familyId": "cable-family",
       "zodiac": null,
       "rarity": "Epic",
-      "lore": "Fiber-optic octopus final form.",
-      "description": "Fiber-optic octopus final form.",
+      "lore": "Analog fiber-optic octopus final form.",
+      "description": "The final Analog cable form, carrying light-speed signals through every tentacle.",
       "runtime": {
         "icon": "🐙",
         "color": "#38BDF8",
@@ -1849,7 +2416,7 @@
       },
       "metadataStatus": {
         "alignment": "pending",
-        "configurations": "pending",
+        "configurations": "assigned",
         "battleStats": "pending",
         "discovery": "pending",
         "download": "pending",
@@ -1872,20 +2439,23 @@
     },
     {
       "id": "cassettekid",
+      "sprite": "cassettekid.png",
       "dex": "040",
       "name": "CassetteKid",
       "status": "canon-roster",
       "alignment": "Unassigned",
-      "configurations": [],
+      "configurations": [
+        "Analog"
+      ],
       "primaryConfiguration": null,
       "secondaryConfiguration": null,
-      "configurationStatus": "pending",
+      "configurationStatus": "assigned",
       "version": "Kilobyte",
       "familyId": "retro-family",
       "zodiac": null,
       "rarity": "Common",
-      "lore": "Analog cassette sprite; exact configurations pending.",
-      "description": "Analog cassette sprite; exact configurations pending.",
+      "lore": "Analog cassette sprite.",
+      "description": "A warm Analog cassette sprite carrying loops of recorded signal memory.",
       "runtime": {
         "icon": "📼",
         "color": "#38BDF8",
@@ -1894,7 +2464,7 @@
       },
       "metadataStatus": {
         "alignment": "pending",
-        "configurations": "pending",
+        "configurations": "assigned",
         "battleStats": "pending",
         "discovery": "pending",
         "download": "pending",
@@ -1917,20 +2487,23 @@
     },
     {
       "id": "diskdaddy",
+      "sprite": "diskdaddy.png",
       "dex": "041",
       "name": "DiskDaddy",
       "status": "canon-roster",
       "alignment": "Unassigned",
-      "configurations": [],
+      "configurations": [
+        "Analog"
+      ],
       "primaryConfiguration": null,
       "secondaryConfiguration": null,
-      "configurationStatus": "pending",
+      "configurationStatus": "assigned",
       "version": "Megabyte",
       "familyId": "retro-family",
       "zodiac": null,
       "rarity": "Rare",
-      "lore": "Disk-based Version Upgrade; exact configurations pending.",
-      "description": "Disk-based Version Upgrade; exact configurations pending.",
+      "lore": "Analog disk-based Version Upgrade.",
+      "description": "An Analog disk-based Version Upgrade with dense archival storage.",
       "runtime": {
         "icon": "💾",
         "color": "#38BDF8",
@@ -1939,7 +2512,7 @@
       },
       "metadataStatus": {
         "alignment": "pending",
-        "configurations": "pending",
+        "configurations": "assigned",
         "battleStats": "pending",
         "discovery": "pending",
         "download": "pending",
@@ -1962,6 +2535,7 @@
     },
     {
       "id": "technoblin",
+      "sprite": "technoblin.png",
       "dex": "042",
       "name": "Technoblin",
       "status": "canon-roster",
@@ -2007,6 +2581,7 @@
     },
     {
       "id": "technomoly",
+      "sprite": "technomoly.png",
       "dex": "043",
       "name": "Technomoly",
       "status": "canon-roster",
@@ -2052,6 +2627,7 @@
     },
     {
       "id": "technareality",
+      "sprite": "technareality.png",
       "dex": "044",
       "name": "Technareality",
       "status": "canon-roster",
@@ -2097,6 +2673,7 @@
     },
     {
       "id": "glitchwyrm",
+      "sprite": "glitchwyrm.png",
       "dex": "045",
       "name": "Glitchwyrm",
       "status": "canon-roster",
@@ -2142,6 +2719,7 @@
     },
     {
       "id": "screensavior",
+      "sprite": "screensavior.png",
       "dex": "046",
       "name": "Screensavior",
       "status": "canon-roster",
@@ -2187,6 +2765,7 @@
     },
     {
       "id": "monitorman",
+      "sprite": "monitorman.png",
       "dex": "047",
       "name": "Monitorman",
       "status": "canon-roster",
@@ -2232,6 +2811,7 @@
     },
     {
       "id": "displaydevil",
+      "sprite": "displaydevil.png",
       "dex": "048",
       "name": "Displaydevil",
       "status": "canon-roster",
@@ -2277,6 +2857,7 @@
     },
     {
       "id": "mirrormaster",
+      "sprite": "mirrormaster.png",
       "dex": "049",
       "name": "Mirrormaster",
       "status": "canon-roster",
@@ -2322,6 +2903,7 @@
     },
     {
       "id": "compressaur",
+      "sprite": "compressaur.png",
       "dex": "050",
       "name": "Compressaur",
       "status": "canon-roster",
@@ -2367,6 +2949,7 @@
     },
     {
       "id": "pixelpigeon",
+      "sprite": "pixelpigeon.png",
       "dex": "051",
       "name": "Pixelpigeon",
       "status": "canon-roster",
@@ -2412,6 +2995,7 @@
     },
     {
       "id": "binarybear",
+      "sprite": "binarybear.png",
       "dex": "052",
       "name": "Binarybear",
       "status": "canon-roster",
@@ -2457,6 +3041,7 @@
     },
     {
       "id": "proxentity",
+      "sprite": "proxentity.png",
       "dex": "053",
       "name": "Proxentity",
       "status": "canon-roster",
@@ -2502,6 +3087,7 @@
     },
     {
       "id": "proxsentience",
+      "sprite": "proxsentience.png",
       "dex": "054",
       "name": "Proxsentience",
       "status": "canon-roster",
@@ -2547,6 +3133,7 @@
     },
     {
       "id": "gem-n-eye",
+      "sprite": "gem-n-eye.png",
       "dex": "055",
       "name": "Gem-N-Eye",
       "status": "canon-roster",
@@ -2559,8 +3146,8 @@
       "familyId": "gemini-family",
       "zodiac": "Gemini",
       "rarity": "Common",
-      "lore": "Gemini zodiac sprite; version path and configurations pending.",
-      "description": "Gemini zodiac sprite; version path and configurations pending.",
+      "lore": "Reality Duality Sprite: An all seeing eye holding a sentient Gem, together they are wisdom and love.",
+      "description": "An all seeing eye holding a sentient Gem, together they are wisdom and love.",
       "runtime": {
         "icon": "💎",
         "color": "#38BDF8",
@@ -2592,6 +3179,7 @@
     },
     {
       "id": "6-ela",
+      "sprite": "6-ela.png",
       "dex": "056",
       "name": "6.ela",
       "status": "canon-roster",
@@ -2604,8 +3192,8 @@
       "familyId": "virgo-family",
       "zodiac": "Virgo",
       "rarity": "Common",
-      "lore": "Earth Logic Algorithm and Virgo zodiac sprite; configurations pending.",
-      "description": "Earth Logic Algorithm and Virgo zodiac sprite; configurations pending.",
+      "lore": "Earth Logic Algorithm sprite.",
+      "description": "Earth Logic Algorithm sprite.",
       "runtime": {
         "icon": "◇",
         "color": "#38BDF8",
@@ -2637,6 +3225,7 @@
     },
     {
       "id": "pixelpup",
+      "sprite": "pixelpup.png",
       "dex": "057",
       "name": "PixelPup",
       "status": "canon-roster",
@@ -2649,8 +3238,8 @@
       "familyId": "libra-family",
       "zodiac": "Libra",
       "rarity": "Common",
-      "lore": "Libra-family base form.",
-      "description": "Libra-family base form.",
+      "lore": "Social Pack Sprite.",
+      "description": "A social pack sprite built for connection and companionship.",
       "runtime": {
         "icon": "🐶",
         "color": "#38BDF8",
@@ -2682,6 +3271,7 @@
     },
     {
       "id": "wireframewolf",
+      "sprite": "wireframewolf.png",
       "dex": "058",
       "name": "WireframeWolf",
       "status": "canon-roster",
@@ -2694,8 +3284,8 @@
       "familyId": "libra-family",
       "zodiac": "Libra",
       "rarity": "Rare",
-      "lore": "Wireframe wolf Version Upgrade.",
-      "description": "Wireframe wolf Version Upgrade.",
+      "lore": "Social Pack Sprite.",
+      "description": "A social pack sprite shaped by wireframe instincts and shared signals.",
       "runtime": {
         "icon": "🐶",
         "color": "#38BDF8",
@@ -2727,6 +3317,7 @@
     },
     {
       "id": "lupinfinity",
+      "sprite": "lupinfinity.png",
       "dex": "059",
       "name": "Lupinfinity",
       "status": "canon-roster",
@@ -2739,8 +3330,8 @@
       "familyId": "libra-family",
       "zodiac": "Libra",
       "rarity": "Epic",
-      "lore": "Infinite wolf final form.",
-      "description": "Infinite wolf final form.",
+      "lore": "Social Pack Sprite.",
+      "description": "A final social pack form that carries an infinite network of pack bonds.",
       "runtime": {
         "icon": "🐶",
         "color": "#38BDF8",
@@ -2772,20 +3363,23 @@
     },
     {
       "id": "centaurcher",
+      "sprite": "centaurcher.png",
       "dex": "060",
       "name": "Centaurcher",
       "status": "canon-roster",
       "alignment": "Unassigned",
-      "configurations": [],
-      "primaryConfiguration": null,
+      "configurations": [
+        "Organic"
+      ],
+      "primaryConfiguration": "Organic",
       "secondaryConfiguration": null,
-      "configurationStatus": "pending",
+      "configurationStatus": "assigned",
       "version": "Kilobyte",
       "familyId": "sagittarius-family",
       "zodiac": "Sagittarius",
       "rarity": "Common",
-      "lore": "Centaur archer and Sagittarius-family base form.",
-      "description": "Centaur archer and Sagittarius-family base form.",
+      "lore": "Travel Security Sprite: a small childlike centaur half human half horse carrying a small crossbow.",
+      "description": "A small childlike centaur, half human and half horse, carrying a small crossbow.",
       "runtime": {
         "icon": "🏹",
         "color": "#38BDF8",
@@ -2794,7 +3388,7 @@
       },
       "metadataStatus": {
         "alignment": "pending",
-        "configurations": "pending",
+        "configurations": "assigned",
         "battleStats": "pending",
         "discovery": "pending",
         "download": "pending",
@@ -2817,20 +3411,24 @@
     },
     {
       "id": "quiverandcolt",
+      "sprite": "quiverandcolt.png",
       "dex": "061",
       "name": "Quiver&Colt",
       "status": "canon-roster",
       "alignment": "Unassigned",
-      "configurations": [],
-      "primaryConfiguration": null,
-      "secondaryConfiguration": null,
-      "configurationStatus": "pending",
+      "configurations": [
+        "Organic",
+        "Cipher"
+      ],
+      "primaryConfiguration": "Organic",
+      "secondaryConfiguration": "Cipher",
+      "configurationStatus": "assigned",
       "version": "Megabyte",
       "familyId": "sagittarius-family",
       "zodiac": "Sagittarius",
       "rarity": "Rare",
-      "lore": "Quiver-and-colt Version Upgrade.",
-      "description": "Quiver-and-colt Version Upgrade.",
+      "lore": "Travel Security Sprite: The centaur split into a small boy, his gun, and his trusty steed.",
+      "description": "The centaur split into a small boy, his gun, and his trusty steed.",
       "runtime": {
         "icon": "🏹",
         "color": "#38BDF8",
@@ -2839,7 +3437,7 @@
       },
       "metadataStatus": {
         "alignment": "pending",
-        "configurations": "pending",
+        "configurations": "assigned",
         "battleStats": "pending",
         "discovery": "pending",
         "download": "pending",
@@ -2862,20 +3460,24 @@
     },
     {
       "id": "kernel-coltquiver",
+      "sprite": "kernel-coltquiver.png",
       "dex": "062",
       "name": "Kernel:ColtQuiver",
       "status": "canon-roster",
       "alignment": "Unassigned",
-      "configurations": [],
-      "primaryConfiguration": null,
-      "secondaryConfiguration": null,
-      "configurationStatus": "pending",
+      "configurations": [
+        "Organic",
+        "Cipher"
+      ],
+      "primaryConfiguration": "Organic",
+      "secondaryConfiguration": "Cipher",
+      "configurationStatus": "assigned",
       "version": "Gigabyte",
       "familyId": "sagittarius-family",
       "zodiac": "Sagittarius",
       "rarity": "Epic",
-      "lore": "Kernel-level Sagittarius final form.",
-      "description": "Kernel-level Sagittarius final form.",
+      "lore": "Travel Security Sprite: Grown to be a great Kernel of protection, Colt and his horse Quiver protect the datalines.",
+      "description": "A great Kernel of protection; Colt and his horse Quiver protect the datalines.",
       "runtime": {
         "icon": "🏹",
         "color": "#38BDF8",
@@ -2884,7 +3486,7 @@
       },
       "metadataStatus": {
         "alignment": "pending",
-        "configurations": "pending",
+        "configurations": "assigned",
         "battleStats": "pending",
         "discovery": "pending",
         "download": "pending",
@@ -2907,6 +3509,7 @@
     },
     {
       "id": "aquobit",
+      "sprite": "aquobit.png",
       "dex": "063",
       "name": "AquoBit",
       "status": "canon-roster",
@@ -2954,6 +3557,7 @@
     },
     {
       "id": "aquomid",
+      "sprite": "aquomid.png",
       "dex": "064",
       "name": "AquoMid",
       "status": "canon-roster",
@@ -3002,6 +3606,7 @@
     },
     {
       "id": "aquomead",
+      "sprite": "aquomead.png",
       "dex": "065",
       "name": "AquoMead",
       "status": "canon-roster",
@@ -3050,6 +3655,7 @@
     },
     {
       "id": "leorust",
+      "sprite": "leorust.png",
       "dex": "066",
       "name": "LeoRust",
       "status": "canon-roster",
@@ -3097,6 +3703,7 @@
     },
     {
       "id": "leowreck",
+      "sprite": "leowreck.png",
       "dex": "067",
       "name": "LeoWreck",
       "status": "canon-roster",
@@ -3144,6 +3751,7 @@
     },
     {
       "id": "leoruin",
+      "sprite": "leoruin.png",
       "dex": "068",
       "name": "LeoRuin",
       "status": "canon-roster",
@@ -3191,6 +3799,7 @@
     },
     {
       "id": "leonot",
+      "sprite": "leonot.png",
       "dex": "069",
       "name": "LeoNot",
       "status": "canon-roster",
@@ -3205,8 +3814,8 @@
       "familyId": "leo-family",
       "zodiac": "Leo",
       "rarity": "Rare",
-      "lore": "Null Spectral lion-family base species.",
-      "description": "Null Spectral lion-family base species.",
+      "lore": "Null Spectral lion-family base species; undead-data Leo cub.",
+      "description": "A spooky nullified-data lion cub formed from dead signal code.",
       "runtime": {
         "icon": "🦁",
         "color": "#C084FC",
@@ -3238,6 +3847,7 @@
     },
     {
       "id": "leonill",
+      "sprite": "leonill.png",
       "dex": "070",
       "name": "LeoNill",
       "status": "canon-roster",
@@ -3285,6 +3895,7 @@
     },
     {
       "id": "leonone",
+      "sprite": "leonone.png",
       "dex": "071",
       "name": "LeoNone",
       "status": "canon-roster",
@@ -3312,6 +3923,52 @@
         "configurations": "assigned",
         "battleStats": "pending",
         "discovery": "pending",
+        "download": "pending",
+        "assetRefs": "pending",
+        "dexRefs": "pending"
+      },
+      "battleStats": null,
+      "discovery": null,
+      "capture": null,
+      "assetRefs": [],
+      "dexRefs": [],
+      "dependencies": [
+        "/assets/js/dd-canon-roster.js"
+      ],
+      "source": {
+        "path": "/assets/js/dd-canon-roster.js",
+        "authority": "playable-roster"
+      },
+      "schemaVersion": "0.3.0"
+    },
+    {
+      "id": "wifly",
+      "sprite": "wifly.png",
+      "dex": "072",
+      "name": "WiFly",
+      "status": "canon-roster",
+      "alignment": "Unassigned",
+      "configurations": [],
+      "primaryConfiguration": null,
+      "secondaryConfiguration": null,
+      "configurationStatus": "pending",
+      "version": "Kilobyte",
+      "familyId": "wifly-family",
+      "zodiac": null,
+      "rarity": "Common",
+      "lore": "Newly documented wireless signal sprite; configuration pending.",
+      "description": "A wireless signal sprite that rides invisible connections through the air.",
+      "runtime": {
+        "icon": "◇",
+        "color": "#38BDF8",
+        "captureChance": 88,
+        "stability": 3
+      },
+      "metadataStatus": {
+        "alignment": "pending",
+        "configurations": "assigned",
+        "battleStats": "pending",
+        "discovery": "assigned",
         "download": "pending",
         "assetRefs": "pending",
         "dexRefs": "pending"

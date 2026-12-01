@@ -15,12 +15,12 @@
     if(!enemy)return;
     encounter.querySelector('h2').textContent=enemy.name;
     encounter.querySelector('p').textContent=`A wild signal has entered the field. ${enemy.rarity||'Common'} signal · Scan code ${window.__threeBattleEncounterCode||'VL-SIGNAL'}.`;
-    document.getElementById('encounterType').textContent=enemy.configurations?.[0]||enemy.alignment||'Wild Signal';
+    document.getElementById('encounterType').textContent=enemy.configurations?.length?enemy.configurations.join(' / '):enemy.alignment||'Wild Signal';
     document.getElementById('encounterRarity').textContent=enemy.rarity||'Common';
     document.getElementById('encounterAlignment').textContent=enemy.alignment||'Unknown';
     document.getElementById('encounterHp').textContent=`${Math.max(0,Number(enemy.hp??100))} / ${Math.max(1,Number(enemy.maxHp??100))}`;
     const battleState=window.DataByteBattle?.getState?.(),chance=window.DataByteBattle?.captureChance?.()??45;
-    document.getElementById('encounterDetail').textContent=`${enemy.description||enemy.lore||'Signal record pending.'} Capture window ${chance}% · Signal stability ${battleState?.stability??100}%.`;
+    document.getElementById('encounterDetail').textContent=`Configuration ${enemy.configurations?.join(' / ')||'Unassigned'} · ${enemy.description||enemy.lore||'Signal record pending.'} Capture window ${chance}% · Signal stability ${battleState?.stability??100}%.`;
     const image=document.getElementById('enemyPreviewSprite');
     const owned=(window.DataByteSession?.party?.()||[]).concat(window.DataByteSession?.repository?.()||[]).some(item=>item.id===enemy.id);
     const hasSprite=Boolean(enemy.sprite)&&!/(^|\/)placeholder\.png(?:[?#].*)?$/i.test(String(enemy.sprite));

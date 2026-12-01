@@ -1,10 +1,207 @@
 {
-  "id": "dbs-game-data",
-  "name": "DataByteSprites Game Data Manifest",
-  "schemaVersion": "2.0.0",
-  "generatedBy": "VoltanLabs Studio Game Data Pipeline",
-  "phase": "4.4.3-canon-schema",
-  "description": "Shared game-data contract for DataByteSprites: Data Discovery. This manifest connects the 71-species shared roster, Studio species metadata, lore, moves, abilities, Configuration Chart, items, encounter pools, and the v4.4.3 modular runtime.",
-  "status": "active-foundation",
   "canonModel": {
-   
+    "alignmentField": "alignment",
+    "alignmentValues": [
+      "Pristine",
+      "Stained",
+      "Null"
+    ],
+    "configurationField": "configuration",
+    "moveIdField": "id",
+    "rules": [
+      "Alignment and configuration are separate canon systems.",
+      "Species records remain owned by species.json.",
+      "Move records remain owned by moves.json.",
+      "Configuration effectiveness remains owned by type-chart.json.",
+      "The generated manifest references canonical sources and does not replace them."
+    ],
+    "speciesIdField": "id",
+    "stageModel": {
+      "1": "Kilobyte",
+      "2": "Megabyte",
+      "3": "Gigabyte"
+    },
+    "versionField": "version"
+  },
+  "counts": {
+    "abilities": 0,
+    "configurations": 20,
+    "encounters": 0,
+    "items": 0,
+    "loadedOptionalSources": 4,
+    "loadedRequiredSources": 3,
+    "loreEntries": 0,
+    "moves": 6,
+    "optionalSources": 4,
+    "requiredSources": 3,
+    "species": 83,
+    "speciesMoveSets": 13,
+    "typeRules": 0
+  },
+  "description": "Shared game-data contract for DataByteSprites: Data Discovery. This manifest connects canonical Studio source files to the active modular runtime.",
+  "encounterPools": [
+    {
+      "id": "common-signal",
+      "label": "Common Signal",
+      "rarities": [
+        "Common",
+        "Uncommon"
+      ],
+      "weight": 55
+    },
+    {
+      "id": "rare-signal",
+      "label": "Rare Signal",
+      "rarities": [
+        "Rare",
+        "Uncommon"
+      ],
+      "weight": 27
+    },
+    {
+      "id": "epic-signal",
+      "label": "Epic Signal",
+      "rarities": [
+        "Epic",
+        "Rare"
+      ],
+      "weight": 14
+    },
+    {
+      "id": "legendary-signal",
+      "label": "Legendary Signal",
+      "rarities": [
+        "Legendary",
+        "Mythic",
+        "Epic"
+      ],
+      "weight": 4
+    }
+  ],
+  "generatedAt": "2026-12-01T13:45:35.075Z",
+  "generatedBy": "VoltanLabs Studio Game Data Pipeline",
+  "id": "dbs-game-data",
+  "integrity": {
+    "algorithm": "sha256",
+    "optional": {
+      "abilities": "c74e400e583e09921cfd431eed3ab0173801b6e9c752c9367da79aeb70095052",
+      "encounters": "a68c5344c8ca454d629529852768ed7042e5f159fca8748a0fe343d5ec9154d2",
+      "items": "6143d1035be6ebd54c3197b0cf6f897ee3348f0933854a714dbd23b3c7974a17",
+      "lore": "8491ec93f1f3eba231c5b4680a8ba14c4fb05baa752b4b0811fd25c62ebfe5e3"
+    },
+    "required": {
+      "moves": "9a54c4bd671e74eeb8afad05b25f51f691c6fe0a6961e75f3081a5d303003f39",
+      "species": "ec90fd8e72f59e843545a7540d7a885ab3e3a21531c8c22c6fc5fdd7cb835466",
+      "typeChart": "964afb7fec9ee5fb127929b076f4629e707cb07ae6b07e74ea99d4f057ce39aa"
+    }
+  },
+  "name": "DataByteSprites Game Data Manifest",
+  "phase": "4.4.3-canon-schema",
+  "runtimeContract": {
+    "consumers": [
+      "/assets/js/dd-studio-data-bridge.js",
+      "/assets/js/dd-encounter-runtime.js",
+      "/assets/js/dd-capture-runtime.js",
+      "/assets/js/dd-gameplay-rules-2-4.js",
+      "/assets/js/dd-battle-engine-2-4.js"
+    ],
+    "exposedGlobals": [
+      "window.DD_GAME_DATA_MANIFEST",
+      "window.DD_MOVE_INDEX",
+      "window.DD_TYPE_CHART"
+    ],
+    "fallbackPaths": {
+      "moves": "/studio/databytesprites/moves.json",
+      "studioSpecies": "/studio/databytesprites/species.json",
+      "typeChart": "/studio/databytesprites/type-chart.json"
+    },
+    "manifestPath": "/studio/databytesprites/game-data.v1.json",
+    "optionalSources": [
+      "lore",
+      "abilities",
+      "items",
+      "encounters"
+    ],
+    "requiredSources": [
+      "studioSpecies",
+      "moves",
+      "typeChart"
+    ]
+  },
+  "schemaVersion": "2.0.0",
+  "sources": {
+    "abilities": {
+      "bytes": 472,
+      "file": "abilities.json",
+      "generatedBy": "VoltanLabs Studio Ability Indexer",
+      "path": "/studio/databytesprites/abilities.json",
+      "schemaVersion": "0.2.0",
+      "sha256": "c74e400e583e09921cfd431eed3ab0173801b6e9c752c9367da79aeb70095052"
+    },
+    "encounters": {
+      "bytes": 123,
+      "file": "encounters.json",
+      "generatedBy": "VoltanLabs Studio DataByteSprites Encounter Indexer",
+      "path": "/studio/databytesprites/encounters.json",
+      "schemaVersion": "0.1.0",
+      "sha256": "a68c5344c8ca454d629529852768ed7042e5f159fca8748a0fe343d5ec9154d2"
+    },
+    "items": {
+      "bytes": 113,
+      "file": "items.json",
+      "generatedBy": "VoltanLabs Studio DataByteSprites Item Indexer",
+      "path": "/studio/databytesprites/items.json",
+      "schemaVersion": "0.1.0",
+      "sha256": "6143d1035be6ebd54c3197b0cf6f897ee3348f0933854a714dbd23b3c7974a17"
+    },
+    "lore": {
+      "bytes": 783,
+      "file": "lore.json",
+      "generatedBy": "VoltanLabs Studio DataByteSprites Lore Indexer",
+      "path": "/studio/databytesprites/lore.json",
+      "schemaVersion": "0.2.0",
+      "sha256": "8491ec93f1f3eba231c5b4680a8ba14c4fb05baa752b4b0811fd25c62ebfe5e3"
+    },
+    "moves": {
+      "bytes": 6479,
+      "file": "moves.json",
+      "generatedBy": "VoltanLabs Studio Move Indexer",
+      "path": "/studio/databytesprites/moves.json",
+      "schemaVersion": "0.2.1",
+      "sha256": "9a54c4bd671e74eeb8afad05b25f51f691c6fe0a6961e75f3081a5d303003f39"
+    },
+    "studioSpecies": {
+      "bytes": 113417,
+      "file": "species.json",
+      "generatedBy": "VoltanLabs Studio DataByteSprites Species Reconstructor",
+      "path": "/studio/databytesprites/species.json",
+      "schemaVersion": "0.3.0",
+      "sha256": "ec90fd8e72f59e843545a7540d7a885ab3e3a21531c8c22c6fc5fdd7cb835466"
+    },
+    "typeChart": {
+      "bytes": 3954,
+      "file": "type-chart.json",
+      "generatedBy": "VoltanLabs Studio Configuration Chart Authoring Pass 3A",
+      "path": "/studio/databytesprites/type-chart.json",
+      "schemaVersion": "0.6.0",
+      "sha256": "964afb7fec9ee5fb127929b076f4629e707cb07ae6b07e74ea99d4f057ce39aa"
+    }
+  },
+  "status": "active-foundation",
+  "validation": {
+    "diagnostics": [
+      {
+        "code": "GENERATOR_START",
+        "details": null,
+        "file": null,
+        "level": "info",
+        "message": "Beginning DataByteSprites game-data manifest generation."
+      }
+    ],
+    "errorCount": 0,
+    "infoCount": 1,
+    "ok": true,
+    "strict": false,
+    "warningCount": 0
+  }
+}
