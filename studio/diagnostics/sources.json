@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "0.4.1",
+  "schemaVersion": "0.4.2",
   "generatedBy": "VoltanLabs Studio Diagnostics",
   "description": "Registry of live Studio, DataByteSprites, recovery infrastructure, game bridge, documentation, Studio Intelligence, ownership audits, and runtime sources that Diagnostics should validate for the Data Discovery 4.4.3 recovery and governance state.",
   "sources": [
@@ -87,7 +87,7 @@
       "label": "Runtime Manifest",
       "path": "/studio/runtime/load-order.json",
       "kind": "runtime",
-      "collection": "modules,phases,legacyModules,verificationTargets,knownValidationIssues,recoveryInfrastructure"
+      "collection": "modules,phases,legacyModules,knownValidationIssues,recoveryInfrastructure"
     },
     {
       "id": "species-reconstructor",

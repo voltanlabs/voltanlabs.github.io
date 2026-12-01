@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "0.2.2",
+  "schemaVersion": "0.2.3",
   "generatedBy": "VoltanLabs Studio Validation Engine",
   "description": "Reusable validation rules for Studio registries, DataByteSprites indexes, Phase 6.0 runtime manifests, progression ownership, source ownership maps, diagnostics alignment, documentation drift checks, and mechanics graphs.",
   "validationEngine": {
@@ -354,6 +354,11 @@
         "noEffectAgainst",
         "captureBonusAgainst"
       ]
+    },
+    "runtimeVerificationTargets": {
+      "kind": "string-list",
+      "scope": "legacy-v4-registry",
+      "description": "Historical global names, DOM identifiers and event names; not entity records."
     }
   }
 }

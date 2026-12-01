@@ -4,7 +4,7 @@
 (function () {
   const SOURCE_REGISTRY = "/studio/diagnostics/sources.json";
   const RULES_MANIFEST = "/studio/validation/rules.json";
-  const ENGINE_VERSION = "1.2.4";
+  const ENGINE_VERSION = "1.2.5";
   let latestReport = null;
 
   function asArray(value) { return Array.isArray(value) ? value : []; }
@@ -227,6 +227,16 @@
   function validateRuntime(records) {
     const findings = [];
     records.filter((record) => record.kind === "runtime").forEach((record) => {
+      const targets = record.data.verificationTargets;
+      if (!Array.isArray(targets)) findings.push(finding("error", "runtime-load-order", "Runtime verificationTargets must be an array", {path:record.path}));
+      else {
+        const seen = new Set();
+        targets.forEach((target) => {
+          if (typeof target !== "string" || !/^[A-Za-z_$][A-Za-z0-9_$:-]*$/.test(target)) findings.push(finding("error", "runtime-load-order", "Invalid runtime verification target", {path:record.path,target}));
+          else if (seen.has(target)) findings.push(finding("warning", "runtime-load-order", "Duplicate runtime verification target: " + target, {path:record.path,target}));
+          else seen.add(target);
+        });
+      }
       const modules = asArray(record.data.modules);
       const ids = new Set(modules.map((module) => module.id));
       modules.forEach((module, index) => {
