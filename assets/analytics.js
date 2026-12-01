@@ -2,14 +2,14 @@
 (() => {
   'use strict';
   const measurementId = 'G-5BPRKDMBR2'; // Set to the owner's GA4 web stream ID.
-  if (!/^G-[A-Z0-9]+$/.test(measurementId) || location.hostname !== 'voltanlabs.com' || location.pathname.startsWith('/studio/')) return;
-  if (navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
+  if (!/^G-[A-Z0-9]+$/.test(measurementId) || !['voltanlabs.com','www.voltanlabs.com'].includes(location.hostname) || location.pathname.startsWith('/studio/')) return;
+  const privacyBlocked = navigator.globalPrivacyControl === true || navigator.doNotTrack === '1';
   const key = 'vl_analytics_consent_v1';
   let enabled = false;
   const read = () => { try { return localStorage.getItem(key); } catch { return null; } };
   const save = value => { try { localStorage.setItem(key,value); } catch {} };
   function enable() {
-    if (enabled) return;
+    if (enabled || privacyBlocked) return;
     enabled = true;
     window.dataLayer = window.dataLayer || [];
     window.gtag = function(){ window.dataLayer.push(arguments); };
@@ -40,19 +40,22 @@
   settings.textContent='Analytics preferences';
   settings.style.cssText='text-decoration:underline;cursor:pointer';
   const panel = document.createElement('div');
-  panel.hidden = read() !== null;
+  panel.hidden = read() !== null && !privacyBlocked;
   const description = document.createElement('p');
   description.textContent='Allow optional Google Analytics to help us understand website usage? Declining does not affect website features.';
   panel.append(description);
+  if (privacyBlocked) description.textContent = 'Analytics disabled by your browser privacy preferences.';
   for (const [label,value] of [['Allow analytics','yes'],['Decline analytics','no']]) {
     const button = document.createElement('button');
     button.textContent=label;
+    if (privacyBlocked && value==='yes') button.disabled=true;
     button.style.cssText='margin:8px;padding:8px;border:1px solid currentColor;border-radius:6px;cursor:pointer';
     button.addEventListener('click',()=>{save(value);if(value==='no'&&enabled){window['ga-disable-'+measurementId]=true;location.reload();return;}if(value==='yes')enable();panel.hidden=true;});
     panel.append(button);
   }
   settings.addEventListener('click',()=>{panel.hidden=!panel.hidden;});
   mount.append(settings,panel);
+  mount.id = 'vl-analytics-preferences';
   document.body.append(mount);
   if(read()==='yes')enable();
 })();

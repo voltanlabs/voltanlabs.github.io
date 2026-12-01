@@ -140,7 +140,7 @@ window.VOLTAN_INCLUDES_VERSION = "2026-06-12-c2";
 // Optional analytics is isolated from header and game initialization.
 if (!document.querySelector('script[data-vl-analytics]')) {
   const analytics = document.createElement('script');
-  analytics.src = '/assets/analytics.js';
+  analytics.src = '/assets/analytics.js?v=1.1';
   analytics.async = true;
   analytics.dataset.vlAnalytics = '1';
   document.head.append(analytics);
