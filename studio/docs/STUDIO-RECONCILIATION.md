@@ -145,3 +145,7 @@ Unique explicit local JSON and PNG references are probed with four concurrent re
 ## Production coverage (Validation Engine 1.7.0)
 
 The legacy coverageScore measures knowledge metadata, not inventory completeness. productionCoverage compares the observed static graph with the registered production inventory, separating direct entries, transitive paths, order, loading mode and reachability. Empty denominators are unmeasured. Neither ownership nor execution is certified.
+
+## Production inventory 1.1.0
+
+Rebuild from a complete canonical static-source master report using `node studio/tools/reconstruct-production-source-inventory.mjs <master-report.json> <source-commit>`. Direct order is preserved; imported modules and vendor/generated classifications are explicit. Static imports do not certify execution or exclusive ownership.

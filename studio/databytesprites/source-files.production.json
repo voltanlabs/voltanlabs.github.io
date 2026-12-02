@@ -1,9 +1,9 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "scope": "production-observed-source",
   "entry": "/three-battle/index.html",
-  "baseline": "1cf54e7ea8a40fa7a358dcb6b676b10d8313ba8a",
-  "description": "HTML script inventory, not execution or exclusive ownership certification. Empty dependencies mean not yet traced.",
+  "baseline": "3ca4653fbf82272c1e9f5017741a4ee23fecbde4",
+  "description": "Direct HTML scripts and statically observed imports. Dynamic requests and global references are outside this graph. Not execution or exclusive ownership certification.",
   "ownershipAuthority": "/three-battle/OWNERSHIP-MAP.md",
   "sourceFiles": [
     {
@@ -14,6 +14,7 @@
       "status": "observed-loaded",
       "documentOrder": 1,
       "mode": "classic",
+      "sourceClass": "first-party",
       "dependencies": []
     },
     {
@@ -24,6 +25,7 @@
       "status": "observed-loaded",
       "documentOrder": 2,
       "mode": "classic",
+      "sourceClass": "first-party",
       "dependencies": []
     },
     {
@@ -34,6 +36,7 @@
       "status": "observed-loaded",
       "documentOrder": 3,
       "mode": "classic",
+      "sourceClass": "first-party",
       "dependencies": []
     },
     {
@@ -44,6 +47,7 @@
       "status": "observed-loaded",
       "documentOrder": 4,
       "mode": "classic",
+      "sourceClass": "first-party",
       "dependencies": []
     },
     {
@@ -54,6 +58,7 @@
       "status": "observed-loaded",
       "documentOrder": 5,
       "mode": "classic",
+      "sourceClass": "first-party",
       "dependencies": []
     },
     {
@@ -64,6 +69,7 @@
       "status": "observed-loaded",
       "documentOrder": 6,
       "mode": "classic",
+      "sourceClass": "first-party",
       "dependencies": []
     },
     {
@@ -74,6 +80,7 @@
       "status": "observed-loaded",
       "documentOrder": 7,
       "mode": "classic",
+      "sourceClass": "first-party",
       "dependencies": []
     },
     {
@@ -84,6 +91,7 @@
       "status": "observed-loaded",
       "documentOrder": 8,
       "mode": "classic",
+      "sourceClass": "first-party",
       "dependencies": []
     },
     {
@@ -94,6 +102,7 @@
       "status": "observed-loaded",
       "documentOrder": 9,
       "mode": "classic",
+      "sourceClass": "first-party",
       "dependencies": []
     },
     {
@@ -104,6 +113,7 @@
       "status": "observed-loaded",
       "documentOrder": 10,
       "mode": "classic",
+      "sourceClass": "first-party",
       "dependencies": []
     },
     {
@@ -114,6 +124,7 @@
       "status": "observed-loaded",
       "documentOrder": 11,
       "mode": "classic",
+      "sourceClass": "first-party",
       "dependencies": []
     },
     {
@@ -124,6 +135,7 @@
       "status": "observed-loaded",
       "documentOrder": 12,
       "mode": "classic",
+      "sourceClass": "first-party",
       "dependencies": []
     },
     {
@@ -134,6 +146,7 @@
       "status": "observed-loaded",
       "documentOrder": 13,
       "mode": "classic",
+      "sourceClass": "first-party",
       "dependencies": []
     },
     {
@@ -144,6 +157,7 @@
       "status": "observed-loaded",
       "documentOrder": 14,
       "mode": "classic",
+      "sourceClass": "first-party",
       "dependencies": []
     },
     {
@@ -154,6 +168,7 @@
       "status": "observed-loaded",
       "documentOrder": 15,
       "mode": "classic",
+      "sourceClass": "first-party",
       "dependencies": []
     },
     {
@@ -164,6 +179,7 @@
       "status": "observed-loaded",
       "documentOrder": 16,
       "mode": "classic",
+      "sourceClass": "first-party",
       "dependencies": []
     },
     {
@@ -174,6 +190,7 @@
       "status": "observed-loaded",
       "documentOrder": 17,
       "mode": "classic",
+      "sourceClass": "first-party",
       "dependencies": []
     },
     {
@@ -184,6 +201,7 @@
       "status": "observed-loaded",
       "documentOrder": 18,
       "mode": "classic",
+      "sourceClass": "first-party",
       "dependencies": []
     },
     {
@@ -194,6 +212,7 @@
       "status": "observed-loaded",
       "documentOrder": 19,
       "mode": "classic",
+      "sourceClass": "first-party",
       "dependencies": []
     },
     {
@@ -204,6 +223,7 @@
       "status": "observed-loaded",
       "documentOrder": 20,
       "mode": "classic",
+      "sourceClass": "first-party",
       "dependencies": []
     },
     {
@@ -214,6 +234,7 @@
       "status": "observed-loaded",
       "documentOrder": 21,
       "mode": "classic",
+      "sourceClass": "first-party",
       "dependencies": []
     },
     {
@@ -224,6 +245,7 @@
       "status": "observed-loaded",
       "documentOrder": 22,
       "mode": "classic",
+      "sourceClass": "first-party",
       "dependencies": []
     },
     {
@@ -234,6 +256,7 @@
       "status": "observed-loaded",
       "documentOrder": 23,
       "mode": "classic",
+      "sourceClass": "first-party",
       "dependencies": []
     },
     {
@@ -244,6 +267,7 @@
       "status": "observed-loaded",
       "documentOrder": 24,
       "mode": "classic",
+      "sourceClass": "first-party",
       "dependencies": []
     },
     {
@@ -254,6 +278,7 @@
       "status": "observed-loaded",
       "documentOrder": 25,
       "mode": "classic",
+      "sourceClass": "first-party",
       "dependencies": []
     },
     {
@@ -264,6 +289,7 @@
       "status": "observed-loaded",
       "documentOrder": 26,
       "mode": "classic",
+      "sourceClass": "first-party",
       "dependencies": []
     },
     {
@@ -274,6 +300,7 @@
       "status": "observed-loaded",
       "documentOrder": 27,
       "mode": "classic",
+      "sourceClass": "first-party",
       "dependencies": []
     },
     {
@@ -284,6 +311,7 @@
       "status": "observed-loaded",
       "documentOrder": 28,
       "mode": "classic",
+      "sourceClass": "first-party",
       "dependencies": []
     },
     {
@@ -294,6 +322,7 @@
       "status": "observed-loaded",
       "documentOrder": 29,
       "mode": "classic",
+      "sourceClass": "first-party",
       "dependencies": []
     },
     {
@@ -304,7 +333,15 @@
       "status": "observed-loaded",
       "documentOrder": 30,
       "mode": "module",
-      "dependencies": []
+      "sourceClass": "first-party",
+      "dependencies": [
+        "/three-battle/battle-ai.js",
+        "/three-battle/battle-render.js",
+        "/three-battle/battle-rules.js",
+        "/three-battle/battle-state.js",
+        "/three-battle/battle-status.js",
+        "/three-battle/vendor/three.module.js"
+      ]
     },
     {
       "id": "production-three-battle-move-info-js",
@@ -314,6 +351,7 @@
       "status": "observed-loaded",
       "documentOrder": 31,
       "mode": "classic",
+      "sourceClass": "first-party",
       "dependencies": []
     },
     {
@@ -324,6 +362,7 @@
       "status": "observed-loaded",
       "documentOrder": 32,
       "mode": "classic",
+      "sourceClass": "first-party",
       "dependencies": []
     },
     {
@@ -334,6 +373,7 @@
       "status": "observed-loaded",
       "documentOrder": 33,
       "mode": "classic",
+      "sourceClass": "first-party",
       "dependencies": []
     },
     {
@@ -344,6 +384,7 @@
       "status": "observed-loaded",
       "documentOrder": 34,
       "mode": "classic",
+      "sourceClass": "first-party",
       "dependencies": []
     },
     {
@@ -354,6 +395,7 @@
       "status": "observed-loaded",
       "documentOrder": 35,
       "mode": "classic",
+      "sourceClass": "first-party",
       "dependencies": []
     },
     {
@@ -364,6 +406,7 @@
       "status": "observed-loaded",
       "documentOrder": 36,
       "mode": "classic",
+      "sourceClass": "first-party",
       "dependencies": []
     },
     {
@@ -374,6 +417,7 @@
       "status": "observed-loaded",
       "documentOrder": 37,
       "mode": "classic",
+      "sourceClass": "first-party",
       "dependencies": []
     },
     {
@@ -384,6 +428,7 @@
       "status": "observed-loaded",
       "documentOrder": 38,
       "mode": "classic",
+      "sourceClass": "first-party",
       "dependencies": []
     },
     {
@@ -394,6 +439,7 @@
       "status": "observed-loaded",
       "documentOrder": 39,
       "mode": "classic",
+      "sourceClass": "first-party",
       "dependencies": []
     },
     {
@@ -404,6 +450,7 @@
       "status": "observed-loaded",
       "documentOrder": 40,
       "mode": "classic",
+      "sourceClass": "first-party",
       "dependencies": []
     },
     {
@@ -414,6 +461,7 @@
       "status": "observed-loaded",
       "documentOrder": 41,
       "mode": "classic",
+      "sourceClass": "first-party",
       "dependencies": []
     },
     {
@@ -424,6 +472,7 @@
       "status": "observed-loaded",
       "documentOrder": 42,
       "mode": "classic",
+      "sourceClass": "first-party",
       "dependencies": []
     },
     {
@@ -434,6 +483,7 @@
       "status": "observed-loaded",
       "documentOrder": 43,
       "mode": "classic",
+      "sourceClass": "first-party",
       "dependencies": []
     },
     {
@@ -444,6 +494,7 @@
       "status": "observed-loaded",
       "documentOrder": 44,
       "mode": "classic",
+      "sourceClass": "first-party",
       "dependencies": []
     },
     {
@@ -454,6 +505,7 @@
       "status": "observed-loaded",
       "documentOrder": 45,
       "mode": "classic",
+      "sourceClass": "first-party",
       "dependencies": []
     },
     {
@@ -464,6 +516,7 @@
       "status": "observed-loaded",
       "documentOrder": 46,
       "mode": "classic",
+      "sourceClass": "first-party",
       "dependencies": []
     },
     {
@@ -474,6 +527,7 @@
       "status": "observed-loaded",
       "documentOrder": 47,
       "mode": "classic",
+      "sourceClass": "first-party",
       "dependencies": []
     },
     {
@@ -484,120 +538,86 @@
       "status": "observed-loaded",
       "documentOrder": 48,
       "mode": "module",
+      "sourceClass": "first-party",
+      "dependencies": [
+        "/three-battle/vendor/three.module.js"
+      ]
+    },
+    {
+      "id": "production-three-battle-battle-ai-js",
+      "name": "battle-ai.js",
+      "path": "/three-battle/battle-ai.js",
+      "fileType": "imported-module",
+      "status": "observed-imported",
+      "sourceClass": "first-party",
       "dependencies": []
+    },
+    {
+      "id": "production-three-battle-battle-render-js",
+      "name": "battle-render.js",
+      "path": "/three-battle/battle-render.js",
+      "fileType": "imported-module",
+      "status": "observed-imported",
+      "sourceClass": "first-party",
+      "dependencies": []
+    },
+    {
+      "id": "production-three-battle-battle-rules-js",
+      "name": "battle-rules.js",
+      "path": "/three-battle/battle-rules.js",
+      "fileType": "imported-module",
+      "status": "observed-imported",
+      "sourceClass": "first-party",
+      "dependencies": [
+        "/three-battle/data/type-chart.generated.js"
+      ]
+    },
+    {
+      "id": "production-three-battle-battle-state-js",
+      "name": "battle-state.js",
+      "path": "/three-battle/battle-state.js",
+      "fileType": "imported-module",
+      "status": "observed-imported",
+      "sourceClass": "first-party",
+      "dependencies": []
+    },
+    {
+      "id": "production-three-battle-battle-status-js",
+      "name": "battle-status.js",
+      "path": "/three-battle/battle-status.js",
+      "fileType": "imported-module",
+      "status": "observed-imported",
+      "sourceClass": "first-party",
+      "dependencies": []
+    },
+    {
+      "id": "production-three-battle-data-type-chart-generated-js",
+      "name": "type-chart.generated.js",
+      "path": "/three-battle/data/type-chart.generated.js",
+      "fileType": "imported-module",
+      "status": "observed-imported",
+      "sourceClass": "generated",
+      "dependencies": []
+    },
+    {
+      "id": "production-three-battle-vendor-three-core-js",
+      "name": "three.core.js",
+      "path": "/three-battle/vendor/three.core.js",
+      "fileType": "imported-module",
+      "status": "observed-imported",
+      "sourceClass": "vendor",
+      "dependencies": []
+    },
+    {
+      "id": "production-three-battle-vendor-three-module-js",
+      "name": "three.module.js",
+      "path": "/three-battle/vendor/three.module.js",
+      "fileType": "imported-module",
+      "status": "observed-imported",
+      "sourceClass": "vendor",
+      "dependencies": [
+        "/three-battle/vendor/three.core.js"
+      ]
     }
-  ],
-  "ownershipResponsibilities": [
-    {
-      "name": "Battle coordination",
-      "implementation": "main.js / DataByteBattle",
-      "status": "confirmed entry; inspect turn callers"
-    },
-    {
-      "name": "Damage and configuration",
-      "implementation": "battle-rules.js / playerDamage, enemyDamage, configurationMatchup",
-      "status": "confirmed exports"
-    },
-    {
-      "name": "Enemy decisions",
-      "implementation": "battle-ai.js / chooseEnemyMove",
-      "status": "imported by main"
-    },
-    {
-      "name": "Battle state",
-      "implementation": "battle-state.js / createBattleState",
-      "status": "imported by main"
-    },
-    {
-      "name": "Battle status",
-      "implementation": "battle-status.js; status-effects.js",
-      "status": "boundary requires audit"
-    },
-    {
-      "name": "Battle rendering",
-      "implementation": "battle-render.js / renderBattleView",
-      "status": "imported by main"
-    },
-    {
-      "name": "Profile boundary",
-      "implementation": "session.js / DataByteSession",
-      "status": "documented owner; overrides below"
-    },
-    {
-      "name": "Instance persistence and stats",
-      "implementation": "instance-storage.js / session overrides",
-      "status": "active implementation"
-    },
-    {
-      "name": "Evolution timing",
-      "implementation": "species-progression.js / DataByteProgressionData",
-      "status": "confirmed API"
-    },
-    {
-      "name": "Evolution transaction",
-      "implementation": "evolution-gate.js / evolutionPreview, evolve",
-      "status": "overrides session; direct writes"
-    },
-    {
-      "name": "Party handoff",
-      "implementation": "party-handoff.js / setStarter",
-      "status": "compatibility override; direct writes"
-    },
-    {
-      "name": "Slot reconciliation",
-      "implementation": "storage-sync.js / slots",
-      "status": "compatibility override; read writes storage"
-    },
-    {
-      "name": "Profile cleanup",
-      "implementation": "profile-normalizer.js",
-      "status": "startup direct repository write"
-    },
-    {
-      "name": "Encounter selection",
-      "implementation": "session.js, encounter-levels.js, region-encounters.js",
-      "status": "competing layers; trace final call"
-    },
-    {
-      "name": "Reward settlement",
-      "implementation": "battle-rewards.js / DataByteBattleRewards",
-      "status": "confirmed API"
-    },
-    {
-      "name": "Reward presentation",
-      "implementation": "reward-flow.js",
-      "status": "polling compatibility layer; conflict"
-    },
-    {
-      "name": "Coin spending",
-      "implementation": "capture-coins.js / spendCoin wrapper",
-      "status": "compatibility guard plus modal observer"
-    },
-    {
-      "name": "Species data",
-      "implementation": "data/runtime-data.js + roster-loader.js + data/species.json",
-      "status": "merged; existing sprite wins"
-    },
-    {
-      "name": "Move data",
-      "implementation": "data/moves.json, authored-moves.js, move-catalog.js",
-      "status": "precedence audit pending"
-    },
-    {
-      "name": "Configuration chart",
-      "implementation": "studio/databytesprites/type-chart.json; data/type-chart.generated.js",
-      "status": "documented source and offline fallback"
-    },
-    {
-      "name": "Public Dex",
-      "implementation": "../assets/public-dex.js",
-      "status": "separate read-only consumer of species.json; compare effective game sprites"
-    },
-    {
-      "name": "Offline deployment",
-      "implementation": "pwa.js, sw.js, manifest.json",
-      "status": "version alignment pending"
-    }
-  ],
-  "legacyRegistry": "/studio/databytesprites/source-files.json"
+  ]
 }
