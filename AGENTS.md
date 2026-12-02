@@ -316,3 +316,7 @@ Re-run the relevant checks before relying on this blocker list; update current-s
 ## Retirement update
 
 The v4 runtime builder `studio/tools/build-data-discovery-runtime.mjs` and its archived migration caller are retired. Earlier build instructions are historical and must not be executed. Production entry: `/three-battle/index.html`. Removed executables are recoverable from Git commit `10ec941ae3568334b7151b18ee7eff2d74a5a9f4`. Bootstrap, bundle and remaining runtime files are pending consumer migration.
+
+## Legacy bootstrap retirement
+
+Removed `assets/js/dd-app-bootstrap.js`, `assets/js/dd-runtime-bundle.js` and the unused manifest-driven `assets/js/studio-runtime-loader.js`. Public entry redirects to Three.js; v2 page uses a separate script. Historical manifest remains readable but is not executable. References in historical records are provenance, not restore instructions. Recover original files from commit `3f342adddbe3edf0f0778e8bb4c07bb4f324b4f3`. Remaining v4 source modules retained pending historical test and global-consumer audit.

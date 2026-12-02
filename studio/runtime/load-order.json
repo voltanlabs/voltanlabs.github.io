@@ -650,5 +650,7 @@
     "partyItemsScreenExtraction",
     "compatibilityRetirementAudit",
     "studioExportPipeline"
-  ]
+  ],
+  "scope": "historical-v4-registry",
+  "executionPolicy": "historical-reference-only"
 }

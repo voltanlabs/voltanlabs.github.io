@@ -231,13 +231,6 @@
       "collection": "file"
     },
     {
-      "id": "runtime-loader-js",
-      "label": "Runtime Loader Script",
-      "path": "/assets/js/studio-runtime-loader.js",
-      "kind": "script",
-      "collection": "file"
-    },
-    {
       "id": "runtime-health-js",
       "label": "Runtime Health Script",
       "path": "/assets/js/studio-runtime-health.js",
