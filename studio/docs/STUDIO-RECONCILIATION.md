@@ -52,3 +52,7 @@ Studio projection now references the production JSON roster, not the retired Jav
 ## Source ownership reconciliation
 
 Registered 48 production HTML script entries in document order, verified their paths against the repository tree, and linked the 22 observed responsibility contracts. Historical source-files.json explicitly scoped to v4; its existing consumers remain historical until migrated. No dependency edges inferred from script order, no exclusive ownership certification, no executable deletion.
+
+## Production game data contract
+
+Added a deterministic descriptor-only manifest and generator with --check. Fourteen source descriptors and related runtime paths checked against the repository tree. No copied gameplay values or inferred effective roster/move counts. Legacy manifest and generators remain for historical consumers. Node execution and browser verification pending.

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "3.1.1",
+  "schemaVersion": "3.1.2",
   "description": "Production knowledge registry; historical v4 validation remains separately scoped.",
   "baseline": "586056ba03ece10509139dc7c088f44625cbfd42",
   "modules": [
@@ -361,6 +361,14 @@
       "name": "Production source inventory",
       "path": "/studio/databytesprites/source-files.production.json",
       "collection": "sourceFiles",
+      "status": "production-observed"
+    },
+    {
+      "id": "production-game-data",
+      "recordType": "gameData",
+      "name": "Production Game Data Contract",
+      "path": "/studio/databytesprites/game-data.production.json",
+      "collection": "sources",
       "status": "production-observed"
     }
   ],
