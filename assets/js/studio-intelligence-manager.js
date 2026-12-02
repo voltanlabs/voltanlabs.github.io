@@ -1,11 +1,12 @@
 // assets/js/studio-intelligence-manager.js
 (function(){
-  const VERSION='1.6.0';
+  const VERSION='1.7.0';
   const modules=new Map();
   const state={version:VERSION,generatedAt:null,modules:{},summary:{registered:0,completed:0,failed:0}};
   function clone(x){try{return JSON.parse(JSON.stringify(x||null))}catch(e){return x||null}}
   function register(id,reader){if(!id||typeof reader!=='function')return;modules.set(id,reader);state.summary.registered=modules.size}
   function collect(notify=true){
+    if(!modules.size)defaultModules();
     let completed=0,failed=0;state.generatedAt=new Date().toISOString();state.modules={};
     modules.forEach((reader,id)=>{try{const data=reader();state.modules[id]={ok:!!data,scope:id==='productionSource'?'production-static-source':id==='moduleOwnershipAudit'?'production-ownership-descriptors':id==='runtimeAudit'?'studio-registration-and-production-static-source':['moduleOwnershipAudit','predictiveDiagnostics','autoRepair','dependencyGraph','coverageHeatMap','repositoryEvolution'].includes(id)?'legacy-derived':'studio-shared',data:clone(data)};if(data)completed++}catch(e){failed++;state.modules[id]={ok:false,error:String(e&&e.message||e)}}});
     state.summary={registered:modules.size,completed,failed,pending:modules.size-completed-failed};
@@ -22,11 +23,11 @@
     register('documentationSynchronizer',()=>window.VOLTAN_DOCUMENTATION_SYNCHRONIZER||null);
     register('reportTimeline',()=>window.VOLTAN_REPORT_TIMELINE||null);
     register('documentationAudit',()=>window.VOLTAN_DOCUMENTATION_AUDIT||null);
-    register('healthHistory',()=>window.VOLTAN_HEALTH_HISTORY||null);
-    register('repositoryEvolution',()=>window.VOLTAN_REPOSITORY_EVOLUTION||null);
-    register('predictiveDiagnostics',()=>window.VOLTAN_PREDICTIVE_DIAGNOSTICS||null);
-    register('coverageHeatMap',()=>window.VOLTAN_COVERAGE_HEAT_MAP||null);
-    register('autoRepair',()=>window.VOLTAN_AUTO_REPAIR_PLAN||null);
+    register('healthHistory',()=>window.VoltanHealthHistory?.readHistory?.()||null);
+    register('repositoryEvolution',()=>window.VOLTAN_VALIDATION_REPORT?window.VoltanRepositoryEvolutionDashboard?.buildDashboard?.(window.VOLTAN_VALIDATION_REPORT)||null:null);
+    register('predictiveDiagnostics',()=>window.VOLTAN_VALIDATION_REPORT?window.VoltanPredictiveDiagnostics?.buildPredictiveDiagnostics?.(window.VOLTAN_VALIDATION_REPORT)||null:null);
+    register('coverageHeatMap',()=>window.VOLTAN_VALIDATION_REPORT?window.VoltanCoverageHeatMap?.buildCoverageHeatMap?.(window.VOLTAN_VALIDATION_REPORT)||null:null);
+    register('autoRepair',()=>window.VOLTAN_VALIDATION_REPORT?window.VoltanAutoRepairEngine?.buildRepairPlan?.(window.VOLTAN_VALIDATION_REPORT)||null:null);
     register('dependencyGraph',()=>window.VOLTAN_DEPENDENCY_GRAPH||null);
     register('diagnosticsSnapshot',()=>window.VoltanDiagnosticsSnapshotSystem&&window.VoltanDiagnosticsSnapshotSystem.buildSnapshotPayload?window.VoltanDiagnosticsSnapshotSystem.buildSnapshotPayload():null);
   }
