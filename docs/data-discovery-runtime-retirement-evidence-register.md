@@ -43,3 +43,7 @@ Do not simply rewrite these manifests as Three.js manifests: they may intentiona
 ## Current decision
 
 **No runtime assets moved in this audit.** The register is a planning and safety record; absence from a load-order list alone is insufficient evidence of non-use.
+
+## Retirement update
+
+The v4 runtime builder `studio/tools/build-data-discovery-runtime.mjs` and its archived migration caller are retired. Earlier build instructions are historical and must not be executed. Production entry: `/three-battle/index.html`. Removed executables are recoverable from Git commit `10ec941ae3568334b7151b18ee7eff2d74a5a9f4`. Bootstrap, bundle and remaining runtime files are pending consumer migration.

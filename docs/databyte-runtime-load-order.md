@@ -70,3 +70,7 @@ Download -> Collection/Dex.
 The generated `assets/js/dd-runtime-bundle.js` is an active deployable artifact.
 Do not edit it directly. Diagnostic prefix bundles are not deployable artifacts
 and belong in `archive/databyte-discovery/recovery-diagnostics/`.
+
+## Retirement update
+
+The v4 runtime builder `studio/tools/build-data-discovery-runtime.mjs` and its archived migration caller are retired. Earlier build instructions are historical and must not be executed. Production entry: `/three-battle/index.html`. Removed executables are recoverable from Git commit `10ec941ae3568334b7151b18ee7eff2d74a5a9f4`. Bootstrap, bundle and remaining runtime files are pending consumer migration.

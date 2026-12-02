@@ -312,3 +312,7 @@ At the Phase 6.0.4 baseline, contributors must keep the following recovery risks
 - Authored Version Upgrade forms, per-tier move unlocks, and the upgrade ceremony are planned data/presentation work. The current runtime implements thresholds, tiers, stat growth, and history only.
 
 Re-run the relevant checks before relying on this blocker list; update current-state documentation when a blocker is resolved.
+
+## Retirement update
+
+The v4 runtime builder `studio/tools/build-data-discovery-runtime.mjs` and its archived migration caller are retired. Earlier build instructions are historical and must not be executed. Production entry: `/three-battle/index.html`. Removed executables are recoverable from Git commit `10ec941ae3568334b7151b18ee7eff2d74a5a9f4`. Bootstrap, bundle and remaining runtime files are pending consumer migration.

@@ -60,3 +60,7 @@ Added a deterministic descriptor-only manifest and generator with --check. Fourt
 ## Intelligence Core reconciliation
 
 Core manifest 0.2.0 registers production contracts and preserves historical governance. Manager 1.5.0 collects productionSource on completion and labels legacy-derived module outputs. Repair algorithms unchanged; no execution certification.
+
+## Retirement update
+
+The v4 runtime builder `studio/tools/build-data-discovery-runtime.mjs` and its archived migration caller are retired. Earlier build instructions are historical and must not be executed. Production entry: `/three-battle/index.html`. Removed executables are recoverable from Git commit `10ec941ae3568334b7151b18ee7eff2d74a5a9f4`. Bootstrap, bundle and remaining runtime files are pending consumer migration.
