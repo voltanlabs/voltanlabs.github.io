@@ -44,3 +44,7 @@ Moved 46 retired v4 executable source descriptors out of the active diagnostics 
 ## Production knowledge registry 3.1
 
 Updated production search registry to reference itself, identify the 83-species metadata projection, separate repository-only workflow descriptors, and expose the 22 observed ownership responsibilities from the production ownership map. All public index paths checked against the repository tree. Legacy index.v2 remains for historical consumers; no gameplay changes or ownership certification.
+
+## Species provenance reconciliation
+
+Studio projection now references the production JSON roster, not the retired JavaScript roster. Reconstructor accepts JSON only and preserves explicit species IDs. All 83 input and output records matched before provenance-only changes. Production catalog itself remains unchanged; historical provenance strings embedded there are normalized on projection. Node check and live diagnostics pending.

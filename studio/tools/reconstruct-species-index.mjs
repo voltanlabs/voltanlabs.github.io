@@ -3,7 +3,6 @@
 import { readFile, writeFile, rename, unlink, access } from "node:fs/promises";
 import { basename, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import vm from "node:vm";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(HERE, "../..");
@@ -137,86 +136,14 @@ function isPlainObject(value) {
 }
 
 function loadRosterFromSource(source) {
-  try {
-    const data = JSON.parse(source);
-    const roster = Array.isArray(data?.species)
-      ? data.species
-      : null;
-    const alignments = Array.isArray(data?.allowedValues?.alignments)
-      ? data.allowedValues.alignments.filter(value => value !== "Unassigned")
-      : null;
-    const configurations = Array.isArray(data?.allowedValues?.configurations)
-      ? data.allowedValues.configurations
-      : null;
-
-    if (roster && alignments && configurations) {
-      return { roster, alignments, configurations };
-    }
-  } catch {
-    // Fall through for legacy JavaScript roster compatibility.
+  const data = JSON.parse(source);
+  const roster = data?.species;
+  const alignments = data?.allowedValues?.alignments;
+  const configurations = data?.allowedValues?.configurations;
+  if (![roster, alignments, configurations].every(Array.isArray)) {
+    throw new Error("Production species catalog requires species and allowedValues arrays.");
   }
-
-  const sandbox = {
-    window: {},
-    console: {
-      log() {},
-      warn() {},
-      error() {}
-    }
-  };
-
-  vm.createContext(sandbox);
-
-  const script = new vm.Script(
-    source,
-    {
-      filename:
-        "dd-canon-roster.js"
-    }
-  );
-
-  script.runInContext(
-    sandbox,
-    {
-      timeout: 2000
-    }
-  );
-
-  const roster =
-    sandbox.window
-      .DD_CANON_ROSTER;
-
-  const alignments =
-    sandbox.window
-      .DD_ALIGNMENT_TYPES;
-
-  const configurations =
-    sandbox.window
-      .DD_CONFIGURATION_TYPES;
-
-  if (!Array.isArray(roster)) {
-    throw new Error(
-      "dd-canon-roster.js did not expose window.DD_CANON_ROSTER."
-    );
-  }
-
-  if (!Array.isArray(alignments)) {
-    throw new Error(
-      "dd-canon-roster.js did not expose window.DD_ALIGNMENT_TYPES."
-    );
-  }
-
-  if (!Array.isArray(configurations)) {
-    throw new Error(
-      "dd-canon-roster.js did not expose window.DD_CONFIGURATION_TYPES."
-    );
-  }
-
-  return {
-    roster,
-    alignments,
-    configurations
-  };
+  return { roster, alignments: alignments.filter(value => value !== "Unassigned"), configurations };
 }
 
 function collectMoveSpeciesIds(
@@ -310,7 +237,7 @@ function projectSpeciesRecord(
     String(rosterEntry.name ?? "").trim();
 
   const id =
-    normalizeId(name);
+    String(rosterEntry.id ?? "").trim();
 
   const dex =
     normalizeDex(rosterEntry.dex);
@@ -519,12 +446,12 @@ function projectSpeciesRecord(
     dexRefs: [],
 
     dependencies: [
-      "/assets/js/dd-canon-roster.js"
+      "/three-battle/data/species.json"
     ],
 
     source: {
       path:
-        "/assets/js/dd-canon-roster.js",
+        "/three-battle/data/species.json",
 
       authority:
         "playable-roster"
@@ -536,7 +463,7 @@ function projectSpeciesRecord(
 
   const outputRecord =
     rosterEntry.metadataStatus
-      ? rosterEntry
+      ? { ...rosterEntry, dependencies: (rosterEntry.dependencies || []).map(path => path === "/assets/js/dd-canon-roster.js" ? "/three-battle/data/species.json" : path), source: { ...rosterEntry.source, path: "/three-battle/data/species.json", authority: "playable-roster" } }
       : record;
 
   validateRequiredString(
