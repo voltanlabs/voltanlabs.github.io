@@ -104,3 +104,7 @@ Engine 1.3.0 and registry 0.5.0 separate 13 historical sources from active fetch
 ## Production ownership validation
 
 Replaced v3.5/v4 owner checks with one production descriptor validator and compatibility report adapter. Compare observed HTML entry paths to inventory, validate unique descriptors, preserve documented boundary review warnings. Static mapping never certifies exclusive ownership or gameplay. Existing rules metadata remains historical pending migration. Browser and CI tests pending.
+
+## Validation rules contract 0.3.0
+
+Preserved exact prior rules in rules.legacy-v4.json; removed four obsolete active rule groups and canonicalRuntime v4 metadata. Added production static source and ownership descriptor contracts with implementation paths. Species and configuration contracts unchanged. Rule metadata describes existing checks; it does not introduce new gameplay enforcement. Runtime audit and downstream scoring remain pending. Browser and CI verification pending.

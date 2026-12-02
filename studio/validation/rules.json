@@ -1,12 +1,12 @@
 {
-  "schemaVersion": "0.2.3",
+  "schemaVersion": "0.3.0",
   "generatedBy": "VoltanLabs Studio Validation Engine",
-  "description": "Reusable validation rules for Studio registries, DataByteSprites indexes, Phase 6.0 runtime manifests, progression ownership, source ownership maps, diagnostics alignment, documentation drift checks, and mechanics graphs.",
+  "description": "Active Studio registry validation and production static inspection contracts. Not gameplay certification.",
   "validationEngine": {
     "id": "studio-validation-engine",
     "status": "active",
-    "phase": "Phase 6.0",
-    "goal": "Validate the single module bootstrap, deterministic battle core, canonical progression and player-save owners, screen and presentation owners, cross-index consistency, documentation drift, and diagnostics readiness."
+    "phase": "production-reconciliation",
+    "goal": "Validate current registry records, source reachability and ownership descriptors without treating historical executables as active dependencies."
   },
   "ruleSets": [
     {
@@ -93,74 +93,6 @@
       "description": "Every mechanics graph edge must reference existing graph nodes and use a declared edge type."
     },
     {
-      "id": "runtime-load-order",
-      "name": "Runtime Load Order",
-      "severity": "error",
-      "targetKinds": [
-        "runtime"
-      ],
-      "checks": [
-        "runtimeModuleIdsUnique",
-        "runtimeRequiredDependenciesExist",
-        "runtimeScriptsPresent",
-        "requiredModulesLoadBeforeDependents"
-      ],
-      "description": "Runtime modules must have unique IDs, valid dependencies, and reachable scripts before the runtime can be trusted."
-    },
-    {
-      "id": "canonical-runtime-ownership",
-      "name": "Canonical Runtime Ownership",
-      "severity": "error",
-      "targetKinds": [
-        "runtime",
-        "sourceFile"
-      ],
-      "checks": [
-        "productAppV4Active",
-        "moduleBootstrapActive",
-        "screenRegistryActive",
-        "appPresentationActive",
-        "battleResolverActive",
-        "captureRuntimeActive",
-        "encounterRuntimeActive",
-        "gameplayRulesActive"
-      ],
-      "description": "Data Discovery diagnostics must recognize the module bootstrap as loader, Product App v4 as orchestrator, the screen registry as screen dispatcher, app presentation as layout owner, and split runtimes as gameplay owners. Archived compatibility layers must not own HP, Signal, download odds, battle state, screens, or layout."
-    },
-    {
-      "id": "duplicate-gameplay-ownership",
-      "name": "Duplicate Gameplay Ownership",
-      "severity": "warning",
-      "targetKinds": [
-        "sourceFile",
-        "runtime"
-      ],
-      "checks": [
-        "singleActiveBattleOwner",
-        "singleActiveCaptureOwner",
-        "singleActiveEncounterOwner",
-        "singleActiveSignalOwner",
-        "legacyFilesNotActiveOwners"
-      ],
-      "description": "Gameplay systems should have one active owner. Legacy files may remain indexed as references, but diagnostics should warn if they are marked as active gameplay owners."
-    },
-    {
-      "id": "product-app-ui-regression",
-      "name": "Product App UI Regression",
-      "severity": "warning",
-      "targetKinds": [
-        "runtime",
-        "sourceFile"
-      ],
-      "checks": [
-        "hpRingsExpected",
-        "signalMeterExpected",
-        "horizontalBattleHpBarsDeprecated",
-        "wildRingRepresentsHp"
-      ],
-      "description": "The canonical mobile battle UI uses HP rings for both lead and wild sprites while Signal is rendered separately as encounter stability. Horizontal battle HP bars are deprecated in the main battle layout."
-    },
-    {
       "id": "orphan-detection",
       "name": "Orphan Detection",
       "severity": "info",
@@ -185,77 +117,43 @@
         "documentation"
       ],
       "checks": [
-        "readmeMentionsCurrentRuntimePhase",
-        "readmeMentionsDiagnostics",
-        "readmeMentionsRuntimeOwnership",
-        "readmeMentionsDataDiscovery"
+        "readmeRequiredPhrases"
       ],
-      "description": "README and roadmap documentation should reflect the active Phase 6.0 module bootstrap, battle core, progression loop, Product App v4 shell, canonical ownership, and diagnostics capabilities."
+      "description": "Check configured README phrases; this is not a full documentation consistency audit."
+    },
+    {
+      "id": "production-static-source",
+      "name": "Production Static Source Inspection",
+      "severity": "error",
+      "targetKinds": [
+        "runtime"
+      ],
+      "checks": [
+        "entryReachability",
+        "staticImportReachability",
+        "duplicateEntries"
+      ],
+      "implementation": "/assets/js/studio-production-runtime.js",
+      "description": "Static source inspection only; execution and dynamic dependencies remain unverified."
+    },
+    {
+      "id": "production-ownership-descriptors",
+      "name": "Production Ownership Descriptors",
+      "severity": "error",
+      "targetKinds": [
+        "sourceFile"
+      ],
+      "checks": [
+        "uniqueSourceIds",
+        "uniqueSourcePaths",
+        "uniqueResponsibilityNames",
+        "observedEntryConsistency",
+        "boundaryReviewWarnings"
+      ],
+      "implementation": "/assets/js/studio-phase37-ownership-validator.js",
+      "description": "Descriptor consistency and documented boundary risks; exclusive ownership is not certified."
     }
   ],
-  "canonicalRuntime": {
-    "phase": "Phase 6.0",
-    "runtime": "databyte-discovery-product-app-v4-shell",
-    "bootstrapOwner": "dd-app-bootstrap",
-    "layoutOwner": "dd-app-presentation-runtime",
-    "screenRegistryOwner": "dd-screen-registry",
-    "requiredRuntimeOwners": [
-      "dd-canon-roster",
-      "dd-studio-data-bridge",
-      "dd-gameplay-rules-2-4",
-      "dd-capture-runtime",
-      "dd-encounter-runtime",
-      "dd-status-runtime",
-      "dd-battle-core-runtime",
-      "dd-battle-reward-runtime",
-      "dd-player-runtime",
-      "dd-screen-registry",
-      "databyte-discovery-product-app-v4-shell",
-      "dd-app-presentation-runtime"
-    ],
-    "visualOnlyCompatibilityLayers": [
-      "dd-health-signal-bridge",
-      "dd-scan-bg",
-      "dd-layout-viewport-lock-4-2",
-      "dd-battle-experience-4-2"
-    ],
-    "legacyReferenceStatuses": [
-      "legacy-reference",
-      "archive",
-      "retire-candidate",
-      "remove-candidate",
-      "retired-active-load"
-    ],
-    "gameplayOwnership": {
-      "ui": "databyte-discovery-product-app-v4-shell",
-      "layout": "dd-app-presentation-runtime",
-      "screens": "dd-screen-registry",
-      "battle": "dd-battle-core-runtime",
-      "capture": "dd-capture-runtime",
-      "encounter": "dd-encounter-runtime",
-      "rules": "dd-gameplay-rules-2-4",
-      "battleEvents": "none; battle core returns one structured result",
-      "battleState": "dd-battle-core-runtime",
-      "battlePresentation": "dd-app-presentation-runtime",
-      "playerState": "dd-player-runtime",
-      "balance": "dd-battle-core-runtime",
-      "roster": "dd-canon-roster",
-      "studioData": "dd-studio-data-bridge",
-      "progression": "dd-battle-reward-runtime",
-      "battleHistory": "dd-battle-reward-runtime",
-      "playerSaveBackup": "dd-player-runtime"
-    },
-    "uiCanon": {
-      "hpDisplay": "thin outer HP progress edges for lead and wild sprites",
-      "signalDisplay": "Separate Signal meter for encounter stability",
-      "deprecated": [
-        "horizontal battle HP bars",
-        "Signal-as-enemy-HP",
-        "wild Signal ring",
-        "active layout wrapper loading"
-      ]
-    }
-  },
   "knownGlobalIds": [
     "dashboard",
     "studio-diagnostics",
@@ -321,14 +219,12 @@
     ]
   },
   "nextImplementationSteps": [
-    "Keep the Diagnostics source registry as the single list of validation targets.",
-    "Teach the validation engine to consume canonicalRuntime rules from this manifest.",
-    "Validate Product App v4, module bootstrap, screen registry, presentation runtime, and split runtime owners against the runtime manifest and source-files index.",
-    "Warn when legacy-reference files are marked as active gameplay owners.",
-    "Validate HP ring and Signal meter UI expectations through runtime health checks.",
-    "Run diagnostics and compare health, coverage, errors, warnings, and cross-index consistency after Phase 4.9 alignment."
+    "Migrate runtime audit to observed production graph.",
+    "Reconcile dependency graph and coverage with measured evidence.",
+    "Separate historical repair suggestions from active findings.",
+    "Expand automated gameplay and browser regression coverage."
   ],
-  "scope": "legacy-v4-registry",
+  "scope": "production-studio-registry",
   "recordContracts": {
     "species": {
       "required": [
@@ -354,11 +250,20 @@
         "noEffectAgainst",
         "captureBonusAgainst"
       ]
-    },
-    "runtimeVerificationTargets": {
-      "kind": "string-list",
-      "scope": "legacy-v4-registry",
-      "description": "Historical global names, DOM identifiers and event names; not entity records."
     }
+  },
+  "historicalRules": {
+    "path": "/studio/validation/rules.legacy-v4.json",
+    "scope": "historical-reference",
+    "executionPolicy": "not-active"
+  },
+  "productionRuntime": {
+    "entry": "/three-battle/index.html",
+    "ownershipAuthority": "/three-battle/OWNERSHIP-MAP.md",
+    "rulebook": "/three-battle/THREE-BATTLE-RULEBOOK.md",
+    "sourceInventory": "/studio/databytesprites/source-files.production.json",
+    "gameData": "/studio/databytesprites/game-data.production.json",
+    "executionVerified": false,
+    "exclusiveOwnershipVerified": false
   }
 }
