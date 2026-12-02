@@ -3,7 +3,7 @@
 // This creates portable snapshot payloads without exposing GitHub write credentials in GitHub Pages.
 // Phase 4.3 bootstrap manager: watches Diagnostics render cycles and keeps the snapshot panel mounted.
 (function () {
-  const VERSION = "1.0.1";
+  const VERSION = "1.1.0";
   const SNAPSHOT_TARGET = "/studio/diagnostics/latest-report.json";
   let observerStarted = false;
   let insertQueued = false;
@@ -19,7 +19,7 @@
   function topFindings(findings, severity, limit) {
     return safeArray(findings)
       .filter((finding) => finding && finding.severity === severity)
-      .slice(0, limit || 25)
+      
       .map((finding) => ({
         severity: finding.severity,
         rule: finding.rule,
@@ -53,6 +53,10 @@
       reportGeneratedAt: current.generatedAt,
       engineVersion: current.engineVersion,
       rulesVersion: current.rulesVersion,
+      scoringVersion: current.scoringVersion,
+      legacyHealthScore: current.legacyHealthScore,
+      executionVerified: false,
+      productionSource: current.productionSource,
       summary: {
         healthScore: Number(current.healthScore || 0),
         coverageScore: Number(current.coverageScore || 0),
@@ -69,7 +73,8 @@
         infoSample: topFindings(current.findings, "info", 40)
       },
       coverage: safeArray(current.coverage),
-      repairSuggestions: safeArray(current.repairSuggestions).slice(0, 40),
+      repairSuggestions: safeArray(current.repairSuggestions),
+      dependencyExplorer: safeArray(current.dependencyExplorer),
       dependencyExplorerSample: safeArray(current.dependencyExplorer).slice(0, 40),
       sources: sourceSummary(current.sources)
     };

@@ -2,7 +2,7 @@
 // Stabilizes repository health scoring so warnings/info findings do not collapse the dashboard to zero.
 
 (function () {
-  const VERSION = "1.0.0";
+  const VERSION = "2.0.0";
   const MAX_ATTEMPTS = 20;
 
   function clamp(value, min, max) {
@@ -55,7 +55,9 @@
 
   function calibrate() {
     const report = window.VOLTAN_VALIDATION_REPORT;
-    if (!report || report.healthCalibrated) return !!report;
+    if (!report || report.scoringVersion !== "integrity-v2") return false;
+    return true;
+    /* Historical mutation disabled.
     const result = calibratedHealth(report);
     report.originalHealthScore = report.healthScore;
     report.healthScore = result.healthScore;
@@ -65,7 +67,7 @@
     window.VOLTAN_VALIDATION_REPORT = report;
     renderSummary(report);
     document.dispatchEvent(new CustomEvent("validation:health-calibrated", { detail: { report, calibration: result } }));
-    return true;
+    return true; */
   }
 
   function start(attempt) {

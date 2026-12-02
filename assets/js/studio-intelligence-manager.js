@@ -1,16 +1,16 @@
 // assets/js/studio-intelligence-manager.js
 (function(){
-  const VERSION='1.5.1';
+  const VERSION='1.6.0';
   const modules=new Map();
   const state={version:VERSION,generatedAt:null,modules:{},summary:{registered:0,completed:0,failed:0}};
   function clone(x){try{return JSON.parse(JSON.stringify(x||null))}catch(e){return x||null}}
   function register(id,reader){if(!id||typeof reader!=='function')return;modules.set(id,reader);state.summary.registered=modules.size}
-  function collect(){
+  function collect(notify=true){
     let completed=0,failed=0;state.generatedAt=new Date().toISOString();state.modules={};
     modules.forEach((reader,id)=>{try{const data=reader();state.modules[id]={ok:!!data,scope:id==='productionSource'?'production-static-source':id==='moduleOwnershipAudit'?'production-ownership-descriptors':id==='runtimeAudit'?'studio-registration-and-production-static-source':['moduleOwnershipAudit','predictiveDiagnostics','autoRepair','dependencyGraph','coverageHeatMap','repositoryEvolution'].includes(id)?'legacy-derived':'studio-shared',data:clone(data)};if(data)completed++}catch(e){failed++;state.modules[id]={ok:false,error:String(e&&e.message||e)}}});
-    state.summary={registered:modules.size,completed,failed};
+    state.summary={registered:modules.size,completed,failed,pending:modules.size-completed-failed};
     window.VOLTAN_STUDIO_INTELLIGENCE=state;
-    document.dispatchEvent(new CustomEvent('studio:intelligence-collected',{detail:state}));
+    if(notify) document.dispatchEvent(new CustomEvent('studio:intelligence-collected',{detail:state}));
     return state;
   }
   function defaultModules(){

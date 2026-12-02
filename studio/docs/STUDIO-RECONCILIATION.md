@@ -122,3 +122,8 @@ Validation Engine 1.4.0 exports all indexed references and repair suggestions; U
 ## Coverage and health calibration
 
 Integrity-v2 uses error and warning penalties only; legacyHealthScore preserves the former formula for comparison. Coverage remains separate. History records scoring version and avoids cross-version health deltas. Predictive pressure excludes informational findings from direct pressure and repair workload; confidence is heuristic. Evolution readiness is explicitly execution unverified. Subsystem matching remains heuristic and unmeasured subsystems require further UI reconciliation. Production static inspection remains independent. CI and browser verification pending.
+
+
+## Master report integrity
+
+Canonical integrity-v2 scoring is no longer overwritten by the compatibility calibrator. Master report collects current registered module outputs silently to avoid recursive collection events. Export readiness checks report completeness, counts, canonical score and terminal static inspection status; readiness does not imply successful inspection or gameplay. Snapshot preserves full findings and repair suggestions plus scoring metadata. Runtime verification pending.

@@ -1,13 +1,13 @@
 // assets/js/studio-master-report-bridge.js
 (function(){
-  const VERSION='1.4.0';
+  const VERSION='1.5.0';
   function base(){return window.VOLTAN_VALIDATION_REPORT||null}
   function clone(x){try{return JSON.parse(JSON.stringify(x||null))}catch(e){return x||null}}
   function safe(fn,fallback){try{return fn()}catch(e){return fallback===undefined?null:fallback}}
   function snapshot(){return safe(()=>window.VoltanDiagnosticsSnapshotSystem&&window.VoltanDiagnosticsSnapshotSystem.buildSnapshotPayload?window.VoltanDiagnosticsSnapshotSystem.buildSnapshotPayload():null,null)}
   function manager(){return window.VOLTAN_STUDIO_INTELLIGENCE||null}
   function collectIntelligence(){
-    const managed=manager();
+    const managed=window.VoltanStudioIntelligenceManager?.collect(false)||manager();
     const modules=managed&&managed.modules?managed.modules:{};
     return {
       version:VERSION,
@@ -39,6 +39,7 @@
   function build(){
     const source=clone(base())||fallbackReport();
     source.masterReportVersion=VERSION;
+    source.executionVerified=false;
     source.masterReportGeneratedAt=new Date().toISOString();
     source.studioIntelligence=safe(()=>collectIntelligence(),{version:VERSION,error:'Studio Intelligence read failed but export continued.'});
     return source;
@@ -61,7 +62,7 @@
     if(saveBtn&&!saveBtn.dataset.masterReportBound){saveBtn.dataset.masterReportBound='true';saveBtn.addEventListener('click',e=>{e.preventDefault();save(saveBtn)},false)}
   }
   function refreshPreview(){window.VOLTAN_MASTER_REPORT_PREVIEW=safe(()=>build(),null)}
-  function boot(){bind();let n=0;const t=setInterval(()=>{bind();if(++n>80)clearInterval(t)},250);document.addEventListener('studio:diagnostics-ready',()=>setTimeout(refreshPreview,50));setTimeout(refreshPreview,1800)}
+  function boot(){bind();let n=0;const t=setInterval(()=>{bind();if(++n>80)clearInterval(t)},250);document.addEventListener('studio:diagnostics-ready',()=>setTimeout(refreshPreview,50));document.addEventListener('studio:production-validation-ready',refreshPreview);setTimeout(refreshPreview,1800)}
   window.VoltanMasterReportBridge={version:VERSION,build,copy,save,bind,collectIntelligence,download};
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
