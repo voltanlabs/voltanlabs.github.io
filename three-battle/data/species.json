@@ -1701,7 +1701,7 @@
       "battleStats": null,
       "discovery": null,
       "capture": null,
-      "assetRefs": ["./data/sprites/nullbot.png"],
+      "assetRefs": ["/three-battle/data/sprites/nullbot.png"],
       "dexRefs": [],
       "dependencies": ["/assets/js/dd-canon-roster.js"],
       "source": {"path": "DATABYTESPRITESDATA-Current8.10.26v3", "authority": "sprite-data-sheet"},

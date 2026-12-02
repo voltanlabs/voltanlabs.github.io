@@ -133,3 +133,7 @@ Canonical integrity-v2 scoring is no longer overwritten by the compatibility cal
 The manifest declares 15 required report outputs and three infrastructure components. Verifier 1.5.0 checks the inventory from the validation source record, missing and unexpected outputs, and duplicate declarations. Complete means export completeness, not gameplay readiness. Partial JSON exports remain available. Cache reference master-report-verifier-6 confirmed on main.
 
 Manual gameplay smoke test reported by project owner on 2026-12-02: no observed bugs or nonworking features, perceived faster response. Exact tested revision and test coverage not recorded; no benchmark or comprehensive execution certification claimed. Automated regression and fresh export verification remain pending.
+
+## Auto Repair 2.2.0 and Nullbot reference reconciliation
+
+Repair projections delegate to the validation engine's existing integrityScore owner, count eligible error and warning reductions separately, exclude informational findings, and report unavailable when canonical scoring is unavailable. Projections are conditional dry-run estimates, not verified repairs. Nullbot assetRefs uses the repository-root path in the production catalog and its Studio projection; the reconstruction tool preserves assetRefs from the production record. Sprite filenames and gameplay code remain unchanged. Browser and generator execution verification remain pending.

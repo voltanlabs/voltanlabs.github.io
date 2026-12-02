@@ -2,7 +2,7 @@
 // Phase 2.0 Auto Repair Engine for VoltanLabs Studio Diagnostics.
 
 (function () {
-  const SCRIPT_VERSION = "2.1.0";
+  const SCRIPT_VERSION = "2.2.0";
 
   const REPAIR_RULES = {
     "documentation-drift": {
@@ -122,9 +122,15 @@
       acc[item.category] = (acc[item.category] || 0) + 1;
       return acc;
     }, {});
-    const currentHealth = Number(report && report.healthScore || 0);
-    const estimatedWarningReduction = repairs.filter((item) => item.mode === "safe-auto-fix" || item.mode === "assisted-fix").length;
-    const estimatedHealthLift = Math.min(30, Math.round(estimatedWarningReduction * 1.5));
+    const score = window.VoltanValidationEngine?.integrityScore;
+    const eligible = repairs.filter(item => item.mode === "safe-auto-fix" || item.mode === "assisted-fix");
+    const errors = findings.filter(item => item.severity === "error").length;
+    const warnings = findings.filter(item => item.severity === "warning").length;
+    const estimatedErrorReduction = eligible.filter(item => item.severity === "error").length;
+    const estimatedWarningReduction = eligible.filter(item => item.severity === "warning").length;
+    const scoringAvailable = typeof score === "function" && report?.scoringVersion === "integrity-v2" && Array.isArray(report.findings);
+    const currentHealth = scoringAvailable ? score(errors, warnings) : null;
+    const projectedHealth = scoringAvailable ? score(errors - estimatedErrorReduction, warnings - estimatedWarningReduction) : null;
     return {
       generatedAt: new Date().toISOString(),
       scriptVersion: SCRIPT_VERSION,
@@ -136,8 +142,10 @@
       architectureReviews: byMode["architecture-review"] || 0,
       estimatedImpact: {
         currentHealth,
-        projectedHealthAfterSafeAndAssistedFixes: Math.min(100, currentHealth + estimatedHealthLift),
-        estimatedWarningReduction
+        projectedHealthAfterSafeAndAssistedFixes: projectedHealth,
+        estimatedErrorReduction,
+        estimatedWarningReduction,
+        scoringAvailable
       },
       byCategory,
       repairs
@@ -214,7 +222,7 @@
         <div class="rounded-xl border border-white/10 bg-black/25 p-4"><p class="text-gray-400 text-sm">Safe</p><strong class="text-2xl text-[#FFD700]">${plan.safeAutoFixes}</strong></div>
         <div class="rounded-xl border border-white/10 bg-black/25 p-4"><p class="text-gray-400 text-sm">Assisted</p><strong class="text-2xl text-[#FFD700]">${plan.assistedFixes}</strong></div>
         <div class="rounded-xl border border-white/10 bg-black/25 p-4"><p class="text-gray-400 text-sm">Manual</p><strong class="text-2xl text-[#FFD700]">${plan.manualReviews}</strong></div>
-        <div class="rounded-xl border border-white/10 bg-black/25 p-4"><p class="text-gray-400 text-sm">Projected Health</p><strong class="text-2xl text-[#FFD700]">${plan.estimatedImpact.projectedHealthAfterSafeAndAssistedFixes}%</strong></div>
+        <div class="rounded-xl border border-white/10 bg-black/25 p-4"><p class="text-gray-400 text-sm">Projected Health</p><strong class="text-2xl text-[#FFD700]">${plan.estimatedImpact.scoringAvailable ? plan.estimatedImpact.projectedHealthAfterSafeAndAssistedFixes + "%" : "Unavailable"}</strong></div>
       </div>
       <div class="grid md:grid-cols-3 gap-3 mt-5">${categories}</div>
       <h3 class="text-xl font-bold text-white mt-6">Repair Queue Preview</h3><p class="text-sm text-gray-400">${plan.informationalReviewCount} informational findings retained in validation, excluded from repair queue.</p>

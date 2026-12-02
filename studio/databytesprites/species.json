@@ -1715,7 +1715,7 @@
       "discovery": null,
       "capture": null,
       "assetRefs": [
-        "./data/sprites/nullbot.png"
+        "/three-battle/data/sprites/nullbot.png"
       ],
       "dexRefs": [],
       "dependencies": [
