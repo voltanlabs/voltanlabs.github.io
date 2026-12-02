@@ -1,7 +1,7 @@
 // assets/js/studio-predictive-diagnostics.js
 // Phase 2.2 Predictive Diagnostics for VoltanLabs Studio.
 (function () {
-  const VERSION = "2.3.0";
+  const VERSION = "2.4.0";
   const safe = (value) => String(value ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const arr = (value) => Array.isArray(value) ? value : [];
 
@@ -35,7 +35,7 @@
 
   function subsystemRisk(heatMap) {
     const subsystems = arr(heatMap && heatMap.subsystems);
-    return subsystems.filter(s => s.measured !== false).slice().sort((a, b) => a.score - b.score || b.findingCount - a.findingCount)[0] || null;
+    return subsystems.filter(s => s.measured !== false && Number.isFinite(s.score) && s.score < 80).slice().sort((a, b) => a.score - b.score || b.findingCount - a.findingCount)[0] || null;
   }
 
   function confidence(report, h, repairPlan, graph, heatMap) {
@@ -69,7 +69,7 @@
     const healthTrend = trend(h.filter(x => x.scoringVersion === report.scoringVersion), "healthScore");
     const coverageTrend = trend(h, "coverageScore");
     const unresolvedEdges = graph ? Number(graph.unresolvedEdgeCount || 0) : 0;
-    const repairCount = repairPlan ? Number(repairPlan.totalRepairs || 0) : findings.length;
+    const repairCount = findings.length;
     const repairLoad = findings.length + unresolvedEdges + Number(report.errorCount || 0) * 3 + Number(report.warningCount || 0);
     const pressure = severityPressure(report) + repairLoad + (riskySubsystem ? Math.max(0, 80 - riskySubsystem.score) : 0);
     const riskLevel = pressure >= 220 ? "critical" : pressure >= 120 ? "high" : pressure >= 60 ? "medium" : "low";
@@ -100,7 +100,7 @@
       repairCount,
       maturityScore: evolution ? evolution.maturityScore : null,
       recommendedActions: actions.slice(0, 6),
-      predictedNextPhase: riskLevel === "low" || riskLevel === "medium" ? "Predictive Diagnostics Expansion" : "Repair Stabilization Pass"
+      predictedNextPhase: findings.length || unresolvedEdges || riskySubsystem ? "Focused Diagnostic Reconciliation" : "Next Planned Phase"
     };
   }
 
