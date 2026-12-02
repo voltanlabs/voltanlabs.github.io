@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "0.2.1",
+  "schemaVersion": "0.3.0",
   "generatedBy": "VoltanLabs Studio Intelligence Core",
   "status": "active-foundation",
   "phase": "Production reconciliation",
@@ -25,7 +25,8 @@
     "documentation": "/docs/intelligence-module-registry.md",
     "manager": "studio-intelligence-manager",
     "exportBridge": "studio-master-report-bridge",
-    "rule": "New Studio Intelligence modules should be documented in the registry before being wired into Diagnostics or the Master Report."
+    "rule": "New Studio Intelligence modules should be documented in the registry before being wired into Diagnostics or the Master Report.",
+    "reportContract": "Each required-output component declares a unique reportOutput key; infrastructure is not a separate output."
   },
   "coreModel": {
     "inputs": [
@@ -66,7 +67,9 @@
       "status": "active",
       "script": "/assets/js/studio-validation-engine.js",
       "role": "Builds the main diagnostics report and repository model.",
-      "scope": "production-studio-registry"
+      "scope": "production-studio-registry",
+      "reportOutput": null,
+      "reportRole": "infrastructure"
     },
     {
       "id": "studio-health-history",
@@ -74,7 +77,9 @@
       "status": "active",
       "script": "/assets/js/studio-health-history.js",
       "role": "Stores local browser history for health, coverage, errors, warnings, and info counts.",
-      "scope": "studio-shared"
+      "scope": "studio-shared",
+      "reportOutput": "healthHistory",
+      "reportRole": "required-output"
     },
     {
       "id": "studio-diagnostics-snapshot-system",
@@ -82,7 +87,9 @@
       "status": "active",
       "script": "/assets/js/studio-diagnostics-snapshot-system.js",
       "role": "Exports repo-ready diagnostics snapshots for latest-report.json.",
-      "scope": "studio-shared"
+      "scope": "studio-shared",
+      "reportOutput": "diagnosticsSnapshot",
+      "reportRole": "required-output"
     },
     {
       "id": "studio-ui-layout-audit",
@@ -90,7 +97,9 @@
       "status": "active",
       "script": "/assets/js/studio-ui-layout-audit.js",
       "role": "Observes overflow, viewport pressure, and duplicate layout ownership risk.",
-      "scope": "studio-shared"
+      "scope": "studio-shared",
+      "reportOutput": "uiLayoutAudit",
+      "reportRole": "required-output"
     },
     {
       "id": "studio-module-ownership-audit",
@@ -98,7 +107,9 @@
       "status": "active",
       "script": "/assets/js/studio-module-ownership-audit.js",
       "role": "Maps canonical runtime owners from the shared diagnostics report and ownership registry.",
-      "scope": "production-ownership-descriptors"
+      "scope": "production-ownership-descriptors",
+      "reportOutput": "moduleOwnershipAudit",
+      "reportRole": "required-output"
     },
     {
       "id": "studio-runtime-audit",
@@ -106,7 +117,9 @@
       "status": "active",
       "script": "/assets/js/studio-runtime-audit.js",
       "role": "Checks Studio script registrations and consumes canonical production static inspection; does not verify execution.",
-      "scope": "studio-registration-and-production-static-source"
+      "scope": "studio-registration-and-production-static-source",
+      "reportOutput": "runtimeAudit",
+      "reportRole": "required-output"
     },
     {
       "id": "studio-runtime-dependency-validator",
@@ -114,7 +127,9 @@
       "status": "active",
       "script": "/assets/js/studio-runtime-dependency-validator.js",
       "role": "Compares expected runtime and intelligence scripts against the scripts loaded on the diagnostics page.",
-      "scope": "studio-shared"
+      "scope": "studio-shared",
+      "reportOutput": "runtimeDependencyValidation",
+      "reportRole": "required-output"
     },
     {
       "id": "studio-documentation-synchronizer",
@@ -122,7 +137,9 @@
       "status": "active",
       "script": "/assets/js/studio-documentation-synchronizer.js",
       "role": "Checks README, project state, roadmap, ownership, manifest, and source-registry alignment.",
-      "scope": "studio-shared"
+      "scope": "studio-shared",
+      "reportOutput": "documentationSynchronizer",
+      "reportRole": "required-output"
     },
     {
       "id": "studio-report-timeline",
@@ -130,7 +147,9 @@
       "status": "active",
       "script": "/assets/js/studio-report-timeline.js",
       "role": "Stores recent diagnostics summaries in local browser history and exposes timeline data to the Master Report.",
-      "scope": "studio-shared"
+      "scope": "studio-shared",
+      "reportOutput": "reportTimeline",
+      "reportRole": "required-output"
     },
     {
       "id": "studio-documentation-audit",
@@ -138,7 +157,9 @@
       "status": "active",
       "script": "/assets/js/studio-documentation-audit.js",
       "role": "Checks core documentation registration against the diagnostics source registry.",
-      "scope": "studio-shared"
+      "scope": "studio-shared",
+      "reportOutput": "documentationAudit",
+      "reportRole": "required-output"
     },
     {
       "id": "studio-intelligence-manager",
@@ -146,7 +167,9 @@
       "status": "active",
       "script": "/assets/js/studio-intelligence-manager.js",
       "role": "Collects intelligence module outputs into one shared object.",
-      "scope": "studio-shared"
+      "scope": "studio-shared",
+      "reportOutput": null,
+      "reportRole": "infrastructure"
     },
     {
       "id": "studio-master-report-bridge",
@@ -154,7 +177,9 @@
       "status": "active",
       "script": "/assets/js/studio-master-report-bridge.js",
       "role": "Builds enriched Master Studio Report exports.",
-      "scope": "studio-shared"
+      "scope": "studio-shared",
+      "reportOutput": null,
+      "reportRole": "infrastructure"
     },
     {
       "id": "studio-auto-repair-engine",
@@ -162,7 +187,9 @@
       "status": "active-planning",
       "script": "/assets/js/studio-auto-repair-engine.js",
       "role": "Converts findings into suggested repairs and future patch plans without mutating the static repository directly.",
-      "scope": "historical-v4 or legacy-derived"
+      "scope": "historical-v4 or legacy-derived",
+      "reportOutput": "autoRepair",
+      "reportRole": "required-output"
     },
     {
       "id": "studio-dependency-graph-viewer",
@@ -170,7 +197,9 @@
       "status": "active",
       "script": "/assets/js/studio-dependency-graph-viewer.js",
       "role": "Visualizes source-aware dependencies and cross-index relationships.",
-      "scope": "historical-v4 or legacy-derived"
+      "scope": "historical-v4 or legacy-derived",
+      "reportOutput": "dependencyGraph",
+      "reportRole": "required-output"
     },
     {
       "id": "studio-coverage-heat-map",
@@ -178,7 +207,9 @@
       "status": "active",
       "script": "/assets/js/studio-coverage-heat-map.js",
       "role": "Summarizes coverage pressure across indexed knowledge areas.",
-      "scope": "historical-v4 or legacy-derived"
+      "scope": "historical-v4 or legacy-derived",
+      "reportOutput": "coverageHeatMap",
+      "reportRole": "required-output"
     },
     {
       "id": "studio-repository-evolution-dashboard",
@@ -186,7 +217,9 @@
       "status": "active",
       "script": "/assets/js/studio-repository-evolution-dashboard.js",
       "role": "Tracks repository maturity, recovery milestones, and diagnostic growth signals.",
-      "scope": "historical-v4 or legacy-derived"
+      "scope": "historical-v4 or legacy-derived",
+      "reportOutput": "repositoryEvolution",
+      "reportRole": "required-output"
     },
     {
       "id": "studio-predictive-diagnostics",
@@ -194,7 +227,9 @@
       "status": "active-foundation",
       "script": "/assets/js/studio-predictive-diagnostics.js",
       "role": "Ranks next-best actions from findings, recovery blockers, repair load, coverage pressure, and health history.",
-      "scope": "historical-v4 or legacy-derived"
+      "scope": "historical-v4 or legacy-derived",
+      "reportOutput": "predictiveDiagnostics",
+      "reportRole": "required-output"
     },
     {
       "id": "studio-production-runtime",
@@ -202,7 +237,9 @@
       "status": "active",
       "script": "/assets/js/studio-production-runtime.js",
       "role": "Inspects production entry and static imports; does not certify execution.",
-      "scope": "production-static-source"
+      "scope": "production-static-source",
+      "reportOutput": "productionSource",
+      "reportRole": "required-output"
     }
   ],
   "plannedAudits": [
