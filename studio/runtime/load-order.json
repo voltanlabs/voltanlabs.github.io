@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "0.21.0",
+  "schemaVersion": "0.22.0",
   "generatedBy": "VoltanLabs Studio Runtime Loader",
   "description": "Deterministic module-bootstrap manifest for Data Discovery Phase 6.0 progression, strategy, history, and save recovery.",
   "runtime": "databyte-discovery-product-app-v4-shell",
@@ -79,9 +79,11 @@
       "emits": [
         "DD_CANON_ROSTER"
       ],
-      "required": true,
+      "required": false,
       "failureBehavior": "show-runtime-error",
-      "status": "active-owner"
+      "status": "historical-reference",
+      "historicalStatus": "active-owner",
+      "verification": "git-history-only"
     },
     {
       "id": "dd-studio-data-bridge",
@@ -98,9 +100,11 @@
         "DD_MOVE_INDEX",
         "DD_TYPE_CHART"
       ],
-      "required": true,
+      "required": false,
       "failureBehavior": "show-runtime-error",
-      "status": "active-owner"
+      "status": "historical-reference",
+      "historicalStatus": "active-owner",
+      "verification": "git-history-only"
     },
     {
       "id": "dd-status-runtime",
@@ -118,9 +122,11 @@
         "dd:status-action-blocked",
         "DD_STATUS_RUNTIME"
       ],
-      "required": true,
+      "required": false,
       "failureBehavior": "show-runtime-error",
-      "status": "active-owner"
+      "status": "historical-reference",
+      "historicalStatus": "active-owner",
+      "verification": "git-history-only"
     },
     {
       "id": "dd-gameplay-rules-2-4",
@@ -134,9 +140,11 @@
         "dd:gameplay-rules-ready",
         "DD_GAMEPLAY_RULES"
       ],
-      "required": true,
+      "required": false,
       "failureBehavior": "show-runtime-error",
-      "status": "active-owner"
+      "status": "historical-reference",
+      "historicalStatus": "active-owner",
+      "verification": "git-history-only"
     },
     {
       "id": "dd-capture-runtime",
@@ -150,9 +158,11 @@
         "dd:capture-runtime-ready",
         "DD_CAPTURE_RUNTIME"
       ],
-      "required": true,
+      "required": false,
       "failureBehavior": "show-runtime-error",
-      "status": "active-owner"
+      "status": "historical-reference",
+      "historicalStatus": "active-owner",
+      "verification": "git-history-only"
     },
     {
       "id": "dd-encounter-runtime",
@@ -169,9 +179,11 @@
         "dd:encounter-runtime-ready",
         "DD_ENCOUNTER_RUNTIME"
       ],
-      "required": true,
+      "required": false,
       "failureBehavior": "show-runtime-error",
-      "status": "active-owner"
+      "status": "historical-reference",
+      "historicalStatus": "active-owner",
+      "verification": "git-history-only"
     },
     {
       "id": "dd-player-runtime",
@@ -188,9 +200,11 @@
         "dd:inventory-runtime-ready",
         "dd:dex-runtime-ready"
       ],
-      "required": true,
+      "required": false,
       "failureBehavior": "show-runtime-error",
-      "status": "active-owner"
+      "status": "historical-reference",
+      "historicalStatus": "active-owner",
+      "verification": "git-history-only"
     },
     {
       "id": "dd-battle-core-runtime",
@@ -204,9 +218,11 @@
       "emits": [
         "DD_BATTLE_CORE_RUNTIME"
       ],
-      "required": true,
+      "required": false,
       "failureBehavior": "show-runtime-error",
-      "status": "active-battle-owner"
+      "status": "historical-reference",
+      "historicalStatus": "active-battle-owner",
+      "verification": "git-history-only"
     },
     {
       "id": "dd-battle-reward-runtime",
@@ -224,9 +240,11 @@
         "dd:progression-xp-awarded",
         "DD_BATTLE_REWARD_RUNTIME"
       ],
-      "required": true,
+      "required": false,
       "failureBehavior": "show-runtime-error",
-      "status": "active-owner"
+      "status": "historical-reference",
+      "historicalStatus": "active-owner",
+      "verification": "git-history-only"
     },
     {
       "id": "dd-battle-reward-presentation",
@@ -241,9 +259,11 @@
         "dd:battle-reward-presented",
         "DD_BATTLE_REWARD_PRESENTATION"
       ],
-      "required": true,
+      "required": false,
       "failureBehavior": "show-runtime-error",
-      "status": "active-presentation-owner"
+      "status": "historical-reference",
+      "historicalStatus": "active-presentation-owner",
+      "verification": "git-history-only"
     },
     {
       "id": "dd-app-presentation-runtime",
@@ -257,9 +277,11 @@
         "dd:app-presentation-runtime-ready",
         "DD_APP_PRESENTATION_RUNTIME"
       ],
-      "required": true,
+      "required": false,
       "failureBehavior": "show-runtime-error",
-      "status": "active-owner"
+      "status": "historical-reference",
+      "historicalStatus": "active-owner",
+      "verification": "git-history-only"
     },
     {
       "id": "dd-scanner-screen",
@@ -274,9 +296,11 @@
         "dd:scanner-screen-ready",
         "DD_SCANNER_SCREEN"
       ],
-      "required": true,
+      "required": false,
       "failureBehavior": "show-runtime-error",
-      "status": "active-screen-owner"
+      "status": "historical-reference",
+      "historicalStatus": "active-screen-owner",
+      "verification": "git-history-only"
     },
     {
       "id": "dd-encounter-screen",
@@ -291,9 +315,11 @@
         "dd:encounter-screen-ready",
         "DD_ENCOUNTER_SCREEN"
       ],
-      "required": true,
+      "required": false,
       "failureBehavior": "show-runtime-error",
-      "status": "active-screen-owner"
+      "status": "historical-reference",
+      "historicalStatus": "active-screen-owner",
+      "verification": "git-history-only"
     },
     {
       "id": "dd-battle-screen",
@@ -309,9 +335,11 @@
         "dd:battle-screen-ready",
         "DD_BATTLE_SCREEN"
       ],
-      "required": true,
+      "required": false,
       "failureBehavior": "show-runtime-error",
-      "status": "active-screen-owner"
+      "status": "historical-reference",
+      "historicalStatus": "active-screen-owner",
+      "verification": "git-history-only"
     },
     {
       "id": "dd-battle-controls",
@@ -325,9 +353,11 @@
         "dd:battle-controls-ready",
         "DD_BATTLE_CONTROLS"
       ],
-      "required": true,
+      "required": false,
       "failureBehavior": "show-runtime-error",
-      "status": "active-controls-owner"
+      "status": "historical-reference",
+      "historicalStatus": "active-controls-owner",
+      "verification": "git-history-only"
     },
     {
       "id": "dd-confirm-screen",
@@ -342,9 +372,11 @@
         "dd:confirm-screen-ready",
         "DD_CONFIRM_SCREEN"
       ],
-      "required": true,
+      "required": false,
       "failureBehavior": "show-runtime-error",
-      "status": "active-screen-owner"
+      "status": "historical-reference",
+      "historicalStatus": "active-screen-owner",
+      "verification": "git-history-only"
     },
     {
       "id": "dd-result-screen",
@@ -358,9 +390,11 @@
         "dd:result-screen-ready",
         "DD_RESULT_SCREEN"
       ],
-      "required": true,
+      "required": false,
       "failureBehavior": "show-runtime-error",
-      "status": "active-screen-owner"
+      "status": "historical-reference",
+      "historicalStatus": "active-screen-owner",
+      "verification": "git-history-only"
     },
     {
       "id": "dd-screen-registry",
@@ -379,9 +413,11 @@
         "dd:screen-registry-ready",
         "DD_SCREEN_REGISTRY"
       ],
-      "required": true,
+      "required": false,
       "failureBehavior": "show-runtime-error",
-      "status": "active-public-facade"
+      "status": "historical-reference",
+      "historicalStatus": "active-public-facade",
+      "verification": "git-history-only"
     },
     {
       "id": "databyte-discovery-product-app-v4-shell",
@@ -410,53 +446,76 @@
         "DD_PRODUCT_APP_V4_SHELL",
         "ddApp"
       ],
-      "required": true,
+      "required": false,
       "failureBehavior": "show-runtime-error",
-      "status": "active-app-shell"
+      "status": "historical-reference",
+      "historicalStatus": "active-app-shell",
+      "verification": "git-history-only"
     }
   ],
   "legacyModules": [
     {
       "id": "databyte-discovery-product-app-v3-5",
       "script": "/archive/databyte-discovery/product-app-history/databyte-discovery-product-app-v3-5.js",
-      "status": "archived-transition-reference",
-      "replacement": "databyte-discovery-product-app-v4-shell"
+      "status": "historical-reference",
+      "replacement": "databyte-discovery-product-app-v4-shell",
+      "historicalStatus": "archived-transition-reference",
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "databyte-discovery-product-app-v3-4",
       "script": "/archive/databyte-discovery/product-app-history/databyte-discovery-product-app-v3-4.js",
-      "status": "archived-reference",
-      "replacement": "databyte-discovery-product-app-v4-shell"
+      "status": "historical-reference",
+      "replacement": "databyte-discovery-product-app-v4-shell",
+      "historicalStatus": "archived-reference",
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "databyte-discovery-product-app-v3-3",
       "script": "/archive/databyte-discovery/product-app-history/databyte-discovery-product-app-v3-3.js",
-      "status": "archived-reference",
-      "replacement": "databyte-discovery-product-app-v4-shell"
+      "status": "historical-reference",
+      "replacement": "databyte-discovery-product-app-v4-shell",
+      "historicalStatus": "archived-reference",
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "databyte-discovery-product-app-v3-2",
       "script": "/archive/databyte-discovery/product-app-history/databyte-discovery-product-app-v3-2.js",
-      "status": "archived-reference",
-      "replacement": "databyte-discovery-product-app-v4-shell"
+      "status": "historical-reference",
+      "replacement": "databyte-discovery-product-app-v4-shell",
+      "historicalStatus": "archived-reference",
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "databyte-discovery-product-app-v3",
       "script": "/archive/databyte-discovery/product-app-history/databyte-discovery-product-app-v3.js",
-      "status": "archived-reference",
-      "replacement": "databyte-discovery-product-app-v4-shell"
+      "status": "historical-reference",
+      "replacement": "databyte-discovery-product-app-v4-shell",
+      "historicalStatus": "archived-reference",
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "databyte-discovery-product-app",
       "script": "/archive/databyte-discovery/product-app-history/databyte-discovery-product-app.js",
-      "status": "archived-reference",
-      "replacement": "databyte-discovery-product-app-v4-shell"
+      "status": "historical-reference",
+      "replacement": "databyte-discovery-product-app-v4-shell",
+      "historicalStatus": "archived-reference",
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "databyte-standalone-app",
       "script": "/archive/databyte-discovery/product-app-history/databyte-standalone-app.js",
-      "status": "archived-reference",
-      "replacement": "databyte-discovery-product-app-v4-shell"
+      "status": "historical-reference",
+      "replacement": "databyte-discovery-product-app-v4-shell",
+      "historicalStatus": "archived-reference",
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "databyte-capture-pool",
@@ -491,32 +550,47 @@
     {
       "id": "dd-mobile-game-tray-4-2",
       "script": "/assets/js/dd-mobile-game-tray-4-2.js?v=mobile-game-tray-4-3-wrapper-1",
-      "status": "retired-active-load",
-      "replacement": "databyte-discovery-product-app-v4-shell"
+      "status": "historical-reference",
+      "replacement": "databyte-discovery-product-app-v4-shell",
+      "historicalStatus": "retired-active-load",
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "dd-unified-scanner-shell-4-3",
       "script": "/assets/js/dd-unified-scanner-shell-4-3.js?v=unified-scanner-shell-4-3-1",
-      "status": "legacy-reference",
-      "replacement": "databyte-discovery-product-app-v4-shell"
+      "status": "historical-reference",
+      "replacement": "databyte-discovery-product-app-v4-shell",
+      "historicalStatus": "legacy-reference",
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "dd-unified-scanner-shell-4-3-once",
       "script": "/assets/js/dd-unified-scanner-shell-4-3-once.js?v=unified-scanner-shell-4-3-wrapper-1",
-      "status": "retired-active-load",
-      "replacement": "databyte-discovery-product-app-v4-shell"
+      "status": "historical-reference",
+      "replacement": "databyte-discovery-product-app-v4-shell",
+      "historicalStatus": "retired-active-load",
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "dd-battle-centerline-fix-4-3",
       "script": "/assets/js/dd-battle-centerline-fix-4-3.js?v=battle-centerline-4-3-wrapper-1",
-      "status": "retired-active-load",
-      "replacement": "dd-battle-screen"
+      "status": "historical-reference",
+      "replacement": "dd-battle-screen",
+      "historicalStatus": "retired-active-load",
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "dd-status-battle-flow",
       "script": "/assets/js/dd-status-battle-flow.js?v=status-battle-flow-1-1-0",
-      "status": "retirement-candidate",
-      "replacement": "dd-battle-core-runtime"
+      "status": "historical-reference",
+      "replacement": "dd-battle-core-runtime",
+      "historicalStatus": "retirement-candidate",
+      "verification": "git-history-only",
+      "required": false
     }
   ],
   "events": {
@@ -652,5 +726,5 @@
     "studioExportPipeline"
   ],
   "scope": "historical-v4-registry",
-  "executionPolicy": "historical-reference-only"
+  "executionPolicy": "historical-reference-only; retired executable paths are not fetch targets"
 }

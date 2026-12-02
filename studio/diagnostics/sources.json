@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "0.4.3",
+  "schemaVersion": "0.4.4",
   "generatedBy": "VoltanLabs Studio Diagnostics",
   "description": "Registry of live Studio, DataByteSprites, recovery infrastructure, game bridge, documentation, Studio Intelligence, ownership audits, and runtime sources that Diagnostics should validate for the Data Discovery 4.4.3 recovery and governance state.",
   "sources": [
@@ -195,14 +195,6 @@
       "status": "active-entry"
     },
     {
-      "id": "databytedex-renderer-js",
-      "label": "DataByteDex Shared Renderer",
-      "path": "/assets/js/databytedex-shared-renderer.js",
-      "kind": "script",
-      "collection": "file",
-      "status": "active-owner"
-    },
-    {
       "id": "studio-diagnostics-snapshot-system-js",
       "label": "Studio Diagnostics Snapshot System",
       "path": "/assets/js/studio-diagnostics-snapshot-system.js",
@@ -236,6 +228,14 @@
       "path": "/assets/js/studio-runtime-health.js",
       "kind": "script",
       "collection": "file"
+    },
+    {
+      "id": "public-dex-renderer",
+      "label": "Public DataByteDex renderer",
+      "path": "/assets/public-dex.js",
+      "kind": "script",
+      "collection": "file",
+      "status": "active-owner"
     }
   ],
   "validationHints": {
@@ -318,23 +318,9 @@
       "render"
     ]
   },
-  "requiredProductGlobals": [
-    "DD_STATUS_RUNTIME",
-    "DD_SCANNER_SCREEN",
-    "DD_ENCOUNTER_SCREEN",
-    "DD_BATTLE_SCREEN",
-    "DD_BATTLE_CONTROLS",
-    "DD_CONFIRM_SCREEN",
-    "DD_RESULT_SCREEN",
-    "DD_PRODUCT_APP_V4_SHELL"
-  ],
+  "requiredProductGlobals": [],
   "plannedProductGlobals": [],
-  "temporaryPresentationOwners": [
-    "DD_PARTY_SCREEN",
-    "DD_ITEMS_SCREEN",
-    "DD_DEX_SCREEN",
-    "DD_ADMIN_SCREEN"
-  ],
+  "temporaryPresentationOwners": [],
   "knownGovernanceIssues": [],
   "nextStep": "Synchronize DataByteSprites source-files and mechanics-graph indexes with the recovered battle helper and canonical status runtime.",
   "scope": "legacy-v4-registry",
@@ -354,7 +340,8 @@
       "collection": "file",
       "status": "historical-reference",
       "historicalStatus": "active-owner",
-      "verification": "git-history-only"
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "dd-studio-data-bridge-js",
@@ -364,7 +351,8 @@
       "collection": "file",
       "status": "historical-reference",
       "historicalStatus": "active-owner",
-      "verification": "git-history-only"
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "dd-status-runtime-js",
@@ -375,7 +363,8 @@
       "status": "historical-reference",
       "global": "DD_STATUS_RUNTIME",
       "historicalStatus": "active-owner",
-      "verification": "git-history-only"
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "dd-battle-engine-2-4-js",
@@ -385,7 +374,8 @@
       "collection": "file",
       "status": "historical-reference",
       "historicalStatus": "active-owner",
-      "verification": "git-history-only"
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "dd-gameplay-rules-2-4-js",
@@ -395,7 +385,8 @@
       "collection": "file",
       "status": "historical-reference",
       "historicalStatus": "active-owner",
-      "verification": "git-history-only"
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "dd-capture-runtime-js",
@@ -405,7 +396,8 @@
       "collection": "file",
       "status": "historical-reference",
       "historicalStatus": "active-owner",
-      "verification": "git-history-only"
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "dd-encounter-runtime-js",
@@ -415,7 +407,8 @@
       "collection": "file",
       "status": "historical-reference",
       "historicalStatus": "active-owner",
-      "verification": "git-history-only"
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "dd-battle-core-runtime-js",
@@ -425,7 +418,8 @@
       "collection": "file",
       "status": "historical-reference",
       "historicalStatus": "active-owner",
-      "verification": "git-history-only"
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "dd-battle-reward-runtime-js",
@@ -435,7 +429,8 @@
       "collection": "file",
       "status": "historical-reference",
       "historicalStatus": "active-owner",
-      "verification": "git-history-only"
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "dd-battle-reward-presentation-js",
@@ -445,7 +440,8 @@
       "collection": "file",
       "status": "historical-reference",
       "historicalStatus": "active-owner",
-      "verification": "git-history-only"
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "dd-battle-balance-2-4-js",
@@ -455,7 +451,8 @@
       "collection": "file",
       "status": "historical-reference",
       "historicalStatus": "implemented-not-loaded",
-      "verification": "git-history-only"
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "dd-battle-resolver-js",
@@ -465,7 +462,8 @@
       "collection": "file",
       "status": "historical-reference",
       "historicalStatus": "implemented-not-loaded",
-      "verification": "git-history-only"
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "dd-battle-state-runtime-js",
@@ -475,7 +473,8 @@
       "collection": "file",
       "status": "historical-reference",
       "historicalStatus": "implemented-not-loaded",
-      "verification": "git-history-only"
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "dd-battle-presentation-runtime-js",
@@ -485,7 +484,8 @@
       "collection": "file",
       "status": "historical-reference",
       "historicalStatus": "retired-active-load",
-      "verification": "git-history-only"
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "dd-player-runtime-js",
@@ -495,7 +495,8 @@
       "collection": "file",
       "status": "historical-reference",
       "historicalStatus": "active-owner",
-      "verification": "git-history-only"
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "dd-battle-runtime-js",
@@ -505,7 +506,8 @@
       "collection": "file",
       "status": "historical-reference",
       "historicalStatus": "implemented-not-loaded",
-      "verification": "git-history-only"
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "dd-screen-registry-js",
@@ -515,7 +517,8 @@
       "collection": "file",
       "status": "historical-reference",
       "historicalStatus": "active-public-facade",
-      "verification": "git-history-only"
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "dd-app-presentation-runtime-js",
@@ -525,7 +528,8 @@
       "collection": "file",
       "status": "historical-reference",
       "historicalStatus": "active-owner",
-      "verification": "git-history-only"
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "dd-app-bootstrap-js",
@@ -535,7 +539,8 @@
       "collection": "file",
       "status": "historical-reference",
       "historicalStatus": "active-entrypoint",
-      "verification": "git-history-only"
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "dd-collection-runtime-js",
@@ -545,7 +550,8 @@
       "collection": "file",
       "status": "historical-reference",
       "historicalStatus": "archived-recovery-reference",
-      "verification": "git-history-only"
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "dd-party-runtime-js",
@@ -555,7 +561,8 @@
       "collection": "file",
       "status": "historical-reference",
       "historicalStatus": "archived-recovery-reference",
-      "verification": "git-history-only"
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "dd-party-switch-runtime-js",
@@ -565,7 +572,8 @@
       "collection": "file",
       "status": "historical-reference",
       "historicalStatus": "archived-recovery-reference",
-      "verification": "git-history-only"
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "dd-inventory-runtime-js",
@@ -575,7 +583,8 @@
       "collection": "file",
       "status": "historical-reference",
       "historicalStatus": "archived-recovery-reference",
-      "verification": "git-history-only"
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "dd-dex-runtime-js",
@@ -585,7 +594,8 @@
       "collection": "file",
       "status": "historical-reference",
       "historicalStatus": "archived-recovery-reference",
-      "verification": "git-history-only"
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "dd-collection-dex-runtime-bridge-js",
@@ -595,7 +605,8 @@
       "collection": "file",
       "status": "historical-reference",
       "historicalStatus": "archived-recovery-reference",
-      "verification": "git-history-only"
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "dd-scanner-screen-js",
@@ -606,7 +617,8 @@
       "status": "historical-reference",
       "global": "DD_SCANNER_SCREEN",
       "historicalStatus": "active-screen-owner",
-      "verification": "git-history-only"
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "dd-encounter-screen-js",
@@ -617,7 +629,8 @@
       "status": "historical-reference",
       "global": "DD_ENCOUNTER_SCREEN",
       "historicalStatus": "active-screen-owner",
-      "verification": "git-history-only"
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "dd-battle-screen-js",
@@ -628,7 +641,8 @@
       "status": "historical-reference",
       "global": "DD_BATTLE_SCREEN",
       "historicalStatus": "active-screen-owner",
-      "verification": "git-history-only"
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "dd-battle-controls-js",
@@ -639,7 +653,8 @@
       "status": "historical-reference",
       "global": "DD_BATTLE_CONTROLS",
       "historicalStatus": "active-controls-owner",
-      "verification": "git-history-only"
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "dd-confirm-screen-js",
@@ -650,7 +665,8 @@
       "status": "historical-reference",
       "global": "DD_CONFIRM_SCREEN",
       "historicalStatus": "active-screen-owner",
-      "verification": "git-history-only"
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "dd-result-screen-js",
@@ -661,7 +677,8 @@
       "status": "historical-reference",
       "global": "DD_RESULT_SCREEN",
       "historicalStatus": "active-screen-owner",
-      "verification": "git-history-only"
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "dd-product-app-v4-shell-js",
@@ -672,7 +689,8 @@
       "status": "historical-reference",
       "global": "DD_PRODUCT_APP_V4_SHELL",
       "historicalStatus": "active-app-shell",
-      "verification": "git-history-only"
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "dd-product-app-v3-5-js",
@@ -683,7 +701,8 @@
       "status": "historical-reference",
       "replacement": "dd-product-app-v4-shell-js",
       "historicalStatus": "legacy-reference",
-      "verification": "git-history-only"
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "dd-scanner-behavior-4-3-js",
@@ -693,7 +712,8 @@
       "collection": "file",
       "status": "historical-reference",
       "historicalStatus": "archived-recovery-reference",
-      "verification": "git-history-only"
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "dd-party-switch-ui-js",
@@ -703,7 +723,8 @@
       "collection": "file",
       "status": "historical-reference",
       "historicalStatus": "archived-recovery-reference",
-      "verification": "git-history-only"
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "dd-party-switch-battle-bridge-js",
@@ -713,7 +734,8 @@
       "collection": "file",
       "status": "historical-reference",
       "historicalStatus": "archived-recovery-reference",
-      "verification": "git-history-only"
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "dd-party-switch-refresh-js",
@@ -723,7 +745,8 @@
       "collection": "file",
       "status": "historical-reference",
       "historicalStatus": "archived-recovery-reference",
-      "verification": "git-history-only"
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "dd-battle-experience-4-2-js",
@@ -733,7 +756,8 @@
       "collection": "file",
       "status": "historical-reference",
       "historicalStatus": "archived-renderer-freeze-evidence",
-      "verification": "git-history-only"
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "dd-layout-viewport-lock-4-2-js",
@@ -743,7 +767,8 @@
       "collection": "file",
       "status": "historical-reference",
       "historicalStatus": "archived-recovery-reference",
-      "verification": "git-history-only"
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "dd-scanner-os-runtime-js",
@@ -753,7 +778,8 @@
       "collection": "file",
       "status": "historical-reference",
       "historicalStatus": "archived-recovery-reference",
-      "verification": "git-history-only"
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "dd-mobile-game-tray-4-2-js",
@@ -763,7 +789,8 @@
       "collection": "file",
       "status": "historical-reference",
       "historicalStatus": "retired-active-load",
-      "verification": "git-history-only"
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "dd-unified-scanner-shell-4-3-once-js",
@@ -773,7 +800,8 @@
       "collection": "file",
       "status": "historical-reference",
       "historicalStatus": "retired-active-load",
-      "verification": "git-history-only"
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "dd-battle-centerline-fix-4-3-js",
@@ -783,7 +811,8 @@
       "collection": "file",
       "status": "historical-reference",
       "historicalStatus": "retired-active-load",
-      "verification": "git-history-only"
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "dd-health-signal-bridge-js",
@@ -793,7 +822,8 @@
       "collection": "file",
       "status": "historical-reference",
       "historicalStatus": "archived-ownership-violation-evidence",
-      "verification": "git-history-only"
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "dd-scan-bg-js",
@@ -803,7 +833,8 @@
       "collection": "file",
       "status": "historical-reference",
       "historicalStatus": "archived-renderer-contention-evidence",
-      "verification": "git-history-only"
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "runtime-bridge-checks-js",
@@ -813,7 +844,34 @@
       "collection": "file",
       "status": "historical-reference",
       "historicalStatus": "studio-tooling-only",
+      "verification": "git-history-only",
+      "required": false
+    },
+    {
+      "id": "databytedex-renderer-js",
+      "label": "DataByteDex Shared Renderer",
+      "path": "/assets/js/databytedex-shared-renderer.js",
+      "kind": "script",
+      "collection": "file",
+      "status": "historical-reference",
+      "historicalStatus": "active-owner",
       "verification": "git-history-only"
     }
+  ],
+  "historicalProductGlobals": [
+    "DD_STATUS_RUNTIME",
+    "DD_SCANNER_SCREEN",
+    "DD_ENCOUNTER_SCREEN",
+    "DD_BATTLE_SCREEN",
+    "DD_BATTLE_CONTROLS",
+    "DD_CONFIRM_SCREEN",
+    "DD_RESULT_SCREEN",
+    "DD_PRODUCT_APP_V4_SHELL"
+  ],
+  "historicalTemporaryPresentationOwners": [
+    "DD_PARTY_SCREEN",
+    "DD_ITEMS_SCREEN",
+    "DD_DEX_SCREEN",
+    "DD_ADMIN_SCREEN"
   ]
 }

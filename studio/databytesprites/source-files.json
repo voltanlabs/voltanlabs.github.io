@@ -1,7 +1,7 @@
 {
   "schemaVersion": "0.6.0",
   "generatedBy": "VoltanLabs Studio DataByteSprites Source Indexer",
-  "description": "Historical v4.4.4 ownership snapshot; active-owner labels describe the former runtime only, not production.",
+  "description": "Historical v4.4.4 ownership snapshot; active-owner labels describe the former runtime only, not production. Retired executable records are git-history-only; production authority is source-files.production.json.",
   "phase": "4.4.4-status-flow-integration",
   "sourceFiles": [
     {
@@ -70,20 +70,23 @@
       "name": "dd-canon-roster.js",
       "fileType": "active-data-bridge",
       "project": "DataByteSprites",
-      "status": "active-owner",
+      "status": "historical-reference",
       "ownerRole": "public-roster-bridge",
       "path": "/assets/js/dd-canon-roster.js",
       "dependencies": [
         "dbs-species"
       ],
-      "version": "2.3.0"
+      "version": "2.3.0",
+      "historicalStatus": "active-owner",
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "src-dd-studio-data-bridge",
       "name": "dd-studio-data-bridge.js",
       "fileType": "active-data-bridge",
       "project": "DataByteSprites",
-      "status": "active-owner",
+      "status": "historical-reference",
       "ownerRole": "studio-data-bridge",
       "path": "/assets/js/dd-studio-data-bridge.js",
       "dependencies": [
@@ -92,25 +95,31 @@
         "dbs-moves",
         "dbs-type-chart"
       ],
-      "version": "2.4.1"
+      "version": "2.4.1",
+      "historicalStatus": "active-owner",
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "src-dd-status-runtime",
       "name": "dd-status-runtime.js",
       "fileType": "active-runtime",
       "project": "DataByteSprites",
-      "status": "active-owner",
+      "status": "historical-reference",
       "ownerRole": "status-state-runtime",
       "path": "/assets/js/dd-status-runtime.js",
       "dependencies": [],
-      "version": "1.3.0"
+      "version": "1.3.0",
+      "historicalStatus": "active-owner",
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "src-dd-battle-engine-2-4",
       "name": "dd-battle-engine-2-4.js",
       "fileType": "legacy-runtime-reference",
       "project": "DataByteSprites",
-      "status": "implemented-not-loaded",
+      "status": "historical-reference",
       "ownerRole": "configuration-and-battle-helper",
       "path": "/assets/js/dd-battle-engine-2-4.js",
       "dependencies": [
@@ -118,42 +127,51 @@
         "src-dd-status-runtime",
         "dbs-type-chart"
       ],
-      "version": "3.3.0"
+      "version": "3.3.0",
+      "historicalStatus": "implemented-not-loaded",
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "src-dd-battle-resolver",
       "name": "dd-battle-resolver.js",
       "fileType": "legacy-runtime-reference",
       "project": "DataByteSprites",
-      "status": "implemented-not-loaded",
+      "status": "historical-reference",
       "ownerRole": "battle-resolution-runtime",
       "path": "/assets/js/dd-battle-resolver.js",
       "dependencies": [
         "src-dd-battle-engine-2-4",
         "dbs-moves"
       ],
-      "version": "3.3.0"
+      "version": "3.3.0",
+      "historicalStatus": "implemented-not-loaded",
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "src-dd-battle-state-runtime",
       "name": "dd-battle-state-runtime.js",
       "fileType": "legacy-runtime-reference",
       "project": "DataByteSprites",
-      "status": "implemented-not-loaded",
+      "status": "historical-reference",
       "ownerRole": "battle-and-status-transition-runtime",
       "path": "/assets/js/dd-battle-state-runtime.js",
       "dependencies": [
         "src-dd-status-runtime",
         "src-dd-battle-resolver"
       ],
-      "version": "0.3.0"
+      "version": "0.3.0",
+      "historicalStatus": "implemented-not-loaded",
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "src-dd-status-battle-flow",
       "name": "dd-status-battle-flow.js",
       "fileType": "legacy-runtime-reference",
       "project": "DataByteSprites",
-      "status": "implemented-not-loaded",
+      "status": "historical-reference",
       "ownerRole": "live-status-turn-coordinator",
       "path": "/assets/js/dd-status-battle-flow.js",
       "dependencies": [
@@ -161,68 +179,83 @@
         "src-dd-battle-state-runtime",
         "src-dd-status-runtime"
       ],
-      "version": "1.0.0"
+      "version": "1.0.0",
+      "historicalStatus": "implemented-not-loaded",
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "src-dd-battle-presentation-runtime",
       "name": "dd-battle-presentation-runtime.js",
       "fileType": "legacy-presentation-reference",
       "project": "DataByteSprites",
-      "status": "retired-active-load",
+      "status": "historical-reference",
       "ownerRole": "superseded-by-app-presentation-runtime",
       "path": "/archive/databyte-discovery/recovery-diagnostics/dd-battle-presentation-runtime.js",
       "dependencies": [
         "src-dd-battle-state-runtime",
         "src-dd-status-runtime"
       ],
-      "version": "0.3.0"
+      "version": "0.3.0",
+      "historicalStatus": "retired-active-load",
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "src-dd-capture-runtime",
       "name": "dd-capture-runtime.js",
       "fileType": "active-runtime",
       "project": "DataByteSprites",
-      "status": "active-owner",
+      "status": "historical-reference",
       "ownerRole": "download-runtime",
       "path": "/assets/js/dd-capture-runtime.js",
       "dependencies": [
         "dbs-game-data"
       ],
-      "version": "3.0.0"
+      "version": "3.0.0",
+      "historicalStatus": "active-owner",
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "src-dd-encounter-runtime",
       "name": "dd-encounter-runtime.js",
       "fileType": "active-runtime",
       "project": "DataByteSprites",
-      "status": "active-owner",
+      "status": "historical-reference",
       "ownerRole": "encounter-runtime",
       "path": "/assets/js/dd-encounter-runtime.js",
       "dependencies": [
         "src-dd-capture-runtime",
         "src-dd-canon-roster"
       ],
-      "version": "3.0.0"
+      "version": "3.0.0",
+      "historicalStatus": "active-owner",
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "src-dd-player-runtime",
       "name": "dd-player-runtime.js",
       "fileType": "active-runtime",
       "project": "DataByteSprites",
-      "status": "active-owner",
+      "status": "historical-reference",
       "ownerRole": "collection-party-active-slot-inventory-dex",
       "path": "/assets/js/dd-player-runtime.js",
       "dependencies": [
         "dbs-game-data"
       ],
-      "version": "1.2.1"
+      "version": "1.2.1",
+      "historicalStatus": "active-owner",
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "src-dd-battle-core-runtime",
       "name": "dd-battle-core-runtime.js",
       "fileType": "active-runtime",
       "project": "DataByteSprites",
-      "status": "active-owner",
+      "status": "historical-reference",
       "ownerRole": "deterministic-battle-calculation-turn-and-state-owner",
       "path": "/assets/js/dd-battle-core-runtime.js",
       "dependencies": [
@@ -230,41 +263,50 @@
         "src-dd-capture-runtime",
         "src-dd-player-runtime"
       ],
-      "version": "1.2.0"
+      "version": "1.2.0",
+      "historicalStatus": "active-owner",
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "src-dd-battle-reward-runtime",
       "name": "dd-battle-reward-runtime.js",
       "fileType": "active-runtime",
       "project": "DataByteSprites",
-      "status": "active-owner",
+      "status": "historical-reference",
       "ownerRole": "battle-rewards-xp-levels-version-upgrades-and-history",
       "path": "/assets/js/dd-battle-reward-runtime.js",
       "dependencies": [
         "src-dd-player-runtime",
         "src-dd-battle-core-runtime"
       ],
-      "version": "1.1.0"
+      "version": "1.1.0",
+      "historicalStatus": "active-owner",
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "src-dd-battle-reward-presentation",
       "name": "dd-battle-reward-presentation.js",
       "fileType": "active-presentation",
       "project": "DataByteSprites",
-      "status": "active-owner",
+      "status": "historical-reference",
       "ownerRole": "battle-reward-toast-presentation",
       "path": "/assets/js/dd-battle-reward-presentation.js",
       "dependencies": [
         "src-dd-battle-reward-runtime"
       ],
-      "version": "1.1.0"
+      "version": "1.1.0",
+      "historicalStatus": "active-owner",
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "src-dd-battle-runtime",
       "name": "dd-battle-runtime.js",
       "fileType": "legacy-runtime-reference",
       "project": "DataByteSprites",
-      "status": "implemented-not-loaded",
+      "status": "historical-reference",
       "ownerRole": "public-battle-runtime-facade",
       "path": "/assets/js/dd-battle-runtime.js",
       "dependencies": [
@@ -272,140 +314,173 @@
         "src-dd-battle-state-runtime",
         "src-dd-status-runtime"
       ],
-      "version": "1.0.0"
+      "version": "1.0.0",
+      "historicalStatus": "implemented-not-loaded",
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "src-dd-party-runtime",
       "name": "dd-party-runtime.js",
       "fileType": "compatibility-reference",
       "project": "DataByteSprites",
-      "status": "archived-recovery-reference",
+      "status": "historical-reference",
       "ownerRole": "party-state-runtime",
       "path": "/archive/databyte-discovery/runtime-compatibility/dd-party-runtime.js",
       "dependencies": [],
-      "version": "1.0.0"
+      "version": "1.0.0",
+      "historicalStatus": "archived-recovery-reference",
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "src-dd-party-switch-runtime",
       "name": "dd-party-switch-runtime.js",
       "fileType": "compatibility-reference",
       "project": "DataByteSprites",
-      "status": "archived-recovery-reference",
+      "status": "historical-reference",
       "ownerRole": "active-party-slot-and-required-switch-state",
       "path": "/archive/databyte-discovery/runtime-compatibility/dd-party-switch-runtime.js",
       "dependencies": [
         "src-dd-player-runtime"
       ],
-      "version": "0.3.0"
+      "version": "0.3.0",
+      "historicalStatus": "archived-recovery-reference",
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "src-dd-inventory-runtime",
       "name": "dd-inventory-runtime.js",
       "fileType": "compatibility-reference",
       "project": "DataByteSprites",
-      "status": "archived-recovery-reference",
+      "status": "historical-reference",
       "ownerRole": "inventory-state-runtime",
       "path": "/archive/databyte-discovery/runtime-compatibility/dd-inventory-runtime.js",
       "dependencies": [
         "dbs-game-data"
       ],
-      "version": "1.0.0"
+      "version": "1.0.0",
+      "historicalStatus": "archived-recovery-reference",
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "src-dd-dex-runtime",
       "name": "dd-dex-runtime.js",
       "fileType": "compatibility-reference",
       "project": "DataByteSprites",
-      "status": "archived-recovery-reference",
+      "status": "historical-reference",
       "ownerRole": "dex-progress-runtime",
       "path": "/archive/databyte-discovery/runtime-compatibility/dd-dex-runtime.js",
       "dependencies": [],
-      "version": "1.0.0"
+      "version": "1.0.0",
+      "historicalStatus": "archived-recovery-reference",
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "src-dd-scanner-screen",
       "name": "dd-scanner-screen.js",
       "fileType": "active-screen-owner",
       "project": "DataByteSprites",
-      "status": "active-owner",
+      "status": "historical-reference",
       "ownerRole": "scanner-screen",
       "path": "/assets/js/dd-scanner-screen.js",
       "dependencies": [
         "src-dd-encounter-runtime"
       ],
-      "version": "1.0.0"
+      "version": "1.0.0",
+      "historicalStatus": "active-owner",
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "src-dd-encounter-screen",
       "name": "dd-encounter-screen.js",
       "fileType": "active-screen-owner",
       "project": "DataByteSprites",
-      "status": "active-owner",
+      "status": "historical-reference",
       "ownerRole": "encounter-screen",
       "path": "/assets/js/dd-encounter-screen.js",
       "dependencies": [
         "src-dd-encounter-runtime"
       ],
-      "version": "1.0.0"
+      "version": "1.0.0",
+      "historicalStatus": "active-owner",
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "src-dd-battle-screen",
       "name": "dd-battle-screen.js",
       "fileType": "active-screen-owner",
       "project": "DataByteSprites",
-      "status": "active-owner",
+      "status": "historical-reference",
       "ownerRole": "battle-screen",
       "path": "/assets/js/dd-battle-screen.js",
       "dependencies": [
         "src-dd-battle-core-runtime"
       ],
-      "version": "0.5.1"
+      "version": "0.5.1",
+      "historicalStatus": "active-owner",
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "src-dd-battle-controls",
       "name": "dd-battle-controls.js",
       "fileType": "active-controls-owner",
       "project": "DataByteSprites",
-      "status": "active-owner",
+      "status": "historical-reference",
       "ownerRole": "battle-controls",
       "path": "/assets/js/dd-battle-controls.js",
       "dependencies": [
         "src-dd-battle-core-runtime"
       ],
-      "version": "0.3.0"
+      "version": "0.3.0",
+      "historicalStatus": "active-owner",
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "src-dd-confirm-screen",
       "name": "dd-confirm-screen.js",
       "fileType": "active-screen-owner",
       "project": "DataByteSprites",
-      "status": "active-owner",
+      "status": "historical-reference",
       "ownerRole": "download-confirm-screen",
       "path": "/assets/js/dd-confirm-screen.js",
       "dependencies": [
         "src-dd-capture-runtime"
       ],
-      "version": "1.0.0"
+      "version": "1.0.0",
+      "historicalStatus": "active-owner",
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "src-dd-result-screen",
       "name": "dd-result-screen.js",
       "fileType": "active-screen-owner",
       "project": "DataByteSprites",
-      "status": "active-owner",
+      "status": "historical-reference",
       "ownerRole": "download-result-screen",
       "path": "/assets/js/dd-result-screen.js",
       "dependencies": [
         "src-dd-player-runtime"
       ],
-      "version": "1.0.0"
+      "version": "1.0.0",
+      "historicalStatus": "active-owner",
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "src-dd-product-app-v4-shell",
       "name": "databyte-discovery-product-app-v4-shell.js",
       "fileType": "active-app-shell",
       "project": "DataByteSprites",
-      "status": "active-owner",
+      "status": "historical-reference",
       "ownerRole": "boot-routing-context-actions",
       "path": "/assets/js/databyte-discovery-product-app-v4-shell.js",
       "dependencies": [
@@ -414,14 +489,17 @@
         "src-dd-battle-screen",
         "src-dd-battle-controls"
       ],
-      "version": "4.10.4"
+      "version": "4.10.4",
+      "historicalStatus": "active-owner",
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "src-dd-screen-registry",
       "name": "dd-screen-registry.js",
       "fileType": "active-runtime-facade",
       "project": "DataByteSprites",
-      "status": "active-owner",
+      "status": "historical-reference",
       "ownerRole": "public-screen-and-controls-registry",
       "path": "/assets/js/dd-screen-registry.js",
       "dependencies": [
@@ -432,14 +510,17 @@
         "src-dd-confirm-screen",
         "src-dd-result-screen"
       ],
-      "version": "1.1.0"
+      "version": "1.1.0",
+      "historicalStatus": "active-owner",
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "src-dd-app-presentation-runtime",
       "name": "dd-app-presentation-runtime.js",
       "fileType": "active-presentation-runtime",
       "project": "DataByteSprites",
-      "status": "active-owner",
+      "status": "historical-reference",
       "ownerRole": "app-layout-overlays-and-lifecycle-presentation",
       "path": "/assets/js/dd-app-presentation-runtime.js",
       "dependencies": [
@@ -447,14 +528,17 @@
         "src-dd-screen-registry",
         "src-dd-product-app-v4-shell"
       ],
-      "version": "1.0.0"
+      "version": "1.0.0",
+      "historicalStatus": "active-owner",
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "src-dd-app-bootstrap",
       "name": "dd-app-bootstrap.js",
       "fileType": "active-module-entrypoint",
       "project": "DataByteSprites",
-      "status": "active-owner",
+      "status": "historical-reference",
       "ownerRole": "deterministic-module-loading-and-readiness",
       "path": "/assets/js/dd-app-bootstrap.js",
       "dependencies": [
@@ -464,76 +548,118 @@
         "src-dd-app-presentation-runtime",
         "src-dd-product-app-v4-shell"
       ],
-      "version": "1.9.4"
+      "version": "1.9.4",
+      "historicalStatus": "active-owner",
+      "verification": "git-history-only",
+      "required": false
     }
   ],
   "compatibilityLayers": [
     {
       "id": "src-dd-scanner-os-runtime",
       "path": "/archive/databyte-discovery/runtime-compatibility/dd-scanner-os-runtime.js",
-      "status": "archived-recovery-reference"
+      "status": "historical-reference",
+      "historicalStatus": "archived-recovery-reference",
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "src-dd-party-switch-battle-bridge",
       "path": "/archive/databyte-discovery/runtime-compatibility/dd-party-switch-battle-bridge.js",
-      "status": "archived-recovery-reference"
+      "status": "historical-reference",
+      "historicalStatus": "archived-recovery-reference",
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "src-dd-battle-experience-4-2",
       "path": "/archive/databyte-discovery/runtime-compatibility/dd-battle-experience-4-2.js",
-      "status": "archived-renderer-freeze-evidence"
+      "status": "historical-reference",
+      "historicalStatus": "archived-renderer-freeze-evidence",
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "src-dd-health-signal-bridge",
       "path": "/archive/databyte-discovery/runtime-compatibility/dd-health-signal-bridge.js",
-      "status": "archived-ownership-violation-evidence"
+      "status": "historical-reference",
+      "historicalStatus": "archived-ownership-violation-evidence",
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "src-dd-layout-viewport-lock-4-2",
       "path": "/archive/databyte-discovery/runtime-compatibility/dd-layout-viewport-lock-4-2.js",
-      "status": "archived-recovery-reference"
+      "status": "historical-reference",
+      "historicalStatus": "archived-recovery-reference",
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "src-dd-scanner-behavior-4-3",
       "path": "/archive/databyte-discovery/runtime-compatibility/dd-scanner-behavior-4-3.js",
-      "status": "archived-recovery-reference"
+      "status": "historical-reference",
+      "historicalStatus": "archived-recovery-reference",
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "src-dd-party-switch-ui",
       "path": "/archive/databyte-discovery/runtime-compatibility/dd-party-switch-ui.js",
-      "status": "archived-recovery-reference"
+      "status": "historical-reference",
+      "historicalStatus": "archived-recovery-reference",
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "src-dd-party-switch-refresh",
       "path": "/archive/databyte-discovery/runtime-compatibility/dd-party-switch-refresh.js",
-      "status": "archived-recovery-reference"
+      "status": "historical-reference",
+      "historicalStatus": "archived-recovery-reference",
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "src-dd-scan-bg",
       "path": "/archive/databyte-discovery/runtime-compatibility/dd-scan-bg.js",
-      "status": "archived-renderer-contention-evidence"
+      "status": "historical-reference",
+      "historicalStatus": "archived-renderer-contention-evidence",
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "src-dd-collection-runtime",
       "path": "/archive/databyte-discovery/runtime-compatibility/dd-collection-runtime.js",
-      "status": "archived-recovery-reference"
+      "status": "historical-reference",
+      "historicalStatus": "archived-recovery-reference",
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "src-dd-collection-dex-runtime-bridge",
       "path": "/archive/databyte-discovery/runtime-compatibility/dd-collection-dex-runtime-bridge.js",
-      "status": "archived-recovery-reference"
+      "status": "historical-reference",
+      "historicalStatus": "archived-recovery-reference",
+      "verification": "git-history-only",
+      "required": false
     }
   ],
   "legacyReferences": [
     {
       "id": "src-product-app-v3-5",
       "path": "/assets/js/databyte-discovery-product-app-v3-5.js",
-      "replacement": "src-dd-product-app-v4-shell"
+      "replacement": "src-dd-product-app-v4-shell",
+      "status": "historical-reference",
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "src-product-app-v3",
       "path": "/assets/js/databyte-discovery-product-app-v3.js",
-      "replacement": "src-dd-product-app-v4-shell"
+      "replacement": "src-dd-product-app-v4-shell",
+      "status": "historical-reference",
+      "verification": "git-history-only",
+      "required": false
     },
     {
       "id": "src-databyte-standalone-app",
@@ -543,7 +669,10 @@
     {
       "id": "src-dd-battle-os-v2",
       "path": "/assets/js/dd-battle-os-v2.js",
-      "replacement": "src-dd-battle-screen"
+      "replacement": "src-dd-battle-screen",
+      "status": "historical-reference",
+      "verification": "git-history-only",
+      "required": false
     }
   ],
   "plannedOwners": [

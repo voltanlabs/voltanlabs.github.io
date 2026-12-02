@@ -92,3 +92,7 @@ Removed three obsolete Dex compatibility scripts and 37 archived executable HTML
 ## Generator consolidation
 
 Retired three v4 manifest generator executables. Production manifest literal matches committed JSON byte-for-byte and all descriptor paths exist in baseline 0badb1b55711081ceb719965b805f7cdffc23fc6. Added production manifest and configuration fallback checks to runtime CI. Historical game-data.v1.json retained as provenance. Node execution and CI results pending.
+
+## Registry retirement annotations
+
+Annotated 120 retired executable descriptor occurrences as git-history-only and nonrequired. Replaced deleted public Dex renderer in diagnostics fetch registry with current public renderer. Legacy global requirements preserved as historical metadata. Legacy registry validation remains scoped historical; downstream ownership and repair algorithms still require migration. Baseline b24c84ca4127447f1268ca78a32a3ee71aa1a84e.
