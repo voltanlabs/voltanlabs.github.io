@@ -88,3 +88,7 @@ Removed 35 remaining `assets/js/dd-*.js` compatibility executables. Inspected al
 ## Dex and archive retirement
 
 Removed three obsolete Dex compatibility scripts and 37 archived executable HTML/JS copies (1623506 bytes). Current public Dex uses independent renderer. Archive README records exact blob IDs and recovery baseline 27fd925c3e79417db76efb8ff79f78b13d6e8fa0. Historical registry references remain pending reconciliation. No production game or artwork changes.
+
+## Generator consolidation
+
+Retired three v4 manifest generator executables. Production manifest literal matches committed JSON byte-for-byte and all descriptor paths exist in baseline 0badb1b55711081ceb719965b805f7cdffc23fc6. Added production manifest and configuration fallback checks to runtime CI. Historical game-data.v1.json retained as provenance. Node execution and CI results pending.

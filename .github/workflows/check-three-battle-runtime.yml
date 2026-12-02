@@ -9,3 +9,5 @@ jobs:
         with:
           node-version: '22'
       - run: node --test tests/three-battle-runtime.test.mjs
+      - run: node studio/tools/generate-production-game-data.mjs --check
+      - run: node studio/tools/generate-runtime-type-chart.mjs --check

@@ -320,3 +320,7 @@ The v4 runtime builder `studio/tools/build-data-discovery-runtime.mjs` and its a
 ## Legacy bootstrap retirement
 
 Removed `assets/js/dd-app-bootstrap.js`, `assets/js/dd-runtime-bundle.js` and the unused manifest-driven `assets/js/studio-runtime-loader.js`. Public entry redirects to Three.js; v2 page uses a separate script. Historical manifest remains readable but is not executable. References in historical records are provenance, not restore instructions. Recover original files from commit `3f342adddbe3edf0f0778e8bb4c07bb4f324b4f3`. Remaining v4 source modules retained pending historical test and global-consumer audit.
+
+## Production data generation (supersedes v4 generator instructions)
+
+Use `node studio/tools/generate-production-game-data.mjs --check` for the production source descriptor contract. The former generate-game-data entry and reconstructed implementations are retired; game-data.v1.json is historical. Species projection and configuration fallback generation retain their separate owners.
