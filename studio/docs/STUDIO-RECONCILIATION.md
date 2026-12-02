@@ -112,3 +112,8 @@ Preserved exact prior rules in rules.legacy-v4.json; removed four obsolete activ
 ## Runtime audit migration
 
 Runtime Audit 2.0.0 checks Studio script registrations, treats missing manifest and unregistered scripts as review conditions, and consumes Validation Engine productionSource status without reimplementing the inspector. Refreshes on diagnostics and production validation events. Execution remains unverified. Runtime dependency validator and manifest completeness require follow-up. Browser and CI verification pending.
+
+
+## Dependency reconciliation
+
+Validation Engine 1.4.0 exports all indexed references and repair suggestions; UI previews remain bounded. Permitted references are not verified. Duplicate mechanics nodes are reported. Graph Viewer 2.1.0 exports production static graph separately and refreshes on production inspection completion. Two-way hints are not exhaustive cycle detection. Runtime Dependency Validator 1.1.0 requires a manifest and does not infer execution order from catalog order. CI and browser verification pending.

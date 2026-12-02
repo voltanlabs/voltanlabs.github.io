@@ -2,7 +2,7 @@
 // Phase 2.0 Dependency Graph Viewer for VoltanLabs Studio Diagnostics.
 
 (function () {
-  const SCRIPT_VERSION = "2.0.0";
+  const SCRIPT_VERSION = "2.1.0";
 
   function asArray(value) { return Array.isArray(value) ? value : []; }
   function escapeHtml(value) {
@@ -38,7 +38,7 @@
       const to = ensureNode(targetId, { label: edge.target, kind: edge.targetSource || "target", source: edge.targetSource, path: edge.targetPath });
       from.outbound += 1;
       to.inbound += 1;
-      if (edge.status !== "resolved") to.unresolved = true;
+      if (edge.status === "unresolved") to.unresolved = true;
       return {
         id: `edge-${index + 1}`,
         from: from.id,
@@ -52,8 +52,8 @@
     });
 
     const nodeList = [...nodes.values()].sort((a, b) => (b.inbound + b.outbound) - (a.inbound + a.outbound) || a.id.localeCompare(b.id));
-    const orphanHints = nodeList.filter((node) => node.inbound === 0 || node.outbound === 0).slice(0, 20);
-    const unresolvedEdges = graphEdges.filter((edge) => edge.status !== "resolved");
+    const orphanHints = nodeList.filter((node) => node.inbound === 0 || node.outbound === 0);
+    const unresolvedEdges = graphEdges.filter((edge) => edge.status === "unresolved");
     const circularHints = findCircularHints(graphEdges);
 
     return {
@@ -63,6 +63,8 @@
       edgeCount: graphEdges.length,
       resolvedEdgeCount: graphEdges.filter((edge) => edge.status === "resolved").length,
       unresolvedEdgeCount: unresolvedEdges.length,
+      permittedUnverifiedEdgeCount: graphEdges.filter(edge => edge.status === "permitted-unverified").length,
+      productionStaticGraph: report?.productionSource || {status:"pending",executionVerified:false},
       orphanHintCount: orphanHints.length,
       circularHintCount: circularHints.length,
       nodes: nodeList,
@@ -88,7 +90,7 @@
         }
       });
     });
-    return hints.slice(0, 20);
+    return hints;
   }
 
   function exportGraph(graph) {
@@ -123,7 +125,7 @@
   function renderEdgeList(graph, filter) {
     const mode = filter || "all";
     let edges = graph.edges;
-    if (mode === "unresolved") edges = edges.filter((edge) => edge.status !== "resolved");
+    if (mode === "unresolved") edges = edges.filter((edge) => edge.status === "unresolved");
     if (mode === "resolved") edges = edges.filter((edge) => edge.status === "resolved");
     return edges.slice(0, 30).map((edge) => `<li class="mb-2 rounded-lg border border-white/10 bg-black/20 p-3">
       <span class="text-[#FFD700]">${escapeHtml(edge.from)}</span>
@@ -140,13 +142,14 @@
     if (existing) existing.remove();
     const graph = buildGraphModel(report);
     report.dependencyGraph = graph;
+    window.VOLTAN_DEPENDENCY_GRAPH = graph;
 
     output.insertAdjacentHTML("afterbegin", `<section id="dependencyGraphViewer" class="lg:col-span-2 rounded-2xl border border-[#007BFF]/40 bg-[#0d1d31]/90 p-5">
       <div class="flex flex-wrap items-start justify-between gap-4">
         <div>
           <p class="text-xs uppercase tracking-wide text-[#FFD700]">Phase 2.0 Dependency Graph Viewer</p>
           <h2 class="text-2xl font-bold text-[#FFD700] mt-1">Repository Relationship Map</h2>
-          <p class="text-gray-300 mt-3">Maps source-aware links from runtime requirements, lore relations, assets, dex refs, moves, abilities, and mechanics graph edges. This creates the visual base for future circular dependency and orphan repair tools.</p>
+          <p class="text-gray-300 mt-3">Maps source-aware links from runtime requirements, lore relations, assets, dex refs, moves, abilities, and mechanics graph edges. Knowledge relationships only; production static imports are included separately in the export. Circular hints are two-way references, not exhaustive cycle detection.</p>
         </div>
         <div class="flex flex-wrap gap-2">
           <button id="exportDependencyGraph" class="px-3 py-2 rounded-xl border border-[#FFD700] text-[#FFD700] text-sm font-bold">Export Graph</button>
@@ -195,6 +198,7 @@
   }
 
   function boot() {
+    document.addEventListener("studio:production-validation-ready", () => renderGraphPanel(window.VOLTAN_VALIDATION_REPORT));
     let attempts = 0;
     const timer = window.setInterval(() => {
       attempts += 1;

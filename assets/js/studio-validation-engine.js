@@ -4,7 +4,7 @@
 (function () {
   const SOURCE_REGISTRY = "/studio/diagnostics/sources.json";
   const RULES_MANIFEST = "/studio/validation/rules.json";
-  const ENGINE_VERSION = "1.3.0";
+  const ENGINE_VERSION = "1.4.0";
   let latestReport = null;
 
   function asArray(value) { return Array.isArray(value) ? value : []; }
@@ -213,7 +213,8 @@
   function validateMechanicsGraph(records) {
     const findings = [];
     records.filter((record) => record.kind === "mechanicsGraph").forEach((record) => {
-      const nodeIds = new Set(asArray(record.data.nodes).map((node) => node.id));
+      const nodeIds = new Set();
+      asArray(record.data.nodes).forEach(node => { if (!node.id || nodeIds.has(node.id)) findings.push(finding("error", "mechanics-graph-integrity", "Missing or duplicate graph node ID: " + node.id, {path:record.path,id:node.id})); nodeIds.add(node.id); });
       const edgeTypes = new Set(asArray(record.data.graphModel && record.data.graphModel.edgeTypes));
       asArray(record.data.edges).forEach((edge) => {
         if (!nodeIds.has(edge.source)) findings.push(finding("error", "mechanics-graph-integrity", `Graph edge source missing: ${edge.source}`, edge));
@@ -282,7 +283,7 @@
   }
 
   function buildDependencyExplorer(model) {
-    return model.references.slice(0, 80).map((ref) => {
+    return model.references.map((ref) => {
       const targetId = resolveCanonicalId(ref.target, model);
       const targetSource = targetId ? model.sourceIndex.get(targetId) : null;
       return {
@@ -296,13 +297,13 @@
         sourcePath: ref.sourcePath,
         targetSource: targetSource ? targetSource.label : null,
         targetPath: targetSource ? targetSource.path : null,
-        status: targetId ? "resolved" : "unresolved"
+        status: targetId ? "resolved" : isReferenceAllowed(ref, model) ? "permitted-unverified" : "unresolved"
       };
     });
   }
 
   function buildRepairSuggestions(findings) {
-    return findings.slice(0, 12).map((item) => {
+    return findings.map((item) => {
       const sourcePath = item.detail && (item.detail.sourcePath || item.detail.path || (typeof item.detail === "string" ? item.detail : null));
       const target = item.detail && item.detail.target;
       const base = { rule: item.rule, severity: item.severity, finding: item.message, sourcePath };
@@ -346,12 +347,12 @@
   }
 
   function renderDependencyExplorer(report) {
-    const items = report.dependencyExplorer.slice(0, 20).map((edge) => `<li class="mb-2"><span class="text-[#FFD700]">${escapeHtml(edge.fromTitle)}</span> <span class="text-gray-400">${escapeHtml(edge.field)}</span> → <span class="${edge.status === "resolved" ? "text-emerald-200" : "text-red-200"}">${escapeHtml(edge.target)}</span><span class="text-gray-500"> ${edge.targetSource ? `(${escapeHtml(edge.targetSource)})` : "(unresolved)"}</span></li>`).join("");
+    const items = report.dependencyExplorer.slice(0, 20).map((edge) => `<li class="mb-2"><span class="text-[#FFD700]">${escapeHtml(edge.fromTitle)}</span> <span class="text-gray-400">${escapeHtml(edge.field)}</span> → <span class="${edge.status === "resolved" ? "text-emerald-200" : "text-red-200"}">${escapeHtml(edge.target)}</span><span class="text-gray-500"> ${edge.targetSource ? `(${escapeHtml(edge.targetSource)})` : `(${escapeHtml(edge.status)})`}</span></li>`).join("");
     return `<article class="rounded-2xl border border-white/10 bg-black/25 p-5"><p class="text-xs uppercase tracking-wide text-[#FFD700]">Dependency Explorer</p><h2 class="text-2xl font-bold text-[#FFD700] mt-1">Cross-Index Edges</h2><p class="text-gray-300 mt-3">Source-aware links generated from runtime requirements, move/ability ownership, lore relations, assets, dex refs, and mechanics graph edges.</p><ul class="mt-4 text-sm">${items || "<li>No dependency edges found.</li>"}</ul></article>`;
   }
 
   function renderRepairSuggestions(report) {
-    const items = report.repairSuggestions.map((item) => `<li class="mb-3"><p class="font-bold text-white">${escapeHtml(item.finding)}</p><p class="text-gray-300">${escapeHtml(item.action)}</p>${item.sourcePath ? `<p class="text-xs text-gray-500 mt-1">Source: ${escapeHtml(item.sourcePath)}</p>` : ""}</li>`).join("");
+    const items = report.repairSuggestions.slice(0, 12).map((item) => `<li class="mb-3"><p class="font-bold text-white">${escapeHtml(item.finding)}</p><p class="text-gray-300">${escapeHtml(item.action)}</p>${item.sourcePath ? `<p class="text-xs text-gray-500 mt-1">Source: ${escapeHtml(item.sourcePath)}</p>` : ""}</li>`).join("");
     return `<article class="rounded-2xl border border-white/10 bg-black/25 p-5"><p class="text-xs uppercase tracking-wide text-[#FFD700]">Actionable Diagnostics</p><h2 class="text-2xl font-bold text-[#FFD700] mt-1">Repair Suggestions</h2><ul class="mt-4 text-sm list-disc ml-5">${items || "<li>No repair suggestions needed.</li>"}</ul></article>`;
   }
 
@@ -382,7 +383,7 @@
       }
       const data = await fetchJson(source.path);
       const items = getCollection(data, source.collection).filter(item => !["historical-review","historical-reference"].includes(item?.status) && item?.verification !== "git-history-only");
-      return { ...source, ok: true, count: items.length || 1, ms: Math.round(performance.now() - started), data, items };
+      return { ...source, ok: true, count: items.length, ms: Math.round(performance.now() - started), data, items };
     } catch (error) {
       return { ...source, ok: false, count: 0, ms: Math.round(performance.now() - started), data: null, items: [], error: String(error) };
     }
