@@ -84,3 +84,7 @@ All ten remaining v4 bundle sources removed. Global-reference search found histo
 ## Compatibility script retirement
 
 Removed 35 remaining `assets/js/dd-*.js` compatibility executables. Inspected all 29 non-archive HTML files outside Three.js and the Three.js entry; none directly references these scripts. The v2 encounter globals are supplied by `assets/includes.js`, with fallback values in its separate game script; both retained. Search checks are indexed and not exhaustive dynamic dependency proof. Historical registry and archive references remain pending reconciliation. Recovery baseline: 76006e868c447fb566205e63e1d9e372ad756159. Production execution and CI not verified.
+
+## Dex and archive retirement
+
+Removed three obsolete Dex compatibility scripts and 37 archived executable HTML/JS copies (1623506 bytes). Current public Dex uses independent renderer. Archive README records exact blob IDs and recovery baseline 27fd925c3e79417db76efb8ff79f78b13d6e8fa0. Historical registry references remain pending reconciliation. No production game or artwork changes.
