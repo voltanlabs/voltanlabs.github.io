@@ -127,3 +127,9 @@ Integrity-v2 uses error and warning penalties only; legacyHealthScore preserves 
 ## Master report integrity
 
 Canonical integrity-v2 scoring is no longer overwritten by the compatibility calibrator. Master report collects current registered module outputs silently to avoid recursive collection events. Export readiness checks report completeness, counts, canonical score and terminal static inspection status; readiness does not imply successful inspection or gameplay. Snapshot preserves full findings and repair suggestions plus scoring metadata. Runtime verification pending.
+
+## Master report output inventory (0.3.0)
+
+The manifest declares 15 required report outputs and three infrastructure components. Verifier 1.5.0 checks the inventory from the validation source record, missing and unexpected outputs, and duplicate declarations. Complete means export completeness, not gameplay readiness. Partial JSON exports remain available. Cache reference master-report-verifier-6 confirmed on main.
+
+Manual gameplay smoke test reported by project owner on 2026-12-02: no observed bugs or nonworking features, perceived faster response. Exact tested revision and test coverage not recorded; no benchmark or comprehensive execution certification claimed. Automated regression and fresh export verification remain pending.
