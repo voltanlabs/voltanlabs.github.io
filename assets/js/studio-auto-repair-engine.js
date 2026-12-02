@@ -2,7 +2,7 @@
 // Phase 2.0 Auto Repair Engine for VoltanLabs Studio Diagnostics.
 
 (function () {
-  const SCRIPT_VERSION = "2.0.0";
+  const SCRIPT_VERSION = "2.1.0";
 
   const REPAIR_RULES = {
     "documentation-drift": {
@@ -112,7 +112,8 @@
 
   function buildRepairPlan(report) {
     const findings = asArray(report && report.findings);
-    const repairs = findings.map(buildRepairItem);
+    const informationalFindings = findings.filter(item => item.severity !== "error" && item.severity !== "warning");
+    const repairs = findings.filter(item => item.severity === "error" || item.severity === "warning").map(buildRepairItem);
     const byMode = repairs.reduce((acc, item) => {
       acc[item.mode] = (acc[item.mode] || 0) + 1;
       return acc;
@@ -128,6 +129,7 @@
       generatedAt: new Date().toISOString(),
       scriptVersion: SCRIPT_VERSION,
       totalRepairs: repairs.length,
+      informationalReviewCount: informationalFindings.length,
       safeAutoFixes: byMode["safe-auto-fix"] || 0,
       assistedFixes: byMode["assisted-fix"] || 0,
       manualReviews: byMode["manual-review"] || 0,
@@ -160,6 +162,7 @@
     const lines = [
       "Phase 2.0 Auto Repair Plan",
       `Total repairs: ${activePlan.totalRepairs}`,
+      `Informational findings (not repair tasks): ${activePlan.informationalReviewCount}`,
       `Safe auto-fixes: ${activePlan.safeAutoFixes}`,
       `Assisted fixes: ${activePlan.assistedFixes}`,
       `Manual reviews: ${activePlan.manualReviews}`,
@@ -214,7 +217,7 @@
         <div class="rounded-xl border border-white/10 bg-black/25 p-4"><p class="text-gray-400 text-sm">Projected Health</p><strong class="text-2xl text-[#FFD700]">${plan.estimatedImpact.projectedHealthAfterSafeAndAssistedFixes}%</strong></div>
       </div>
       <div class="grid md:grid-cols-3 gap-3 mt-5">${categories}</div>
-      <h3 class="text-xl font-bold text-white mt-6">Repair Queue Preview</h3>
+      <h3 class="text-xl font-bold text-white mt-6">Repair Queue Preview</h3><p class="text-sm text-gray-400">${plan.informationalReviewCount} informational findings retained in validation, excluded from repair queue.</p>
       <ul class="mt-4">${renderRepairQueue(plan)}</ul>
     </section>`);
 
