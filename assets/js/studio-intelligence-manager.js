@@ -7,7 +7,7 @@
   function register(id,reader){if(!id||typeof reader!=='function')return;modules.set(id,reader);state.summary.registered=modules.size}
   function collect(){
     let completed=0,failed=0;state.generatedAt=new Date().toISOString();state.modules={};
-    modules.forEach((reader,id)=>{try{const data=reader();state.modules[id]={ok:!!data,scope:id==='productionSource'?'production-static-source':['moduleOwnershipAudit','runtimeAudit','predictiveDiagnostics','autoRepair','dependencyGraph','coverageHeatMap','repositoryEvolution'].includes(id)?'legacy-derived':'studio-shared',data:clone(data)};if(data)completed++}catch(e){failed++;state.modules[id]={ok:false,error:String(e&&e.message||e)}}});
+    modules.forEach((reader,id)=>{try{const data=reader();state.modules[id]={ok:!!data,scope:id==='productionSource'?'production-static-source':id==='moduleOwnershipAudit'?'production-ownership-descriptors':['moduleOwnershipAudit','runtimeAudit','predictiveDiagnostics','autoRepair','dependencyGraph','coverageHeatMap','repositoryEvolution'].includes(id)?'legacy-derived':'studio-shared',data:clone(data)};if(data)completed++}catch(e){failed++;state.modules[id]={ok:false,error:String(e&&e.message||e)}}});
     state.summary={registered:modules.size,completed,failed};
     window.VOLTAN_STUDIO_INTELLIGENCE=state;
     document.dispatchEvent(new CustomEvent('studio:intelligence-collected',{detail:state}));

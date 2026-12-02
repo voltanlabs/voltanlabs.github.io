@@ -100,3 +100,7 @@ Annotated 120 retired executable descriptor occurrences as git-history-only and 
 ## Active validation source migration
 
 Engine 1.3.0 and registry 0.5.0 separate 13 historical sources from active fetches; add five production descriptors. Historical items excluded from active record model; empty coverage categories no longer score 100. Existing ownership validator, rules metadata, calibration and downstream repair/coverage modules still need migration. Registry health is not gameplay certification. Browser and CI verification pending.
+
+## Production ownership validation
+
+Replaced v3.5/v4 owner checks with one production descriptor validator and compatibility report adapter. Compare observed HTML entry paths to inventory, validate unique descriptors, preserve documented boundary review warnings. Static mapping never certifies exclusive ownership or gameplay. Existing rules metadata remains historical pending migration. Browser and CI tests pending.
