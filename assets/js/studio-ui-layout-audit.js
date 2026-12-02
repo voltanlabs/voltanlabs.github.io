@@ -2,7 +2,7 @@
 // Studio Intelligence UI Layout Audit v1.
 // Observational only: reports layout risks without changing page or gameplay behavior.
 (function () {
-  const VERSION = "1.0.0";
+  const VERSION = "1.1.0";
   const AUDIT_ID = "studio-ui-layout-audit";
 
   function escapeHtml(value) {
@@ -65,7 +65,7 @@
       src.includes("dd-unified-scanner-shell") ||
       src.includes("dd-battle-centerline-fix")
     ));
-    const hasAppPresentation = !!window.DD_APP_PRESENTATION_RUNTIME;
+    const hasAppPresentation = null; // Historical field; current-page audit does not require v4 globals.
     return {
       layoutScripts: scripts,
       hasAppPresentation,
@@ -79,7 +79,6 @@
     if (report.overflow.horizontalOverflow) findings.push({ severity: "warning", message: "Page has horizontal overflow risk.", detail: report.overflow.document });
     if (report.overflow.overflowingElements.length) findings.push({ severity: "info", message: `${report.overflow.overflowingElements.length} overflowing element sample(s) detected.`, detail: report.overflow.overflowingElements });
     if (report.scanner.duplicateLayoutRisk) findings.push({ severity: "warning", message: "Potential duplicate Scanner/Battle layout ownership detected.", detail: report.scanner.layoutScripts });
-    if (location.pathname.includes("databyte-discovery") && !report.scanner.hasAppPresentation) findings.push({ severity: "warning", message: "Data Discovery page did not expose DD_APP_PRESENTATION_RUNTIME.", detail: report.scanner.layoutScripts });
     if (!findings.length) findings.push({ severity: "ok", message: "No immediate UI layout risks detected.", detail: null });
     return findings;
   }
@@ -90,6 +89,8 @@
       version: VERSION,
       generatedAt: new Date().toISOString(),
       path: location.pathname,
+      scope: "current-document-layout",
+      productionGameplayVerified: false,
       overflow: auditOverflow(),
       scanner: auditScannerOwnership()
     };

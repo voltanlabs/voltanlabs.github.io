@@ -72,3 +72,7 @@ Removed `assets/js/dd-app-bootstrap.js`, `assets/js/dd-runtime-bundle.js` and th
 ## Historical test retirement
 
 Removed the v4-only regression executable from the current tree; recover it from commit `0aeeac531e2d452f75b5bc087ae85c912131fe0b`. Its public redirect assertion migrated to the production suite without pinning a cache query version. Historical behavioral tests are not equivalent to production coverage; replacement gameplay tests remain required. Production CI already invokes the production suite. No runtime source deletion in this commit.
+
+## Legacy presentation retirement
+
+Removed nine v4 presentation/shell modules and the historical runtime bridge checks. UI layout audit 1.1.0 no longer expects the retired presentation global; it observes the current document only and retains legacy wrapper detection. Historical source references remain provenance. Search results were checked for global consumers; archived copies remain pending cleanup. Recovery baseline: 2f527146105ccd4d9cad14773fadd05a49efb463. Production browser execution not verified.
