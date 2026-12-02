@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "0.2.0",
+  "schemaVersion": "0.2.1",
   "generatedBy": "VoltanLabs Studio Intelligence Core",
   "status": "active-foundation",
   "phase": "Production reconciliation",
@@ -66,7 +66,7 @@
       "status": "active",
       "script": "/assets/js/studio-validation-engine.js",
       "role": "Builds the main diagnostics report and repository model.",
-      "scope": "historical-v4 or legacy-derived"
+      "scope": "production-studio-registry"
     },
     {
       "id": "studio-health-history",
@@ -98,15 +98,15 @@
       "status": "active",
       "script": "/assets/js/studio-module-ownership-audit.js",
       "role": "Maps canonical runtime owners from the shared diagnostics report and ownership registry.",
-      "scope": "historical-v4 or legacy-derived"
+      "scope": "production-ownership-descriptors"
     },
     {
       "id": "studio-runtime-audit",
       "label": "Runtime Audit",
       "status": "active",
       "script": "/assets/js/studio-runtime-audit.js",
-      "role": "Compares live page script loading against the runtime manifest and diagnostics registry.",
-      "scope": "historical-v4 or legacy-derived"
+      "role": "Checks Studio script registrations and consumes canonical production static inspection; does not verify execution.",
+      "scope": "studio-registration-and-production-static-source"
     },
     {
       "id": "studio-runtime-dependency-validator",

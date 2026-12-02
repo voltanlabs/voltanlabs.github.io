@@ -64,3 +64,7 @@ Keep this registry synchronized with:
 ## Production reconciliation
 
 Intelligence Manager 1.5.0 collects productionSource separately and labels legacy-derived outputs. Production static inspector is not execution certification. Legacy repair recommendations remain pending migration and must not be treated as production instructions.
+
+## Runtime audit migration
+
+Runtime Audit 2.0.0 checks Studio script registrations, treats missing manifest and unregistered scripts as review conditions, and consumes Validation Engine productionSource status without reimplementing the inspector. Refreshes on diagnostics and production validation events. Execution remains unverified. Runtime dependency validator and manifest completeness require follow-up. Browser and CI verification pending.

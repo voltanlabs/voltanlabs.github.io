@@ -108,3 +108,7 @@ Replaced v3.5/v4 owner checks with one production descriptor validator and compa
 ## Validation rules contract 0.3.0
 
 Preserved exact prior rules in rules.legacy-v4.json; removed four obsolete active rule groups and canonicalRuntime v4 metadata. Added production static source and ownership descriptor contracts with implementation paths. Species and configuration contracts unchanged. Rule metadata describes existing checks; it does not introduce new gameplay enforcement. Runtime audit and downstream scoring remain pending. Browser and CI verification pending.
+
+## Runtime audit migration
+
+Runtime Audit 2.0.0 checks Studio script registrations, treats missing manifest and unregistered scripts as review conditions, and consumes Validation Engine productionSource status without reimplementing the inspector. Refreshes on diagnostics and production validation events. Execution remains unverified. Runtime dependency validator and manifest completeness require follow-up. Browser and CI verification pending.
