@@ -1,15 +1,8 @@
 {
-  "schemaVersion": "0.4.4",
+  "schemaVersion": "0.5.0",
   "generatedBy": "VoltanLabs Studio Diagnostics",
-  "description": "Registry of live Studio, DataByteSprites, recovery infrastructure, game bridge, documentation, Studio Intelligence, ownership audits, and runtime sources that Diagnostics should validate for the Data Discovery 4.4.3 recovery and governance state.",
+  "description": "Current Studio and production source descriptors; historical sources excluded from active validation.",
   "sources": [
-    {
-      "id": "knowledge-v2",
-      "label": "Knowledge Engine v2",
-      "path": "/studio/knowledge/index.v2.json",
-      "kind": "registry",
-      "collection": "modules,indexes,runtimeOwners,recoveryInfrastructure"
-    },
     {
       "id": "studio-operations",
       "label": "Studio Operations",
@@ -23,13 +16,6 @@
       "path": "/studio/intelligence/core.manifest.json",
       "kind": "modules",
       "collection": "activeModules,plannedAudits,recoveryGovernance"
-    },
-    {
-      "id": "dbs-game-data",
-      "label": "DataByteSprites Game Data Manifest",
-      "path": "/studio/databytesprites/game-data.v1.json",
-      "kind": "gameData",
-      "collection": "items,encounterPools,validationTargets,nextSystems"
     },
     {
       "id": "dbs-species",
@@ -47,27 +33,6 @@
       "collection": "lore"
     },
     {
-      "id": "dbs-source-files",
-      "label": "DataByteSprites Source Files",
-      "path": "/studio/databytesprites/source-files.json",
-      "kind": "sourceFile",
-      "collection": "sourceFiles"
-    },
-    {
-      "id": "dbs-mechanics-graph",
-      "label": "DataByteSprites Mechanics Graph",
-      "path": "/studio/databytesprites/mechanics-graph.json",
-      "kind": "mechanicsGraph",
-      "collection": "nodes,edges"
-    },
-    {
-      "id": "dbs-moves",
-      "label": "DataByteSprites Moves",
-      "path": "/studio/databytesprites/moves.json",
-      "kind": "move",
-      "collection": "moves"
-    },
-    {
       "id": "dbs-type-chart",
       "label": "DataByteSprites Configuration Chart",
       "path": "/studio/databytesprites/type-chart.json",
@@ -83,26 +48,12 @@
       "collection": "abilities"
     },
     {
-      "id": "runtime-manifest",
-      "label": "Runtime Manifest",
-      "path": "/studio/runtime/load-order.json",
-      "kind": "runtime",
-      "collection": "modules,phases,legacyModules,knownValidationIssues,recoveryInfrastructure"
-    },
-    {
       "id": "species-reconstructor",
       "label": "Species Index Reconstructor",
       "path": "/studio/tools/reconstruct-species-index.mjs",
       "kind": "recoveryTool",
       "collection": "file",
       "status": "active-tool"
-    },
-    {
-      "id": "phase-1-2-completion",
-      "label": "Phase 1.2 Completion Manifest",
-      "path": "/studio/validation/phase-1.2-completion.json",
-      "kind": "milestone",
-      "collection": "completedCapabilities"
     },
     {
       "id": "project-state",
@@ -123,50 +74,6 @@
       "id": "studio-reference",
       "label": "Consolidated Studio Reference",
       "path": "/docs/studio-reference.md",
-      "kind": "documentation",
-      "collection": "file"
-    },
-    {
-      "id": "phase-4-3-architecture-snapshot",
-      "label": "Phase 4.3 Architecture Snapshot",
-      "path": "/docs/phase-4.3-architecture-snapshot.md",
-      "kind": "documentation",
-      "collection": "file",
-      "status": "historical-snapshot"
-    },
-    {
-      "id": "runtime-ownership-audit",
-      "label": "Data Discovery Runtime Ownership Audit",
-      "path": "/docs/databyte-runtime-ownership-audit.md",
-      "kind": "documentation",
-      "collection": "file"
-    },
-    {
-      "id": "gameplay-ownership-audit",
-      "label": "Data Discovery Gameplay Ownership and Gap Audit",
-      "path": "/docs/databyte-gameplay-ownership-audit.md",
-      "kind": "documentation",
-      "collection": "file"
-    },
-    {
-      "id": "ownership-map",
-      "label": "Data Discovery Ownership Map",
-      "path": "/docs/data-discovery-ownership-map.md",
-      "kind": "documentation",
-      "collection": "file",
-      "status": "current"
-    },
-    {
-      "id": "phase-4-bookkeeping",
-      "label": "Data Discovery Phase 4 Bookkeeping",
-      "path": "/docs/datadiscovery-phase-4-bookkeeping.md",
-      "kind": "documentation",
-      "collection": "file"
-    },
-    {
-      "id": "integration-roadmap",
-      "label": "Studio Game Integration Roadmap",
-      "path": "/studio/docs/STUDIO_GAME_INTEGRATION_ROADMAP.md",
       "kind": "documentation",
       "collection": "file"
     },
@@ -236,6 +143,41 @@
       "kind": "script",
       "collection": "file",
       "status": "active-owner"
+    },
+    {
+      "id": "production-knowledge",
+      "label": "Production Knowledge",
+      "path": "/studio/knowledge/production.json",
+      "kind": "registry",
+      "collection": "modules,indexes"
+    },
+    {
+      "id": "production-source-files",
+      "label": "Production Source Inventory",
+      "path": "/studio/databytesprites/source-files.production.json",
+      "kind": "sourceFile",
+      "collection": "sourceFiles"
+    },
+    {
+      "id": "production-game-data",
+      "label": "Production Game Data Contract",
+      "path": "/studio/databytesprites/game-data.production.json",
+      "kind": "registry",
+      "collection": "sources"
+    },
+    {
+      "id": "production-rulebook",
+      "label": "Production Rulebook",
+      "path": "/three-battle/THREE-BATTLE-RULEBOOK.md",
+      "kind": "documentation",
+      "collection": "file"
+    },
+    {
+      "id": "production-ownership",
+      "label": "Production Ownership Map",
+      "path": "/three-battle/OWNERSHIP-MAP.md",
+      "kind": "documentation",
+      "collection": "file"
     }
   ],
   "validationHints": {
@@ -323,7 +265,7 @@
   "temporaryPresentationOwners": [],
   "knownGovernanceIssues": [],
   "nextStep": "Synchronize DataByteSprites source-files and mechanics-graph indexes with the recovered battle helper and canonical status runtime.",
-  "scope": "legacy-v4-registry",
+  "scope": "production-studio-registry",
   "repositoryOnlySources": [
     {
       "id": "species-reconstruction-workflow",
@@ -873,5 +815,113 @@
     "DD_ITEMS_SCREEN",
     "DD_DEX_SCREEN",
     "DD_ADMIN_SCREEN"
+  ],
+  "historicalRegistrySources": [
+    {
+      "id": "knowledge-v2",
+      "label": "Knowledge Engine v2",
+      "path": "/studio/knowledge/index.v2.json",
+      "kind": "registry",
+      "collection": "modules,indexes,runtimeOwners,recoveryInfrastructure",
+      "scope": "historical-review"
+    },
+    {
+      "id": "dbs-game-data",
+      "label": "DataByteSprites Game Data Manifest",
+      "path": "/studio/databytesprites/game-data.v1.json",
+      "kind": "gameData",
+      "collection": "items,encounterPools,validationTargets,nextSystems",
+      "scope": "historical-review"
+    },
+    {
+      "id": "dbs-source-files",
+      "label": "DataByteSprites Source Files",
+      "path": "/studio/databytesprites/source-files.json",
+      "kind": "sourceFile",
+      "collection": "sourceFiles",
+      "scope": "historical-review"
+    },
+    {
+      "id": "dbs-mechanics-graph",
+      "label": "DataByteSprites Mechanics Graph",
+      "path": "/studio/databytesprites/mechanics-graph.json",
+      "kind": "mechanicsGraph",
+      "collection": "nodes,edges",
+      "scope": "historical-review"
+    },
+    {
+      "id": "dbs-moves",
+      "label": "DataByteSprites Moves",
+      "path": "/studio/databytesprites/moves.json",
+      "kind": "move",
+      "collection": "moves",
+      "scope": "historical-review"
+    },
+    {
+      "id": "runtime-manifest",
+      "label": "Runtime Manifest",
+      "path": "/studio/runtime/load-order.json",
+      "kind": "runtime",
+      "collection": "modules,phases,legacyModules,knownValidationIssues,recoveryInfrastructure",
+      "scope": "historical-review"
+    },
+    {
+      "id": "phase-1-2-completion",
+      "label": "Phase 1.2 Completion Manifest",
+      "path": "/studio/validation/phase-1.2-completion.json",
+      "kind": "milestone",
+      "collection": "completedCapabilities",
+      "scope": "historical-review"
+    },
+    {
+      "id": "phase-4-3-architecture-snapshot",
+      "label": "Phase 4.3 Architecture Snapshot",
+      "path": "/docs/phase-4.3-architecture-snapshot.md",
+      "kind": "documentation",
+      "collection": "file",
+      "status": "historical-snapshot",
+      "scope": "historical-review"
+    },
+    {
+      "id": "runtime-ownership-audit",
+      "label": "Data Discovery Runtime Ownership Audit",
+      "path": "/docs/databyte-runtime-ownership-audit.md",
+      "kind": "documentation",
+      "collection": "file",
+      "scope": "historical-review"
+    },
+    {
+      "id": "gameplay-ownership-audit",
+      "label": "Data Discovery Gameplay Ownership and Gap Audit",
+      "path": "/docs/databyte-gameplay-ownership-audit.md",
+      "kind": "documentation",
+      "collection": "file",
+      "scope": "historical-review"
+    },
+    {
+      "id": "ownership-map",
+      "label": "Data Discovery Ownership Map",
+      "path": "/docs/data-discovery-ownership-map.md",
+      "kind": "documentation",
+      "collection": "file",
+      "status": "current",
+      "scope": "historical-review"
+    },
+    {
+      "id": "phase-4-bookkeeping",
+      "label": "Data Discovery Phase 4 Bookkeeping",
+      "path": "/docs/datadiscovery-phase-4-bookkeeping.md",
+      "kind": "documentation",
+      "collection": "file",
+      "scope": "historical-review"
+    },
+    {
+      "id": "integration-roadmap",
+      "label": "Studio Game Integration Roadmap",
+      "path": "/studio/docs/STUDIO_GAME_INTEGRATION_ROADMAP.md",
+      "kind": "documentation",
+      "collection": "file",
+      "scope": "historical-review"
+    }
   ]
 }

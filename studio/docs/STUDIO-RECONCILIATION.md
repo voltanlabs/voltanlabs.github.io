@@ -96,3 +96,7 @@ Retired three v4 manifest generator executables. Production manifest literal mat
 ## Registry retirement annotations
 
 Annotated 120 retired executable descriptor occurrences as git-history-only and nonrequired. Replaced deleted public Dex renderer in diagnostics fetch registry with current public renderer. Legacy global requirements preserved as historical metadata. Legacy registry validation remains scoped historical; downstream ownership and repair algorithms still require migration. Baseline b24c84ca4127447f1268ca78a32a3ee71aa1a84e.
+
+## Active validation source migration
+
+Engine 1.3.0 and registry 0.5.0 separate 13 historical sources from active fetches; add five production descriptors. Historical items excluded from active record model; empty coverage categories no longer score 100. Existing ownership validator, rules metadata, calibration and downstream repair/coverage modules still need migration. Registry health is not gameplay certification. Browser and CI verification pending.

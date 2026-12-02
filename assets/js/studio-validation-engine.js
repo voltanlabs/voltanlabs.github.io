@@ -4,7 +4,7 @@
 (function () {
   const SOURCE_REGISTRY = "/studio/diagnostics/sources.json";
   const RULES_MANIFEST = "/studio/validation/rules.json";
-  const ENGINE_VERSION = "1.2.5";
+  const ENGINE_VERSION = "1.3.0";
   let latestReport = null;
 
   function asArray(value) { return Array.isArray(value) ? value : []; }
@@ -276,7 +276,7 @@
       const referenced = items.filter(({ item }) => model.reverseReferences.has(idOf(item))).length;
       const documented = items.filter(({ item }) => item.description || item.summary || item.notes || item.status).length;
       const withDependencies = items.filter(({ item }) => collectReferences({ kind, label: "coverage", id: "coverage", path: null }, item).length).length;
-      const score = total ? Math.round(((referenced + documented + withDependencies) / (total * 3)) * 100) : 100;
+      const score = total ? Math.round(((referenced + documented + withDependencies) / (total * 3)) * 100) : null;
       return { kind, total, referenced, documented, withDependencies, score };
     });
   }
@@ -336,12 +336,12 @@
     const summary = document.getElementById("summary");
     if (!summary) return;
     summary.className = "grid md:grid-cols-4 xl:grid-cols-8 gap-4 mt-10";
-    const cards = [["Legacy health", report.healthScore + "%"], ["Sources", report.sources.length], ["Records", report.recordCount], ["IDs", report.idCount], ["Links", report.linkCount], ["Errors", report.errorCount], ["Warnings", report.warningCount], ["Coverage", report.coverageScore + "%"]];
+    const cards = [["Registry health", report.healthScore + "%"], ["Sources", report.sources.length], ["Records", report.recordCount], ["IDs", report.idCount], ["Links", report.linkCount], ["Errors", report.errorCount], ["Warnings", report.warningCount], ["Coverage", report.coverageScore + "%"]];
     summary.innerHTML = cards.map(([label, value]) => `<div class="rounded-2xl border border-white/10 bg-[#2C3E50] p-5"><p class="text-gray-300 text-sm">${label}</p><strong class="text-3xl text-[#FFD700]">${value}</strong></div>`).join("");
   }
 
   function renderCoverage(report) {
-    const rows = report.coverage.map((item) => `<tr class="border-t border-white/10"><td class="py-2 pr-4 text-[#FFD700]">${escapeHtml(item.kind)}</td><td class="py-2 pr-4">${item.total}</td><td class="py-2 pr-4">${item.referenced}</td><td class="py-2 pr-4">${item.documented}</td><td class="py-2 pr-4">${item.withDependencies}</td><td class="py-2">${item.score}%</td></tr>`).join("");
+    const rows = report.coverage.map((item) => `<tr class="border-t border-white/10"><td class="py-2 pr-4 text-[#FFD700]">${escapeHtml(item.kind)}</td><td class="py-2 pr-4">${item.total}</td><td class="py-2 pr-4">${item.referenced}</td><td class="py-2 pr-4">${item.documented}</td><td class="py-2 pr-4">${item.withDependencies}</td><td class="py-2">${item.score === null ? "Not measured" : item.score + "%"}</td></tr>`).join("");
     return `<article class="rounded-2xl border border-white/10 bg-black/25 p-5"><p class="text-xs uppercase tracking-wide text-[#FFD700]">Repository Health Dashboard</p><h2 class="text-2xl font-bold text-[#FFD700] mt-1">Knowledge Coverage</h2><p class="text-gray-300 mt-3">Coverage scores blend references, documentation/status fields, and dependency metadata for each indexed kind.</p><div class="overflow-x-auto mt-4"><table class="w-full text-sm text-left"><thead class="text-gray-300"><tr><th class="py-2 pr-4">Kind</th><th class="py-2 pr-4">Total</th><th class="py-2 pr-4">Referenced</th><th class="py-2 pr-4">Documented</th><th class="py-2 pr-4">Linked</th><th class="py-2">Score</th></tr></thead><tbody>${rows}</tbody></table></div></article>`;
   }
 
@@ -381,7 +381,7 @@
         return { ...source, ok: true, count: 1, ms: Math.round(performance.now() - started), data: null, items: [], text };
       }
       const data = await fetchJson(source.path);
-      const items = getCollection(data, source.collection);
+      const items = getCollection(data, source.collection).filter(item => !["historical-review","historical-reference"].includes(item?.status) && item?.verification !== "git-history-only");
       return { ...source, ok: true, count: items.length || 1, ms: Math.round(performance.now() - started), data, items };
     } catch (error) {
       return { ...source, ok: false, count: 0, ms: Math.round(performance.now() - started), data: null, items: [], error: String(error) };
@@ -390,7 +390,7 @@
 
   async function initValidationEngine() {
     const [sourceRegistry, rules] = await Promise.all([fetchJson(SOURCE_REGISTRY), fetchJson(RULES_MANIFEST)]);
-    const sources = await Promise.all(asArray(sourceRegistry.sources).map(loadSource));
+    const sources = await Promise.all(asArray(sourceRegistry.sources).filter(source => source.verification !== "git-history-only" && source.scope !== "historical-review").map(loadSource));
     const loaded = sources.filter((source) => source.ok && source.data);
     const model = buildRepositoryModel(loaded, rules);
     const findings = dedupeFindings([...validateAvailability(sources), ...validateSchema(loaded), ...validateDocumentationDrift(sources, rules), ...validateRequiredFields(loaded, rules), ...validateDuplicateIds(model), ...validateReferences(model), ...validateMechanicsGraph(loaded), ...validateRuntime(loaded), ...validateOrphans(loaded, model)]);
@@ -401,9 +401,10 @@
     const warningCount = classify(findings, "warning");
     const infoCount = classify(findings, "info");
     const recordCount = sources.reduce((sum, source) => sum + source.count, 0);
-    const coverageScore = coverage.length ? Math.round(coverage.reduce((sum, item) => sum + item.score, 0) / coverage.length) : 100;
+    const measured = coverage.filter(item => item.total > 0);
+    const coverageScore = measured.length ? Math.round(measured.reduce((sum, item) => sum + item.score, 0) / measured.length) : 0;
     const healthScore = Math.max(0, Math.round(100 - errorCount * 10 - warningCount * 4 - infoCount * 1 - Math.max(0, 100 - coverageScore) * 0.15));
-    latestReport = { scope: 'legacy-v4-registry', generatedAt: new Date().toISOString(), engineVersion: ENGINE_VERSION, rulesVersion: rules.schemaVersion, healthScore, coverageScore, errorCount, warningCount, infoCount, recordCount, idCount: model.ids.size, linkCount: model.references.length, sources, findings, coverage, dependencyExplorer, repairSuggestions };
+    latestReport = { scope: 'production-studio-registry', executionVerified: false, generatedAt: new Date().toISOString(), engineVersion: ENGINE_VERSION, rulesVersion: rules.schemaVersion, healthScore, coverageScore, errorCount, warningCount, infoCount, recordCount, idCount: model.ids.size, linkCount: model.references.length, sources, findings, coverage, dependencyExplorer, repairSuggestions };
     latestReport.productionSource = {status:"pending",executionVerified:false};
     latestReport.milestones = buildMilestoneStatus(latestReport);
     window.VOLTAN_VALIDATION_REPORT = latestReport;
