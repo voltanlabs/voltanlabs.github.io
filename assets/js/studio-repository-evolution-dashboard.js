@@ -1,7 +1,7 @@
 // assets/js/studio-repository-evolution-dashboard.js
 // Phase 2.0 Repository Evolution Dashboard for VoltanLabs Studio Diagnostics.
 (function () {
-  const VERSION = "2.1.0";
+  const VERSION = "2.2.0";
   const safe = (value) => String(value ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const arr = (value) => Array.isArray(value) ? value : [];
 
@@ -29,9 +29,15 @@
     const health = Number(report.healthScore || 0);
     const coverage = Number(report.coverageScore || 0);
     const heatScore = heat ? Number(heat.averageScore || 0) : coverage;
-    const graphScore = graph && graph.edgeCount ? Math.round((graph.resolvedEdgeCount / graph.edgeCount) * 100) : 50;
+    const edgeCount = Number(graph?.edgeCount || 0);
+    const resolved = Number(graph?.resolvedEdgeCount || 0);
+    const verified = Number(graph?.verifiedFileEdgeCount || 0);
+    const percent = (count) => edgeCount > 0 ? Math.round(100 * count / edgeCount) : null;
+    const graphScore = percent(resolved + verified);
+    const indexedIdShare = percent(resolved);
+    const verifiedFileShare = percent(verified);
     const repairPressure = repairs ? Math.min(30, Math.round((repairs.totalRepairs || 0) / 3)) : 0;
-    const maturity = Math.max(0, Math.min(100, Math.round(health * 0.35 + coverage * 0.25 + heatScore * 0.25 + graphScore * 0.15 - repairPressure)));
+    const maturity = Math.max(0, Math.min(100, Math.round(health * 0.35 + coverage * 0.25 + heatScore * 0.25 + (graphScore ?? 0) * 0.15 - repairPressure)));
     const stageInfo = ["Execution unverified", "Registry metrics cannot certify release readiness."];
     const risk = heat && heat.subsystems && heat.subsystems.length ? heat.subsystems[0] : null;
     const topRepair = repairs && repairs.byCategory ? Object.entries(repairs.byCategory).sort((a, b) => b[1] - a[1])[0] : null;
@@ -43,7 +49,7 @@
       ["Coverage Heat Map", !!heat],
       ["Evolution Dashboard", true]
     ];
-    const next = topRepair ? `Run a repair pass on ${topRepair[0]}.` : risk && risk.score < 75 ? `Raise ${risk.label} coverage into the healthy band.` : "Begin Phase 2.1 predictive diagnostics and architecture recommendations.";
+    const next = topRepair ? `Run a repair pass on ${topRepair[0]}.` : risk && risk.score < 75 ? `Raise ${risk.label} coverage into the healthy band.` : graphScore !== 100 ? "Complete dependency verification." : coverage < 100 ? "Audit registry coverage." : "Verify production runtime execution.";
     return {
       generatedAt: new Date().toISOString(),
       version: VERSION,
@@ -56,6 +62,10 @@
       coverageScore: coverage,
       heatMapScore: heatScore,
       graphResolutionScore: graphScore,
+      dependencyVerificationScore: graphScore,
+      indexedIdShare,
+      verifiedFileShare,
+      dependencyVerificationMeasured: graphScore !== null,
       repairPressure,
       healthTrend: trend(h.filter(x => x.scoringVersion === report.scoringVersion), "healthScore"),
       coverageTrend: trend(h, "coverageScore"),
