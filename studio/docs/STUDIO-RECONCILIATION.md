@@ -80,3 +80,7 @@ Removed nine v4 presentation/shell modules and the historical runtime bridge che
 ## Former gameplay bundle retirement
 
 All ten remaining v4 bundle sources removed. Global-reference search found historical compatibility scripts and archived Dex renderer consumers; current public Dex uses `/assets/public-dex.js`, and public Discovery redirects to Three.js. Historical compatibility scripts and old manifest generators still require cleanup; do not execute them as production. Recovery baseline: d8f32381869eeb1ba1c3fdce5847a6348a3ddeb8. No production gameplay files changed; live and CI verification pending.
+
+## Compatibility script retirement
+
+Removed 35 remaining `assets/js/dd-*.js` compatibility executables. Inspected all 29 non-archive HTML files outside Three.js and the Three.js entry; none directly references these scripts. The v2 encounter globals are supplied by `assets/includes.js`, with fallback values in its separate game script; both retained. Search checks are indexed and not exhaustive dynamic dependency proof. Historical registry and archive references remain pending reconciliation. Recovery baseline: 76006e868c447fb566205e63e1d9e372ad756159. Production execution and CI not verified.
