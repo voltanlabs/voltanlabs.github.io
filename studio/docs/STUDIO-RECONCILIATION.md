@@ -141,3 +141,7 @@ Repair projections delegate to the validation engine's existing integrityScore o
 ## Dependency file verification (1.6.0)
 
 Unique explicit local JSON and PNG references are probed with four concurrent requests and an eight-second timeout. JSON parsing and PNG signature checks are basic file evidence, not schema or execution certification. Missing or malformed targets generate one warning per target; transient failures remain unverified. Graph exports distinguish verified-file edges from indexed-ID resolution. Other file formats remain unverified.
+
+## Production coverage (Validation Engine 1.7.0)
+
+The legacy coverageScore measures knowledge metadata, not inventory completeness. productionCoverage compares the observed static graph with the registered production inventory, separating direct entries, transitive paths, order, loading mode and reachability. Empty denominators are unmeasured. Neither ownership nor execution is certified.
