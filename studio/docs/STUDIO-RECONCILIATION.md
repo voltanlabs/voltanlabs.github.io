@@ -76,3 +76,7 @@ Removed the v4-only regression executable from the current tree; recover it from
 ## Legacy presentation retirement
 
 Removed nine v4 presentation/shell modules and the historical runtime bridge checks. UI layout audit 1.1.0 no longer expects the retired presentation global; it observes the current document only and retains legacy wrapper detection. Historical source references remain provenance. Search results were checked for global consumers; archived copies remain pending cleanup. Recovery baseline: 2f527146105ccd4d9cad14773fadd05a49efb463. Production browser execution not verified.
+
+## Former gameplay bundle retirement
+
+All ten remaining v4 bundle sources removed. Global-reference search found historical compatibility scripts and archived Dex renderer consumers; current public Dex uses `/assets/public-dex.js`, and public Discovery redirects to Three.js. Historical compatibility scripts and old manifest generators still require cleanup; do not execute them as production. Recovery baseline: d8f32381869eeb1ba1c3fdce5847a6348a3ddeb8. No production gameplay files changed; live and CI verification pending.
