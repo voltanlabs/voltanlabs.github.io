@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "3.1.0",
+  "schemaVersion": "3.1.1",
   "description": "Production knowledge registry; historical v4 validation remains separately scoped.",
   "baseline": "586056ba03ece10509139dc7c088f44625cbfd42",
   "modules": [
@@ -178,7 +178,7 @@
       "path": "/studio/databytesprites/source-files.json",
       "collection": "sourceFiles",
       "status": "historical-review",
-      "description": "Source ownership, active runtime owners, legacy references, compatibility layers, and future module targets."
+      "description": "Historical v4 ownership snapshot; not production authority."
     },
     {
       "id": "databytesprites-mechanics-graph",
@@ -354,6 +354,14 @@
       "path": "/studio/docs/STUDIO-RECONCILIATION.md",
       "collection": "file",
       "status": "current"
+    },
+    {
+      "id": "production-source-files",
+      "recordType": "sourceFile",
+      "name": "Production source inventory",
+      "path": "/studio/databytesprites/source-files.production.json",
+      "collection": "sourceFiles",
+      "status": "production-observed"
     }
   ],
   "repositoryOnlySources": [

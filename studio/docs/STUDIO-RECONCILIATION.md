@@ -48,3 +48,7 @@ Updated production search registry to reference itself, identify the 83-species 
 ## Species provenance reconciliation
 
 Studio projection now references the production JSON roster, not the retired JavaScript roster. Reconstructor accepts JSON only and preserves explicit species IDs. All 83 input and output records matched before provenance-only changes. Production catalog itself remains unchanged; historical provenance strings embedded there are normalized on projection. Node check and live diagnostics pending.
+
+## Source ownership reconciliation
+
+Registered 48 production HTML script entries in document order, verified their paths against the repository tree, and linked the 22 observed responsibility contracts. Historical source-files.json explicitly scoped to v4; its existing consumers remain historical until migrated. No dependency edges inferred from script order, no exclusive ownership certification, no executable deletion.

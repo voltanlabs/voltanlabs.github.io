@@ -1,0 +1,603 @@
+{
+  "schemaVersion": "1.0.0",
+  "scope": "production-observed-source",
+  "entry": "/three-battle/index.html",
+  "baseline": "1cf54e7ea8a40fa7a358dcb6b676b10d8313ba8a",
+  "description": "HTML script inventory, not execution or exclusive ownership certification. Empty dependencies mean not yet traced.",
+  "ownershipAuthority": "/three-battle/OWNERSHIP-MAP.md",
+  "sourceFiles": [
+    {
+      "id": "production-three-battle-data-runtime-data-js",
+      "name": "runtime-data.js",
+      "path": "/three-battle/data/runtime-data.js",
+      "fileType": "entry-script",
+      "status": "observed-loaded",
+      "documentOrder": 1,
+      "mode": "classic",
+      "dependencies": []
+    },
+    {
+      "id": "production-three-battle-status-effects-js",
+      "name": "status-effects.js",
+      "path": "/three-battle/status-effects.js",
+      "fileType": "entry-script",
+      "status": "observed-loaded",
+      "documentOrder": 2,
+      "mode": "classic",
+      "dependencies": []
+    },
+    {
+      "id": "production-three-battle-authored-moves-js",
+      "name": "authored-moves.js",
+      "path": "/three-battle/authored-moves.js",
+      "fileType": "entry-script",
+      "status": "observed-loaded",
+      "documentOrder": 3,
+      "mode": "classic",
+      "dependencies": []
+    },
+    {
+      "id": "production-three-battle-move-catalog-js",
+      "name": "move-catalog.js",
+      "path": "/three-battle/move-catalog.js",
+      "fileType": "entry-script",
+      "status": "observed-loaded",
+      "documentOrder": 4,
+      "mode": "classic",
+      "dependencies": []
+    },
+    {
+      "id": "production-three-battle-move-effects-js",
+      "name": "move-effects.js",
+      "path": "/three-battle/move-effects.js",
+      "fileType": "entry-script",
+      "status": "observed-loaded",
+      "documentOrder": 5,
+      "mode": "classic",
+      "dependencies": []
+    },
+    {
+      "id": "production-three-battle-battle-guards-js",
+      "name": "battle-guards.js",
+      "path": "/three-battle/battle-guards.js",
+      "fileType": "entry-script",
+      "status": "observed-loaded",
+      "documentOrder": 6,
+      "mode": "classic",
+      "dependencies": []
+    },
+    {
+      "id": "production-three-battle-reward-flow-js",
+      "name": "reward-flow.js",
+      "path": "/three-battle/reward-flow.js",
+      "fileType": "entry-script",
+      "status": "observed-loaded",
+      "documentOrder": 7,
+      "mode": "classic",
+      "dependencies": []
+    },
+    {
+      "id": "production-three-battle-roster-loader-js",
+      "name": "roster-loader.js",
+      "path": "/three-battle/roster-loader.js",
+      "fileType": "entry-script",
+      "status": "observed-loaded",
+      "documentOrder": 8,
+      "mode": "classic",
+      "dependencies": []
+    },
+    {
+      "id": "production-three-battle-session-js",
+      "name": "session.js",
+      "path": "/three-battle/session.js",
+      "fileType": "entry-script",
+      "status": "observed-loaded",
+      "documentOrder": 9,
+      "mode": "classic",
+      "dependencies": []
+    },
+    {
+      "id": "production-three-battle-species-progression-js",
+      "name": "species-progression.js",
+      "path": "/three-battle/species-progression.js",
+      "fileType": "entry-script",
+      "status": "observed-loaded",
+      "documentOrder": 10,
+      "mode": "classic",
+      "dependencies": []
+    },
+    {
+      "id": "production-three-battle-instance-storage-js",
+      "name": "instance-storage.js",
+      "path": "/three-battle/instance-storage.js",
+      "fileType": "entry-script",
+      "status": "observed-loaded",
+      "documentOrder": 11,
+      "mode": "classic",
+      "dependencies": []
+    },
+    {
+      "id": "production-three-battle-evolution-gate-js",
+      "name": "evolution-gate.js",
+      "path": "/three-battle/evolution-gate.js",
+      "fileType": "entry-script",
+      "status": "observed-loaded",
+      "documentOrder": 12,
+      "mode": "classic",
+      "dependencies": []
+    },
+    {
+      "id": "production-three-battle-party-handoff-js",
+      "name": "party-handoff.js",
+      "path": "/three-battle/party-handoff.js",
+      "fileType": "entry-script",
+      "status": "observed-loaded",
+      "documentOrder": 13,
+      "mode": "classic",
+      "dependencies": []
+    },
+    {
+      "id": "production-three-battle-storage-sync-js",
+      "name": "storage-sync.js",
+      "path": "/three-battle/storage-sync.js",
+      "fileType": "entry-script",
+      "status": "observed-loaded",
+      "documentOrder": 14,
+      "mode": "classic",
+      "dependencies": []
+    },
+    {
+      "id": "production-three-battle-profile-normalizer-js",
+      "name": "profile-normalizer.js",
+      "path": "/three-battle/profile-normalizer.js",
+      "fileType": "entry-script",
+      "status": "observed-loaded",
+      "documentOrder": 15,
+      "mode": "classic",
+      "dependencies": []
+    },
+    {
+      "id": "production-three-battle-progression-js",
+      "name": "progression.js",
+      "path": "/three-battle/progression.js",
+      "fileType": "entry-script",
+      "status": "observed-loaded",
+      "documentOrder": 16,
+      "mode": "classic",
+      "dependencies": []
+    },
+    {
+      "id": "production-three-battle-inventory-js",
+      "name": "inventory.js",
+      "path": "/three-battle/inventory.js",
+      "fileType": "entry-script",
+      "status": "observed-loaded",
+      "documentOrder": 17,
+      "mode": "classic",
+      "dependencies": []
+    },
+    {
+      "id": "production-three-battle-capture-pressure-js",
+      "name": "capture-pressure.js",
+      "path": "/three-battle/capture-pressure.js",
+      "fileType": "entry-script",
+      "status": "observed-loaded",
+      "documentOrder": 18,
+      "mode": "classic",
+      "dependencies": []
+    },
+    {
+      "id": "production-three-battle-environment-js",
+      "name": "environment.js",
+      "path": "/three-battle/environment.js",
+      "fileType": "entry-script",
+      "status": "observed-loaded",
+      "documentOrder": 19,
+      "mode": "classic",
+      "dependencies": []
+    },
+    {
+      "id": "production-three-battle-combat-effects-js",
+      "name": "combat-effects.js",
+      "path": "/three-battle/combat-effects.js",
+      "fileType": "entry-script",
+      "status": "observed-loaded",
+      "documentOrder": 20,
+      "mode": "classic",
+      "dependencies": []
+    },
+    {
+      "id": "production-three-battle-feedback-js",
+      "name": "feedback.js",
+      "path": "/three-battle/feedback.js",
+      "fileType": "entry-script",
+      "status": "observed-loaded",
+      "documentOrder": 21,
+      "mode": "classic",
+      "dependencies": []
+    },
+    {
+      "id": "production-three-battle-capture-control-js",
+      "name": "capture-control.js",
+      "path": "/three-battle/capture-control.js",
+      "fileType": "entry-script",
+      "status": "observed-loaded",
+      "documentOrder": 22,
+      "mode": "classic",
+      "dependencies": []
+    },
+    {
+      "id": "production-three-battle-capture-coins-js",
+      "name": "capture-coins.js",
+      "path": "/three-battle/capture-coins.js",
+      "fileType": "entry-script",
+      "status": "observed-loaded",
+      "documentOrder": 23,
+      "mode": "classic",
+      "dependencies": []
+    },
+    {
+      "id": "production-three-battle-encounter-code-js",
+      "name": "encounter-code.js",
+      "path": "/three-battle/encounter-code.js",
+      "fileType": "entry-script",
+      "status": "observed-loaded",
+      "documentOrder": 24,
+      "mode": "classic",
+      "dependencies": []
+    },
+    {
+      "id": "production-three-battle-stability-normalizer-js",
+      "name": "stability-normalizer.js",
+      "path": "/three-battle/stability-normalizer.js",
+      "fileType": "entry-script",
+      "status": "observed-loaded",
+      "documentOrder": 25,
+      "mode": "classic",
+      "dependencies": []
+    },
+    {
+      "id": "production-three-battle-encounter-levels-js",
+      "name": "encounter-levels.js",
+      "path": "/three-battle/encounter-levels.js",
+      "fileType": "entry-script",
+      "status": "observed-loaded",
+      "documentOrder": 26,
+      "mode": "classic",
+      "dependencies": []
+    },
+    {
+      "id": "production-three-battle-battle-levels-js",
+      "name": "battle-levels.js",
+      "path": "/three-battle/battle-levels.js",
+      "fileType": "entry-script",
+      "status": "observed-loaded",
+      "documentOrder": 27,
+      "mode": "classic",
+      "dependencies": []
+    },
+    {
+      "id": "production-three-battle-battle-rewards-js",
+      "name": "battle-rewards.js",
+      "path": "/three-battle/battle-rewards.js",
+      "fileType": "entry-script",
+      "status": "observed-loaded",
+      "documentOrder": 28,
+      "mode": "classic",
+      "dependencies": []
+    },
+    {
+      "id": "production-three-battle-missions-js",
+      "name": "missions.js",
+      "path": "/three-battle/missions.js",
+      "fileType": "entry-script",
+      "status": "observed-loaded",
+      "documentOrder": 29,
+      "mode": "classic",
+      "dependencies": []
+    },
+    {
+      "id": "production-three-battle-main-js",
+      "name": "main.js",
+      "path": "/three-battle/main.js",
+      "fileType": "entry-script",
+      "status": "observed-loaded",
+      "documentOrder": 30,
+      "mode": "module",
+      "dependencies": []
+    },
+    {
+      "id": "production-three-battle-move-info-js",
+      "name": "move-info.js",
+      "path": "/three-battle/move-info.js",
+      "fileType": "entry-script",
+      "status": "observed-loaded",
+      "documentOrder": 31,
+      "mode": "classic",
+      "dependencies": []
+    },
+    {
+      "id": "production-three-battle-recovery-js",
+      "name": "recovery.js",
+      "path": "/three-battle/recovery.js",
+      "fileType": "entry-script",
+      "status": "observed-loaded",
+      "documentOrder": 32,
+      "mode": "classic",
+      "dependencies": []
+    },
+    {
+      "id": "production-three-battle-encounter-js",
+      "name": "encounter.js",
+      "path": "/three-battle/encounter.js",
+      "fileType": "entry-script",
+      "status": "observed-loaded",
+      "documentOrder": 33,
+      "mode": "classic",
+      "dependencies": []
+    },
+    {
+      "id": "production-three-battle-dex-ui-js",
+      "name": "dex-ui.js",
+      "path": "/three-battle/dex-ui.js",
+      "fileType": "entry-script",
+      "status": "observed-loaded",
+      "documentOrder": 34,
+      "mode": "classic",
+      "dependencies": []
+    },
+    {
+      "id": "production-three-battle-dex-details-js",
+      "name": "dex-details.js",
+      "path": "/three-battle/dex-details.js",
+      "fileType": "entry-script",
+      "status": "observed-loaded",
+      "documentOrder": 35,
+      "mode": "classic",
+      "dependencies": []
+    },
+    {
+      "id": "production-three-battle-regions-js",
+      "name": "regions.js",
+      "path": "/three-battle/regions.js",
+      "fileType": "entry-script",
+      "status": "observed-loaded",
+      "documentOrder": 36,
+      "mode": "classic",
+      "dependencies": []
+    },
+    {
+      "id": "production-three-battle-region-encounters-js",
+      "name": "region-encounters.js",
+      "path": "/three-battle/region-encounters.js",
+      "fileType": "entry-script",
+      "status": "observed-loaded",
+      "documentOrder": 37,
+      "mode": "classic",
+      "dependencies": []
+    },
+    {
+      "id": "production-three-battle-events-js",
+      "name": "events.js",
+      "path": "/three-battle/events.js",
+      "fileType": "entry-script",
+      "status": "observed-loaded",
+      "documentOrder": 38,
+      "mode": "classic",
+      "dependencies": []
+    },
+    {
+      "id": "production-three-battle-reward-history-js",
+      "name": "reward-history.js",
+      "path": "/three-battle/reward-history.js",
+      "fileType": "entry-script",
+      "status": "observed-loaded",
+      "documentOrder": 39,
+      "mode": "classic",
+      "dependencies": []
+    },
+    {
+      "id": "production-three-battle-world-map-js",
+      "name": "world-map.js",
+      "path": "/three-battle/world-map.js",
+      "fileType": "entry-script",
+      "status": "observed-loaded",
+      "documentOrder": 40,
+      "mode": "classic",
+      "dependencies": []
+    },
+    {
+      "id": "production-three-battle-discovery-codes-js",
+      "name": "discovery-codes.js",
+      "path": "/three-battle/discovery-codes.js",
+      "fileType": "entry-script",
+      "status": "observed-loaded",
+      "documentOrder": 41,
+      "mode": "classic",
+      "dependencies": []
+    },
+    {
+      "id": "production-three-battle-starter-js",
+      "name": "starter.js",
+      "path": "/three-battle/starter.js",
+      "fileType": "entry-script",
+      "status": "observed-loaded",
+      "documentOrder": 42,
+      "mode": "classic",
+      "dependencies": []
+    },
+    {
+      "id": "production-three-battle-slots-ui-js",
+      "name": "slots-ui.js",
+      "path": "/three-battle/slots-ui.js",
+      "fileType": "entry-script",
+      "status": "observed-loaded",
+      "documentOrder": 43,
+      "mode": "classic",
+      "dependencies": []
+    },
+    {
+      "id": "production-three-battle-switch-ui-js",
+      "name": "switch-ui.js",
+      "path": "/three-battle/switch-ui.js",
+      "fileType": "entry-script",
+      "status": "observed-loaded",
+      "documentOrder": 44,
+      "mode": "classic",
+      "dependencies": []
+    },
+    {
+      "id": "production-three-battle-os-nav-js",
+      "name": "os-nav.js",
+      "path": "/three-battle/os-nav.js",
+      "fileType": "entry-script",
+      "status": "observed-loaded",
+      "documentOrder": 45,
+      "mode": "classic",
+      "dependencies": []
+    },
+    {
+      "id": "production-three-battle-save-tools-js",
+      "name": "save-tools.js",
+      "path": "/three-battle/save-tools.js",
+      "fileType": "entry-script",
+      "status": "observed-loaded",
+      "documentOrder": 46,
+      "mode": "classic",
+      "dependencies": []
+    },
+    {
+      "id": "production-three-battle-pwa-js",
+      "name": "pwa.js",
+      "path": "/three-battle/pwa.js",
+      "fileType": "entry-script",
+      "status": "observed-loaded",
+      "documentOrder": 47,
+      "mode": "classic",
+      "dependencies": []
+    },
+    {
+      "id": "production-three-battle-scanner-effect-js",
+      "name": "scanner-effect.js",
+      "path": "/three-battle/scanner-effect.js",
+      "fileType": "entry-script",
+      "status": "observed-loaded",
+      "documentOrder": 48,
+      "mode": "module",
+      "dependencies": []
+    }
+  ],
+  "ownershipResponsibilities": [
+    {
+      "name": "Battle coordination",
+      "implementation": "main.js / DataByteBattle",
+      "status": "confirmed entry; inspect turn callers"
+    },
+    {
+      "name": "Damage and configuration",
+      "implementation": "battle-rules.js / playerDamage, enemyDamage, configurationMatchup",
+      "status": "confirmed exports"
+    },
+    {
+      "name": "Enemy decisions",
+      "implementation": "battle-ai.js / chooseEnemyMove",
+      "status": "imported by main"
+    },
+    {
+      "name": "Battle state",
+      "implementation": "battle-state.js / createBattleState",
+      "status": "imported by main"
+    },
+    {
+      "name": "Battle status",
+      "implementation": "battle-status.js; status-effects.js",
+      "status": "boundary requires audit"
+    },
+    {
+      "name": "Battle rendering",
+      "implementation": "battle-render.js / renderBattleView",
+      "status": "imported by main"
+    },
+    {
+      "name": "Profile boundary",
+      "implementation": "session.js / DataByteSession",
+      "status": "documented owner; overrides below"
+    },
+    {
+      "name": "Instance persistence and stats",
+      "implementation": "instance-storage.js / session overrides",
+      "status": "active implementation"
+    },
+    {
+      "name": "Evolution timing",
+      "implementation": "species-progression.js / DataByteProgressionData",
+      "status": "confirmed API"
+    },
+    {
+      "name": "Evolution transaction",
+      "implementation": "evolution-gate.js / evolutionPreview, evolve",
+      "status": "overrides session; direct writes"
+    },
+    {
+      "name": "Party handoff",
+      "implementation": "party-handoff.js / setStarter",
+      "status": "compatibility override; direct writes"
+    },
+    {
+      "name": "Slot reconciliation",
+      "implementation": "storage-sync.js / slots",
+      "status": "compatibility override; read writes storage"
+    },
+    {
+      "name": "Profile cleanup",
+      "implementation": "profile-normalizer.js",
+      "status": "startup direct repository write"
+    },
+    {
+      "name": "Encounter selection",
+      "implementation": "session.js, encounter-levels.js, region-encounters.js",
+      "status": "competing layers; trace final call"
+    },
+    {
+      "name": "Reward settlement",
+      "implementation": "battle-rewards.js / DataByteBattleRewards",
+      "status": "confirmed API"
+    },
+    {
+      "name": "Reward presentation",
+      "implementation": "reward-flow.js",
+      "status": "polling compatibility layer; conflict"
+    },
+    {
+      "name": "Coin spending",
+      "implementation": "capture-coins.js / spendCoin wrapper",
+      "status": "compatibility guard plus modal observer"
+    },
+    {
+      "name": "Species data",
+      "implementation": "data/runtime-data.js + roster-loader.js + data/species.json",
+      "status": "merged; existing sprite wins"
+    },
+    {
+      "name": "Move data",
+      "implementation": "data/moves.json, authored-moves.js, move-catalog.js",
+      "status": "precedence audit pending"
+    },
+    {
+      "name": "Configuration chart",
+      "implementation": "studio/databytesprites/type-chart.json; data/type-chart.generated.js",
+      "status": "documented source and offline fallback"
+    },
+    {
+      "name": "Public Dex",
+      "implementation": "../assets/public-dex.js",
+      "status": "separate read-only consumer of species.json; compare effective game sprites"
+    },
+    {
+      "name": "Offline deployment",
+      "implementation": "pwa.js, sw.js, manifest.json",
+      "status": "version alignment pending"
+    }
+  ],
+  "legacyRegistry": "/studio/databytesprites/source-files.json"
+}

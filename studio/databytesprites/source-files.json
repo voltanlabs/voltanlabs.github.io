@@ -1,7 +1,7 @@
 {
   "schemaVersion": "0.6.0",
   "generatedBy": "VoltanLabs Studio DataByteSprites Source Indexer",
-  "description": "Canonical Data Discovery v4.4.4 source ownership index after runtime recovery and live status-flow integration.",
+  "description": "Historical v4.4.4 ownership snapshot; active-owner labels describe the former runtime only, not production.",
   "phase": "4.4.4-status-flow-integration",
   "sourceFiles": [
     {
@@ -583,5 +583,6 @@
     "battleTerminalRewards",
     "partyItemsScreenExtraction",
     "compatibilityRetirementAudit"
-  ]
+  ],
+  "scope": "historical-v4-registry"
 }
