@@ -2,7 +2,7 @@
 // Phase 2 Repository Intelligence companion layer for VoltanLabs Studio Diagnostics.
 
 (function () {
-  const SCRIPT_VERSION = "2.0.1";
+  const SCRIPT_VERSION = "2.0.2";
   const GROUP_RULES = [
     { key: "missing-ids", label: "Missing IDs", rules: ["required-fields"], autoFixable: "partial", repair: "Add stable IDs or accepted id-like fields to records that cannot join the repository graph." },
     { key: "broken-references", label: "Broken References", rules: ["cross-index-references"], autoFixable: "partial", repair: "Create the referenced record, add a known global ID, or update the field to an existing ID." },
@@ -103,12 +103,12 @@
   }
 
   function wireSaveButton(button) {
-    if (!button || button.dataset.voltanSaveWired === "true") return;
+    if (!button || button.id !== "saveHealthReport" || button.dataset.voltanSaveWired === "true") return;
     button.dataset.voltanSaveWired = "true";
     button.type = "button";
     button.addEventListener("click", () => {
       const saved = saveReportFile(window.VOLTAN_VALIDATION_REPORT);
-      const original = "Save Report File";
+      const original = "Save Health Report";
       button.textContent = saved ? "Saved File" : "Report Not Ready";
       window.setTimeout(() => { button.textContent = original; }, 1800);
     });
@@ -116,18 +116,18 @@
 
   function ensureSaveButton() {
     const copyButton = document.getElementById("copyReport");
-    const existing = document.getElementById("saveReport");
+    const existing = document.getElementById("saveHealthReport");
     if (existing) {
       wireSaveButton(existing);
       return;
     }
     if (!copyButton) return;
     const button = document.createElement("button");
-    button.id = "saveReport";
+    button.id = "saveHealthReport";
     button.className = "px-4 py-2 rounded-xl border border-[#FFD700] text-[#FFD700] font-bold";
-    button.textContent = "Save Report File";
+    button.textContent = "Save Health Report";
     wireSaveButton(button);
-    copyButton.insertAdjacentElement("afterend", button);
+    (document.getElementById("saveReport") || copyButton).insertAdjacentElement("afterend", button);
   }
 
   function renderIntelligencePanel(report) {
