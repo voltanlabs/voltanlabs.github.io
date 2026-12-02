@@ -52,3 +52,10 @@ test('victory and capture rewards settle once and target active UID',()=>{
  assert.equal(calls.xp,v.xp+c.xp);
  assert.deepEqual(calls.instance,[['second',v.xp],['second',c.xp]]);
 });
+
+test('public Data Discovery entry forwards to production without retired bootstrap',()=>{
+ const legacy=read(resolve('databyte-discovery.html'));
+ assert.match(legacy,/three-battle\/index\.html\?from=legacy-discovery/);
+ assert.doesNotMatch(legacy,/dd-app-bootstrap\.js|dd-runtime-bundle\.js/);
+ assert.ok(entries.some(entry=>clean(entry)==='./main.js'));
+});

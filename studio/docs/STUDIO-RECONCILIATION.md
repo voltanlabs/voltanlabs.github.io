@@ -68,3 +68,7 @@ The v4 runtime builder `studio/tools/build-data-discovery-runtime.mjs` and its a
 ## Legacy bootstrap retirement
 
 Removed `assets/js/dd-app-bootstrap.js`, `assets/js/dd-runtime-bundle.js` and the unused manifest-driven `assets/js/studio-runtime-loader.js`. Public entry redirects to Three.js; v2 page uses a separate script. Historical manifest remains readable but is not executable. References in historical records are provenance, not restore instructions. Recover original files from commit `3f342adddbe3edf0f0778e8bb4c07bb4f324b4f3`. Remaining v4 source modules retained pending historical test and global-consumer audit.
+
+## Historical test retirement
+
+Removed the v4-only regression executable from the current tree; recover it from commit `0aeeac531e2d452f75b5bc087ae85c912131fe0b`. Its public redirect assertion migrated to the production suite without pinning a cache query version. Historical behavioral tests are not equivalent to production coverage; replacement gameplay tests remain required. Production CI already invokes the production suite. No runtime source deletion in this commit.
