@@ -2,7 +2,7 @@
 // Phase 2.0 Dependency Graph Viewer for VoltanLabs Studio Diagnostics.
 
 (function () {
-  const SCRIPT_VERSION = "2.1.0";
+  const SCRIPT_VERSION = "2.2.0";
 
   function asArray(value) { return Array.isArray(value) ? value : []; }
   function escapeHtml(value) {
@@ -47,6 +47,7 @@
         status: edge.status || "unknown",
         source: edge.source || null,
         sourcePath: edge.sourcePath || null,
+        verification: edge.verification || null,
         targetPath: edge.targetPath || null
       };
     });
@@ -62,6 +63,7 @@
       nodeCount: nodeList.length,
       edgeCount: graphEdges.length,
       resolvedEdgeCount: graphEdges.filter((edge) => edge.status === "resolved").length,
+      verifiedFileEdgeCount: graphEdges.filter(edge => edge.status === "verified-file").length,
       unresolvedEdgeCount: unresolvedEdges.length,
       permittedUnverifiedEdgeCount: graphEdges.filter(edge => edge.status === "permitted-unverified").length,
       productionStaticGraph: report?.productionSource || {status:"pending",executionVerified:false},
@@ -130,7 +132,7 @@
     return edges.slice(0, 30).map((edge) => `<li class="mb-2 rounded-lg border border-white/10 bg-black/20 p-3">
       <span class="text-[#FFD700]">${escapeHtml(edge.from)}</span>
       <span class="text-gray-400"> ${escapeHtml(edge.field)} </span>
-      <span class="${edge.status === "resolved" ? "text-emerald-200" : "text-red-200"}">→ ${escapeHtml(edge.to)}</span>
+      <span class="${["resolved","verified-file"].includes(edge.status) ? "text-emerald-200" : edge.status === "unresolved" ? "text-red-200" : "text-yellow-200"}">→ ${escapeHtml(edge.to)}</span>
       <span class="text-xs text-gray-500 ml-2">${escapeHtml(edge.status)}</span>
     </li>`).join("") || "<li class=\"text-gray-300\">No edges match this filter.</li>";
   }
@@ -155,10 +157,12 @@
           <button id="exportDependencyGraph" class="px-3 py-2 rounded-xl border border-[#FFD700] text-[#FFD700] text-sm font-bold">Export Graph</button>
         </div>
       </div>
-      <div class="grid md:grid-cols-5 gap-3 mt-5">
+      <div class="grid md:grid-cols-7 gap-3 mt-5">
         <div class="rounded-xl border border-white/10 bg-black/25 p-4"><p class="text-gray-400 text-sm">Nodes</p><strong class="text-2xl text-[#FFD700]">${graph.nodeCount}</strong></div>
         <div class="rounded-xl border border-white/10 bg-black/25 p-4"><p class="text-gray-400 text-sm">Edges</p><strong class="text-2xl text-[#FFD700]">${graph.edgeCount}</strong></div>
         <div class="rounded-xl border border-white/10 bg-black/25 p-4"><p class="text-gray-400 text-sm">Resolved</p><strong class="text-2xl text-[#FFD700]">${graph.resolvedEdgeCount}</strong></div>
+        <div class="rounded-xl border border-white/10 bg-black/25 p-4"><p class="text-gray-400 text-sm">Verified files</p><strong class="text-2xl text-[#FFD700]">${graph.verifiedFileEdgeCount}</strong></div>
+        <div class="rounded-xl border border-white/10 bg-black/25 p-4"><p class="text-gray-400 text-sm">Unverified</p><strong class="text-2xl text-[#FFD700]">${graph.permittedUnverifiedEdgeCount}</strong></div>
         <div class="rounded-xl border border-white/10 bg-black/25 p-4"><p class="text-gray-400 text-sm">Unresolved</p><strong class="text-2xl text-[#FFD700]">${graph.unresolvedEdgeCount}</strong></div>
         <div class="rounded-xl border border-white/10 bg-black/25 p-4"><p class="text-gray-400 text-sm">Circular Hints</p><strong class="text-2xl text-[#FFD700]">${graph.circularHintCount}</strong></div>
       </div>

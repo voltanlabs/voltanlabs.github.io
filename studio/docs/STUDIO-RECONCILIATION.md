@@ -137,3 +137,7 @@ Manual gameplay smoke test reported by project owner on 2026-12-02: no observed 
 ## Auto Repair 2.2.0 and Nullbot reference reconciliation
 
 Repair projections delegate to the validation engine's existing integrityScore owner, count eligible error and warning reductions separately, exclude informational findings, and report unavailable when canonical scoring is unavailable. Projections are conditional dry-run estimates, not verified repairs. Nullbot assetRefs uses the repository-root path in the production catalog and its Studio projection; the reconstruction tool preserves assetRefs from the production record. Sprite filenames and gameplay code remain unchanged. Browser and generator execution verification remain pending.
+
+## Dependency file verification (1.6.0)
+
+Unique explicit local JSON and PNG references are probed with four concurrent requests and an eight-second timeout. JSON parsing and PNG signature checks are basic file evidence, not schema or execution certification. Missing or malformed targets generate one warning per target; transient failures remain unverified. Graph exports distinguish verified-file edges from indexed-ID resolution. Other file formats remain unverified.

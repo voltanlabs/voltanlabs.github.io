@@ -4,7 +4,7 @@
 (function () {
   const SOURCE_REGISTRY = "/studio/diagnostics/sources.json";
   const RULES_MANIFEST = "/studio/validation/rules.json";
-  const ENGINE_VERSION = "1.5.0";
+  const ENGINE_VERSION = "1.6.0";
   let latestReport = null;
 
   function asArray(value) { return Array.isArray(value) ? value : []; }
@@ -302,6 +302,35 @@
     });
   }
 
+  async function verifyDependencyFiles(edges, request = fetch) {
+    const targets = [...new Set(edges.filter(e => e.status === "permitted-unverified" && /^\/(?!\/)[A-Za-z0-9_./-]+\.(json|png)$/i.test(e.target) && !e.target.split("/").includes("..")).map(e => e.target))];
+    const evidence = new Map();
+    async function probe(path) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 8000);
+      try {
+        const response = await request(path, {cache:"no-store", redirect:"error", signal:controller.signal});
+        if ([404,410].includes(response.status)) return {status:"unresolved",reason:"missing-file"};
+        if (!response.ok) return {status:"permitted-unverified",reason:"http-"+response.status};
+        if (/\.json$/i.test(path)) {
+          const data = await response.json();
+          if (!data || typeof data !== "object") return {status:"unresolved",reason:"invalid-json-document"};
+        } else {
+          const b = new Uint8Array(await response.arrayBuffer());
+          if (b.length < 24 || ![137,80,78,71,13,10,26,10].every((v,i)=>b[i]===v) || String.fromCharCode(...b.slice(12,16)) !== "IHDR") return {status:"unresolved",reason:"invalid-png-signature"};
+        }
+        return {status:"verified-file",reason:"content-checked"};
+      } catch(error) {
+        return {status:error instanceof SyntaxError?"unresolved":"permitted-unverified",reason:error instanceof SyntaxError?"invalid-json":"request-unavailable"};
+      } finally { clearTimeout(timer); }
+    }
+    let cursor = 0;
+    await Promise.all(Array.from({length:Math.min(4,targets.length)}, async () => {
+      while(cursor < targets.length) { const path = targets[cursor++]; evidence.set(path, await probe(path)); }
+    }));
+    return edges.map(edge => edge.status === "permitted-unverified" && evidence.has(edge.target) ? {...edge,status:evidence.get(edge.target).status,targetPath:edge.target,verification:evidence.get(edge.target)} : edge);
+  }
+
   function buildRepairSuggestions(findings) {
     return findings.map((item) => {
       const sourcePath = item.detail && (item.detail.sourcePath || item.detail.path || (typeof item.detail === "string" ? item.detail : null));
@@ -395,9 +424,10 @@
     const sources = await Promise.all(asArray(sourceRegistry.sources).filter(source => source.verification !== "git-history-only" && source.scope !== "historical-review").map(loadSource));
     const loaded = sources.filter((source) => source.ok && source.data);
     const model = buildRepositoryModel(loaded, rules);
-    const findings = dedupeFindings([...validateAvailability(sources), ...validateSchema(loaded), ...validateDocumentationDrift(sources, rules), ...validateRequiredFields(loaded, rules), ...validateDuplicateIds(model), ...validateReferences(model), ...validateMechanicsGraph(loaded), ...validateRuntime(loaded), ...validateOrphans(loaded, model)]);
+    const dependencyExplorer = await verifyDependencyFiles(buildDependencyExplorer(model));
+    const fileFindings = [...new Map(dependencyExplorer.filter(e=>e.verification && e.status === "unresolved").map(e=>[e.target,e])).values()].map(e=>finding("warning","cross-index-references",`File reference failed verification: ${e.target}`,{target:e.target,path:e.sourcePath,verification:e.verification}));
+    const findings = dedupeFindings([...fileFindings, ...validateAvailability(sources), ...validateSchema(loaded), ...validateDocumentationDrift(sources, rules), ...validateRequiredFields(loaded, rules), ...validateDuplicateIds(model), ...validateReferences(model), ...validateMechanicsGraph(loaded), ...validateRuntime(loaded), ...validateOrphans(loaded, model)]);
     const coverage = buildKnowledgeCoverage(loaded, model);
-    const dependencyExplorer = buildDependencyExplorer(model);
     const repairSuggestions = buildRepairSuggestions(findings);
     const errorCount = classify(findings, "error");
     const warningCount = classify(findings, "warning");
@@ -437,7 +467,7 @@
     });
   }
 
-  window.VoltnValidationEngine = { init: initValidationEngine, version: ENGINE_VERSION, integrityScore };
+  window.VoltnValidationEngine = { init: initValidationEngine, version: ENGINE_VERSION, integrityScore, verifyDependencyFiles };
   window.VoltanValidationEngine = window.VoltnValidationEngine;
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => { wireCopyButton(); initValidationEngine(); });
   else { wireCopyButton(); initValidationEngine(); }
