@@ -117,3 +117,8 @@ Runtime Audit 2.0.0 checks Studio script registrations, treats missing manifest 
 ## Dependency reconciliation
 
 Validation Engine 1.4.0 exports all indexed references and repair suggestions; UI previews remain bounded. Permitted references are not verified. Duplicate mechanics nodes are reported. Graph Viewer 2.1.0 exports production static graph separately and refreshes on production inspection completion. Two-way hints are not exhaustive cycle detection. Runtime Dependency Validator 1.1.0 requires a manifest and does not infer execution order from catalog order. CI and browser verification pending.
+
+
+## Coverage and health calibration
+
+Integrity-v2 uses error and warning penalties only; legacyHealthScore preserves the former formula for comparison. Coverage remains separate. History records scoring version and avoids cross-version health deltas. Predictive pressure excludes informational findings from direct pressure and repair workload; confidence is heuristic. Evolution readiness is explicitly execution unverified. Subsystem matching remains heuristic and unmeasured subsystems require further UI reconciliation. Production static inspection remains independent. CI and browser verification pending.

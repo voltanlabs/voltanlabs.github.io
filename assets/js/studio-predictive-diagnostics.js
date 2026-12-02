@@ -1,7 +1,7 @@
 // assets/js/studio-predictive-diagnostics.js
 // Phase 2.2 Predictive Diagnostics for VoltanLabs Studio.
 (function () {
-  const VERSION = "2.2.0";
+  const VERSION = "2.3.0";
   const safe = (value) => String(value ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const arr = (value) => Array.isArray(value) ? value : [];
 
@@ -35,7 +35,7 @@
 
   function subsystemRisk(heatMap) {
     const subsystems = arr(heatMap && heatMap.subsystems);
-    return subsystems.slice().sort((a, b) => a.score - b.score || b.findingCount - a.findingCount)[0] || null;
+    return subsystems.filter(s => s.measured !== false).slice().sort((a, b) => a.score - b.score || b.findingCount - a.findingCount)[0] || null;
   }
 
   function confidence(report, h, repairPlan, graph, heatMap) {
@@ -50,12 +50,12 @@
   }
 
   function severityPressure(report) {
-    return (Number(report.errorCount || 0) * 12) + (Number(report.warningCount || 0) * 4) + Number(report.infoCount || 0);
+    return (Number(report.errorCount || 0) * 12) + (Number(report.warningCount || 0) * 4);
   }
 
   function buildPredictiveDiagnostics(report) {
     const h = history();
-    const findings = arr(report.findings);
+    const findings = arr(report.findings).filter(f => f.severity === "error" || f.severity === "warning");
     const repairPlan = report.autoRepairPlan || (window.VoltanAutoRepairEngine && window.VoltanAutoRepairEngine.buildRepairPlan ? window.VoltanAutoRepairEngine.buildRepairPlan(report) : null);
     const graph = report.dependencyGraph || (window.VoltanDependencyGraphViewer && window.VoltanDependencyGraphViewer.buildGraphModel ? window.VoltanDependencyGraphViewer.buildGraphModel(report) : null);
     const heatMap = report.coverageHeatMap || (window.VoltanCoverageHeatMap && window.VoltanCoverageHeatMap.buildCoverageHeatMap ? window.VoltanCoverageHeatMap.buildCoverageHeatMap(report) : null);
@@ -66,11 +66,11 @@
     const topRule = topEntry(rulePressure);
     const topSource = topEntry(sourcePressure);
     const riskySubsystem = subsystemRisk(heatMap);
-    const healthTrend = trend(h, "healthScore");
+    const healthTrend = trend(h.filter(x => x.scoringVersion === report.scoringVersion), "healthScore");
     const coverageTrend = trend(h, "coverageScore");
     const unresolvedEdges = graph ? Number(graph.unresolvedEdgeCount || 0) : 0;
     const repairCount = repairPlan ? Number(repairPlan.totalRepairs || 0) : findings.length;
-    const repairLoad = repairCount + unresolvedEdges + Number(report.errorCount || 0) * 3 + Number(report.warningCount || 0);
+    const repairLoad = findings.length + unresolvedEdges + Number(report.errorCount || 0) * 3 + Number(report.warningCount || 0);
     const pressure = severityPressure(report) + repairLoad + (riskySubsystem ? Math.max(0, 80 - riskySubsystem.score) : 0);
     const riskLevel = pressure >= 220 ? "critical" : pressure >= 120 ? "high" : pressure >= 60 ? "medium" : "low";
 
@@ -89,6 +89,8 @@
       riskLevel,
       maintenancePressure: pressure,
       confidence: confidence(report, h, repairPlan, graph, heatMap),
+      confidenceType:"heuristic-data-availability",
+      executionVerified:false,
       healthTrend,
       coverageTrend,
       topRule: topRule ? { rule: topRule[0], count: topRule[1] } : null,
@@ -133,7 +135,7 @@
     const actions = data.recommendedActions.map((action) => `<li class="mb-2">${safe(action)}</li>`).join("");
     output.insertAdjacentHTML("afterbegin", `<section id="predictiveDiagnostics" class="lg:col-span-2 rounded-2xl border border-purple-300/40 bg-purple-950/20 p-5">
       <div class="flex flex-wrap items-start justify-between gap-4"><div><p class="text-xs uppercase tracking-wide text-[#FFD700]">Phase 2.2 Predictive Diagnostics</p><h2 class="text-3xl font-bold text-[#FFD700] mt-1">Next Best Action Engine</h2><p class="text-gray-300 mt-3">Correlates findings, repair load, dependency graph pressure, coverage heat, evolution maturity, and local health history into predictive maintenance guidance.</p></div><div class="flex flex-wrap gap-2"><button id="exportPredictiveJson" class="px-3 py-2 rounded-xl border border-[#FFD700] text-[#FFD700] text-sm font-bold">Export JSON</button><button id="exportPredictiveMarkdown" class="px-3 py-2 rounded-xl border border-white/20 text-white text-sm font-bold">Export MD</button></div></div>
-      <div class="grid md:grid-cols-5 gap-3 mt-5"><div class="md:col-span-2 rounded-xl border border-purple-300/30 bg-black/30 p-5"><p class="text-gray-400 text-sm">Risk Level</p><strong class="text-5xl text-[#FFD700]">${safe(data.riskLevel)}</strong><p class="text-gray-300 mt-2">Predicted next phase: ${safe(data.predictedNextPhase)}</p></div><div class="rounded-xl border border-white/10 bg-black/25 p-4"><p class="text-gray-400 text-sm">Pressure</p><strong class="text-2xl text-[#FFD700]">${data.maintenancePressure}</strong></div><div class="rounded-xl border border-white/10 bg-black/25 p-4"><p class="text-gray-400 text-sm">Confidence</p><strong class="text-2xl text-[#FFD700]">${data.confidence}%</strong></div><div class="rounded-xl border border-white/10 bg-black/25 p-4"><p class="text-gray-400 text-sm">Repairs</p><strong class="text-2xl text-[#FFD700]">${data.repairCount}</strong></div></div>
+      <div class="grid md:grid-cols-5 gap-3 mt-5"><div class="md:col-span-2 rounded-xl border border-purple-300/30 bg-black/30 p-5"><p class="text-gray-400 text-sm">Risk Level</p><strong class="text-5xl text-[#FFD700]">${safe(data.riskLevel)}</strong><p class="text-gray-300 mt-2">Predicted next phase: ${safe(data.predictedNextPhase)}</p></div><div class="rounded-xl border border-white/10 bg-black/25 p-4"><p class="text-gray-400 text-sm">Pressure</p><strong class="text-2xl text-[#FFD700]">${data.maintenancePressure}</strong></div><div class="rounded-xl border border-white/10 bg-black/25 p-4"><p class="text-gray-400 text-sm">Data availability (heuristic)</p><strong class="text-2xl text-[#FFD700]">${data.confidence}%</strong></div><div class="rounded-xl border border-white/10 bg-black/25 p-4"><p class="text-gray-400 text-sm">Repairs</p><strong class="text-2xl text-[#FFD700]">${data.repairCount}</strong></div></div>
       <div class="grid md:grid-cols-3 gap-3 mt-5"><div class="rounded-xl border border-white/10 bg-black/25 p-4"><p class="text-gray-400 text-sm">Top Rule Pressure</p><strong class="text-xl text-white">${safe(data.topRule ? data.topRule.rule : "None")}</strong><p class="text-sm text-gray-300 mt-1">${data.topRule ? data.topRule.count : 0} finding(s)</p></div><div class="rounded-xl border border-white/10 bg-black/25 p-4"><p class="text-gray-400 text-sm">Highest Risk Subsystem</p><strong class="text-xl text-white">${safe(data.highestRiskSubsystem ? data.highestRiskSubsystem.label : "None")}</strong><p class="text-sm text-gray-300 mt-1">${data.highestRiskSubsystem ? data.highestRiskSubsystem.score + "%" : "No subsystem risk"}</p></div><div class="rounded-xl border border-white/10 bg-black/25 p-4"><p class="text-gray-400 text-sm">Unresolved Edges</p><strong class="text-xl text-white">${data.unresolvedEdges}</strong><p class="text-sm text-gray-300 mt-1">Health ${data.healthTrend >= 0 ? "+" : ""}${data.healthTrend} / Coverage ${data.coverageTrend >= 0 ? "+" : ""}${data.coverageTrend}</p></div></div>
       <div class="rounded-xl border border-white/10 bg-black/25 p-4 mt-5"><h3 class="font-bold text-white">Recommended Actions</h3><ol class="list-decimal ml-5 mt-3 text-gray-200">${actions}</ol></div>
     </section>`);

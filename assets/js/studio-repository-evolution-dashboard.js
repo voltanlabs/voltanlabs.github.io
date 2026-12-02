@@ -1,7 +1,7 @@
 // assets/js/studio-repository-evolution-dashboard.js
 // Phase 2.0 Repository Evolution Dashboard for VoltanLabs Studio Diagnostics.
 (function () {
-  const VERSION = "2.0.0";
+  const VERSION = "2.1.0";
   const safe = (value) => String(value ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const arr = (value) => Array.isArray(value) ? value : [];
 
@@ -32,7 +32,7 @@
     const graphScore = graph && graph.edgeCount ? Math.round((graph.resolvedEdgeCount / graph.edgeCount) * 100) : 50;
     const repairPressure = repairs ? Math.min(30, Math.round((repairs.totalRepairs || 0) / 3)) : 0;
     const maturity = Math.max(0, Math.min(100, Math.round(health * 0.35 + coverage * 0.25 + heatScore * 0.25 + graphScore * 0.15 - repairPressure)));
-    const stageInfo = stage(maturity);
+    const stageInfo = ["Execution unverified", "Registry metrics cannot certify release readiness."];
     const risk = heat && heat.subsystems && heat.subsystems.length ? heat.subsystems[0] : null;
     const topRepair = repairs && repairs.byCategory ? Object.entries(repairs.byCategory).sort((a, b) => b[1] - a[1])[0] : null;
     const milestones = [
@@ -48,6 +48,8 @@
       generatedAt: new Date().toISOString(),
       version: VERSION,
       maturityScore: maturity,
+      executionVerified:false,
+      scoringVersion:report.scoringVersion,
       readinessStage: stageInfo[0],
       readinessDetail: stageInfo[1],
       healthScore: health,
@@ -55,7 +57,7 @@
       heatMapScore: heatScore,
       graphResolutionScore: graphScore,
       repairPressure,
-      healthTrend: trend(h, "healthScore"),
+      healthTrend: trend(h.filter(x => x.scoringVersion === report.scoringVersion), "healthScore"),
       coverageTrend: trend(h, "coverageScore"),
       historyRuns: h.length,
       milestones: milestones.map(([label, done]) => ({ label, status: done ? "complete" : "pending" })),
@@ -71,7 +73,7 @@
         unresolvedEdges: graph ? graph.unresolvedEdgeCount : 0,
         repairs: repairs ? repairs.totalRepairs : 0
       },
-      history: h.slice(-10),
+      history: h.filter(x => x.scoringVersion === report.scoringVersion).slice(-10),
       subsystemProgress: heat ? heat.subsystems.map((item) => ({ label: item.label, score: item.score, status: item.status, findings: item.findingCount, repairs: item.repairCount })) : []
     };
   }

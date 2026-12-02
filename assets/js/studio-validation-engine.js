@@ -4,7 +4,7 @@
 (function () {
   const SOURCE_REGISTRY = "/studio/diagnostics/sources.json";
   const RULES_MANIFEST = "/studio/validation/rules.json";
-  const ENGINE_VERSION = "1.4.0";
+  const ENGINE_VERSION = "1.5.0";
   let latestReport = null;
 
   function asArray(value) { return Array.isArray(value) ? value : []; }
@@ -331,13 +331,14 @@
   }
 
   function dedupeFindings(findings) { return unique(findings.map((item) => JSON.stringify(item))).map((item) => JSON.parse(item)); }
+  function integrityScore(errors, warnings) { return Math.max(0, 100 - errors * 10 - warnings * 4); }
   function classify(findings, severity) { return findings.filter((finding) => finding.severity === severity).length; }
 
   function renderSummary(report) {
     const summary = document.getElementById("summary");
     if (!summary) return;
     summary.className = "grid md:grid-cols-4 xl:grid-cols-8 gap-4 mt-10";
-    const cards = [["Registry health", report.healthScore + "%"], ["Sources", report.sources.length], ["Records", report.recordCount], ["IDs", report.idCount], ["Links", report.linkCount], ["Errors", report.errorCount], ["Warnings", report.warningCount], ["Coverage", report.coverageScore + "%"]];
+    const cards = [["Registry integrity", report.healthScore + "%"], ["Sources", report.sources.length], ["Records", report.recordCount], ["IDs", report.idCount], ["Links", report.linkCount], ["Errors", report.errorCount], ["Warnings", report.warningCount], ["Coverage", report.coverageScore + "%"]];
     summary.innerHTML = cards.map(([label, value]) => `<div class="rounded-2xl border border-white/10 bg-[#2C3E50] p-5"><p class="text-gray-300 text-sm">${label}</p><strong class="text-3xl text-[#FFD700]">${value}</strong></div>`).join("");
   }
 
@@ -404,8 +405,9 @@
     const recordCount = sources.reduce((sum, source) => sum + source.count, 0);
     const measured = coverage.filter(item => item.total > 0);
     const coverageScore = measured.length ? Math.round(measured.reduce((sum, item) => sum + item.score, 0) / measured.length) : 0;
-    const healthScore = Math.max(0, Math.round(100 - errorCount * 10 - warningCount * 4 - infoCount * 1 - Math.max(0, 100 - coverageScore) * 0.15));
-    latestReport = { scope: 'production-studio-registry', executionVerified: false, generatedAt: new Date().toISOString(), engineVersion: ENGINE_VERSION, rulesVersion: rules.schemaVersion, healthScore, coverageScore, errorCount, warningCount, infoCount, recordCount, idCount: model.ids.size, linkCount: model.references.length, sources, findings, coverage, dependencyExplorer, repairSuggestions };
+    const legacyHealthScore = Math.max(0, Math.round(100 - errorCount * 10 - warningCount * 4 - infoCount - Math.max(0, 100 - coverageScore) * 0.15));
+    const healthScore = integrityScore(errorCount, warningCount);
+    latestReport = { scope: 'production-studio-registry', executionVerified: false, generatedAt: new Date().toISOString(), engineVersion: ENGINE_VERSION, rulesVersion: rules.schemaVersion, healthScore, scoringVersion:"integrity-v2", legacyHealthScore, coverageScore, errorCount, warningCount, infoCount, recordCount, idCount: model.ids.size, linkCount: model.references.length, sources, findings, coverage, dependencyExplorer, repairSuggestions };
     latestReport.productionSource = {status:"pending",executionVerified:false};
     latestReport.milestones = buildMilestoneStatus(latestReport);
     window.VOLTAN_VALIDATION_REPORT = latestReport;
@@ -435,7 +437,7 @@
     });
   }
 
-  window.VoltnValidationEngine = { init: initValidationEngine, version: ENGINE_VERSION };
+  window.VoltnValidationEngine = { init: initValidationEngine, version: ENGINE_VERSION, integrityScore };
   window.VoltanValidationEngine = window.VoltnValidationEngine;
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => { wireCopyButton(); initValidationEngine(); });
   else { wireCopyButton(); initValidationEngine(); }

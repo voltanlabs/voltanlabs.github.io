@@ -2,7 +2,7 @@
 // Phase 2.0 Repository Coverage Heat Map for VoltanLabs Studio Diagnostics.
 
 (function () {
-  const SCRIPT_VERSION = "2.0.0";
+  const SCRIPT_VERSION = "2.1.0";
 
   const SUBSYSTEMS = [
     { key: "studio-core", label: "Studio Core", kinds: ["registry", "modules"], keywords: ["dashboard", "studio", "module"] },
@@ -59,18 +59,20 @@
     const subsystems = SUBSYSTEMS.map((subsystem) => {
       const matchedSources = sources.filter((source) => matchesSubsystemSource(source, subsystem));
       const matchedFindings = findings.filter((finding) => matchesSubsystemFinding(finding, subsystem));
-      const matchedCoverage = coverageRows.filter((row) => subsystem.kinds.includes(row.kind));
+      const matchedCoverage = coverageRows.filter((row) => subsystem.kinds.includes(row.kind) && row.total > 0 && Number.isFinite(row.score));
       const matchedRepairs = repairs.filter((repair) => matchesSubsystemFinding({ rule: repair.rule, message: repair.finding, detail: { sourcePath: repair.sourcePath } }, subsystem));
       const sourceRecordCount = matchedSources.reduce((sum, source) => sum + Number(source.count || 0), 0);
-      const coverageScore = matchedCoverage.length ? Math.round(matchedCoverage.reduce((sum, row) => sum + Number(row.score || 0), 0) / matchedCoverage.length) : (matchedSources.length ? 70 : 35);
+      const coverageScore = matchedCoverage.length ? Math.round(matchedCoverage.reduce((sum, row) => sum + Number(row.score || 0), 0) / matchedCoverage.length) : null;
       const errorPenalty = matchedFindings.filter((finding) => finding.severity === "error").length * 12;
       const warningPenalty = matchedFindings.filter((finding) => finding.severity === "warning").length * 4;
-      const infoPenalty = matchedFindings.filter((finding) => finding.severity === "info").length * 1;
-      const sourceBonus = Math.min(12, matchedSources.length * 2);
-      const graphBonus = graph && graph.nodeCount ? 4 : 0;
-      const score = Math.max(0, Math.min(100, Math.round(coverageScore + sourceBonus + graphBonus - errorPenalty - warningPenalty - infoPenalty)));
+      // Informational observations do not penalize integrity.
+      
+      
+      const score = Math.max(0, 100 - errorPenalty - warningPenalty);
       return {
         ...subsystem,
+        coverageScore,
+        measured: matchedSources.length > 0 || matchedFindings.length > 0,
         score,
         status: scoreTone(score).label,
         sourceCount: matchedSources.length,

@@ -2,7 +2,7 @@
 // Phase 2.0 Repository Health History for VoltanLabs Studio Diagnostics.
 
 (function () {
-  const SCRIPT_VERSION = "2.0.0";
+  const SCRIPT_VERSION = "2.1.0";
   const STORAGE_KEY = "voltanlabs.studio.healthHistory.v1";
   const MAX_SNAPSHOTS = 25;
 
@@ -28,6 +28,7 @@
     return {
       generatedAt: report.generatedAt || new Date().toISOString(),
       engineVersion: report.engineVersion,
+      scoringVersion: report.scoringVersion || "legacy-v1",
       rulesVersion: report.rulesVersion,
       healthScore: Number(report.healthScore || 0),
       coverageScore: Number(report.coverageScore || 0),
@@ -58,12 +59,12 @@
   }
 
   function delta(current, previous, key) {
-    if (!previous) return null;
+    if (!previous || (key === "healthScore" && current.scoringVersion !== (previous.scoringVersion || "legacy-v1"))) return null;
     return Number(current[key] || 0) - Number(previous[key] || 0);
   }
 
   function formatDelta(value, suffix) {
-    if (value === null || Number.isNaN(value)) return "first tracked run";
+    if (value === null || Number.isNaN(value)) return "no comparable prior run";
     if (value === 0) return "no change";
     return `${value > 0 ? "+" : ""}${value}${suffix || ""}`;
   }
@@ -107,7 +108,7 @@
 
     const rows = history.slice(-8).reverse().map((item) => {
       const date = new Date(item.generatedAt).toLocaleString();
-      return `<tr class="border-t border-white/10"><td class="py-2 pr-4 text-gray-300">${escapeHtml(date)}</td><td class="py-2 pr-4 text-[#FFD700] font-bold">${item.healthScore}%</td><td class="py-2 pr-4">${item.coverageScore}%</td><td class="py-2 pr-4">${item.errorCount}</td><td class="py-2 pr-4">${item.warningCount}</td><td class="py-2">${item.infoCount}</td></tr>`;
+      return `<tr class="border-t border-white/10"><td class="py-2 pr-4 text-gray-300">${escapeHtml(date)}</td><td class="py-2 pr-4 text-[#FFD700] font-bold">${item.healthScore}% (${escapeHtml(item.scoringVersion || "legacy-v1")})</td><td class="py-2 pr-4">${item.coverageScore}%</td><td class="py-2 pr-4">${item.errorCount}</td><td class="py-2 pr-4">${item.warningCount}</td><td class="py-2">${item.infoCount}</td></tr>`;
     }).join("");
 
     const healthDelta = delta(current, previous, "healthScore");
@@ -134,7 +135,7 @@
         <div class="rounded-xl border border-white/10 bg-black/25 p-4"><p class="text-gray-400 text-sm">Warning change</p><strong class="text-2xl text-[#FFD700]">${escapeHtml(formatDelta(warningDelta))}</strong></div>
       </div>
       <div class="grid md:grid-cols-2 gap-5 mt-5">
-        <div class="rounded-xl border border-white/10 bg-black/25 p-4"><p class="text-gray-300 text-sm mb-3">Health sparkline</p><div class="flex items-end gap-1 h-16">${sparkline(history, "healthScore")}</div></div>
+        <div class="rounded-xl border border-white/10 bg-black/25 p-4"><p class="text-gray-300 text-sm mb-3">Health sparkline</p><div class="flex items-end gap-1 h-16">${sparkline(history.filter(item => (item.scoringVersion || "legacy-v1") === current.scoringVersion), "healthScore")}</div></div>
         <div class="rounded-xl border border-white/10 bg-black/25 p-4"><p class="text-gray-300 text-sm mb-3">Coverage sparkline</p><div class="flex items-end gap-1 h-16">${sparkline(history, "coverageScore")}</div></div>
       </div>
       <div class="overflow-x-auto mt-5">
