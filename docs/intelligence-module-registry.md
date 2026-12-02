@@ -60,3 +60,7 @@ Keep this registry synchronized with:
 - `ROADMAP.md`
 - `docs/studio-reference.md`
 - `studio/intelligence/core.manifest.json`
+
+## Production reconciliation
+
+Intelligence Manager 1.5.0 collects productionSource separately and labels legacy-derived outputs. Production static inspector is not execution certification. Legacy repair recommendations remain pending migration and must not be treated as production instructions.

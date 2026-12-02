@@ -1,9 +1,9 @@
 {
-  "schemaVersion": "0.1.7",
+  "schemaVersion": "0.2.0",
   "generatedBy": "VoltanLabs Studio Intelligence Core",
   "status": "active-foundation",
-  "phase": "Phase 4.4.3 Recovery and Governance Synchronization",
-  "description": "Unified manifest for the Studio Intelligence layer after the Data Discovery v4.4.3 recovery and governance milestone. Diagnostics, Health History, Snapshot exports, UI Layout Audit, Module Ownership Audit, Runtime Audit, Runtime Dependency Validation, Documentation Synchronizer, Report Timeline, Documentation Audit, Predictive Diagnostics, Auto Repair, dependency mapping, coverage, Intelligence Manager, and Master Report exports share one report model.",
+  "phase": "Production reconciliation",
+  "description": "Shared Studio intelligence with separate production static-source and historical v4 diagnostics scopes.",
   "sourceOfTruth": {
     "diagnosticsReport": "window.VOLTAN_VALIDATION_REPORT",
     "studioIntelligence": "window.VOLTAN_STUDIO_INTELLIGENCE",
@@ -65,119 +65,144 @@
       "label": "Validation Engine",
       "status": "active",
       "script": "/assets/js/studio-validation-engine.js",
-      "role": "Builds the main diagnostics report and repository model."
+      "role": "Builds the main diagnostics report and repository model.",
+      "scope": "historical-v4 or legacy-derived"
     },
     {
       "id": "studio-health-history",
       "label": "Health History",
       "status": "active",
       "script": "/assets/js/studio-health-history.js",
-      "role": "Stores local browser history for health, coverage, errors, warnings, and info counts."
+      "role": "Stores local browser history for health, coverage, errors, warnings, and info counts.",
+      "scope": "studio-shared"
     },
     {
       "id": "studio-diagnostics-snapshot-system",
       "label": "Diagnostics Snapshot System",
       "status": "active",
       "script": "/assets/js/studio-diagnostics-snapshot-system.js",
-      "role": "Exports repo-ready diagnostics snapshots for latest-report.json."
+      "role": "Exports repo-ready diagnostics snapshots for latest-report.json.",
+      "scope": "studio-shared"
     },
     {
       "id": "studio-ui-layout-audit",
       "label": "UI Layout Audit",
       "status": "active",
       "script": "/assets/js/studio-ui-layout-audit.js",
-      "role": "Observes overflow, viewport pressure, and duplicate layout ownership risk."
+      "role": "Observes overflow, viewport pressure, and duplicate layout ownership risk.",
+      "scope": "studio-shared"
     },
     {
       "id": "studio-module-ownership-audit",
       "label": "Module Ownership Audit",
       "status": "active",
       "script": "/assets/js/studio-module-ownership-audit.js",
-      "role": "Maps canonical runtime owners from the shared diagnostics report and ownership registry."
+      "role": "Maps canonical runtime owners from the shared diagnostics report and ownership registry.",
+      "scope": "historical-v4 or legacy-derived"
     },
     {
       "id": "studio-runtime-audit",
       "label": "Runtime Audit",
       "status": "active",
       "script": "/assets/js/studio-runtime-audit.js",
-      "role": "Compares live page script loading against the runtime manifest and diagnostics registry."
+      "role": "Compares live page script loading against the runtime manifest and diagnostics registry.",
+      "scope": "historical-v4 or legacy-derived"
     },
     {
       "id": "studio-runtime-dependency-validator",
       "label": "Runtime Dependency Validation",
       "status": "active",
       "script": "/assets/js/studio-runtime-dependency-validator.js",
-      "role": "Compares expected runtime and intelligence scripts against the scripts loaded on the diagnostics page."
+      "role": "Compares expected runtime and intelligence scripts against the scripts loaded on the diagnostics page.",
+      "scope": "studio-shared"
     },
     {
       "id": "studio-documentation-synchronizer",
       "label": "Documentation Synchronizer",
       "status": "active",
       "script": "/assets/js/studio-documentation-synchronizer.js",
-      "role": "Checks README, project state, roadmap, ownership, manifest, and source-registry alignment."
+      "role": "Checks README, project state, roadmap, ownership, manifest, and source-registry alignment.",
+      "scope": "studio-shared"
     },
     {
       "id": "studio-report-timeline",
       "label": "Report Timeline",
       "status": "active",
       "script": "/assets/js/studio-report-timeline.js",
-      "role": "Stores recent diagnostics summaries in local browser history and exposes timeline data to the Master Report."
+      "role": "Stores recent diagnostics summaries in local browser history and exposes timeline data to the Master Report.",
+      "scope": "studio-shared"
     },
     {
       "id": "studio-documentation-audit",
       "label": "Documentation Audit",
       "status": "active",
       "script": "/assets/js/studio-documentation-audit.js",
-      "role": "Checks core documentation registration against the diagnostics source registry."
+      "role": "Checks core documentation registration against the diagnostics source registry.",
+      "scope": "studio-shared"
     },
     {
       "id": "studio-intelligence-manager",
       "label": "Studio Intelligence Manager",
       "status": "active",
       "script": "/assets/js/studio-intelligence-manager.js",
-      "role": "Collects intelligence module outputs into one shared object."
+      "role": "Collects intelligence module outputs into one shared object.",
+      "scope": "studio-shared"
     },
     {
       "id": "studio-master-report-bridge",
       "label": "Master Report Bridge",
       "status": "active",
       "script": "/assets/js/studio-master-report-bridge.js",
-      "role": "Builds enriched Master Studio Report exports."
+      "role": "Builds enriched Master Studio Report exports.",
+      "scope": "studio-shared"
     },
     {
       "id": "studio-auto-repair-engine",
       "label": "Auto Repair Engine",
       "status": "active-planning",
       "script": "/assets/js/studio-auto-repair-engine.js",
-      "role": "Converts findings into suggested repairs and future patch plans without mutating the static repository directly."
+      "role": "Converts findings into suggested repairs and future patch plans without mutating the static repository directly.",
+      "scope": "historical-v4 or legacy-derived"
     },
     {
       "id": "studio-dependency-graph-viewer",
       "label": "Dependency Graph Viewer",
       "status": "active",
       "script": "/assets/js/studio-dependency-graph-viewer.js",
-      "role": "Visualizes source-aware dependencies and cross-index relationships."
+      "role": "Visualizes source-aware dependencies and cross-index relationships.",
+      "scope": "historical-v4 or legacy-derived"
     },
     {
       "id": "studio-coverage-heat-map",
       "label": "Coverage Heat Map",
       "status": "active",
       "script": "/assets/js/studio-coverage-heat-map.js",
-      "role": "Summarizes coverage pressure across indexed knowledge areas."
+      "role": "Summarizes coverage pressure across indexed knowledge areas.",
+      "scope": "historical-v4 or legacy-derived"
     },
     {
       "id": "studio-repository-evolution-dashboard",
       "label": "Repository Evolution Dashboard",
       "status": "active",
       "script": "/assets/js/studio-repository-evolution-dashboard.js",
-      "role": "Tracks repository maturity, recovery milestones, and diagnostic growth signals."
+      "role": "Tracks repository maturity, recovery milestones, and diagnostic growth signals.",
+      "scope": "historical-v4 or legacy-derived"
     },
     {
       "id": "studio-predictive-diagnostics",
       "label": "Predictive Diagnostics",
       "status": "active-foundation",
       "script": "/assets/js/studio-predictive-diagnostics.js",
-      "role": "Ranks next-best actions from findings, recovery blockers, repair load, coverage pressure, and health history."
+      "role": "Ranks next-best actions from findings, recovery blockers, repair load, coverage pressure, and health history.",
+      "scope": "historical-v4 or legacy-derived"
+    },
+    {
+      "id": "studio-production-runtime",
+      "label": "Production Static Source Inspector",
+      "status": "active",
+      "script": "/assets/js/studio-production-runtime.js",
+      "role": "Inspects production entry and static imports; does not certify execution.",
+      "scope": "production-static-source"
     }
   ],
   "plannedAudits": [
@@ -195,19 +220,15 @@
     }
   ],
   "recoveryGovernance": {
-    "status": "active",
+    "status": "production-reconciliation",
     "completed": [
-      "Species index reconstructed and validated at 71 records.",
-      "Species reconstruction GitHub Actions workflow verified.",
-      "Canonical 20-configuration chart authored.",
-      "README, PROJECT_STATE, ROADMAP, and ownership map synchronized.",
-      "Runtime manifest synchronized to v4.4.3 recovery governance.",
-      "Battle helper reconstructed as version 3.3.0.",
-      "Studio data bridge restored with configuration-schema support.",
-      "Canonical DD_STATUS_RUNTIME implemented as version 1.0.0."
+      "Production knowledge, source inventory and game-data contracts registered."
     ],
-    "currentBlockers": [],
-    "rule": "Recovery and governance findings must distinguish implemented owners, planned owners, compatibility layers, and broken or incomplete files."
+    "currentBlockers": [
+      "Production execution not certified",
+      "Historical consumers and repair recommendations pending migration"
+    ],
+    "rule": "Historical findings are not production repair instructions."
   },
   "developmentRules": [
     "All Studio Intelligence modules should read from the shared diagnostics report when possible.",
@@ -221,11 +242,35 @@
     "Keep the public game independently distributable from Studio tooling."
   ],
   "nextSteps": [
-    "Validate the recovered battle helper and status runtime through Diagnostics.",
-    "Synchronize DataByteSprites source-files and mechanics-graph indexes with v4.4.3 ownership.",
-    "Integrate status application and ticking into battle turn resolution.",
-    "Add status presentation feedback without moving status ownership into UI modules.",
-    "Continue Party, Items, Dex, and Admin presentation-owner extraction.",
-    "Expand deterministic repository generators and Studio export automation."
-  ]
+    "Migrate historical ownership consumers",
+    "Scope repair and predictive recommendations",
+    "Verify production generators and gameplay regression tests",
+    "Retire obsolete executables after dependency audit"
+  ],
+  "historicalGovernance": {
+    "phase": "Phase 4.4.3 Recovery and Governance Synchronization",
+    "status": "historical",
+    "completed": [
+      "Species index reconstructed and validated at 71 records.",
+      "Species reconstruction GitHub Actions workflow verified.",
+      "Canonical 20-configuration chart authored.",
+      "README, PROJECT_STATE, ROADMAP, and ownership map synchronized.",
+      "Runtime manifest synchronized to v4.4.3 recovery governance.",
+      "Battle helper reconstructed as version 3.3.0.",
+      "Studio data bridge restored with configuration-schema support.",
+      "Canonical DD_STATUS_RUNTIME implemented as version 1.0.0."
+    ],
+    "currentBlockers": [],
+    "rule": "Recovery and governance findings must distinguish implemented owners, planned owners, compatibility layers, and broken or incomplete files."
+  },
+  "productionSources": {
+    "knowledgeRegistry": "/studio/knowledge/production.json",
+    "sourceInventory": "/studio/databytesprites/source-files.production.json",
+    "gameData": "/studio/databytesprites/game-data.production.json",
+    "ownershipMap": "/three-battle/OWNERSHIP-MAP.md",
+    "rulebook": "/three-battle/THREE-BATTLE-RULEBOOK.md",
+    "entry": "/three-battle/index.html",
+    "staticInspection": "window.VOLTAN_PRODUCTION_RUNTIME_SOURCE"
+  },
+  "sourceOfTruthScope": "historical-v4 and shared Studio outputs; productionSources defines current production references"
 }

@@ -56,3 +56,7 @@ Registered 48 production HTML script entries in document order, verified their p
 ## Production game data contract
 
 Added a deterministic descriptor-only manifest and generator with --check. Fourteen source descriptors and related runtime paths checked against the repository tree. No copied gameplay values or inferred effective roster/move counts. Legacy manifest and generators remain for historical consumers. Node execution and browser verification pending.
+
+## Intelligence Core reconciliation
+
+Core manifest 0.2.0 registers production contracts and preserves historical governance. Manager 1.5.0 collects productionSource on completion and labels legacy-derived module outputs. Repair algorithms unchanged; no execution certification.
