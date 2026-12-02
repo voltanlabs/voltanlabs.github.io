@@ -4,7 +4,7 @@
 (function () {
   const SOURCE_REGISTRY = "/studio/diagnostics/sources.json";
   const RULES_MANIFEST = "/studio/validation/rules.json";
-  const ENGINE_VERSION = "1.6.0";
+  const ENGINE_VERSION = "1.7.0";
   let latestReport = null;
 
   function asArray(value) { return Array.isArray(value) ? value : []; }
@@ -367,7 +367,7 @@
     const summary = document.getElementById("summary");
     if (!summary) return;
     summary.className = "grid md:grid-cols-4 xl:grid-cols-8 gap-4 mt-10";
-    const cards = [["Registry integrity", report.healthScore + "%"], ["Sources", report.sources.length], ["Records", report.recordCount], ["IDs", report.idCount], ["Links", report.linkCount], ["Errors", report.errorCount], ["Warnings", report.warningCount], ["Coverage", report.coverageScore + "%"]];
+    const cards = [["Registry integrity", report.healthScore + "%"], ["Sources", report.sources.length], ["Records", report.recordCount], ["IDs", report.idCount], ["Links", report.linkCount], ["Errors", report.errorCount], ["Warnings", report.warningCount], ["Knowledge metadata", report.coverageScore + "%"]];
     summary.innerHTML = cards.map(([label, value]) => `<div class="rounded-2xl border border-white/10 bg-[#2C3E50] p-5"><p class="text-gray-300 text-sm">${label}</p><strong class="text-3xl text-[#FFD700]">${value}</strong></div>`).join("");
   }
 
@@ -419,6 +419,20 @@
     }
   }
 
+  function measureProductionCoverage(graph, inventory) {
+    if (!graph || !Array.isArray(graph.entries) || !graph.entries.length || !Array.isArray(graph.nodes) || !Array.isArray(inventory)) return {status:"unavailable",executionVerified:false,exclusiveOwnershipVerified:false};
+    const path = value => {const url=new URL(value,location.origin);return url.origin===location.origin?url.pathname:url.origin+url.pathname;};
+    const entries=graph.entries.map(e=>({...e,path:path(e.url)}));
+    const registered=inventory.filter(e=>e.fileType==="entry-script");
+    const known=new Set(registered.map(e=>e.path)), observed=new Set(entries.map(e=>e.path)), allKnown=new Set(inventory.map(e=>e.path));
+    const transitive=[...new Set(graph.nodes.map(n=>path(n.url)))].filter(p=>!observed.has(p));
+    const missing=[...observed].filter(p=>!known.has(p)), obsolete=[...known].filter(p=>!observed.has(p));
+    const orderMismatches=entries.flatMap((e,i)=>{const row=registered.find(r=>r.path===e.path);return row && row.documentOrder!==i+1?[e.path]:[];});
+    const modeMismatches=entries.filter(e=>registered.some(r=>r.path===e.path && r.mode!==e.mode)).map(e=>e.path);
+    const percent=(n,d)=>d?Math.round(100*n/d):null;
+    return {status:"measured",directEntryCount:observed.size,registeredEntryCount:known.size,directEntryCoverage:percent(observed.size-missing.length,observed.size),missing,obsolete,orderMismatches,modeMismatches,duplicateRegisteredEntries:registered.length-known.size,duplicateObservedEntries:entries.length-observed.size,transitiveCount:transitive.length,transitiveInventoryCoverage:percent(transitive.filter(p=>allKnown.has(p)).length,transitive.length),unregisteredTransitive:transitive.filter(p=>!allKnown.has(p)),staticReachability:percent(graph.nodes.filter(n=>n.status==="reachable").length,graph.nodes.length),executionVerified:false,exclusiveOwnershipVerified:false};
+  }
+
   async function initValidationEngine() {
     const [sourceRegistry, rules] = await Promise.all([fetchJson(SOURCE_REGISTRY), fetchJson(RULES_MANIFEST)]);
     const sources = await Promise.all(asArray(sourceRegistry.sources).filter(source => source.verification !== "git-history-only" && source.scope !== "historical-review").map(loadSource));
@@ -452,6 +466,8 @@
     } catch(error) {
       report.productionSource = {status:"unavailable",error:String(error),executionVerified:false};
     }
+    const inventory = loaded.find(s=>s.id==="production-source-files");
+    report.productionCoverage = measureProductionCoverage(report.productionSource, inventory?.data?.sourceFiles);
     const panel=document.getElementById("productionValidationStatus");
     if(panel){const result=report.productionSource;panel.textContent="Static source check: "+result.status+(result.nodes?" — "+result.reachableCount+"/"+result.nodes.length+" reachable; "+result.edges.length+" unique import relationships; "+result.failures.length+" failed requests; "+result.duplicateEntries.length+" duplicate entries.":" — "+(result.error||""))+" Gameplay execution not verified.";}
     document.dispatchEvent(new CustomEvent("studio:production-validation-ready",{detail:report.productionSource}));
@@ -467,7 +483,7 @@
     });
   }
 
-  window.VoltnValidationEngine = { init: initValidationEngine, version: ENGINE_VERSION, integrityScore, verifyDependencyFiles };
+  window.VoltnValidationEngine = { init: initValidationEngine, version: ENGINE_VERSION, integrityScore, verifyDependencyFiles, measureProductionCoverage };
   window.VoltanValidationEngine = window.VoltnValidationEngine;
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => { wireCopyButton(); initValidationEngine(); });
   else { wireCopyButton(); initValidationEngine(); }
