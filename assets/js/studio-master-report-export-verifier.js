@@ -1,6 +1,6 @@
 // assets/js/studio-master-report-export-verifier.js
 (function(){
-  const VERSION='1.4.0';
+  const VERSION='1.5.0';
   function build(){try{return window.VoltanMasterReportBridge&&window.VoltanMasterReportBridge.build?window.VoltanMasterReportBridge.build():null}catch(e){return null}}
   function verifyPayload(report){
     const intel=report&&report.studioIntelligence;
@@ -21,10 +21,15 @@
     result.checks.productionInspectionFinished=['passed','failed','incomplete','unavailable'].includes(report?.productionSource?.status);
     result.checks.allModulesCollected=!!(intel?.summary?.registered>0 && intel.summary.completed===intel.summary.registered && intel.summary.failed===0);
     result.checks.canonicalScore=!!report && report.healthScore===Math.max(0,100-10*report.errorCount-4*report.warningCount);
-    const expected=['productionSource','uiLayoutAudit','moduleOwnershipAudit','runtimeAudit','runtimeDependencyValidation','documentationSynchronizer','reportTimeline','documentationAudit','healthHistory','repositoryEvolution','predictiveDiagnostics','coverageHeatMap','autoRepair','dependencyGraph','diagnosticsSnapshot'];
+    const manifest=report?.sources?.find(s=>s.id==='studio-intelligence-core'&&s.ok)?.data;
+    const inventory=Array.isArray(manifest?.activeModules)?manifest.activeModules:[];
+    const expected=inventory.filter(m=>m.reportRole==='required-output').map(m=>m.reportOutput);
     const modules=intel?.modules||{};
+    result.checks.manifestInventoryValid=inventory.length>0 && expected.length>0 && inventory.every(m=>m.reportRole==='infrastructure'?m.reportOutput===null:m.reportRole==='required-output'&&typeof m.reportOutput==='string'&&m.reportOutput.length>0) && new Set(expected).size===expected.length;
     result.missingModules=expected.filter(id=>!modules[id]?.ok||modules[id].data==null);
-    result.checks.requiredModulesPresent=result.missingModules.length===0;
+    result.unregisteredModules=Object.keys(modules).filter(id=>!expected.includes(id));
+    result.checks.requiredModulesPresent=result.checks.manifestInventoryValid&&result.missingModules.length===0;
+    result.checks.noUnregisteredModules=result.unregisteredModules.length===0;
     result.checks.moduleCountsMatch=Object.keys(modules).length===intel?.summary?.registered && Object.values(modules).filter(m=>m.ok&&m.data!=null).length===intel?.summary?.completed;
     result.ok=Object.values(result.checks).every(Boolean);
     result.executionVerified=false;
