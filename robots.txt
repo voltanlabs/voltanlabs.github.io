@@ -4,4 +4,4 @@ Disallow: /docs/
 Disallow: /tests/
 Disallow: /.github/
 
-Sitemap: https://voltanlabs.com/sitemap.xml
+Sitemap: https://www.voltanlabs.com/sitemap.xml
