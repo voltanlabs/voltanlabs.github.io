@@ -17,7 +17,7 @@ Production entry: `three-battle/index.html`. The original v4 runtime is a separa
 | Battle rendering | battle-render.js / renderBattleView | imported by main |
 | Profile boundary | session.js / DataByteSession | documented owner; overrides below |
 | Instance persistence and stats | instance-storage.js / session overrides | active implementation; refresh species metadata by stable ID without changing UID or numeric progression |
-| Individual Byte accumulation | instance-storage.js / addSpriteBytes, byteProgress; addSpriteXp compatibility alias | active owner; total in xp, per-Configuration origins in byteOrigins, unknown derived; battle source wiring pending |
+| Individual Byte accumulation | instance-storage.js / addSpriteBytes, byteProgress; addSpriteXp compatibility alias | active owner; total in xp, per-Configuration origins in byteOrigins, unknown derived; battle settlement supplies canonical source species ID |
 | Version Upgrade timing and eligibility | species-progression.js / DataByteProgressionData.ownedUpgradeFor | retains XP thresholds; blocks pending Landline combination |
 | Version Upgrade transaction | evolution-gate.js / evolutionPreview, evolve | exact UID selection and revalidation; delegates persistence to instance-storage.js / commitVersionUpgrade |
 | Party handoff | party-handoff.js / setStarter | compatibility override; direct writes |
@@ -25,7 +25,8 @@ Production entry: `three-battle/index.html`. The original v4 runtime is a separa
 | Profile cleanup | profile-normalizer.js | startup direct repository write |
 | Encounter selection | region-encounters.js; session.js random base; encounter-levels.js adapter | Regional owner selects species and applies authored metadata; explicit code encounters share its metadata builder and enforce region/ADMIN gates. |
 | Permanent Discovery Codes | discovery-codes.js | Immutable V28-seeded species-ID mapping, profile queue and completed-code history; main.js redeems only at scanner handoff. |
-| Reward settlement | battle-rewards.js / DataByteBattleRewards | confirmed API |
+| Reward settlement | battle-rewards.js / DataByteBattleRewards | active; encounter source snapshot and exact recipient UID locked on first settlement, victory and successful Download each settle once; delegates Bytes to instance-storage.js |
+| Reward attribution display/history | main.js / showRewardScreen; reward-history.js / record | displays and records actual Byte awards separately from ADMIN XP; no independent reward calculation for new entries |
 | Reward presentation | reward-flow.js | polling compatibility layer; conflict |
 | Coin spending | capture-coins.js / spendCoin wrapper | compatibility guard plus modal observer |
 | Species data | data/runtime-data.js + roster-loader.js + data/species.json | catalog metadata wins; bundled sprite/color retained; V28 reconciliation script owns authored metadata projection |
@@ -73,9 +74,9 @@ Production entry: `three-battle/index.html`. The original v4 runtime is a separa
 25. `stability-normalizer.js?v=stability-floor-1` (classic)
 26. `encounter-levels.js?v=admin-signal-level-1` (classic)
 27. `battle-levels.js?v=admin-signal-level-2` (classic)
-28. `battle-rewards.js?v=reward-xp-stages-1` (classic)
+28. `battle-rewards.js?v=byte-rewards-1` (classic)
 29. `missions.js?v=profile-missions-1` (classic)
-30. `main.js?v=permanent-species-codes-1` (module)
+30. `main.js?v=byte-rewards-1` (module)
 31. `move-info.js?v=long-press-info-3` (classic)
 32. `recovery.js?v=signal-reboot-3` (classic)
 33. `encounter.js?v=permanent-species-codes-1` (classic)
@@ -84,7 +85,7 @@ Production entry: `three-battle/index.html`. The original v4 runtime is a separa
 36. `regions.js?v=region-level-gates-1` (classic)
 37. `region-encounters.js?v=v28-regions-1` (classic)
 38. `events.js?v=profile-events-1` (classic)
-39. `reward-history.js?v=reward-xp-stages-1` (classic)
+39. `reward-history.js?v=byte-rewards-1` (classic)
 40. `world-map.js?v=region-level-gates-1` (classic)
 41. `discovery-codes.js?v=permanent-species-codes-1` (classic)
 42. `starter.js?v=starter-preview-1` (classic)

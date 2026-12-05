@@ -41,17 +41,27 @@ test('service worker precache paths exist',()=>{
  assert.ok(core);
  for(const m of core[1].matchAll(/['"]([^'"]+)['"]/g))assert.ok(existsSync(resolve(root,clean(m[1]))),m[1]);
 });
-test('victory and capture rewards settle once and target active UID',()=>{
- const calls={xp:0,coins:0,items:0,instance:[]};
- const window={DataByteSession:{party:()=>[{id:'same',uid:'first'},{id:'same',uid:'second'}],starter:()=> 'second',addSpriteXp:(id,xp)=>calls.instance.push([id,xp]),addCoins:n=>calls.coins+=n},DataByteProgression:{addXp:n=>calls.xp+=n},DataByteInventory:{add:()=>calls.items++},dispatchEvent(){}};
+test('victory and capture rewards settle once and target the original active UID and source',()=>{
+ const calls={xp:0,coins:0,items:0,instance:[]};let active='second';
+ const window={DataByteSession:{party:()=>[{id:'same',uid:'first'},{id:'same',uid:'second'}],starter:()=>active,
+  addSpriteBytes:(id,xp,source)=>{calls.instance.push([id,xp,source]);return {ok:true,awardedOrigins:{Acoustic:xp},awardedUnknown:0}},
+  addCoins:n=>calls.coins+=n},DataByteProgression:{addXp:n=>calls.xp+=n},DataByteInventory:{add:()=>calls.items++},dispatchEvent(){}};
  vm.runInNewContext(read(resolve(root,'battle-rewards.js')),{window,CustomEvent:class{}});
- const api=window.DataByteBattleRewards,state={enemy:{level:10,rarity:'Rare'}};
+ const api=window.DataByteBattleRewards,state={enemy:{id:'crowupt',level:10,rarity:'Rare'},outcome:'victory'};
  const v=api.settleVictory(state);api.settleVictory(state);
+ assert.equal(v.xp,45);
+ assert.equal(api.settleCaptureBonus(state),null);
+ assert.equal(api.settle({outcome:'defeat'},'defeat'),null);
+ assert.equal(api.settle({enemy:{id:'crowupt'},captureSucceeded:false},'captured'),null);
+ active='first';state.enemy={id:'leovolt',level:90};state.captureSucceeded=true;
  const c=api.settleCaptureBonus(state);api.settleCaptureBonus(state);
  assert.equal(calls.coins,1);assert.equal(calls.items,1);
  assert.equal(c.xp,Math.max(5,Math.round(v.xp*.25)));
  assert.equal(calls.xp,v.xp+c.xp);
- assert.deepEqual(calls.instance,[['second',v.xp],['second',c.xp]]);
+ assert.deepEqual(calls.instance,[['second',v.xp,'crowupt'],['second',c.xp,'crowupt']]);
+ assert.equal(api.settle(state,'captured').spriteBytes,v.xp+c.xp);
+ assert.equal(api.settle(state,'captured').byteOrigins.Acoustic,v.xp+c.xp);
+ assert.equal(calls.instance.length,2);
 });
 
 test('public Data Discovery entry forwards to production without retired bootstrap',()=>{
@@ -337,4 +347,69 @@ test('Byte migration keeps legacy totals and rejects corrupt attribution; upgrad
  assert.equal(upgraded.xp,208009);assert.equal(upgraded.byteOrigins.Acoustic,4.5);assert.equal(upgraded.byteOrigins.Spam,4.5);
  assert.equal(s.byteProgress(upgraded).unknown,208000);
  assert.equal(codeRuntime(live).window.DataByteSession.addSpriteXp('leovolt',100).reason,'byte-owner-unavailable');
+});
+
+test('live battle rewards use canonical source Configuration and preserve totals for victory and direct Download',()=>{
+ const live=JSON.parse(read(resolve(root,'data/species.json'))).species;
+ const {window,context,localStorage}=upgradeRuntime(live),s=window.DataByteSession;
+ const make=(id,uid,xp)=>s.refreshInstance({...live.find(x=>x.id===id),uid,xp,captureHp:80,hp:40,stats:{crit:12}});
+ const lead=make('leovolt','lead',100),other=make('leovolt','other',25);
+ localStorage.setItem('vl_three_battle_party',JSON.stringify([lead,other]));
+ localStorage.setItem('vl_three_battle_slots',JSON.stringify([lead,null,other,null,null]));
+ localStorage.setItem('vl_three_battle_starter','lead');
+ let adminXp=0,items=0;const history=[];
+ window.DataByteProgression.addXp=n=>adminXp+=n;window.DataByteInventory={add:()=>items++};
+ window.DataByteRewardHistory={record:(kind,xp,details)=>history.push({kind,xp,details})};
+ vm.runInContext(read(resolve(root,'battle-rewards.js')),context);
+ const rewards=window.DataByteBattleRewards,plain=x=>JSON.parse(JSON.stringify(x));
+ const dual={enemy:{id:'crowuption',name:'Crowuption',level:10,rarity:'Rare',configurations:['Voltricity']},outcome:'victory'};
+ const v=rewards.settleVictory(dual);assert.equal(v.xp,53); // 33 * 1.35 * 1.2
+ assert.deepEqual(plain(v.byteOrigins),{Acoustic:26.5,Spam:26.5});
+ assert.equal(s.slots()[1],null);assert.equal(s.slots()[2].xp,25);
+ assert.equal(rewards.settle(dual,'captured'),null); // failed Download, no bonus
+ localStorage.setItem('vl_three_battle_starter','other');
+ dual.captureSucceeded=true;
+ const c=rewards.settle(dual,'captured');assert.equal(c.bonusXp,13);
+ assert.deepEqual(plain(c.byteOrigins),{Acoustic:33,Spam:33});
+ assert.deepEqual(plain(s.byteProgress(s.slots()[0])),{total:166,origins:{Acoustic:33,Spam:33},unknown:100});
+ assert.equal(s.slots()[2].xp,25);
+ const direct={enemy:{id:'leovolt',level:1,rarity:'Common'},captureSucceeded:true};
+ const d=rewards.settle(direct,'captured');assert.equal(d.xp,24);assert.deepEqual(plain(d.byteOrigins),{Voltricity:24});
+ assert.equal(s.slots()[2].xp,49);
+ assert.equal(rewards.settle(direct,'captured').xp,24);
+ const unknown={enemy:{id:'unknown-signal',level:1},outcome:'victory'};
+ const u=rewards.settleVictory(unknown);assert.equal(u.unknownBytes,19);assert.equal(u.spriteBytes,19);
+ assert.equal(adminXp,66+24+19);assert.equal(items,3);assert.equal(history.length,5);
+ assert.equal(history[1].details.lead,'lead');assert.equal(history[1].details.sourceSpeciesId,'crowuption');
+ assert.equal(s.byteProgress(s.slots()[2]).unknown,44);
+ // Ambiguous legacy species reference never falls back to the wrong duplicate.
+ localStorage.setItem('vl_three_battle_starter','leovolt');
+ const ambiguous=rewards.settleVictory({enemy:{id:'leovolt',level:1},outcome:'victory'});
+ assert.equal(ambiguous.spriteBytes,0);assert.equal(ambiguous.byteAwardReason,'no-recipient');
+ assert.equal(s.slots()[0].xp,166);assert.equal(s.slots()[2].xp,68);
+});
+
+test('successful Download settles immediately, cannot spend or reward twice, and ignores stale result timers',()=>{
+ const calls={spend:0,capture:0,mark:0,settle:0,display:0},timers=[];
+ const enemy={id:'crowuption'},state={rewardEnemy:{id:'crowuption'},stability:100};
+ const session={coins:()=>3,spendCoin:()=>{calls.spend++;return true},capture:()=>{calls.capture++;return {ok:true,location:'repository'}},markCaptured:id=>{assert.equal(id,'crowuption');calls.mark++}};
+ const context=vm.createContext({session,state,creatures:{enemy},captureChance:()=>100,window:{DataByteBattleRewards:{settle:(current,kind)=>{
+  assert.equal(current,state);assert.equal(kind,'captured');assert.equal(current.captureSucceeded,true);assert.equal(current.over,true);calls.settle++;
+ }}},setTimeout:fn=>timers.push(fn),showRewardScreen:()=>calls.display++});
+ const main=read(resolve(root,'main.js'));vm.runInContext(main.slice(main.indexOf('function saveParty()'),main.indexOf('function renderParty()')),context);
+ assert.equal(vm.runInContext('saveParty()',context).ok,true);
+ assert.equal(calls.settle,1);assert.equal(calls.display,0);
+ assert.equal(vm.runInContext('saveParty()',context).reason,'already-downloaded');
+ assert.equal(calls.spend,1);assert.equal(calls.capture,1);assert.equal(calls.mark,1);
+ context.state={rewardEnemy:{id:'leovolt'}};timers[0]();assert.equal(calls.display,0);
+});
+test('reward history retains actual Byte source and recipient without reattributing older history',()=>{
+ const existing={name:'Old signal',result:'Victory',xp:100};let stored=[existing];
+ const window={DataByteSession:{profileGet:()=>stored,profileSet:(_key,value)=>stored=value},addEventListener(){}};
+ const context=vm.createContext({window,document:{getElementById:()=>null}});
+ vm.runInContext(read(resolve(root,'reward-history.js')),context);
+ window.DataByteRewardHistory.record('Victory',9,{sourceName:'Crowuption',sourceSpeciesId:'crowuption',lead:'uid-1',leadName:'Leovolt',spriteBytes:9,byteOrigins:{Acoustic:4.5,Spam:4.5},unknownBytes:0,coins:1});
+ assert.equal(stored.length,2);assert.equal(stored[0].name,'Crowuption');assert.equal(stored[0].sourceSpeciesId,'crowuption');
+ assert.equal(stored[0].lead,'uid-1');assert.equal(stored[0].byteOrigins.Acoustic,4.5);assert.equal(stored[0].xp,9);
+ assert.equal(stored[1],existing);assert.equal(stored[1].spriteBytes,undefined);
 });
