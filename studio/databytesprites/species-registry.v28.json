@@ -3936,5 +3936,1896 @@
     "name": "DATABYTESPRITESDATA-V28-Numbered.txt",
     "text": "DATABYTE SPRITES: Data Sprite Creatures appear from electronic devices, signals, data(etc.)\n\n*Controllers of sprites are known as ADMINS\n\n*They are captured and storred in DATABYTECOINS\n\n*VersionUpgrade - A sprites ability to upgrade their code and become a new sprite(Evolve)\n\nVersions: Kilobytes, Megabytes, Gigabytes, *Terrorbytes\nKilobytes are usually more comonly found sprites and sprites that have large populations. They gain experience quickly.\nMegabyte sprites are more uncommon with lesser populations. They gain experience at a moderate pace.\nGigabyte sprites are rarer with small populations.They gain experience data the slowest.\n*Terrorbyte (Reserved For Special Terrifying forms)\n\n*Sprites also have *Alignments; Pristine, Stained, and Null. Pristine cleanses stained, Stained stains Null, Null nullifies Pristine.\n\n*Sprites have different *Configurations(types)they include; Mystic, Voltricity, Acoustic, Torrent, Thermal, Organic, Malware, Analog, Quantum, Financial, Temporal, Spam, Cryo, Alloy, Spectral, Cipher, Neural, Celestial, Aether, Seismic\n\n*DATABYTELIGHTCODE is the language of the sprites.\n\n1. Leovolt\nAlignment- (Pristine*)\nVersion- (Kilobyte)\nConfiguration- (Voltricity)\nClassification- Voltricity Lion Sprite\nDescription- \"Lion Cub. Has Blue electric fur with circuit lines also a lightning bolt at the end of his tail\"\n\n2. Leothor\nAlignment- (Pristine*)\nVersion- (Megabyte)\nConfiguration- (Voltricity)\nClassification- Voltricity Lion Sprite\nDescription- \"An adolescent Lion with blue electic fur, with circuit line patterns. with a tail with a lightning bolt end\"\n\n3. Leozues\nAlignment- (Pristine*)\nVersion- (Gigabyte)\nConfiguration- (Voltricity)\nClassification- Voltricity Lion Sprite\nDescription- \"A full grown lion with blue electric fur and energy charged main. Circuit patterns cover it's fur, with a larger lightning bolt on the end of its tail.\"\n\n4. Crabician\nAlignment- (Null*)\nVersion- (Kilobyte)\nConfiguration- (Mystic)\nClassification- Magician Crustation Sprite\nDescription- \"An apprentice mage crab\"\n\n5. Crabizard\nAlignment- (Null*)\nVersion- (Megabyte)\nConfiguration- (Mystic)\nClassification- Magician Crustation Sprite\nDescription- \"A full fledged wizard crab\"\n\n6. Crabzaster\nAlignment- (Null*)\nVersion- (Gigabyte)\nConfiguration- (Mystic)\nClassification- Magician Crustation Sprite\nDescription- \"A Sorcerer Supreme master crab\"\n\n7. Scorpyone\nAlignment- (Stained*)\nVersion- (Kilobyte)\nConfiguration- (Alloy)\nClassification- Symbiotic Arachnid Sprite\nDescription- \"A one eyed orange robotic stained configuration scorpion.\"\n\n8. Scorpytwo\nAlignment- (Stained*, Pristine*)\nVersion- (Megabyte)\nConfiguration- (Alloy)\nClassification- Symbiotic Arachnid Sprite\nDescription- \"A robotic stained scorpion & Pristine spider duo.\"\n\n9. Scorpyus\nAlignment- (Stained*, Pristine*)\nVersion- (Gigabyte)\nConfiguration- (Alloy)\nClassification- Symbiotic Arachnid Sprite\nDescription- \"A robotic combined form of the Pristine Spider and Stained scorpion duo\"\n\n10. Kindlekid\nAlignment- (Pristine)\nVersion- (Kilobyte)\nConfiguration- (Thermal)\nClassification- Reactive Ignition RAM Sprite\nDescription- \"A fiery goat kid with random access to memories of fire and energy.\"\n\n11. GaseousGoat\nAlignment- (Pristine)\nVersion- (Megabyte)\nConfiguration- (Thermal, Seismic)\nClassification- Reactive Ignition RAM Sprite\nDescription- \"A gaseous goat made from flame and earth.\"\n\n12. ReactorRam\nAlignment- (Pristine)\nVersion- (Gigabyte)\nConfiguration- (Thermal, Seismic)\nClassification- Reactive Ignition RAM Sprite\nDescription- \"The gas and fire has reached fusion reaction The Ram is now an active reactor.\"\n\n13. SwimPig\nAlignment- (Stained)\nVersion- (Kilobyte)\nConfiguration- (Torrent)\nClassification- Water Sports Sprite\nDescription- \"Swimmer pig in swim trunks and goggles.\"\n\n14. DiveSwine\nAlignment- (Stained)\nVersion- (Megabyte)\nConfiguration- (Torrent)\nClassification- Water Sports Sprite\nDescription- \"Professional Swine diver in one piece dive suit cap and goggles.\"\n\n15. PorkFlop\nAlignment- (Stained)\nVersion- (Gigabyte)\nConfiguration- (Torrent)\nClassification- Water Sports Sprite\nDescription- \"A large boar in a kiddy pool with a cap with goggles on his head with a tube around his waist.\"\n\n16. CoinCalf\nAlignment- (Null)\nVersion- (Kilobyte)\nConfiguration- (Financial)\nClassification- Golden Bovine Sprite\nDescription- a golden calf coin. born as a coin to form into a cash cow when enough money is collected.\n\n17. Cash Cow\nAlignment- (Null)\nVersion- (Megabyte)\nConfiguration- (Financial, Seismic)\nClassification- Golden Bovine Sprite\nDescription- The Golden Cash Cow. Known to give the Coin Calfs from its pockets to those in need.\n\n18. BankerBull\nAlignment- (Null)\nVersion- (Gigabyte)\nConfiguration- (Financial, Seismic)\nClassification- Golden Bovine Sprite\nDescription- After so much gold is aquired BankerBull is born.*\n\n19. Crowupt\nAlignment- (Stained*)\nVersion- (Kilobyte)\nConfiguration- (Acoustic)\nClassification- Corrupt Audio Sprite\nDescription- \"this crow like sprite says many things some you wouldn't want to hear, it fueds with pixel pigeon\"\n\n20. Crowuption\nAlignment- (Stained*)\nVersion- (Megabyte)\nConfiguration- (Acoustic,Spam)\nClassification- Corrupt Audio Sprite\nDescription- \"corrupted further its data expanded to a larger bird with the ability to corrupt sound waves and files\"\n\n21. Crowtastrophe\nAlignment- (Stained*)\nVersion- (Gigabyte)\nConfiguration- (Acoustic,Spam)\nClassification- Corrupt Audio Sprite\nDescription- \"This massive crow/Raven/Thunderbird like sprite can mute an entire village with its acoustic abilities \"\n\n22. PrizePuppy\nAlignment- (Stained)\nVersion- (Kilobyte)\nConfiguration- (Financial)\nClassification- Currency Canine Sprite\nDescription- \"Popular as many peoples first pet, prize puppy brings good luck to you wealth.\"\n\n23. MoneyMutt\nAlignment- (Stained)\nVersion- (Megabyte)\nConfiguration- (Financial)\nClassification- Currency Canine Sprite\nDescription- \"The adolescent mutt scraped up enough cash to become MoneyMutt, a scrappy street dog that know how to get that cash.\"\n\n24. DoughDawg\nAlignment- (Stained)\nVersion- (Gigabyte)\nConfiguration- (Financial)\nClassification- Currency Canine Sprite\nDescription- \"Now comfortable with its accumulated weale DoughDawg makes his life comfortable with its owners and self while being a fantastic guard dog.\n\n25. Primatichord\nAlignment- (Null)\nVersion- (Kilobyte)\nConfiguration- (Acoustic)\nClassification- Musical Monkey Sprite\nDescription- \"A Musical Jack in the box Ai monkey that winds it's own box with its tail to play its song and pop up\"\n\n26. Chimphony\nAlignment- (Null)\nVersion- (Megabyte)\nConfiguration- (Neural,Acoustic)\nClassification- Musical Monkey Sprite\nDescription- \"The monkey is out of the box now! he holds the music box winding it playing it's song with his tail, while he smashes symbols together.\"\n\n27. Orchestrutan\nAlignment- (Null)\nVersion- (Gigabyte)\nConfiguration- (Neural,Acoustic)\nClassification- Musical Monkey Sprite\nDescription- \"This orangutan sprite is an entire one man band with acoustic and digital instruments.\"\n\n28. Clockadile\nAlignment- (Null)\nVersion- (Kilobyte)\nConfiguration- (Analog)\nClassification- Time Flow Sprite\nDescription- \"This crock was born from a coocoo clock\"\n\n29. Aligatorithm\nAlignment- (Null)\nVersion- (Megabyte)\nConfiguration- (Analog,Temporal)\nClassification- Time Flow Sprite\nDescription- \"The digital age came and an algorithm was uploaded into the crock becoming algatorithm\n\n30. Technogatorus\nAlignment- (Null)\nVersion- (Gigabyte)\nConfiguration- (Analog,Temporal)\nClassification- Time Flow Sprite\nDescription- \"As the digital world expanded so did this gators mind it gained abilities to influence time and space\"\n\n31. Fiscalfish\nAlignment- (Pristine)\nVersion- (Kilobyte)\nConfiguration- (Torrent)\nClassification- Financial Flow Sprite\nDescription- \"Green with patterns, reminisce of the paper money of the past. A group of these fish is known as a bank.\" *\n\n32. LoanShark\nAlignment- (Pristine)\nVersion- (Megabyte)\nConfiguration- (Torrent, Financial)\nClassification- Financial Flow Sprite\nDescription- \"Green money print shark.\"\n\n33. AFKWHALE\nAlignment- (Pristine)\nVersion- (Gigabyte)\nConfiguration- (Torrent, Financial)\nClassification- Financial Flow Sprite\nDescription- \"Green financial AFK whale makes money while away \"\n\n34. PrankCaller\nAlignment- (Stained)\nVersion- (Megabyte)\nConfiguration- (Spam)\nClassification- Audio Studio Sprite\nDescription- \"Humanoid telephone prank caller\"\n\n35. KeyboardWarrior\nAlignment- (Null)\nVersion- (Megabyte)\nConfiguration- (Spam)\nClassification- Message Creation Sprite\nDescription- \"Born to fight for what he thinks is right in the moment, this humanoid keyboard weilds a business suit of armor, a pencil sword, and computer mouse shield.\"\n\n36. Troll\nAlignment- (Stained)\nVersion- (Megabyte)\nConfiguration- (Spam, Malware)\nClassification- Abuse Bot Sprite\nDescription- \"a beastly slobbish troll like sprite that has a bad attitude a loud mouth and bad hygiene.\"\n\n37. Landline\nAlignment- (Pristine)\nVersion- (Kilobyte)\nConfiguration- (Analog)\nClassification- Data Transfer Sprite\nDescription- \"A single data transfer cord creature that groups together with others\"\n\n38. Octocable\nAlignment- (Pristine)\nVersion- (Megabyte)\nConfiguration- (Analog)\nClassification- Data Transfer Sprite\nDescription- \"When 8 landline group together they entangle and form octocable. With more processing power his transfer speeds and capabilities have increased.\"\n\n39. Fiberoptopus\nAlignment- (Pristine)\nVersion- (Gigabyte)\nConfiguration- (Analog)\nClassification- Data Transfer Sprite\nDescription- \"This octopus sprite loves transferring data underwater by connecting with other fiberoptopuses\"\n\n40. CassetteKid\nAlignment- (Pristine)\nVersion- (Megabyte)\nConfiguration- (Analog, Acoustic)\nClassification- Data Recording Sprite\nDescription- \"This humanoid cassette sprite loves recording what he hears and remixing it.\"\n\n41. DiskDaddy\nAlignment- (Pristine)\nVersion- (Gigabyte)\nConfiguration- (Analog, Acoustic)\nClassification- Data Recording Sprite\nDescription- \"this disk based upgraded sprite can record data of all types and replay them when needed.\"\n\n42. TechNoblin\nAlignment- (Null)\nVersion- (Kilobyte)\nConfiguration- (Malware)\nClassification- Invasive Mutagenic Sprite\nDescription- \"This goblin like malware has become invasive and mutagenic with rapid multiplication making them sought after by prize hunters.\"\n\n43. TechNomoly\nAlignment- (Null)\nVersion- (Megabyte)\nConfiguration- (Malware,Quantum)\nClassification- Invasive Mutagenic Sprite\nDescription- \"A mutated anomalous goblin sprite that has increased its body, mind, and skills substantially.\"\n\n44. TechNogre\nAlignment- (Null)\nVersion- (Gigabyte)\nConfiguration- (Malware,Quantum)\nClassification- Invasive Mutagenic Sprite\nDescription- \"The real form of the goblin sprite, a technological warrior of strength and power.\"\n\n45. GlitchWyrm\nAlignment- (Stained)\nVersion- (Gigabyte)\nConfiguration- (Malware,Spectral)\nClassification- Interdimensional Glitch Sprite\nDescription- \"Legends say it is a dragon that is hundreds of feet long and glitches as it slips through dimensions. Interdimensional travel possibilities have been considered possible with its cooperation.\"\n\n46. ScreenSavior\nAlignment- (Pristine)\nVersion- (Megabyte)\nConfiguration- (Alloy,Neural)\nClassification- Heroic Display Sprite\nDescription- \"This Tv headed monk does his best to influence with only good. \"\n\n47. MonitorMan\nAlignment- (Pristine)\nVersion- (Gigabyte)\nConfiguration- (Alloy,Neural)\nClassification- Heroic Display Sprite\nDescription- \"This computer monitor headed super hero uses his vision and influence to fight evil.\"\n\n48. DisplayDevil\nAlignment- (Null)\nVersion- (Megabyte)\nConfiguration- (Spectral,Cipher)\nClassification- Demonic Display Sprite\nDescription- \"This mirror faced demon came from the mirror realm to twist our dimension.\"\n\n49. MirrorMaster\nAlignment- (Null)\nVersion- (Gigabyte)\nConfiguration- (Spectral,Cipher)\nClassification- Demonic Display Sprite\nDescription- \"With the face of an ever changing mirror, mirror master casts his reflextion on the world.\"\n\n50. Compressaur\nAlignment- (Pristine)\nVersion- (Gigabyte)\nConfiguration- (Cipher,Quantum)\nClassification- Data Compression Sprite\nDescription- \"This sprite looks like a long necked digital dinosaur that compresses anything with its size, it also shrinks or enlarges.\"\n\n51. PixelPigeon\nAlignment- (Pristine)\nVersion- (Kilobyte)\nConfiguration- (Aether,Acoustic)\nClassification- Data Delivery Sprite\nDescription- \"This bird delivers it all! zip files, images, messages you name it!\"\n\n52. BinaryBear\nAlignment- (Stained)\nVersion- (Megabyte)\nConfiguration- (Neural)\nClassification- Intelligent Toy Sprite\nDescription- \"Your child hood mechanical bear is now alive and ready for action.\"\n\n53. Proxentity\nAlignment- (Null)\nVersion- (Kilobyte)\nConfiguration- (Quantum)\nClassification- Humanoid Aparition Sprite\nDescription- \"Ghostly data forms the image of a humans figure.\"\n\n54. Proxsentience\nAlignment- (Null)\nVersion- (Gigabyte)\nConfiguration- (Quantum,Spectral)\nClassification- Humanoid Aparition Sprite\nDescription- \"Ghostly data hardened to be a gentlemanly data figure.\"\n\n55. Gem-N-Eye\nAlignment- (Pristine,Null)\nVersion- (Gigabyte)\nConfiguration- (Celestial)\nClassification- Reality Duality Sprite\nDescription- \"An all seeing eye holding A sentient Gem, together they are wisdom and love.\"\n\n56. 6.ela (Earth Logic Algorithm)\nAlignment- (Pristine)\nVersion- (Gigabyte)\nConfiguration- (Organic)\nClassification- Earth Logic Algorithm Sprite\nDescription- \"made of organic data this humanoid female sprite was born from the earths electromagnetic fields\"\n\n57. PixelPup\nAlignment- (Null)\nVersion- (Kilobyte)\nConfiguration- (Organic)\nClassification- Social Pack Sprite\nDescription- \"Pixelated wolf pup who shines like the moon.\"\n\n58. WireframeWolf\nAlignment- (Null)\nVersion- (Megabyte)\nConfiguration- (Organic,Neural)\nClassification- Social Pack Sprite\nDescription- \"Full grown wireframe wolf.\"\n\n59. Lupinfinity\nAlignment- (Null)\nVersion- (Gigabyte)\nConfiguration- (Organic,Neural)\nClassification- Social Pack Sprite\nDescription- \"Pack Leader Cybernetic Forever Wolf.\"\n\n60. Centaurcher\nAlignment- (Pristine)\nVersion- (Kilobyte)\nConfiguration- (Organic)\nClassification- Travel Security Sprite\nDescription- \"A small childlike centaur half human half horse carrying a small crossbow.\"\n\n61. Quiver&Colt\nAlignment- (Pristine)\nVersion- (Megabyte)\nConfiguration- (Organic,Cipher)\nClassification- Travel Security Sprite\nDescription- \"The centaur split into a small boy his gun and his trusty stead.\"\n\n62. KernelColtQuiver\nAlignment- (Pristine)\nVersion- (Gigabyte)\nConfiguration- (Organic,Cipher)\nClassification- Travel Security Sprite\nDescription- \"Grown to be a great Kernel of protection, Colt and his horse Quiver protect the datalines.\"\n\n63. AquoBit\nAlignment- (Stained)\nVersion- (Kilobyte)\nConfiguration- (Aether)\nClassification- Water Bearer Sprite\nDescription- \"A small tardigrade sprite who loves splashing in puddles.\"\n\n64. AquoMid\nAlignment- (Stained)\nVersion- (Megabyte)\nConfiguration- (Aether, Torrent)\nClassification- Water Bearer Sprite\nDescription- \"Now an adolescent the tardigrade has grown, carrying his jug of water with him.\"\n\n65. AquoMeade\nAlignment- (Stained)\nVersion- (Gigabyte)\nConfiguration- (Aether, Torrent)\nClassification- Water Bearer Sprite\nDescription- \"An adult tardigrade, now enlightened by the water has turned his water to meade.\"\n\n66. Nullbot\nAlignment- (Null)\nVersion- (Kilobyte)\nConfiguration- (Alloy)\nClassification- Nullified Robot Sprite\nDescription- \"One of the millions of endless nullified bots created by the NullKing\"\n\n67. WiFly\nAlignment- (Stained)\nVersion- (Megabyte)\nConfiguration- (Voltricity,Aether)\nClassification- Signal Connection Sprite\nDescription- \"WiFly creates signal from the beating of its wings that boosts reception and data transfer speed.\"\n\n68. WikiWitch\nAlignment- (Stained)\nVersion- (Gigabyte)\nConfiguration- (Mystic,Cipher)\nClassification- Information Marketing Sprite\nDescription- \"If information is what you need the WikiWitch has it. She isn't cheap and sometimes asks for unfair trades.\"\n\n69. ByteViper\nAlignment- (Stained)\nVersion- (Kilobyte)\nConfiguration- (Malware)\nClassification- Code Consumption Sprite\nDescription- \"Malicious data serpent sprite that bites and eats whatever data and matter it can swallow. Reminiscent of the phone game snake.\"\n\n70. CodeBra\nAlignment- (Stained)\nVersion- (Megabyte)\nConfiguration- (Malware,Cipher)\nClassification- Code Consumption Sprite\nDescription- \"Once enough data is consumed the serpent becomes CodeBra with the thirst to consume and constrict data or man.\"\n\n71. TeraConda\nAlignment- (Stained)\nVersion- (Gigabyte)\nConfiguration- (Malware,Cipher)\nClassification- Code Consumption Sprite\nDescription- \"The serpent aquires so much data it grows to behemoth size with the ability to consume large amounts of data and matter\"\n\n72. Printeger\nAlignment- (Stained)\nVersion- (Megabyte)\nConfiguration- (Thermal, Analog)\nClassification- Printing Press Sprite\nDescription- \" This tiger is a master of printing, it's inked strips moving and changing into images when it wants.\"\n\n73. Gigraph\nAlignment- (Pristine)\nVersion- (Megabyte)\nConfiguration- (Neural/Quantum)\nClassification- Graphic Guide Sprite\nDescription- \"A sprite reminiscent of a giraffe that uses graphics and graphs to produce plans and data.\"\n\n74. HdmMime\nAlignment- (Null)\nVersion- (Gigabyte)\nConfiguration- (Analog, Spectral)\nClassification- Visual Projection Sprite\nDescription- \"This mime sprite stays silent but has the capabilty to converse through projected imagery screens or holographic creations.\"\n\n75. Chickandidate\nAlignment- (Pristine)\nVersion- (Kilobyte)\nConfiguration- (Organic)\nClassification- Party Poultry Sprite\nDescription- \"Two little chicks, perfect candidates, possible perfect couple? Upgrade conditions decide wether they become a Hen or a Rooster!\"\n\n76. Rockooster\nAlignment- (Stained)\nVersion- (Gigabyte)\nConfiguration- (Acoustic)\nClassification- Party Poultry Sprite\nDescription- \"Rock a doodle doo! this rockstar of a bird plays a mighty fine guitar. Rock and rolls in his crow and blood l .\"\n\n77. HypeHen\nAlignment- (Pristine)\nVersion- (Gigabyte)\nConfiguration- (Spam)\nClassification- Party Poultry Sprite\nDescription- \"Hype hen brings the hype to the coop! This party planning advertising sevant of a hen is good at her job and good at motherhood.\"\n\n78. OriginOwl\nAlignment- (Null)\nVersion- (Gigabyte)\nConfiguration- (Temporal,Celestial)\nClassification- Ancient Archive Sprite\nDescription- \"Who has been around since the beginning and who is the original one? This owl may know who is or may be the most ancient of sprites himself. Ancient knowledge not in the dataverse is one of his specialties.\"\n\n79. TypeInkTortoise\nAlignment- (Pristine)\nVersion- (Gigabyte)\nConfiguration- (Analog)\nClassification- Writing Authority Sprite\nDescription- \"This tortoise is an author and an ink stone all in one, writter of many great articles across the dataverse.\"\n\n80. Graphiend\nAlignment- (Stained)\nVersion- (Gigabyte)\nConfiguration- (Quantum, Seismic)\nClassification- Carbon Fiend Sprite\nDescription- \"This carbon based sprite can become as thin as paper or change shape based on its carbon bonds, it seems to prefer humanoid forms.\"\n(Graphene and Fiend)\n\n81. MotorMouse\nAlignment- (Null)\nVersion- (Kilobyte)\nConfiguration- (Alloy)\nClassification- Rodent Ride Sprite\nDescription- \"A motorized computer mouse sprite that moves like a car, collected wreckage is recycled for shields. Split upgrade path\"\n\n82. RatRacer\nAlignment- (Null)\nVersion- (Gigabyte)\nConfiguration- (Alloy,Voltricity)\nClassification- Rodent Ride Sprite\nDescription- \"An upgraded sleek race computer mouse car sprite.\"\n\n83. WreckRoadent\nAlignment- (Stained)\nVersion- (Gigabyte)\nConfiguration- (Alloy,Voltricity)\nClassification- Rodent Ride Sprite\nDescription- \"Demolition Derby style Computer Mouse Car.\"\n\n84. RawByte\nAlignment- (Pristine)\nVersion- (Kilobyte)\nConfiguration- (Voltricity)\nClassification- Energy Gathering Sprite\nDescription- \"This rabbit like sprite is made of raw data and voltricity. Energy is pulled to it like a magnet.\"\n\n85. BatteryBunny\nAlignment- (Pristine)\nVersion- (Gigabyte)\nConfiguration- (Voltricity)\nClassification- Energy Gathering Sprite\nDescription- \"This bunny is all charged up. Stored energy increases its speed strength and electrical abilities and moves.\"\n\n86. blOXen\nAlignment- (Null)\nVersion- (Gigabyte)\nConfiguration- (Seismic,Financial)\nClassification- Block Chain Sprite\nDescription- \"These oxen like sprites carry all data through the block chain of information, behemoth of blox themselves.\"\n\n87. CourtFoal\nAlignment- (Stained)\nVersion- (Gigabyte)\nConfiguration- (Mystic, Spam)\nClassification- Royal Court Sprite\nDescription- \"The Jester of the court, known for his trickory, ability to transform and disappear, and his intelligence.\"\n\n88. EQueenien\nAlignment- (Pristine)\nVersion- (Gigabyte)\nConfiguration- (Neural, Mystic)\nClassification- Royal Court Sprite\nDescription- \"The Queen of the Royal Court known to be the fairer of the three with beauty brains and a loving demeanor.\"\n\n89. KingColt\nAlignment- (Null)\nVersion- (Gigabyte)\nConfiguration- (Celestial, Cipher)\nClassification- Royal Court Sprite\nDescription- \"The King of the Court, younger than his betrothed he is rambunctios and wreckless but will be a fine stallion warrior one day.\"\n\n90. CapriCore\nAlignment- (Null)\nVersion- (Kilobyte)\nConfiguration- (Neural)\nClassification- Data Download Sprite\nDescription- \"This goat like core sprite loves to download and store data\"\n\n91. RamPage\nAlignment- (Null)\nVersion- (Megabyte)\nConfiguration- (Neural/Quantum)\nClassification- Data Download Sprite\nDescription- \"This RAM based sprite downloads pages and pages of data for its collection.\"\n\n92. IbexaByte\nAlignment- (Null)\nVersion- (Gigabyte)\nConfiguration- (Neural/Quantum)\nClassification- Data Download Sprite\nDescription- \"This Sprites large intimidating horns and grand stature are reminiscent of the beautiful ibex, it has become an index of massive data \"\n\n93. Scamra\nAlignment- (Stained)\nVersion- (Kilobyte)\nConfiguration- (Temporal)\nClassification- Image Capture Sprite\nDescription- \"Scamra see everything and tend to rip people off based on the imagery they have, the perks of being a walking camera.\"\n\n94. ScamCorder\nAlignment- (Stained)\nVersion- (Megabyte)\nConfiguration- (Spam/Temporal)\nClassification- Image Capture Sprite\nDescription- \"Now with the ability to record video this camcorder like sprite captures many images per second.\"\n\n95. The Scameraman\nAlignment- (Stained)\nVersion- (Gigabyte)\nConfiguration- (Spam/Temporal)\nClassification- Image Capture Sprite\nDescription- \"He who is behind the camera has seen all there is to capture. This Humanoid Cameraman is known far and wide for being the see all sprite.\"\n\n96. SweetSleet\nAlignment- (Stained)\nVersion- (Kilobyte)\nConfiguration- (Cryo)\nClassification- Ice Terror Sprite\nDescription- \"This sweet smelling and tasting sprite sprang forth from cooling systems when the null waves came through the planet.\"\n\n97. IceScream\nAlignment- (Stained)\nVersion- (Megabyte)\nConfiguration- (Cryo,Acoustic)\nClassification- Ice Terror Sprite\nDescription- \"This walking ice cream bar waits for someone to pick it up so it can terrify them with a horrendous scream and a frosty bite to the hand.\"\n\n98. FrigiDjinn\nAlignment- (Pristine)\nVersion- (Megabyte)\nConfiguration- (Cryo,Mystic)\nClassification- Refrigeration Spirit Sprite\nDescription- \"Sprites that love keeping things cold used for all kinds of cooling systems and problems.\"\n\n99. ReFrigiDjinn\nAlignment- (Pristine)\nVersion- (Gigabyte)\nConfiguration- (Cryo,Mystic)\nClassification- refrigeration Spirit Sprite\nDescription- \"When a FrigiDjinn takes in the coolant of 10 FrigiDjinn it becomes RefrigiDjinn. Two times colder, Two times more deadlier.\"\n\n100. HyperboreAnt\nAlignment- (Null)\nVersion- (Kilobyte)\nConfiguration- (Quantum,Cryo)\nClassification- Cold Storage Sprite\nDescription- \"Armies of Hyperboreants freeze assets, cold store tons of data, bore holes and caverns in frozen lands for storage space.\"\n\n101. SnowSkiito\nAlignment- (Pristine)\nVersion- (Gigabyte)\nConfiguration- (Cryo,Thermal)\nClassification- Temperature Balance Sprite\nDescription- \"Sprite resembling a mosquito known to sometime bite freezing humans to warm them back to life.\"\n\n102. LaySirZard\nAlignment- (Stained)\nVersion- (Megabyte)\nConfiguration- (Thermal)\nClassification- Laser Lizard Sprite\nDescription- \"This sirly lizard sprite has the ability to shoot lazers of many kinds from its eyes.\"\n\n103. BlinKulb\nAlignment- (Pristine)\nVersion- (Kilobyte)\nConfiguration- (Voltricity)\nClassification- Light Source Sprite\nDescription- \"A small blinking light bulb sprite which occasionaly surges with energy\"\n\n104. BulBlink\nAlignment- (Pristine)\nVersion- (Megabyte)\nConfiguration- (Voltricity,Thermal)\nClassification- Light Source Sprite\nDescription- \"The Bulb is larger and the electricty is more stable now, a small crack spews smoke and fire.\"\n\n105. BulBlight\nAlignment- (Pristine)\nVersion- (Gigabyte)\nConfiguration- (Voltricity,Thermal)\nClassification- Light Source Sprite\nDescription- \"Bulblight can now change to any color and produce fire and smoke and lighting and light. Its black light when it burns out spews from a crack in the bulb spewing smoke and fire.\"\n\n106. Satellamp\nAlignment- (Null)\nVersion- (Kilobyte)\nConfiguration- (Aether)\nClassification- Orbital Beacon\nDescription- \"Galaxy faering Lamp like space craft sprites that created a sky network when the null king arrived.\"\n\n107. Satellantern\nAlignment- (Null)\nVersion- (Megabyte)\nConfiguration- (Celestial, Aether)\nClassification- Orbital Beacon\nDescription- \"Larger versions now lantern like space craft sprites, they started communicating and were found to be quite docile and able to be tamed and worked with.\"\n\n108. Satellighthouse\nAlignment- (Null)\nVersion- (Gigabyte)\nConfiguration- (Celestial, Aether)\nClassification- Orbital Beacon\nDescription- \"The Largest of the satellite craft sprites, it takes trusted admins and leaders on trips to space and to act as a beacon, waypoint, and planetary travel platform\"\n\n109. ImPyreWalrus\nAlignment- (Pristine)\nVersion- (Gigabyte)\nConfiguration- (Thermal, Cipher)\nClassification- Fire Wall Sprite\nDescription- \"A Massive Fire Walrus that protects networks and connections of the dataverse. it consistenly burns code and tokens keeping the wall alive.\"\n\n110. StopWatcher\nAlignment- (Pristine)\nVersion- (Gigabyte)\nConfiguration- (Temporal)\nClassification- Time Police Sprite\nDescription- \"The Stopwatch humanoid sprite who protects against temporal attacks and investigates time related crime and events, a perfect counter part to his partner in the time police.\"\n\n111. TimePeaceMen\nAlignment- (Pristine)\nVersion- (Gigabyte)\nConfiguration- (Temporal)\nClassification- Time Police Sprite\nDescription- \"The Pocket watch humanoid sprite who protects against temporal crimes and attacks, a perfect counter part to his parner in the time police. \"\n\n112. SizeMolegraph\nAlignment- (Stained)\nVersion- (Megabyte)\nConfiguration- (Seismic, Neural)\nClassification- Subterranean Sensor Sprite\nDescription- \"These quite big moles give rides to underground explorers and help track and subterranean movement or seismic activity. They process this information in collaboration with other sprites and humans.\"\n\n113. GateWaiter\nAlignment- (Null)\nVersion- (Gigabyte)\nConfiguration- (Quantum, Aether)\nClassification- Portal Server Sprite\nDescription- \"A humanoid sprite that looks like a diner waiter who carrys two platters with sconces that when revieled are portals! He's the local quck travelling provider.\"\n\n(Scorpy Line Alignment Forms)\n\n114. ScorpBegin\nAlignment- (Null*)\nVersion- (Kilobyte)\nConfiguration- (Malware)\nClassification- Background Process Sprite\nDescription- \"Dug deep into the code this scorpion is the start of some bad malware.\"\n\n115. ScorProcess\nAlignment- (Null*)\nVersion- (Megabyte)\nConfiguration- (Malware,Cipher)\nClassification- Background Process Sprite\nDescription- \"Undetected, data aquired this new version of the scorpion sprite begins the process of logging, stealing, editing and deleting whatever it likes.\"\n\n116. ScorpyEnd\nAlignment- (Null*)\nVersion- (Gigabyte)\nConfiguration- (Malware,Cipher)\nClassification- Background Process Sprite\nDescription- \"New programming and data aquired stolen tech and code create a vicious deadly apex predator.\"\n\n(Crabician Line Alignment Forms)\n\n117. CraNurse\nAlignment- (Pristine*)\nVersion- (Kilobyte)\nConfiguration- (Mystic)\nClassification- Physician Crustation Sprite\nDescription- \"This crab was born to care for others, devoted to help sprites become their healthiest selves. Carrying a Clipboard and a Sword sized Pencil(The same weapon as keyboard warrior, when he is hurt he comes to the nurse to get patched up and he asks to borrow a pencil if his is broke.)\"\n\n118. CraDocter\nAlignment- (Pristine*)\nVersion- (Megabyte)\nConfiguration- (Mystic,Celestial)\nClassification- Physician Crustation Sprite\nDescription- \"More experienced in the health trade this crab is a certified doctor. His stethescope and doctors coat part of his attire, he holds an ax sized rubber mallet for checking reflexes.\"\n\n119. CraSurgen\nAlignment- (Pristine*)\nVersion- (Gigabyte)\nConfiguration- (Mystic,Celestial)\nClassification- Physician Crustation Sprite\nDescription- \"Years of experience have made this crustation the go to Surgeon and medical advisor around. His scrubs have scatters of all kinds of colored data blood on them and he holds his spear sized scalpel\"\n\n120. CraLyric\nAlignment- (Stained*)\nVersion- (Kilobyte)\nConfiguration- (Spectral)\nClassification- Musician Crustation Sprite\nDescription- \"This ghost like crab plays the bow of his violin making it sing.\"\n\n121. CraChorus\nAlignment- (Stained*)\nVersion- (Megabyte)\nConfiguration- (Acoustic,Spectral)\nClassification- Musician Crustation Sprite\nDescription- \"Equiped with a tuba and violin, this sevaunt crustation makes those instruments speak.\"\n\n122. CraSymphony\nAlignment- (Stained*)\nVersion- (Gigabyte)\nConfiguration- (Acoustic,Spectral)\nClassification- Musician Crustation Sprite\nDescription- \"A pipe organ became his new shell and CraSymphony was born from the trinity of instruments\"\n\n(Leo Line Alignment Forms)\n\n123. LeoRust\nAlignment- (Stained*)\nVersion- (Kilobyte)\nConfiguration- (Alloy)\nClassification- Metal Leo Sprite\nDescription- \"Rusting metal lion cub, they are known to scrap relentlessly. Quite a few become broken into pieces ceasing to work.\"\n\n124. LeoWreck\nAlignment- (Stained*)\nVersion- (Megabyte)\nConfiguration- (Alloy)\nClassification- Metal Leo Sprite\nDescription- \"Rusted metal adolescent lion cub pieced together from the discarded scraps of battle torn leorust.\"\n\n125. LeoRuin\nAlignment- (Stained*)\nVersion- (Gigabyte)\nConfiguration- (Alloy)\nClassification- Metal Leo Sprite\nDescription- \"Master weapon of metal and feline, full grown battle lion made of the best found scrap pieces and upgraded along the battle path.\"\n\n126. LeoNot\nAlignment- (Null*)\nVersion- (Kilobyte)\nConfiguration- (Spectral)\nClassification- UndeadData Leo Sprite\nDescription- \"Nullified leovolt became dead data, this null lion cub is spooky without his Voltricity.\"\n\n127. LeoNill\nAlignment- (Null*)\nVersion- (Megabyte)\nConfiguration- (Spectral)\nClassification- UndeadData Leo Sprite\nDescription- \"Even as a null teenage lion he looks scarier.\"\n\n128. LeoNone\nAlignment- (Null*)\nVersion- (Gigabyte)\nConfiguration- (Spectral)\nClassification- UndeadData Leo Sprite\nDescription- \"A fully grown nullified spectral apparition lion, even in death he's a loyal friend.\"\n\nZodiac:\n(Aires) KindleKid - GaseousGoat -ReactorRam\n(Taurus ♉) CoinCalf- CashCow - BankerBull\n(Gemini ♊) Gem-N-Eye\n(Cancer ♋) Crabician - Crabizard - Crabzaster\n(Leo ♌) Leovolt - Leothor - Leozues\n(Virgo ♍) 6.ela(Earth Logic Algorithm)\n(Libra ♎) PixelPup - WireframeWolf -Lupinfinity\n(Scorpio ♏) Scorpyone - Scorpytwo -Scorpyus\n(Sagittarius ♐) Centaurcher - Quiver&Colt - KernelColtQuiver\n(Capricorn ♑)Clockadile - Aligatorithm - Technogatorus\n(Aquarius ♒) AquoBit - AquoMid - AquoMeade\n(Pisces ♓) FiscalFish - LoanShark - AFKWHALE\n\nChinese Zodiac:\n\nDragon: GlitchWyrm\nSnake: ByteViper- CodeBra - TeraConda\nHorse: CourtFoal- EQueenien - KingColt\nGoat: Capricore - RamPage -IbexaByte\nMonkey: Primatichord -Chimphony -Orchestrutan\nRooster: Rockooster\nDog: PrizePuppy - MoneyMutt -DoughDawg\nPig: SwimPig- DiveSwine -PorkFlop\nRat: MotorMouse- RatRacer- WreckRoadent\nOx: blOXen\nTiger: Printeger\nRabbit: Rawbyte- BatteryBunny\n"
   },
-  "runtimeActivation": false
+  "runtimeActivation": false,
+  "legacyGameplayEvidence": {
+    "status": "reference-only",
+    "sourceCommit": "64d5496611c91eda13d3dbac8b6b3361585a628c",
+    "sources": [
+      "/three-battle/data/species.json",
+      "/three-battle/data/runtime-data.js",
+      "/three-battle/roster-loader.js",
+      "/three-battle/species-progression.js"
+    ],
+    "notes": "Historical catalog and static progression evidence, not approved V28 mechanics. Instance stats and effective encounter overrides not measured. Do not activate or treat as canonical rarity.",
+    "records": [
+      {
+        "speciesId": "leovolt",
+        "legacyName": "Leovolt",
+        "catalogRarity": "Legendary",
+        "catalogCaptureChance": 55,
+        "catalogStability": 6,
+        "sprite": "leovolt.png",
+        "legacyAlignment": "Pristine",
+        "legacyConfigurations": [
+          "Voltricity"
+        ],
+        "legacyVersion": "Kilobyte",
+        "progression": {
+          "chain": [
+            "leovolt",
+            "leothor",
+            "leozues"
+          ],
+          "stage": 1,
+          "nextSpeciesId": "leothor",
+          "nextLevel": 30,
+          "nextXp": 43500,
+          "wildMinAdminLevel": 1
+        },
+        "battleStats": null
+      },
+      {
+        "speciesId": "leothor",
+        "legacyName": "Leothor",
+        "catalogRarity": "Rare",
+        "catalogCaptureChance": 72,
+        "catalogStability": 4,
+        "sprite": "leothor.png",
+        "legacyAlignment": "Pristine",
+        "legacyConfigurations": [
+          "Voltricity"
+        ],
+        "legacyVersion": "Megabyte",
+        "progression": {
+          "chain": [
+            "leovolt",
+            "leothor",
+            "leozues"
+          ],
+          "stage": 2,
+          "nextSpeciesId": "leozues",
+          "nextLevel": 65,
+          "nextXp": 208000,
+          "wildMinAdminLevel": 30
+        },
+        "battleStats": null
+      },
+      {
+        "speciesId": "leozues",
+        "legacyName": "Leozues",
+        "catalogRarity": "Epic",
+        "catalogCaptureChance": 62,
+        "catalogStability": 5,
+        "sprite": "leozues.png",
+        "legacyAlignment": "Pristine",
+        "legacyConfigurations": [
+          "Voltricity"
+        ],
+        "legacyVersion": "Gigabyte",
+        "progression": {
+          "chain": [
+            "leovolt",
+            "leothor",
+            "leozues"
+          ],
+          "stage": 3,
+          "nextSpeciesId": null,
+          "nextLevel": null,
+          "nextXp": null,
+          "wildMinAdminLevel": 65
+        },
+        "battleStats": null
+      },
+      {
+        "speciesId": "crabician",
+        "legacyName": "Crabician",
+        "catalogRarity": "Rare",
+        "catalogCaptureChance": 72,
+        "catalogStability": 4,
+        "sprite": "crabician.png",
+        "legacyAlignment": "Null",
+        "legacyConfigurations": [
+          "Mystic"
+        ],
+        "legacyVersion": "Kilobyte",
+        "progression": {
+          "chain": [
+            "crabician",
+            "crabizard",
+            "crabzaster"
+          ],
+          "stage": 1,
+          "nextSpeciesId": "crabizard",
+          "nextLevel": 30,
+          "nextXp": 43500,
+          "wildMinAdminLevel": 1
+        },
+        "battleStats": null
+      },
+      {
+        "speciesId": "crabizard",
+        "legacyName": "Crabizard",
+        "catalogRarity": "Rare",
+        "catalogCaptureChance": 72,
+        "catalogStability": 4,
+        "sprite": "crabizard.png",
+        "legacyAlignment": "Null",
+        "legacyConfigurations": [
+          "Mystic"
+        ],
+        "legacyVersion": "Megabyte",
+        "progression": {
+          "chain": [
+            "crabician",
+            "crabizard",
+            "crabzaster"
+          ],
+          "stage": 2,
+          "nextSpeciesId": "crabzaster",
+          "nextLevel": 65,
+          "nextXp": 208000,
+          "wildMinAdminLevel": 30
+        },
+        "battleStats": null
+      },
+      {
+        "speciesId": "crabzaster",
+        "legacyName": "Crabzaster",
+        "catalogRarity": "Epic",
+        "catalogCaptureChance": 62,
+        "catalogStability": 5,
+        "sprite": "crabzaster.png",
+        "legacyAlignment": "Null",
+        "legacyConfigurations": [
+          "Mystic"
+        ],
+        "legacyVersion": "Gigabyte",
+        "progression": {
+          "chain": [
+            "crabician",
+            "crabizard",
+            "crabzaster"
+          ],
+          "stage": 3,
+          "nextSpeciesId": null,
+          "nextLevel": null,
+          "nextXp": null,
+          "wildMinAdminLevel": 65
+        },
+        "battleStats": null
+      },
+      {
+        "speciesId": "scorpyone",
+        "legacyName": "Scorpyone",
+        "catalogRarity": "Uncommon",
+        "catalogCaptureChance": 80,
+        "catalogStability": 3,
+        "sprite": "scorpyone.png",
+        "legacyAlignment": "Stained",
+        "legacyConfigurations": [
+          "Alloy"
+        ],
+        "legacyVersion": "Kilobyte",
+        "progression": {
+          "chain": [
+            "scorpyone",
+            "scorpytwo",
+            "scorpyus"
+          ],
+          "stage": 1,
+          "nextSpeciesId": "scorpytwo",
+          "nextLevel": 30,
+          "nextXp": 43500,
+          "wildMinAdminLevel": 1
+        },
+        "battleStats": null
+      },
+      {
+        "speciesId": "scorpytwo",
+        "legacyName": "Scorpytwo",
+        "catalogRarity": "Rare",
+        "catalogCaptureChance": 72,
+        "catalogStability": 4,
+        "sprite": "scorpytwo.png",
+        "legacyAlignment": "Stained",
+        "legacyConfigurations": [
+          "Alloy"
+        ],
+        "legacyVersion": "Megabyte",
+        "progression": {
+          "chain": [
+            "scorpyone",
+            "scorpytwo",
+            "scorpyus"
+          ],
+          "stage": 2,
+          "nextSpeciesId": "scorpyus",
+          "nextLevel": 65,
+          "nextXp": 208000,
+          "wildMinAdminLevel": 30
+        },
+        "battleStats": null
+      },
+      {
+        "speciesId": "scorpyus",
+        "legacyName": "Scorpyus",
+        "catalogRarity": "Epic",
+        "catalogCaptureChance": 62,
+        "catalogStability": 5,
+        "sprite": "scorpyus.png",
+        "legacyAlignment": "Stained",
+        "legacyConfigurations": [
+          "Alloy"
+        ],
+        "legacyVersion": "Gigabyte",
+        "progression": {
+          "chain": [
+            "scorpyone",
+            "scorpytwo",
+            "scorpyus"
+          ],
+          "stage": 3,
+          "nextSpeciesId": null,
+          "nextLevel": null,
+          "nextXp": null,
+          "wildMinAdminLevel": 65
+        },
+        "battleStats": null
+      },
+      {
+        "speciesId": "kindlekid",
+        "legacyName": "KindleKid",
+        "catalogRarity": "Common",
+        "catalogCaptureChance": 88,
+        "catalogStability": 3,
+        "sprite": "kindlekid.png",
+        "legacyAlignment": "Unassigned",
+        "legacyConfigurations": [
+          "Thermal"
+        ],
+        "legacyVersion": "Kilobyte",
+        "progression": {
+          "chain": [
+            "kindlekid",
+            "gaseousgoat",
+            "reactorram"
+          ],
+          "stage": 1,
+          "nextSpeciesId": "gaseousgoat",
+          "nextLevel": 22,
+          "nextXp": 23100,
+          "wildMinAdminLevel": 1
+        },
+        "battleStats": null
+      },
+      {
+        "speciesId": "gaseousgoat",
+        "legacyName": "GaseousGoat",
+        "catalogRarity": "Rare",
+        "catalogCaptureChance": 72,
+        "catalogStability": 4,
+        "sprite": "gaseousgoat.png",
+        "legacyAlignment": "Unassigned",
+        "legacyConfigurations": [
+          "Thermal",
+          "Seismic"
+        ],
+        "legacyVersion": "Megabyte",
+        "progression": {
+          "chain": [
+            "kindlekid",
+            "gaseousgoat",
+            "reactorram"
+          ],
+          "stage": 2,
+          "nextSpeciesId": "reactorram",
+          "nextLevel": 50,
+          "nextXp": 122500,
+          "wildMinAdminLevel": 22
+        },
+        "battleStats": null
+      },
+      {
+        "speciesId": "reactorram",
+        "legacyName": "ReactorRam",
+        "catalogRarity": "Epic",
+        "catalogCaptureChance": 62,
+        "catalogStability": 5,
+        "sprite": "reactorram.png",
+        "legacyAlignment": "Unassigned",
+        "legacyConfigurations": [
+          "Thermal",
+          "Seismic"
+        ],
+        "legacyVersion": "Gigabyte",
+        "progression": {
+          "chain": [
+            "kindlekid",
+            "gaseousgoat",
+            "reactorram"
+          ],
+          "stage": 3,
+          "nextSpeciesId": null,
+          "nextLevel": null,
+          "nextXp": null,
+          "wildMinAdminLevel": 50
+        },
+        "battleStats": null
+      },
+      {
+        "speciesId": "swimpig",
+        "legacyName": "SwimPig",
+        "catalogRarity": "Common",
+        "catalogCaptureChance": 88,
+        "catalogStability": 3,
+        "sprite": "swimpig.png",
+        "legacyAlignment": "Unassigned",
+        "legacyConfigurations": [
+          "Torrent"
+        ],
+        "legacyVersion": "Kilobyte",
+        "progression": {
+          "chain": [
+            "swimpig",
+            "diveswine",
+            "porkfloat"
+          ],
+          "stage": 1,
+          "nextSpeciesId": "diveswine",
+          "nextLevel": 40,
+          "nextXp": 78000,
+          "wildMinAdminLevel": 1
+        },
+        "battleStats": null
+      },
+      {
+        "speciesId": "diveswine",
+        "legacyName": "DiveSwine",
+        "catalogRarity": "Rare",
+        "catalogCaptureChance": 72,
+        "catalogStability": 4,
+        "sprite": "diveswine.png",
+        "legacyAlignment": "Unassigned",
+        "legacyConfigurations": [
+          "Torrent"
+        ],
+        "legacyVersion": "Megabyte",
+        "progression": {
+          "chain": [
+            "swimpig",
+            "diveswine",
+            "porkfloat"
+          ],
+          "stage": 2,
+          "nextSpeciesId": "porkfloat",
+          "nextLevel": 78,
+          "nextXp": 300300,
+          "wildMinAdminLevel": 40
+        },
+        "battleStats": null
+      },
+      {
+        "speciesId": "porkfloat",
+        "legacyName": "PorkFloat",
+        "catalogRarity": "Epic",
+        "catalogCaptureChance": 62,
+        "catalogStability": 5,
+        "sprite": "porkfloat.png",
+        "legacyAlignment": "Unassigned",
+        "legacyConfigurations": [
+          "Torrent"
+        ],
+        "legacyVersion": "Gigabyte",
+        "progression": {
+          "chain": [
+            "swimpig",
+            "diveswine",
+            "porkfloat"
+          ],
+          "stage": 3,
+          "nextSpeciesId": null,
+          "nextLevel": null,
+          "nextXp": null,
+          "wildMinAdminLevel": 78
+        },
+        "battleStats": null
+      },
+      {
+        "speciesId": "coincalf",
+        "legacyName": "CoinCalf",
+        "catalogRarity": "Common",
+        "catalogCaptureChance": 88,
+        "catalogStability": 3,
+        "sprite": "coincalf.png",
+        "legacyAlignment": "Unassigned",
+        "legacyConfigurations": [
+          "Financial"
+        ],
+        "legacyVersion": "Kilobyte",
+        "progression": {
+          "chain": [
+            "coincalf",
+            "cash-cow",
+            "bankerbull"
+          ],
+          "stage": 1,
+          "nextSpeciesId": "cash-cow",
+          "nextLevel": 22,
+          "nextXp": 23100,
+          "wildMinAdminLevel": 1
+        },
+        "battleStats": null
+      },
+      {
+        "speciesId": "cash-cow",
+        "legacyName": "Cash Cow",
+        "catalogRarity": "Rare",
+        "catalogCaptureChance": 72,
+        "catalogStability": 4,
+        "sprite": "cash-cow.png",
+        "legacyAlignment": "Unassigned",
+        "legacyConfigurations": [
+          "Financial",
+          "Seismic"
+        ],
+        "legacyVersion": "Megabyte",
+        "progression": {
+          "chain": [
+            "coincalf",
+            "cash-cow",
+            "bankerbull"
+          ],
+          "stage": 2,
+          "nextSpeciesId": "bankerbull",
+          "nextLevel": 50,
+          "nextXp": 122500,
+          "wildMinAdminLevel": 22
+        },
+        "battleStats": null
+      },
+      {
+        "speciesId": "bankerbull",
+        "legacyName": "BankerBull",
+        "catalogRarity": "Epic",
+        "catalogCaptureChance": 62,
+        "catalogStability": 5,
+        "sprite": "bankerbull.png",
+        "legacyAlignment": "Unassigned",
+        "legacyConfigurations": [
+          "Financial",
+          "Seismic"
+        ],
+        "legacyVersion": "Gigabyte",
+        "progression": {
+          "chain": [
+            "coincalf",
+            "cash-cow",
+            "bankerbull"
+          ],
+          "stage": 3,
+          "nextSpeciesId": null,
+          "nextLevel": null,
+          "nextXp": null,
+          "wildMinAdminLevel": 50
+        },
+        "battleStats": null
+      },
+      {
+        "speciesId": "crowupt",
+        "legacyName": "Crowupt",
+        "catalogRarity": "Common",
+        "catalogCaptureChance": 88,
+        "catalogStability": 3,
+        "sprite": "crowupt.png",
+        "legacyAlignment": "Unassigned",
+        "legacyConfigurations": [],
+        "legacyVersion": "Kilobyte",
+        "progression": {
+          "chain": [
+            "crowupt",
+            "crowuption",
+            "crowtastrophe"
+          ],
+          "stage": 1,
+          "nextSpeciesId": "crowuption",
+          "nextLevel": 30,
+          "nextXp": 43500,
+          "wildMinAdminLevel": 1
+        },
+        "battleStats": null
+      },
+      {
+        "speciesId": "crowuption",
+        "legacyName": "Crowuption",
+        "catalogRarity": "Rare",
+        "catalogCaptureChance": 72,
+        "catalogStability": 4,
+        "sprite": "crowuption.png",
+        "legacyAlignment": "Unassigned",
+        "legacyConfigurations": [],
+        "legacyVersion": "Megabyte",
+        "progression": {
+          "chain": [
+            "crowupt",
+            "crowuption",
+            "crowtastrophe"
+          ],
+          "stage": 2,
+          "nextSpeciesId": "crowtastrophe",
+          "nextLevel": 65,
+          "nextXp": 208000,
+          "wildMinAdminLevel": 30
+        },
+        "battleStats": null
+      },
+      {
+        "speciesId": "crowtastrophe",
+        "legacyName": "Crowtastrophe",
+        "catalogRarity": "Epic",
+        "catalogCaptureChance": 62,
+        "catalogStability": 5,
+        "sprite": "crowtastrophe.png",
+        "legacyAlignment": "Unassigned",
+        "legacyConfigurations": [],
+        "legacyVersion": "Gigabyte",
+        "progression": {
+          "chain": [
+            "crowupt",
+            "crowuption",
+            "crowtastrophe"
+          ],
+          "stage": 3,
+          "nextSpeciesId": null,
+          "nextLevel": null,
+          "nextXp": null,
+          "wildMinAdminLevel": 65
+        },
+        "battleStats": null
+      },
+      {
+        "speciesId": "doughdawg",
+        "legacyName": "DoughDawg",
+        "catalogRarity": "Common",
+        "catalogCaptureChance": 88,
+        "catalogStability": 3,
+        "sprite": "doughdawg.png",
+        "legacyAlignment": "Unassigned",
+        "legacyConfigurations": [
+          "Financial"
+        ],
+        "legacyVersion": "Kilobyte",
+        "progression": {
+          "chain": [
+            "doughdawg",
+            "moneymutt",
+            "hundredhound"
+          ],
+          "stage": 1,
+          "nextSpeciesId": "moneymutt",
+          "nextLevel": 30,
+          "nextXp": 43500,
+          "wildMinAdminLevel": 1
+        },
+        "battleStats": null
+      },
+      {
+        "speciesId": "moneymutt",
+        "legacyName": "MoneyMutt",
+        "catalogRarity": "Rare",
+        "catalogCaptureChance": 72,
+        "catalogStability": 4,
+        "sprite": "moneymutt.png",
+        "legacyAlignment": "Unassigned",
+        "legacyConfigurations": [
+          "Financial"
+        ],
+        "legacyVersion": "Megabyte",
+        "progression": {
+          "chain": [
+            "doughdawg",
+            "moneymutt",
+            "hundredhound"
+          ],
+          "stage": 2,
+          "nextSpeciesId": "hundredhound",
+          "nextLevel": 65,
+          "nextXp": 208000,
+          "wildMinAdminLevel": 30
+        },
+        "battleStats": null
+      },
+      {
+        "speciesId": "hundredhound",
+        "legacyName": "HundredHound",
+        "catalogRarity": "Epic",
+        "catalogCaptureChance": 62,
+        "catalogStability": 5,
+        "sprite": "hundredhound.png",
+        "legacyAlignment": "Unassigned",
+        "legacyConfigurations": [
+          "Financial"
+        ],
+        "legacyVersion": "Gigabyte",
+        "progression": {
+          "chain": [
+            "doughdawg",
+            "moneymutt",
+            "hundredhound"
+          ],
+          "stage": 3,
+          "nextSpeciesId": null,
+          "nextLevel": null,
+          "nextXp": null,
+          "wildMinAdminLevel": 65
+        },
+        "battleStats": null
+      },
+      {
+        "speciesId": "primateicore",
+        "legacyName": "Primateicore",
+        "catalogRarity": "Common",
+        "catalogCaptureChance": 88,
+        "catalogStability": 3,
+        "sprite": "primateicore.png",
+        "legacyAlignment": "Unassigned",
+        "legacyConfigurations": [],
+        "legacyVersion": "Kilobyte",
+        "progression": {
+          "chain": [
+            "primateicore",
+            "primateican",
+            "primateicon"
+          ],
+          "stage": 1,
+          "nextSpeciesId": "primateican",
+          "nextLevel": 40,
+          "nextXp": 78000,
+          "wildMinAdminLevel": 1
+        },
+        "battleStats": null
+      },
+      {
+        "speciesId": "primateican",
+        "legacyName": "Primateican",
+        "catalogRarity": "Rare",
+        "catalogCaptureChance": 72,
+        "catalogStability": 4,
+        "sprite": "primateican.png",
+        "legacyAlignment": "Unassigned",
+        "legacyConfigurations": [],
+        "legacyVersion": "Megabyte",
+        "progression": {
+          "chain": [
+            "primateicore",
+            "primateican",
+            "primateicon"
+          ],
+          "stage": 2,
+          "nextSpeciesId": "primateicon",
+          "nextLevel": 78,
+          "nextXp": 300300,
+          "wildMinAdminLevel": 40
+        },
+        "battleStats": null
+      },
+      {
+        "speciesId": "primateicon",
+        "legacyName": "Primateicon",
+        "catalogRarity": "Epic",
+        "catalogCaptureChance": 62,
+        "catalogStability": 5,
+        "sprite": "primateicon.png",
+        "legacyAlignment": "Unassigned",
+        "legacyConfigurations": [],
+        "legacyVersion": "Gigabyte",
+        "progression": {
+          "chain": [
+            "primateicore",
+            "primateican",
+            "primateicon"
+          ],
+          "stage": 3,
+          "nextSpeciesId": null,
+          "nextLevel": null,
+          "nextXp": null,
+          "wildMinAdminLevel": 78
+        },
+        "battleStats": null
+      },
+      {
+        "speciesId": "clockadile",
+        "legacyName": "Clockadile",
+        "catalogRarity": "Common",
+        "catalogCaptureChance": 88,
+        "catalogStability": 3,
+        "sprite": "clockadile.png",
+        "legacyAlignment": "Unassigned",
+        "legacyConfigurations": [],
+        "legacyVersion": "Kilobyte",
+        "progression": {
+          "chain": [
+            "clockadile",
+            "aligatorithm",
+            "technogatorus"
+          ],
+          "stage": 1,
+          "nextSpeciesId": "aligatorithm",
+          "nextLevel": 22,
+          "nextXp": 23100,
+          "wildMinAdminLevel": 1
+        },
+        "battleStats": null
+      },
+      {
+        "speciesId": "aligatorithm",
+        "legacyName": "Aligatorithm",
+        "catalogRarity": "Rare",
+        "catalogCaptureChance": 72,
+        "catalogStability": 4,
+        "sprite": "aligatorithm.png",
+        "legacyAlignment": "Unassigned",
+        "legacyConfigurations": [],
+        "legacyVersion": "Megabyte",
+        "progression": {
+          "chain": [
+            "clockadile",
+            "aligatorithm",
+            "technogatorus"
+          ],
+          "stage": 2,
+          "nextSpeciesId": "technogatorus",
+          "nextLevel": 50,
+          "nextXp": 122500,
+          "wildMinAdminLevel": 22
+        },
+        "battleStats": null
+      },
+      {
+        "speciesId": "technogatorus",
+        "legacyName": "Technogatorus",
+        "catalogRarity": "Epic",
+        "catalogCaptureChance": 62,
+        "catalogStability": 5,
+        "sprite": "technogatorus.png",
+        "legacyAlignment": "Unassigned",
+        "legacyConfigurations": [],
+        "legacyVersion": "Gigabyte",
+        "progression": {
+          "chain": [
+            "clockadile",
+            "aligatorithm",
+            "technogatorus"
+          ],
+          "stage": 3,
+          "nextSpeciesId": null,
+          "nextLevel": null,
+          "nextXp": null,
+          "wildMinAdminLevel": 50
+        },
+        "battleStats": null
+      },
+      {
+        "speciesId": "fiscalfish",
+        "legacyName": "FiscalFish",
+        "catalogRarity": "Common",
+        "catalogCaptureChance": 88,
+        "catalogStability": 3,
+        "sprite": "fiscalfish.png",
+        "legacyAlignment": "Pristine",
+        "legacyConfigurations": [
+          "Torrent"
+        ],
+        "legacyVersion": "Kilobyte",
+        "progression": {
+          "chain": [
+            "fiscalfish",
+            "loanshark",
+            "afkwhale"
+          ],
+          "stage": 1,
+          "nextSpeciesId": "loanshark",
+          "nextLevel": 22,
+          "nextXp": 23100,
+          "wildMinAdminLevel": 1
+        },
+        "battleStats": null
+      },
+      {
+        "speciesId": "loanshark",
+        "legacyName": "LoanShark",
+        "catalogRarity": "Rare",
+        "catalogCaptureChance": 72,
+        "catalogStability": 4,
+        "sprite": "loanshark.png",
+        "legacyAlignment": "Unassigned",
+        "legacyConfigurations": [
+          "Torrent",
+          "Financial"
+        ],
+        "legacyVersion": "Megabyte",
+        "progression": {
+          "chain": [
+            "fiscalfish",
+            "loanshark",
+            "afkwhale"
+          ],
+          "stage": 2,
+          "nextSpeciesId": "afkwhale",
+          "nextLevel": 50,
+          "nextXp": 122500,
+          "wildMinAdminLevel": 22
+        },
+        "battleStats": null
+      },
+      {
+        "speciesId": "afkwhale",
+        "legacyName": "AFKWHALE",
+        "catalogRarity": "Epic",
+        "catalogCaptureChance": 62,
+        "catalogStability": 5,
+        "sprite": "afkwhale.png",
+        "legacyAlignment": "Unassigned",
+        "legacyConfigurations": [
+          "Torrent",
+          "Financial"
+        ],
+        "legacyVersion": "Gigabyte",
+        "progression": {
+          "chain": [
+            "fiscalfish",
+            "loanshark",
+            "afkwhale"
+          ],
+          "stage": 3,
+          "nextSpeciesId": null,
+          "nextLevel": null,
+          "nextXp": null,
+          "wildMinAdminLevel": 50
+        },
+        "battleStats": null
+      },
+      {
+        "speciesId": "prankcaller",
+        "legacyName": "PrankCaller",
+        "catalogRarity": "Common",
+        "catalogCaptureChance": 88,
+        "catalogStability": 3,
+        "sprite": "prankcaller.png",
+        "legacyAlignment": "Unassigned",
+        "legacyConfigurations": [],
+        "legacyVersion": "Kilobyte",
+        "progression": null,
+        "battleStats": null
+      },
+      {
+        "speciesId": "keyboardwarrior",
+        "legacyName": "KeyboardWarrior",
+        "catalogRarity": "Common",
+        "catalogCaptureChance": 88,
+        "catalogStability": 3,
+        "sprite": "keyboardwarrior.png",
+        "legacyAlignment": "Unassigned",
+        "legacyConfigurations": [
+          "Spam"
+        ],
+        "legacyVersion": "Kilobyte",
+        "progression": null,
+        "battleStats": null
+      },
+      {
+        "speciesId": "troll",
+        "legacyName": "Troll",
+        "catalogRarity": "Common",
+        "catalogCaptureChance": 88,
+        "catalogStability": 3,
+        "sprite": "troll.png",
+        "legacyAlignment": "Unassigned",
+        "legacyConfigurations": [],
+        "legacyVersion": "Kilobyte",
+        "progression": null,
+        "battleStats": null
+      },
+      {
+        "speciesId": "landline",
+        "legacyName": "Landline",
+        "catalogRarity": "Common",
+        "catalogCaptureChance": 88,
+        "catalogStability": 3,
+        "sprite": "landline.png",
+        "legacyAlignment": "Unassigned",
+        "legacyConfigurations": [
+          "Analog"
+        ],
+        "legacyVersion": "Kilobyte",
+        "progression": {
+          "chain": [
+            "landline",
+            "octocable",
+            "fiberoptopus"
+          ],
+          "stage": 1,
+          "nextSpeciesId": "octocable",
+          "nextLevel": 30,
+          "nextXp": 43500,
+          "wildMinAdminLevel": 1
+        },
+        "battleStats": null
+      },
+      {
+        "speciesId": "octocable",
+        "legacyName": "Octocable",
+        "catalogRarity": "Rare",
+        "catalogCaptureChance": 72,
+        "catalogStability": 4,
+        "sprite": "octocable.png",
+        "legacyAlignment": "Unassigned",
+        "legacyConfigurations": [
+          "Analog"
+        ],
+        "legacyVersion": "Megabyte",
+        "progression": {
+          "chain": [
+            "landline",
+            "octocable",
+            "fiberoptopus"
+          ],
+          "stage": 2,
+          "nextSpeciesId": "fiberoptopus",
+          "nextLevel": 65,
+          "nextXp": 208000,
+          "wildMinAdminLevel": 30
+        },
+        "battleStats": null
+      },
+      {
+        "speciesId": "fiberoptopus",
+        "legacyName": "Fiberoptopus",
+        "catalogRarity": "Epic",
+        "catalogCaptureChance": 62,
+        "catalogStability": 5,
+        "sprite": "fiberoptopus.png",
+        "legacyAlignment": "Unassigned",
+        "legacyConfigurations": [
+          "Analog"
+        ],
+        "legacyVersion": "Gigabyte",
+        "progression": {
+          "chain": [
+            "landline",
+            "octocable",
+            "fiberoptopus"
+          ],
+          "stage": 3,
+          "nextSpeciesId": null,
+          "nextLevel": null,
+          "nextXp": null,
+          "wildMinAdminLevel": 65
+        },
+        "battleStats": null
+      },
+      {
+        "speciesId": "cassettekid",
+        "legacyName": "CassetteKid",
+        "catalogRarity": "Common",
+        "catalogCaptureChance": 88,
+        "catalogStability": 3,
+        "sprite": "cassettekid.png",
+        "legacyAlignment": "Unassigned",
+        "legacyConfigurations": [
+          "Analog"
+        ],
+        "legacyVersion": "Kilobyte",
+        "progression": null,
+        "battleStats": null
+      },
+      {
+        "speciesId": "diskdaddy",
+        "legacyName": "DiskDaddy",
+        "catalogRarity": "Rare",
+        "catalogCaptureChance": 72,
+        "catalogStability": 4,
+        "sprite": "diskdaddy.png",
+        "legacyAlignment": "Unassigned",
+        "legacyConfigurations": [
+          "Analog"
+        ],
+        "legacyVersion": "Megabyte",
+        "progression": null,
+        "battleStats": null
+      },
+      {
+        "speciesId": "technoblin",
+        "legacyName": "Technoblin",
+        "catalogRarity": "Common",
+        "catalogCaptureChance": 88,
+        "catalogStability": 3,
+        "sprite": "technoblin.png",
+        "legacyAlignment": "Unassigned",
+        "legacyConfigurations": [],
+        "legacyVersion": "Kilobyte",
+        "progression": {
+          "chain": [
+            "technoblin",
+            "technomoly",
+            "technareality"
+          ],
+          "stage": 1,
+          "nextSpeciesId": "technomoly",
+          "nextLevel": 30,
+          "nextXp": 43500,
+          "wildMinAdminLevel": 1
+        },
+        "battleStats": null
+      },
+      {
+        "speciesId": "technomoly",
+        "legacyName": "Technomoly",
+        "catalogRarity": "Rare",
+        "catalogCaptureChance": 72,
+        "catalogStability": 4,
+        "sprite": "technomoly.png",
+        "legacyAlignment": "Unassigned",
+        "legacyConfigurations": [],
+        "legacyVersion": "Megabyte",
+        "progression": {
+          "chain": [
+            "technoblin",
+            "technomoly",
+            "technareality"
+          ],
+          "stage": 2,
+          "nextSpeciesId": "technareality",
+          "nextLevel": 65,
+          "nextXp": 208000,
+          "wildMinAdminLevel": 30
+        },
+        "battleStats": null
+      },
+      {
+        "speciesId": "technareality",
+        "legacyName": "Technareality",
+        "catalogRarity": "Epic",
+        "catalogCaptureChance": 62,
+        "catalogStability": 5,
+        "sprite": "technareality.png",
+        "legacyAlignment": "Unassigned",
+        "legacyConfigurations": [],
+        "legacyVersion": "Gigabyte",
+        "progression": {
+          "chain": [
+            "technoblin",
+            "technomoly",
+            "technareality"
+          ],
+          "stage": 3,
+          "nextSpeciesId": null,
+          "nextLevel": null,
+          "nextXp": null,
+          "wildMinAdminLevel": 65
+        },
+        "battleStats": null
+      },
+      {
+        "speciesId": "glitchwyrm",
+        "legacyName": "Glitchwyrm",
+        "catalogRarity": "Common",
+        "catalogCaptureChance": 88,
+        "catalogStability": 3,
+        "sprite": "glitchwyrm.png",
+        "legacyAlignment": "Unassigned",
+        "legacyConfigurations": [],
+        "legacyVersion": "Kilobyte",
+        "progression": null,
+        "battleStats": null
+      },
+      {
+        "speciesId": "screensavior",
+        "legacyName": "Screensavior",
+        "catalogRarity": "Common",
+        "catalogCaptureChance": 88,
+        "catalogStability": 3,
+        "sprite": "screensavior.png",
+        "legacyAlignment": "Unassigned",
+        "legacyConfigurations": [],
+        "legacyVersion": "Kilobyte",
+        "progression": null,
+        "battleStats": null
+      },
+      {
+        "speciesId": "monitorman",
+        "legacyName": "Monitorman",
+        "catalogRarity": "Rare",
+        "catalogCaptureChance": 72,
+        "catalogStability": 4,
+        "sprite": "monitorman.png",
+        "legacyAlignment": "Unassigned",
+        "legacyConfigurations": [],
+        "legacyVersion": "Megabyte",
+        "progression": null,
+        "battleStats": null
+      },
+      {
+        "speciesId": "displaydevil",
+        "legacyName": "Displaydevil",
+        "catalogRarity": "Epic",
+        "catalogCaptureChance": 62,
+        "catalogStability": 5,
+        "sprite": "displaydevil.png",
+        "legacyAlignment": "Unassigned",
+        "legacyConfigurations": [],
+        "legacyVersion": "Gigabyte",
+        "progression": null,
+        "battleStats": null
+      },
+      {
+        "speciesId": "mirrormaster",
+        "legacyName": "Mirrormaster",
+        "catalogRarity": "Mythic",
+        "catalogCaptureChance": 42,
+        "catalogStability": 7,
+        "sprite": "mirrormaster.png",
+        "legacyAlignment": "Unassigned",
+        "legacyConfigurations": [],
+        "legacyVersion": "Terabyte",
+        "progression": null,
+        "battleStats": null
+      },
+      {
+        "speciesId": "compressaur",
+        "legacyName": "Compressaur",
+        "catalogRarity": "Common",
+        "catalogCaptureChance": 88,
+        "catalogStability": 3,
+        "sprite": "compressaur.png",
+        "legacyAlignment": "Unassigned",
+        "legacyConfigurations": [],
+        "legacyVersion": "Kilobyte",
+        "progression": null,
+        "battleStats": null
+      },
+      {
+        "speciesId": "pixelpigeon",
+        "legacyName": "Pixelpigeon",
+        "catalogRarity": "Common",
+        "catalogCaptureChance": 88,
+        "catalogStability": 3,
+        "sprite": "pixelpigeon.png",
+        "legacyAlignment": "Unassigned",
+        "legacyConfigurations": [],
+        "legacyVersion": "Kilobyte",
+        "progression": null,
+        "battleStats": null
+      },
+      {
+        "speciesId": "binarybear",
+        "legacyName": "Binarybear",
+        "catalogRarity": "Common",
+        "catalogCaptureChance": 88,
+        "catalogStability": 3,
+        "sprite": "binarybear.png",
+        "legacyAlignment": "Unassigned",
+        "legacyConfigurations": [],
+        "legacyVersion": "Kilobyte",
+        "progression": null,
+        "battleStats": null
+      },
+      {
+        "speciesId": "proxentity",
+        "legacyName": "Proxentity",
+        "catalogRarity": "Rare",
+        "catalogCaptureChance": 72,
+        "catalogStability": 4,
+        "sprite": "proxentity.png",
+        "legacyAlignment": "Unassigned",
+        "legacyConfigurations": [],
+        "legacyVersion": "Megabyte",
+        "progression": null,
+        "battleStats": null
+      },
+      {
+        "speciesId": "proxsentience",
+        "legacyName": "Proxsentience",
+        "catalogRarity": "Epic",
+        "catalogCaptureChance": 62,
+        "catalogStability": 5,
+        "sprite": "proxsentience.png",
+        "legacyAlignment": "Unassigned",
+        "legacyConfigurations": [],
+        "legacyVersion": "Gigabyte",
+        "progression": null,
+        "battleStats": null
+      },
+      {
+        "speciesId": "gem-n-eye",
+        "legacyName": "Gem-N-Eye",
+        "catalogRarity": "Common",
+        "catalogCaptureChance": 88,
+        "catalogStability": 3,
+        "sprite": "gem-n-eye.png",
+        "legacyAlignment": "Unassigned",
+        "legacyConfigurations": [],
+        "legacyVersion": "Kilobyte",
+        "progression": null,
+        "battleStats": null
+      },
+      {
+        "speciesId": "6-ela",
+        "legacyName": "6.ela",
+        "catalogRarity": "Common",
+        "catalogCaptureChance": 88,
+        "catalogStability": 3,
+        "sprite": "6-ela.png",
+        "legacyAlignment": "Unassigned",
+        "legacyConfigurations": [],
+        "legacyVersion": "Kilobyte",
+        "progression": null,
+        "battleStats": null
+      },
+      {
+        "speciesId": "pixelpup",
+        "legacyName": "PixelPup",
+        "catalogRarity": "Common",
+        "catalogCaptureChance": 88,
+        "catalogStability": 3,
+        "sprite": "pixelpup.png",
+        "legacyAlignment": "Unassigned",
+        "legacyConfigurations": [],
+        "legacyVersion": "Kilobyte",
+        "progression": {
+          "chain": [
+            "pixelpup",
+            "wireframewolf",
+            "lupinfinity"
+          ],
+          "stage": 1,
+          "nextSpeciesId": "wireframewolf",
+          "nextLevel": 22,
+          "nextXp": 23100,
+          "wildMinAdminLevel": 1
+        },
+        "battleStats": null
+      },
+      {
+        "speciesId": "wireframewolf",
+        "legacyName": "WireframeWolf",
+        "catalogRarity": "Rare",
+        "catalogCaptureChance": 72,
+        "catalogStability": 4,
+        "sprite": "wireframewolf.png",
+        "legacyAlignment": "Unassigned",
+        "legacyConfigurations": [],
+        "legacyVersion": "Megabyte",
+        "progression": {
+          "chain": [
+            "pixelpup",
+            "wireframewolf",
+            "lupinfinity"
+          ],
+          "stage": 2,
+          "nextSpeciesId": "lupinfinity",
+          "nextLevel": 50,
+          "nextXp": 122500,
+          "wildMinAdminLevel": 22
+        },
+        "battleStats": null
+      },
+      {
+        "speciesId": "lupinfinity",
+        "legacyName": "Lupinfinity",
+        "catalogRarity": "Epic",
+        "catalogCaptureChance": 62,
+        "catalogStability": 5,
+        "sprite": "lupinfinity.png",
+        "legacyAlignment": "Unassigned",
+        "legacyConfigurations": [],
+        "legacyVersion": "Gigabyte",
+        "progression": {
+          "chain": [
+            "pixelpup",
+            "wireframewolf",
+            "lupinfinity"
+          ],
+          "stage": 3,
+          "nextSpeciesId": null,
+          "nextLevel": null,
+          "nextXp": null,
+          "wildMinAdminLevel": 50
+        },
+        "battleStats": null
+      },
+      {
+        "speciesId": "centaurcher",
+        "legacyName": "Centaurcher",
+        "catalogRarity": "Common",
+        "catalogCaptureChance": 88,
+        "catalogStability": 3,
+        "sprite": "centaurcher.png",
+        "legacyAlignment": "Unassigned",
+        "legacyConfigurations": [
+          "Organic"
+        ],
+        "legacyVersion": "Kilobyte",
+        "progression": {
+          "chain": [
+            "centaurcher",
+            "quiverandcolt",
+            "kernel-coltquiver"
+          ],
+          "stage": 1,
+          "nextSpeciesId": "quiverandcolt",
+          "nextLevel": 40,
+          "nextXp": 78000,
+          "wildMinAdminLevel": 1
+        },
+        "battleStats": null
+      },
+      {
+        "speciesId": "quiverandcolt",
+        "legacyName": "Quiver&Colt",
+        "catalogRarity": "Rare",
+        "catalogCaptureChance": 72,
+        "catalogStability": 4,
+        "sprite": "quiverandcolt.png",
+        "legacyAlignment": "Unassigned",
+        "legacyConfigurations": [
+          "Organic",
+          "Cipher"
+        ],
+        "legacyVersion": "Megabyte",
+        "progression": {
+          "chain": [
+            "centaurcher",
+            "quiverandcolt",
+            "kernel-coltquiver"
+          ],
+          "stage": 2,
+          "nextSpeciesId": "kernel-coltquiver",
+          "nextLevel": 78,
+          "nextXp": 300300,
+          "wildMinAdminLevel": 40
+        },
+        "battleStats": null
+      },
+      {
+        "speciesId": "kernel-coltquiver",
+        "legacyName": "Kernel:ColtQuiver",
+        "catalogRarity": "Epic",
+        "catalogCaptureChance": 62,
+        "catalogStability": 5,
+        "sprite": "kernel-coltquiver.png",
+        "legacyAlignment": "Unassigned",
+        "legacyConfigurations": [
+          "Organic",
+          "Cipher"
+        ],
+        "legacyVersion": "Gigabyte",
+        "progression": {
+          "chain": [
+            "centaurcher",
+            "quiverandcolt",
+            "kernel-coltquiver"
+          ],
+          "stage": 3,
+          "nextSpeciesId": null,
+          "nextLevel": null,
+          "nextXp": null,
+          "wildMinAdminLevel": 78
+        },
+        "battleStats": null
+      },
+      {
+        "speciesId": "aquobit",
+        "legacyName": "AquoBit",
+        "catalogRarity": "Common",
+        "catalogCaptureChance": 88,
+        "catalogStability": 3,
+        "sprite": "aquobit.png",
+        "legacyAlignment": "Unassigned",
+        "legacyConfigurations": [
+          "Aether"
+        ],
+        "legacyVersion": "Kilobyte",
+        "progression": {
+          "chain": [
+            "aquobit",
+            "aquomid",
+            "aquomead"
+          ],
+          "stage": 1,
+          "nextSpeciesId": "aquomid",
+          "nextLevel": 22,
+          "nextXp": 23100,
+          "wildMinAdminLevel": 1
+        },
+        "battleStats": null
+      },
+      {
+        "speciesId": "aquomid",
+        "legacyName": "AquoMid",
+        "catalogRarity": "Rare",
+        "catalogCaptureChance": 72,
+        "catalogStability": 4,
+        "sprite": "aquomid.png",
+        "legacyAlignment": "Unassigned",
+        "legacyConfigurations": [
+          "Aether",
+          "Torrent"
+        ],
+        "legacyVersion": "Megabyte",
+        "progression": {
+          "chain": [
+            "aquobit",
+            "aquomid",
+            "aquomead"
+          ],
+          "stage": 2,
+          "nextSpeciesId": "aquomead",
+          "nextLevel": 50,
+          "nextXp": 122500,
+          "wildMinAdminLevel": 22
+        },
+        "battleStats": null
+      },
+      {
+        "speciesId": "aquomead",
+        "legacyName": "AquoMead",
+        "catalogRarity": "Epic",
+        "catalogCaptureChance": 62,
+        "catalogStability": 5,
+        "sprite": "aquomead.png",
+        "legacyAlignment": "Unassigned",
+        "legacyConfigurations": [
+          "Aether",
+          "Torrent"
+        ],
+        "legacyVersion": "Gigabyte",
+        "progression": {
+          "chain": [
+            "aquobit",
+            "aquomid",
+            "aquomead"
+          ],
+          "stage": 3,
+          "nextSpeciesId": null,
+          "nextLevel": null,
+          "nextXp": null,
+          "wildMinAdminLevel": 50
+        },
+        "battleStats": null
+      },
+      {
+        "speciesId": "nullbot",
+        "legacyName": "Nullbot",
+        "catalogRarity": "Uncommon",
+        "catalogCaptureChance": 80,
+        "catalogStability": 3,
+        "sprite": "nullbot.png",
+        "legacyAlignment": "Null",
+        "legacyConfigurations": [],
+        "legacyVersion": "Kilobyte",
+        "progression": null,
+        "battleStats": null
+      },
+      {
+        "speciesId": "wifly",
+        "legacyName": "WiFly",
+        "catalogRarity": "Common",
+        "catalogCaptureChance": 88,
+        "catalogStability": 3,
+        "sprite": "wifly.png",
+        "legacyAlignment": "Unassigned",
+        "legacyConfigurations": [],
+        "legacyVersion": "Kilobyte",
+        "progression": null,
+        "battleStats": null
+      },
+      {
+        "speciesId": "wikiwitch",
+        "legacyName": "WikiWitch",
+        "catalogRarity": "Uncommon",
+        "catalogCaptureChance": 80,
+        "catalogStability": 3,
+        "sprite": "placeholder.png",
+        "legacyAlignment": "Unassigned",
+        "legacyConfigurations": [],
+        "legacyVersion": "Kilobyte",
+        "progression": null,
+        "battleStats": null
+      },
+      {
+        "speciesId": "scorpbegin",
+        "legacyName": "ScorpBegin",
+        "catalogRarity": "Uncommon",
+        "catalogCaptureChance": 80,
+        "catalogStability": 3,
+        "sprite": "placeholder.png",
+        "legacyAlignment": "Null",
+        "legacyConfigurations": [],
+        "legacyVersion": "Kilobyte",
+        "progression": {
+          "chain": [
+            "scorpbegin",
+            "scorprocess",
+            "scorpyend"
+          ],
+          "stage": 1,
+          "nextSpeciesId": "scorprocess",
+          "nextLevel": 30,
+          "nextXp": 43500,
+          "wildMinAdminLevel": 1
+        },
+        "battleStats": null
+      },
+      {
+        "speciesId": "scorprocess",
+        "legacyName": "ScorProcess",
+        "catalogRarity": "Rare",
+        "catalogCaptureChance": 72,
+        "catalogStability": 4,
+        "sprite": "placeholder.png",
+        "legacyAlignment": "Null",
+        "legacyConfigurations": [],
+        "legacyVersion": "Megabyte",
+        "progression": {
+          "chain": [
+            "scorpbegin",
+            "scorprocess",
+            "scorpyend"
+          ],
+          "stage": 2,
+          "nextSpeciesId": "scorpyend",
+          "nextLevel": 65,
+          "nextXp": 208000,
+          "wildMinAdminLevel": 30
+        },
+        "battleStats": null
+      },
+      {
+        "speciesId": "scorpyend",
+        "legacyName": "ScorpyEnd",
+        "catalogRarity": "Epic",
+        "catalogCaptureChance": 62,
+        "catalogStability": 5,
+        "sprite": "placeholder.png",
+        "legacyAlignment": "Null",
+        "legacyConfigurations": [],
+        "legacyVersion": "Gigabyte",
+        "progression": {
+          "chain": [
+            "scorpbegin",
+            "scorprocess",
+            "scorpyend"
+          ],
+          "stage": 3,
+          "nextSpeciesId": null,
+          "nextLevel": null,
+          "nextXp": null,
+          "wildMinAdminLevel": 65
+        },
+        "battleStats": null
+      },
+      {
+        "speciesId": "cranurse",
+        "legacyName": "CraNurse",
+        "catalogRarity": "Uncommon",
+        "catalogCaptureChance": 80,
+        "catalogStability": 3,
+        "sprite": "placeholder.png",
+        "legacyAlignment": "Pristine",
+        "legacyConfigurations": [
+          "Mystic"
+        ],
+        "legacyVersion": "Kilobyte",
+        "progression": {
+          "chain": [
+            "cranurse",
+            "cradocter",
+            "crasurgen"
+          ],
+          "stage": 1,
+          "nextSpeciesId": "cradocter",
+          "nextLevel": 30,
+          "nextXp": 43500,
+          "wildMinAdminLevel": 1
+        },
+        "battleStats": null
+      },
+      {
+        "speciesId": "cradocter",
+        "legacyName": "CraDocter",
+        "catalogRarity": "Rare",
+        "catalogCaptureChance": 72,
+        "catalogStability": 4,
+        "sprite": "placeholder.png",
+        "legacyAlignment": "Pristine",
+        "legacyConfigurations": [
+          "Mystic"
+        ],
+        "legacyVersion": "Megabyte",
+        "progression": {
+          "chain": [
+            "cranurse",
+            "cradocter",
+            "crasurgen"
+          ],
+          "stage": 2,
+          "nextSpeciesId": "crasurgen",
+          "nextLevel": 65,
+          "nextXp": 208000,
+          "wildMinAdminLevel": 30
+        },
+        "battleStats": null
+      },
+      {
+        "speciesId": "crasurgen",
+        "legacyName": "CraSurgen",
+        "catalogRarity": "Epic",
+        "catalogCaptureChance": 62,
+        "catalogStability": 5,
+        "sprite": "placeholder.png",
+        "legacyAlignment": "Pristine",
+        "legacyConfigurations": [
+          "Mystic"
+        ],
+        "legacyVersion": "Gigabyte",
+        "progression": {
+          "chain": [
+            "cranurse",
+            "cradocter",
+            "crasurgen"
+          ],
+          "stage": 3,
+          "nextSpeciesId": null,
+          "nextLevel": null,
+          "nextXp": null,
+          "wildMinAdminLevel": 65
+        },
+        "battleStats": null
+      },
+      {
+        "speciesId": "cralyric",
+        "legacyName": "CraLyric",
+        "catalogRarity": "Uncommon",
+        "catalogCaptureChance": 80,
+        "catalogStability": 3,
+        "sprite": "placeholder.png",
+        "legacyAlignment": "Stained",
+        "legacyConfigurations": [
+          "Acoustic"
+        ],
+        "legacyVersion": "Kilobyte",
+        "progression": {
+          "chain": [
+            "cralyric",
+            "crachorus",
+            "crasymphony"
+          ],
+          "stage": 1,
+          "nextSpeciesId": "crachorus",
+          "nextLevel": 30,
+          "nextXp": 43500,
+          "wildMinAdminLevel": 1
+        },
+        "battleStats": null
+      },
+      {
+        "speciesId": "crachorus",
+        "legacyName": "CraChorus",
+        "catalogRarity": "Rare",
+        "catalogCaptureChance": 72,
+        "catalogStability": 4,
+        "sprite": "placeholder.png",
+        "legacyAlignment": "Stained",
+        "legacyConfigurations": [
+          "Acoustic"
+        ],
+        "legacyVersion": "Megabyte",
+        "progression": {
+          "chain": [
+            "cralyric",
+            "crachorus",
+            "crasymphony"
+          ],
+          "stage": 2,
+          "nextSpeciesId": "crasymphony",
+          "nextLevel": 65,
+          "nextXp": 208000,
+          "wildMinAdminLevel": 30
+        },
+        "battleStats": null
+      },
+      {
+        "speciesId": "crasymphony",
+        "legacyName": "CraSymphony",
+        "catalogRarity": "Epic",
+        "catalogCaptureChance": 62,
+        "catalogStability": 5,
+        "sprite": "placeholder.png",
+        "legacyAlignment": "Stained",
+        "legacyConfigurations": [
+          "Acoustic"
+        ],
+        "legacyVersion": "Gigabyte",
+        "progression": {
+          "chain": [
+            "cralyric",
+            "crachorus",
+            "crasymphony"
+          ],
+          "stage": 3,
+          "nextSpeciesId": null,
+          "nextLevel": null,
+          "nextXp": null,
+          "wildMinAdminLevel": 65
+        },
+        "battleStats": null
+      },
+      {
+        "speciesId": "leorust",
+        "legacyName": "LeoRust",
+        "catalogRarity": "Uncommon",
+        "catalogCaptureChance": 80,
+        "catalogStability": 3,
+        "sprite": "leorust.png",
+        "legacyAlignment": "Stained",
+        "legacyConfigurations": [
+          "Alloy"
+        ],
+        "legacyVersion": "Kilobyte",
+        "progression": {
+          "chain": [
+            "leorust",
+            "leowreck",
+            "leoruin"
+          ],
+          "stage": 1,
+          "nextSpeciesId": "leowreck",
+          "nextLevel": 30,
+          "nextXp": 43500,
+          "wildMinAdminLevel": 1
+        },
+        "battleStats": null
+      },
+      {
+        "speciesId": "leowreck",
+        "legacyName": "LeoWreck",
+        "catalogRarity": "Rare",
+        "catalogCaptureChance": 72,
+        "catalogStability": 4,
+        "sprite": "leowreck.png",
+        "legacyAlignment": "Stained",
+        "legacyConfigurations": [
+          "Alloy"
+        ],
+        "legacyVersion": "Megabyte",
+        "progression": {
+          "chain": [
+            "leorust",
+            "leowreck",
+            "leoruin"
+          ],
+          "stage": 2,
+          "nextSpeciesId": "leoruin",
+          "nextLevel": 65,
+          "nextXp": 208000,
+          "wildMinAdminLevel": 30
+        },
+        "battleStats": null
+      },
+      {
+        "speciesId": "leoruin",
+        "legacyName": "LeoRuin",
+        "catalogRarity": "Epic",
+        "catalogCaptureChance": 62,
+        "catalogStability": 5,
+        "sprite": "leoruin.png",
+        "legacyAlignment": "Stained",
+        "legacyConfigurations": [
+          "Alloy"
+        ],
+        "legacyVersion": "Gigabyte",
+        "progression": {
+          "chain": [
+            "leorust",
+            "leowreck",
+            "leoruin"
+          ],
+          "stage": 3,
+          "nextSpeciesId": null,
+          "nextLevel": null,
+          "nextXp": null,
+          "wildMinAdminLevel": 65
+        },
+        "battleStats": null
+      },
+      {
+        "speciesId": "leonot",
+        "legacyName": "LeoNot",
+        "catalogRarity": "Rare",
+        "catalogCaptureChance": 72,
+        "catalogStability": 4,
+        "sprite": "leonot.png",
+        "legacyAlignment": "Null",
+        "legacyConfigurations": [
+          "Spectral"
+        ],
+        "legacyVersion": "Kilobyte",
+        "progression": {
+          "chain": [
+            "leonot",
+            "leonill",
+            "leonone"
+          ],
+          "stage": 1,
+          "nextSpeciesId": "leonill",
+          "nextLevel": 30,
+          "nextXp": 43500,
+          "wildMinAdminLevel": 1
+        },
+        "battleStats": null
+      },
+      {
+        "speciesId": "leonill",
+        "legacyName": "LeoNill",
+        "catalogRarity": "Rare",
+        "catalogCaptureChance": 72,
+        "catalogStability": 4,
+        "sprite": "leonill.png",
+        "legacyAlignment": "Null",
+        "legacyConfigurations": [
+          "Spectral"
+        ],
+        "legacyVersion": "Megabyte",
+        "progression": {
+          "chain": [
+            "leonot",
+            "leonill",
+            "leonone"
+          ],
+          "stage": 2,
+          "nextSpeciesId": "leonone",
+          "nextLevel": 65,
+          "nextXp": 208000,
+          "wildMinAdminLevel": 30
+        },
+        "battleStats": null
+      },
+      {
+        "speciesId": "leonone",
+        "legacyName": "LeoNone",
+        "catalogRarity": "Epic",
+        "catalogCaptureChance": 62,
+        "catalogStability": 5,
+        "sprite": "leonone.png",
+        "legacyAlignment": "Null",
+        "legacyConfigurations": [
+          "Spectral"
+        ],
+        "legacyVersion": "Gigabyte",
+        "progression": {
+          "chain": [
+            "leonot",
+            "leonill",
+            "leonone"
+          ],
+          "stage": 3,
+          "nextSpeciesId": null,
+          "nextLevel": null,
+          "nextXp": null,
+          "wildMinAdminLevel": 65
+        },
+        "battleStats": null
+      }
+    ]
+  }
 }
