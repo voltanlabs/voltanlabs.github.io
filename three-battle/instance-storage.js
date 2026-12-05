@@ -15,7 +15,7 @@
   const statRollsFor = item => { if (item?.statRolls) return { ...item.statRolls }; const configuration = item?.primaryConfiguration || item?.configurations?.[0] || item?.configuration || 'Default', base = statBases[configuration] || statBases.Default, text = `${item?.id || ''}:${item?.uid || ''}`; let seed = 0; for (const char of text) seed = (seed * 31 + char.charCodeAt(0)) >>> 0; return { attack: base[0] + (seed % 13) - 6, defense: base[1] + ((seed >>> 4) % 13) - 6, speed: base[2] + ((seed >>> 8) % 13) - 6 }; };
   const statsFor = item => { const rolls = statRollsFor(item), stageBonus = (stageFor(item) - 1) * 18, growth = (levelFor(item) - 1) * 0.85, wildCap = item?.wildInstance === true ? value => Math.min(WILD_STAT_CEILING, value) : value => value; return { attack: Math.max(1, wildCap(Math.round(rolls.attack + stageBonus + growth))), defense: Math.max(1, wildCap(Math.round(rolls.defense + stageBonus + growth))), speed: Math.max(1, wildCap(Math.round(rolls.speed + stageBonus + growth))), crit: Math.max(0, Math.min(50, Number(item?.stats?.crit ?? item?.crit ?? Math.floor(Math.random() * 51)))) }; };
   const progressionFor = item => { const current = Math.max(1, Number(item?.captureHp) || Math.min(100, Number(item?.maxHp) || 100)), maxHp = hpFor({ ...item, captureHp: current }); return { maxHp, hp: Math.min(maxHp, Math.max(0, Number(item?.hp ?? maxHp))) }; };
-  const createWildInstance = source => { const level = Math.max(1, Math.min(100, Number(source?.level) || 1)), [minimumHp, maximumHp] = captureHpRange(source), captureHp = minimumHp + Math.floor(Math.random() * (maximumHp - minimumHp + 1)), xp = Math.max(Number(source?.xp) || 0, 50 * (level - 1) * level), wild = normalizeInstance({ ...source, uid: `wild-${source?.id || 'signal'}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`, captureHp, maxHp: captureHp, hp: captureHp, level, xp, wildInstance: true }); wild.hp = wild.maxHp; return wild; };
+  const createWildInstance = source => { const level = Math.max(1, Math.min(100, Number(source?.level) || 1)), [minimumHp, maximumHp] = captureHpRange(source), captureHp = minimumHp + Math.floor(Math.random() * (maximumHp - minimumHp + 1)), xp = Math.max(Number(source?.xp) || 0, 50 * (level - 1) * level), wild = normalizeInstance({ ...source, uid: `wild-${source?.id || 'signal'}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`, captureHp, maxHp: captureHp, hp: captureHp, level, xp, byteOrigins: {}, wildInstance: true }); wild.hp = wild.maxHp; return wild; };
   const syncSpeciesMetadata = item => {
     const source = session.roster?.().find(entry => entry.id === item.id);
     if (!source?.metadataSource) return item;
@@ -27,7 +27,32 @@
     next.canonicalVersion = source.version;
     return next;
   };
-  const normalizeInstance = item => { const next = { ...item }; next.xp = Math.max(0, Number(next.xp) || 0); next.level = session.spriteProgress?.(next)?.level || 1; next.captureHp = Math.max(1, Number(next.captureHp) || Math.min(100, Number(next.maxHp) || 100)); next.maxHp = progressionFor(next).maxHp; next.hp = Math.min(next.maxHp, Math.max(0, Number(next.hp ?? next.maxHp))); next.statRolls = statRollsFor(next); next.stats = statsFor(next); next.statsVersion = 3; return syncSpeciesMetadata(next); };
+  // xp remains the single cumulative Bytes total. Configuration origins are a subset;
+  // legacy or unresolved Bytes are the remainder, never assigned to the recipient's Configuration.
+  const totalBytes = value => Number.isFinite(Number(value)) ? Math.max(0, Number(value)) : 0;
+  const byteOriginsFor = item => {
+    const raw = item?.byteOrigins;
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
+    const entries = Object.entries(raw);
+    // Invalid or over-attributed ledgers have no reliable origin; preserve total, not invented attribution.
+    if (entries.some(([key, value]) => !/^[A-Z][A-Za-z]*$/.test(key) || typeof value !== 'number' || !Number.isFinite(value) || value < 0 || !Number.isSafeInteger(value * 2))) return {};
+    const sum = entries.reduce((total, [, value]) => total + value, 0);
+    if (sum > totalBytes(item?.xp)) return {};
+    return Object.fromEntries(entries.filter(([, value]) => value > 0));
+  };
+  const byteProgress = item => {
+    const total = totalBytes(item?.xp), origins = byteOriginsFor(item);
+    return { total, origins, unknown: total - Object.values(origins).reduce((sum, value) => sum + value, 0) };
+  };
+  const sourceConfigurations = speciesId => {
+    const source = session.roster?.().find(entry => entry.id === speciesId);
+    const configs = source?.configurations;
+    // Do not use fallback battle defaults or accept recipient-provided Configuration labels.
+    if (source?.configurationStatus !== 'assigned' || !Array.isArray(configs) || configs.length < 1 || configs.length > 2
+      || new Set(configs).size !== configs.length || configs.some(key => typeof key !== 'string' || !/^[A-Z][A-Za-z]*$/.test(key))) return [];
+    return configs;
+  };
+  const normalizeInstance = item => { const next = { ...item }; next.xp = totalBytes(next.xp); next.byteOrigins = byteOriginsFor(next); next.level = session.spriteProgress?.(next)?.level || 1; next.captureHp = Math.max(1, Number(next.captureHp) || Math.min(100, Number(next.maxHp) || 100)); next.maxHp = progressionFor(next).maxHp; next.hp = Math.min(next.maxHp, Math.max(0, Number(next.hp ?? next.maxHp))); next.statRolls = statRollsFor(next); next.stats = statsFor(next); next.statsVersion = 3; return syncSpeciesMetadata(next); };
   const read = (key, prefix) => {
     let list; try { list = JSON.parse(localStorage.getItem(key) || '[]'); } catch { list = []; }
     if (!Array.isArray(list)) list = [];
@@ -49,7 +74,15 @@
     const legacy = party();
     if (!Array.isArray(list)) list = legacy;
     else {
-      const present = new Set(list.filter(Boolean).map(item => uid(item)));
+      const present = new Set(list.filter(item => item?.uid).map(item => item.uid));
+      // Old slot mirrors may predate UIDs. Match each to one existing party instance before filling holes.
+      list = list.map(item => {
+        if (!item || item.uid) return item;
+        const match = legacy.find(entry => entry.id === item.id && !present.has(entry.uid));
+        if (!match) return item;
+        present.add(match.uid);
+        return match;
+      });
       for (const item of legacy) {
         if (present.has(uid(item))) continue;
         const open = list.findIndex(entry => !entry);
@@ -59,7 +92,8 @@
       }
     }
     list = Array.from({ length: 5 }, (_, index) => list[index] || null);
-    const normalized = list.map((item, index) => item ? syncSpeciesMetadata({ ...item, uid: item.uid || `${item.id || 'databyte'}-slot-${index + 1}`, statRolls: item.statRolls || statRollsFor(item), stats: item.stats || statsFor(item), statsVersion: item.statsVersion || 2 }) : null);
+    const latest = new Map(legacy.map(item => [uid(item), item]));
+    const normalized = list.map((item, index) => item ? normalizeInstance({ ...item, ...latest.get(uid(item)), uid: item.uid || `${item.id || 'databyte'}-slot-${index + 1}` }) : null);
     localStorage.setItem(SLOTS_KEY, JSON.stringify(normalized));
     localStorage.setItem(PARTY_KEY, JSON.stringify(normalized.filter(Boolean)));
     return normalized;
@@ -78,7 +112,7 @@
     if (!item && source) {
       const active = slots(), stored = repository();
       if (active.filter(Boolean).length >= 5) return false;
-    const captureHp = 60 + Math.floor(Math.random() * 41), addedBase = { ...source, uid: makeUid(source.id), sprite: './data/sprites/' + (source.sprite || 'placeholder.png'), hp: captureHp, captureHp, maxHp: captureHp, xp: 0, level: 1 };
+    const captureHp = 60 + Math.floor(Math.random() * 41), addedBase = { ...source, uid: makeUid(source.id), sprite: './data/sprites/' + (source.sprite || 'placeholder.png'), hp: captureHp, captureHp, maxHp: captureHp, xp: 0, byteOrigins: {}, level: 1 };
     const added = normalizeInstance({ ...addedBase, stats: { crit: Math.floor(Math.random() * 51) } });
       active.unshift(added); save(active, stored); id = added.uid;
     } else if (item) {
@@ -94,8 +128,30 @@
   }
   function setLead(id) { const item = find(id); return item && Number(item.hp ?? 100) > 0 ? setStarter(uid(item)) : false; }
   function updateHp(id, hp) { const active = party(), stored = repository(), item = [...active, ...stored].find(entry => uid(entry) === id || entry.id === id); if (!item) return false; item.hp = Math.max(0, Number(hp) || 0); if (item.hp > 0) item.recoveryRounds = 0; save(active, stored); window.dispatchEvent(new CustomEvent('databyte:party-updated')); return true; }
-  function addSpriteXp(id, amount) { const gain = Math.max(0, Number(amount) || 0), active = party(), stored = repository(), item = [...active, ...stored].find(entry => uid(entry) === id || entry.id === id); if (!gain || !item) return { ok: false, reason: !gain ? 'invalid-xp' : 'not-found' }; const before = session.spriteProgress?.(item) || { xp: Number(item.xp || 0), level: Number(item.level || 1) }; const hpRatio = Number(item.maxHp) > 0 ? Math.max(0, Number(item.hp || 0) / Number(item.maxHp)) : 1; item.xp = before.xp + gain; item.level = session.spriteProgress(item).level; const refreshed = normalizeInstance(item); item.maxHp = refreshed.maxHp; item.hp = Math.round(refreshed.maxHp * hpRatio); item.stats = refreshed.stats; item.statsVersion = 3; item.statRolls = refreshed.statRolls; save(active, stored); window.dispatchEvent(new CustomEvent('databyte:party-updated', { detail: { id: uid(item), xp: item.xp, level: item.level } })); return { ok: true, id: uid(item), xp: item.xp, level: item.level, previousLevel: before.level, leveledUp: item.level > before.level }; }
-  function capture(sprite) { const active = party(), stored = repository(), instanceUid = makeUid(sprite.id), captureHp = Math.max(1, Number(sprite?.captureHp) || Math.min(100, Number(sprite?.maxHp) || 100)), currentHp = Math.max(0, Number(sprite?.hp ?? sprite?.maxHp ?? captureHp)), item = normalizeInstance({ ...sprite, uid: instanceUid, id: sprite.id, name: sprite.name, sprite: sprite.sprite, hp: currentHp, captureHp, maxHp: Number(sprite?.maxHp) || captureHp, stats: { ...(sprite?.stats || {}) }, statRolls: sprite?.statRolls ? { ...sprite.statRolls } : undefined, wildInstance: false }); const empty = slots().findIndex(entry => !entry); if (empty < 0) { stored.push(item); save(active, stored); window.dispatchEvent(new CustomEvent('databyte:party-updated')); return { ok: true, location: 'repository', items: active, repository: stored, uid: item.uid }; } const next = slots(); next[empty] = item; save(next, stored); window.dispatchEvent(new CustomEvent('databyte:party-updated')); return { ok: true, location: 'party', items: next.filter(Boolean), uid: item.uid }; }
+  function addSpriteBytes(id, amount, sourceSpeciesId) {
+    const gain = Number(amount);
+    if (!Number.isSafeInteger(gain) || gain <= 0) return { ok: false, reason: 'invalid-xp' };
+    const active = session.slots(), stored = repository(), all = [...active, ...stored].filter(Boolean);
+    const exact = all.filter(item => uid(item) === id), matches = exact.length ? exact : all.filter(item => item.id === id);
+    if (matches.length !== 1) return { ok: false, reason: matches.length ? 'ambiguous-instance' : 'not-found' };
+    const item = matches[0], before = session.spriteProgress(item), progress = byteProgress(item);
+    const total = progress.total + gain;
+    // Half-Bytes from odd dual-Configuration awards are represented exactly in the safe range.
+    if (total > Number.MAX_SAFE_INTEGER / 2 || total - progress.total <= 0) return { ok: false, reason: 'xp-overflow' };
+    const configurations = sourceConfigurations(sourceSpeciesId), awardedOrigins = Object.fromEntries(configurations.map(key => [key, gain / configurations.length]));
+    const origins = { ...progress.origins };
+    for (const [key, share] of Object.entries(awardedOrigins)) origins[key] = (origins[key] || 0) + share;
+    const hpRatio = Number(item.maxHp) > 0 ? Math.max(0, Math.min(1, Number(item.hp || 0) / Number(item.maxHp))) : 1;
+    const refreshed = normalizeInstance({ ...item, xp: total, byteOrigins: origins });
+    refreshed.hp = Math.round(refreshed.maxHp * hpRatio);
+    Object.assign(item, refreshed);
+    save(active, stored);
+    const result = { ok: true, id: uid(item), xp: item.xp, level: item.level, previousLevel: before.level, leveledUp: item.level > before.level,
+      bytes: byteProgress(item), awardedOrigins, awardedUnknown: configurations.length ? 0 : gain };
+    window.dispatchEvent(new CustomEvent('databyte:party-updated', { detail: { id: uid(item), xp: item.xp, level: item.level } }));
+    return result;
+  }
+  function capture(sprite) { const active = party(), stored = repository(), instanceUid = makeUid(sprite.id), captureHp = Math.max(1, Number(sprite?.captureHp) || Math.min(100, Number(sprite?.maxHp) || 100)), currentHp = Math.max(0, Number(sprite?.hp ?? sprite?.maxHp ?? captureHp)), item = normalizeInstance({ ...sprite, uid: instanceUid, id: sprite.id, name: sprite.name, sprite: sprite.sprite, hp: currentHp, captureHp, maxHp: Number(sprite?.maxHp) || captureHp, stats: { ...(sprite?.stats || {}) }, statRolls: sprite?.statRolls ? { ...sprite.statRolls } : undefined, wildInstance: false, byteOrigins: {} }); const empty = slots().findIndex(entry => !entry); if (empty < 0) { stored.push(item); save(active, stored); window.dispatchEvent(new CustomEvent('databyte:party-updated')); return { ok: true, location: 'repository', items: active, repository: stored, uid: item.uid }; } const next = slots(); next[empty] = item; save(next, stored); window.dispatchEvent(new CustomEvent('databyte:party-updated')); return { ok: true, location: 'party', items: next.filter(Boolean), uid: item.uid }; }
   function store(id) { const active = slots(), stored = repository(), index = active.findIndex(item => item && (uid(item) === id || item.id === id)); if (index < 0 || index === 0) return false; stored.push(active[index]); active[index] = null; save(active, stored); if (starter() === uid(stored[stored.length - 1])) setStarter(active.find(Boolean)?.uid || ''); window.dispatchEvent(new CustomEvent('databyte:party-updated')); return true; }
   function storeSlot(index) { if (index === 0) return false; const active = slots(), item = active[index]; if (!item) return false; const stored = repository(); stored.push(item); active[index] = null; save(active, stored); window.dispatchEvent(new CustomEvent('databyte:party-updated')); return true; }
   function deploy(id) { const active = slots(), stored = repository(), index = stored.findIndex(item => uid(item) === id || item.id === id); if (index < 0) return false; const next = stored.splice(index, 1)[0], empty = active.findIndex(item => !item); if (empty < 0) return false; active[empty] = next; save(active, stored); window.dispatchEvent(new CustomEvent('databyte:party-updated')); return true; }
@@ -110,7 +166,7 @@
     const item = matches[0], wasLead = starter() === instanceId || (starter() === expectedSpeciesId && uid(active[0]) === instanceId);
     const hpRatio = Number(item.maxHp) > 0 ? Math.max(0, Math.min(1, Number(item.hp || 0) / Number(item.maxHp))) : 1;
     const upgraded = normalizeInstance({ ...item, ...source, uid: item.uid, sprite: source.sprite.startsWith('./') ? source.sprite : './data/sprites/' + source.sprite,
-      xp: item.xp, captureHp: item.captureHp, hp: item.hp, statRolls: item.statRolls, stats: item.stats, scanCode: session.scanCode(source.id),
+      xp: item.xp, byteOrigins: item.byteOrigins, captureHp: item.captureHp, hp: item.hp, statRolls: item.statRolls, stats: item.stats, scanCode: session.scanCode(source.id),
       wildInstance: false, upgrade: stage, version: stage });
     upgraded.hp = Math.round(upgraded.maxHp * hpRatio);
     Object.assign(item, upgraded);
@@ -121,6 +177,6 @@
     window.dispatchEvent(new CustomEvent('databyte:party-updated'));
     return { ok: true, from: expectedSpeciesId, to: instanceId, speciesTo: upgraded.id, xp: upgraded.xp, upgrade: stage };
   }
-  function importSave(payload) { let data = payload; try { if (typeof payload === 'string') data = JSON.parse(payload); } catch { return { ok: false, reason: 'invalid-json' }; } if (!data || !Array.isArray(data.party) || !Array.isArray(data.repository)) return { ok: false, reason: 'invalid-save' }; const normalize = (list, prefix) => { const used = new Set(); return list.filter(Boolean).map((item, index) => { const next = { ...item, uid: item.uid || `${item.id || 'databyte'}-${prefix}-${index + 1}` }; while (used.has(next.uid)) next.uid = makeUid(next.id); used.add(next.uid); return normalizeInstance(next); }); }; const active = normalize(data.party, 'import-party').slice(0, 5), stored = normalize(data.repository, 'import-repo').filter(item => !active.some(entry => uid(entry) === uid(item))); save(active, stored); const requested = data.starter || ''; const lead = active.find(item => uid(item) === requested || item.id === requested); if (lead && Number(lead.hp ?? 100) > 0) localStorage.setItem('vl_three_battle_starter', uid(lead)); else localStorage.removeItem('vl_three_battle_starter'); window.dispatchEvent(new CustomEvent('databyte:party-updated')); window.dispatchEvent(new CustomEvent('databyte:dex-updated')); return { ok: true }; }
-    session.party = party; session.repository = repository; session.slots = slots; session.starter = starter; session.setStarter = setStarter; session.setLead = setLead; session.updateHp = updateHp; session.addSpriteXp = addSpriteXp; session.capture = capture; session.store = store; session.storeSlot = storeSlot; session.deploy = deploy; session.swapSlots = swapSlots; session.assignSlot = assignSlot; session.deleteInstance = deleteInstance; session.importSave = importSave; session.identity = uid; session.createInstanceStats = statsFor; session.createWildInstance = createWildInstance; session.refreshInstance = normalizeInstance; session.commitVersionUpgrade = commitVersionUpgrade; session.__instanceStorage = true;
+  function importSave(payload) { let data = payload; try { if (typeof payload === 'string') data = JSON.parse(payload); } catch { return { ok: false, reason: 'invalid-json' }; } if (!data || !Array.isArray(data.party) || !Array.isArray(data.repository)) return { ok: false, reason: 'invalid-save' }; const normalize = (list, prefix) => { const used = new Set(); return list.filter(Boolean).map((item, index) => { const next = { ...item, uid: item.uid || `${item.id || 'databyte'}-${prefix}-${index + 1}` }; while (used.has(next.uid)) next.uid = makeUid(next.id); used.add(next.uid); return normalizeInstance(next); }); }; const active = normalize(data.party, 'import-party').slice(0, 5), stored = normalize(data.repository, 'import-repo').filter(item => !active.some(entry => uid(entry) === uid(item))); const placement = Array(5).fill(null), placed = new Set(); if (Array.isArray(data.slots)) for (let i = 0; i < 5; i++) { const match = active.find(item => item.uid === data.slots[i]?.uid && !placed.has(item.uid)); if (match) { placement[i] = match; placed.add(match.uid); } } for (const item of active) if (!placed.has(item.uid)) placement[placement.indexOf(null)] = item; save(placement, stored); const requested = data.starter || ''; const lead = active.find(item => uid(item) === requested || item.id === requested); if (lead && Number(lead.hp ?? 100) > 0) localStorage.setItem('vl_three_battle_starter', uid(lead)); else localStorage.removeItem('vl_three_battle_starter'); window.dispatchEvent(new CustomEvent('databyte:party-updated')); window.dispatchEvent(new CustomEvent('databyte:dex-updated')); return { ok: true }; }
+    session.party = party; session.repository = repository; session.slots = slots; session.starter = starter; session.setStarter = setStarter; session.setLead = setLead; session.updateHp = updateHp; session.addSpriteBytes = addSpriteBytes; session.addSpriteXp = addSpriteBytes; session.byteProgress = byteProgress; session.capture = capture; session.store = store; session.storeSlot = storeSlot; session.deploy = deploy; session.swapSlots = swapSlots; session.assignSlot = assignSlot; session.deleteInstance = deleteInstance; session.importSave = importSave; session.identity = uid; session.createInstanceStats = statsFor; session.createWildInstance = createWildInstance; session.refreshInstance = normalizeInstance; session.commitVersionUpgrade = commitVersionUpgrade; session.__instanceStorage = true;
 })();

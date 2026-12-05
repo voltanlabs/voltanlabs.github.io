@@ -284,3 +284,57 @@ test('V31 canon validates confirmed requirements without enabling new runtime be
   r=>r.upgrades.find(x=>x.id==='landline-octocable').executionEnabled=true
  ]){const invalid=structuredClone(registry);change(invalid);assert.ok(validateRoster(invalid).errors.length);}
 });
+
+test('Byte awards conserve totals, split odd dual rewards exactly and isolate recipient UIDs',()=>{
+ const live=JSON.parse(read(resolve(root,'data/species.json'))).species;
+ const {window,localStorage}=upgradeRuntime(live),s=window.DataByteSession;
+ const make=(id,uid,xp)=>s.refreshInstance({...live.find(x=>x.id===id),uid,xp,captureHp:80,hp:40,stats:{crit:12}});
+ const lead=make('leovolt','lead',95),other=make('leovolt','other',50),stored=make('leovolt','stored',12);
+ localStorage.setItem('vl_three_battle_party',JSON.stringify([lead,other]));
+ localStorage.setItem('vl_three_battle_slots',JSON.stringify([lead,null,other,null,null]));
+ localStorage.setItem('vl_three_battle_repository',JSON.stringify([stored]));
+ localStorage.setItem('vl_three_battle_starter','lead');
+ const plain=x=>JSON.parse(JSON.stringify(x));
+ assert.equal(s.addSpriteBytes,s.addSpriteXp);
+ assert.deepEqual(plain(s.byteProgress(lead)),{total:95,origins:{},unknown:95});
+ assert.equal(s.addSpriteBytes('leovolt',10,'crowuption').reason,'ambiguous-instance');
+ for(const amount of [0,-1,Infinity,NaN,1.25])assert.equal(s.addSpriteBytes('lead',amount,'crowuption').ok,false);
+ assert.equal(s.addSpriteBytes('missing',1,'crowuption').reason,'not-found');
+ const single=s.addSpriteBytes('lead',5,'leovolt');
+ assert.equal(single.leveledUp,true);assert.equal(single.level,2);
+ assert.deepEqual(plain(single.awardedOrigins),{Voltricity:5});
+ const odd=s.addSpriteBytes('lead',9,'crowuption');
+ assert.deepEqual(plain(odd.bytes),{total:109,origins:{Voltricity:5,Acoustic:4.5,Spam:4.5},unknown:95});
+ assert.deepEqual(plain(s.addSpriteBytes('lead',3,'crowuption').bytes),{total:112,origins:{Voltricity:5,Acoustic:6,Spam:6},unknown:95});
+ assert.equal(s.addSpriteXp('lead',7).awardedUnknown,7);
+ assert.equal(s.addSpriteBytes('lead',2,'unreleased-or-missing').awardedUnknown,2);
+ assert.deepEqual(plain(s.byteProgress(s.slots()[0])),{total:121,origins:{Voltricity:5,Acoustic:6,Spam:6},unknown:104});
+ assert.equal(s.slots()[1],null);assert.equal(s.slots()[2].xp,50);assert.equal(s.repository()[0].xp,12);
+ assert.equal(s.addSpriteBytes('stored',5,'crowuption').ok,true);
+ assert.deepEqual(plain(s.byteProgress(s.repository()[0])),{total:17,origins:{Acoustic:2.5,Spam:2.5},unknown:12});
+ assert.equal(s.party()[0].xp,121);assert.equal(s.slots()[0].hp,Math.round(s.slots()[0].maxHp*lead.hp/lead.maxHp));
+ const save=s.exportSave();assert.equal(save.slots[1],null);assert.equal(save.starter,'lead');
+ const restored=upgradeRuntime(live).window.DataByteSession;
+ assert.equal(restored.importSave(JSON.stringify(save)).ok,true);
+ assert.equal(restored.slots()[1],null);assert.deepEqual(plain(restored.byteProgress(restored.slots()[0])),plain(s.byteProgress(s.slots()[0])));
+ assert.deepEqual(plain(restored.byteProgress(restored.repository()[0])),plain(s.byteProgress(s.repository()[0])));
+});
+test('Byte migration keeps legacy totals and rejects corrupt attribution; upgrades retain origins',()=>{
+ const live=JSON.parse(read(resolve(root,'data/species.json'))).species;
+ const {window,localStorage}=upgradeRuntime(live),s=window.DataByteSession;
+ const raw={...live.find(x=>x.id==='leovolt'),xp:208000,captureHp:80,hp:40,stats:{crit:12}};
+ localStorage.setItem('vl_three_battle_party',JSON.stringify([raw]));
+ localStorage.setItem('vl_three_battle_slots',JSON.stringify([raw,null,null,null,null]));
+ const first=s.slots()[0];assert.equal(s.party().length,1);assert.equal(first.xp,208000);
+ assert.equal(s.byteProgress(first).unknown,208000);
+ for(const origins of [{Acoustic:208001},{Acoustic:-1},{Spam:'5'},{Acoustic:.1},JSON.parse('{"__proto__":5}')]){
+  const normalized=s.refreshInstance({...raw,byteOrigins:origins});
+  assert.equal(normalized.xp,208000);assert.equal(s.byteProgress(normalized).unknown,208000);
+ }
+ assert.equal(s.addSpriteBytes(first.uid,9,'crowuption').ok,true);
+ assert.equal(s.evolve(first.uid,'leovolt').ok,true);
+ const upgraded=s.slots()[0];assert.equal(upgraded.uid,first.uid);assert.equal(upgraded.id,'leothor');
+ assert.equal(upgraded.xp,208009);assert.equal(upgraded.byteOrigins.Acoustic,4.5);assert.equal(upgraded.byteOrigins.Spam,4.5);
+ assert.equal(s.byteProgress(upgraded).unknown,208000);
+ assert.equal(codeRuntime(live).window.DataByteSession.addSpriteXp('leovolt',100).reason,'byte-owner-unavailable');
+});

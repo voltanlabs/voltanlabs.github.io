@@ -432,6 +432,11 @@
         "status": "active implementation"
       },
       {
+        "name": "Individual Byte accumulation",
+        "implementation": "instance-storage.js / addSpriteBytes, byteProgress; addSpriteXp compatibility alias",
+        "status": "active owner; cumulative xp with Configuration subtotals and derived unknown remainder; battle source wiring pending"
+      },
+      {
         "name": "Version Upgrade timing and eligibility",
         "implementation": "species-progression.js / DataByteProgressionData.ownedUpgradeFor",
         "status": "41 retained XP paths; Landline combination pending"
