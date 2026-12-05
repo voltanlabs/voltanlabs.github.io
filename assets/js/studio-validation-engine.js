@@ -4,7 +4,7 @@
 (function () {
   const SOURCE_REGISTRY = "/studio/diagnostics/sources.json";
   const RULES_MANIFEST = "/studio/validation/rules.json";
-  const ENGINE_VERSION = "1.9.0";
+  const ENGINE_VERSION = "1.10.0";
   let latestReport = null;
 
   function asArray(value) { return Array.isArray(value) ? value : []; }
@@ -444,15 +444,17 @@
     for(const c of asArray(registry.collections))for(const id of asArray(c.members))check(id,c.id);
     for(const rel of asArray(registry.relationships))for(const id of [rel.from,rel.to])check(id,rel.id);
     for(const u of asArray(registry.upgrades))for(const e of [...asArray(u.inputs),...asArray(u.outputs)])check(e.speciesId,u.id);
-    return {status:"measured",target:128,total:species.length,uniqueIds:ids.size,fieldCoverage,creativeComplete:species.filter(s=>fields.filter(k=>k!=="rarity").every(k=>filled(s[k]))).length,productionCatalogCount:production.length,matchedProduction:species.filter(s=>live.has(s.id)).length,missingProductionIds:production.filter(s=>!ids.has(s.id)).map(s=>s.id),unimplementedIds:species.filter(s=>!live.has(s.id)).map(s=>s.id),collectionCount:asArray(registry.collections).length,relationshipCount:asArray(registry.relationships).length,upgradeCount:asArray(registry.upgrades).length,linkedSpecies:linked.size,invalidReferences,productionMetadata:{spriteDeclared:species.filter(s=>filled(live.get(s.id)?.sprite)).length,battleStatsDeclared:species.filter(s=>filled(live.get(s.id)?.battleStats)).length},executionVerified:false,gameplayReadinessVerified:false};
+    return {status:"measured",sourceVersion:registry.sourceVersion,target:128,total:species.length,uniqueIds:ids.size,fieldCoverage,creativeComplete:species.filter(s=>fields.filter(k=>k!=="rarity").every(k=>filled(s[k]))).length,productionCatalogCount:production.length,matchedProduction:species.filter(s=>live.has(s.id)).length,missingProductionIds:production.filter(s=>!ids.has(s.id)).map(s=>s.id),unimplementedIds:species.filter(s=>!live.has(s.id)).map(s=>s.id),collectionCount:asArray(registry.collections).length,relationshipCount:asArray(registry.relationships).length,upgradeCount:asArray(registry.upgrades).length,linkedSpecies:linked.size,invalidReferences,productionMetadata:{spriteDeclared:species.filter(s=>filled(live.get(s.id)?.sprite)).length,battleStatsDeclared:species.filter(s=>filled(live.get(s.id)?.battleStats)).length},executionVerified:false,gameplayReadinessVerified:false};
   }
   function renderSpeciesCoverage(report) {
     const s=report.speciesCoverage;
     if(!s||s.status!=="measured")return '<article class="rounded-2xl border border-white/10 p-5"><h2 class="text-xl font-bold">Generation I Coverage</h2><p>Canonical coverage unavailable.</p></article>';
     const u=report.versionUpgradeAudit;
-    const upgradeSummary=u?.status==="measured" ? '<p class="mt-2">Version Upgrade audit: '+u.summary.retainedXpEdges+' retained XP paths • '+u.summary.blockedXpEdges+' conflicting path blocked • '+u.summary.proposedRules+' proposed rules (none activated).</p>' : '<p class="mt-2">Version Upgrade audit unavailable.</p>';
+    const upgradeSummary=u?.status==="measured" ? '<p class="mt-2">Version Upgrade audit: '+u.summary.retainedXpEdges+' retained XP paths • '+u.summary.blockedXpEdges+' conflicting path blocked • '+u.summary.proposedRules+' explicit rules • '+u.summary.confirmedCanonRequirements+' with confirmed requirements (none activated).</p>' : '<p class="mt-2">Version Upgrade audit unavailable.</p>';
+    const p=report.canonicalProgression;
+    const progressionSummary=p?.status==="measured" ? '<p class="mt-2">V31 canon: Bytecoins = currency • DataByteCoins = containers • Bytes = experience. Single source 100%; dual sources 50/50. New runtime mechanics inactive.</p>' : '<p class="mt-2">Canonical progression verification unavailable or invalid.</p>';
     const rows=Object.entries(s.fieldCoverage).map(([k,v])=>'<li>'+escapeHtml(k)+': '+v+'/'+s.total+'</li>').join("");
-    return '<article class="rounded-2xl border border-white/10 bg-black/25 p-5"><h2 class="text-2xl font-bold text-[#FFD700]">Generation I Coverage</h2><p>Creative metadata: '+s.creativeComplete+'/'+s.target+'; production catalog matches: '+s.matchedProduction+'/'+s.total+'.</p><ul class="mt-3 text-sm">'+rows+'</ul><p class="mt-3">Collections: '+s.collectionCount+' • Relationships: '+s.relationshipCount+' • Proposed upgrades: '+s.upgradeCount+' • Invalid references: '+s.invalidReferences.length+'</p>'+upgradeSummary+'<p class="mt-2">Linked species: '+s.linkedSpecies+'/'+s.total+' • Sprite declarations: '+s.productionMetadata.spriteDeclared+' • Battle stats declarations: '+s.productionMetadata.battleStatsDeclared+'</p><p class="text-gray-400 text-sm mt-2">Catalog presence and metadata are not proof of gameplay readiness or asset validity.</p></article>';
+    return '<article class="rounded-2xl border border-white/10 bg-black/25 p-5"><h2 class="text-2xl font-bold text-[#FFD700]">Generation I Coverage</h2><p>Source: '+escapeHtml(s.sourceVersion||'unknown')+'</p><p>Creative metadata: '+s.creativeComplete+'/'+s.target+'; production catalog matches: '+s.matchedProduction+'/'+s.total+'.</p><ul class="mt-3 text-sm">'+rows+'</ul><p class="mt-3">Collections: '+s.collectionCount+' • Relationships: '+s.relationshipCount+' • Explicit upgrades: '+s.upgradeCount+' • Invalid references: '+s.invalidReferences.length+'</p>'+upgradeSummary+progressionSummary+'<p class="mt-2">Linked species: '+s.linkedSpecies+'/'+s.total+' • Sprite declarations: '+s.productionMetadata.spriteDeclared+' • Battle stats declarations: '+s.productionMetadata.battleStatsDeclared+'</p><p class="text-gray-400 text-sm mt-2">Catalog presence and metadata are not proof of gameplay readiness or asset validity.</p></article>';
   }
   async function initValidationEngine() {
     const [sourceRegistry, rules] = await Promise.all([fetchJson(SOURCE_REGISTRY), fetchJson(RULES_MANIFEST)]);
@@ -473,17 +475,26 @@
     const legacyHealthScore = Math.max(0, Math.round(100 - errorCount * 10 - warningCount * 4 - infoCount - Math.max(0, 100 - coverageScore) * 0.15));
     const healthScore = integrityScore(errorCount, warningCount);
     latestReport = { scope: 'production-studio-registry', executionVerified: false, generatedAt: new Date().toISOString(), engineVersion: ENGINE_VERSION, rulesVersion: rules.schemaVersion, healthScore, scoringVersion:"integrity-v2", legacyHealthScore, coverageScore, errorCount, warningCount, infoCount, recordCount, idCount: model.ids.size, linkCount: model.references.length, sources, findings, coverage, dependencyExplorer, repairSuggestions };
+    let canonicalRegistry;
     try {
-      const [registry, production] = await Promise.all([fetchJson("/studio/databytesprites/species-registry.v28.json"),fetchJson("/three-battle/data/species.json")]);
+      const [registry, production] = await Promise.all([fetchJson(rules.canonicalProgression.registry),fetchJson("/three-battle/data/species.json")]);
+      canonicalRegistry=registry;
       latestReport.speciesCoverage = measureSpeciesCoverage(registry,production.species);
     } catch(error) { latestReport.speciesCoverage = {status:"unavailable",error:String(error)}; }
     // Separate static audit from creative coverage; it never certifies execution.
     try {
-      const audit = await fetchJson("/studio/databytesprites/version-upgrade-audit.json");
+      const audit = await fetchJson(rules.canonicalProgression.audit);
       if (audit.scope !== "production-static-upgrade-audit" || audit.executionVerified !== false || !audit.summary || !Array.isArray(audit.runtimeEdges) || !Array.isArray(audit.proposedRules)) throw Error("Invalid Version Upgrade audit");
       latestReport.versionUpgradeAudit = {status:"measured",...audit};
       if (latestReport.speciesCoverage?.status === "measured") latestReport.speciesCoverage.versionUpgradeAudit = latestReport.versionUpgradeAudit;
     } catch(error) { latestReport.versionUpgradeAudit = {status:"unavailable",error:String(error),executionVerified:false}; }
+    // Match the deterministic audit against its source, not a separately maintained rule table.
+    const canonicalAudit=latestReport.versionUpgradeAudit;
+    const progression=canonicalRegistry?.progression;
+    const authoredRules=canonicalRegistry?.upgrades;
+    const matched=canonicalAudit?.status==="measured" && canonicalRegistry?.sourceVersion===rules.canonicalProgression?.sourceVersion && canonicalAudit.sourceVersion===canonicalRegistry.sourceVersion && progression?.executionEnabled===false && JSON.stringify(progression)===JSON.stringify(canonicalAudit.progression) && Array.isArray(authoredRules) && authoredRules.length===canonicalAudit.proposedRules.length && authoredRules.every((rule,i)=>rule.executionEnabled===false&&Object.keys(rule).every(k=>JSON.stringify(rule[k])===JSON.stringify(canonicalAudit.proposedRules[i][k])));
+    latestReport.canonicalProgression={status:matched?"measured":"unavailable-or-mismatch",sourceVersion:canonicalRegistry?.sourceVersion??null,progression:progression??null,staticAuditMatches:Boolean(matched),executionVerified:false};
+    if(latestReport.speciesCoverage?.status==="measured")latestReport.speciesCoverage.canonicalProgression=latestReport.canonicalProgression;
     latestReport.productionSource = {status:"pending",executionVerified:false};
     latestReport.milestones = buildMilestoneStatus(latestReport);
     window.VOLTAN_VALIDATION_REPORT = latestReport;

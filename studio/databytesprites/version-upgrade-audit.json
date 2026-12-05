@@ -1,7 +1,40 @@
 {
   "schemaVersion": "1.0.0",
   "scope": "production-static-upgrade-audit",
-  "sourceVersion": "V28-Numbered",
+  "sourceVersion": "V31-Numbered",
+  "progression": {
+    "status": "confirmed-canon-not-runtime",
+    "terminology": {
+      "currency": "Bytecoins",
+      "spriteContainer": "DataByteCoins",
+      "experience": "Bytes",
+      "upgrade": "VersionUpgrade"
+    },
+    "byteOrigin": {
+      "scope": "individual-sprite",
+      "singleConfigurationShare": 1,
+      "dualConfigurationShare": [
+        0.5,
+        0.5
+      ],
+      "conserveTotal": true,
+      "legacyXpOrigin": "unknown",
+      "fractionalHandling": null,
+      "rewardEvents": null,
+      "rewardAmounts": null,
+      "versionExperienceRates": null
+    },
+    "mechanisms": [
+      "standard",
+      "configuration-based",
+      "combination",
+      "material-based",
+      "conditional",
+      "special-form"
+    ],
+    "simultaneousPathEligibility": null,
+    "executionEnabled": false
+  },
   "sources": {
     "registry": "/studio/databytesprites/species-registry.v28.json",
     "catalog": "/three-battle/data/species.json",
@@ -15,6 +48,8 @@
     "retainedXpEdges": 41,
     "blockedXpEdges": 1,
     "proposedRules": 6,
+    "confirmedCanonRequirements": 4,
+    "fullyConfirmedRules": 1,
     "proposedRulesWithDraftEndpoints": 5,
     "activatedProposedRules": 0,
     "productionSpecies": 83,
@@ -245,7 +280,7 @@
       "input": "landline",
       "output": "octocable",
       "kind": "combination",
-      "status": "blocked-pending-canon-mechanics",
+      "status": "blocked-pending-combination-implementation",
       "requiredLevel": null,
       "requiredXp": null,
       "canonicalRuleId": "landline-octocable",
@@ -459,8 +494,15 @@
         }
       ],
       "status": "proposed",
-      "conditions": "Rooster outcome; exact condition pending",
+      "conditions": {
+        "configurationBytes": {
+          "configuration": "Acoustic",
+          "minimumBytes": null
+        },
+        "otherRequirements": null
+      },
       "executionEnabled": false,
+      "canonStatus": "confirmed-byte-origin-threshold-pending",
       "missingProductionIds": [
         "chickandidate",
         "rockooster"
@@ -483,8 +525,15 @@
         }
       ],
       "status": "proposed",
-      "conditions": "Hen outcome; exact condition pending",
+      "conditions": {
+        "configurationBytes": {
+          "configuration": "Spam",
+          "minimumBytes": null
+        },
+        "otherRequirements": null
+      },
       "executionEnabled": false,
+      "canonStatus": "confirmed-byte-origin-threshold-pending",
       "missingProductionIds": [
         "chickandidate",
         "hypehen"
@@ -591,9 +640,18 @@
           "quantity": 1
         }
       ],
-      "status": "proposed",
-      "conditions": "Eight Landlines combine; transaction mechanics pending",
+      "status": "confirmed",
+      "conditions": {
+        "selectedSpeciesId": "landline",
+        "storedSpeciesId": "landline",
+        "storedQuantity": 7,
+        "location": "repository",
+        "consumeStoredOnConfirmation": true,
+        "retainSelectedUid": true,
+        "showOnlyWhenEligible": true
+      },
       "executionEnabled": false,
+      "canonStatus": "confirmed-combination",
       "missingProductionIds": [],
       "implementationStatus": "conflicting-xp-path-blocked"
     }
@@ -603,6 +661,9 @@
     "Retained runtime edges are observed production rules, not newly confirmed canon requirements.",
     "Canonical Version labels and runtime stage are distinct; no new linear routes inferred from shared family IDs, collections, lore, or Version labels.",
     "Pair separation, alternate alignment and material-source relationships are not executable upgrade rules without explicit transaction requirements.",
+    "V31 confirms seven stored Landlines consumed on confirmation; selected UID survives. No combination execution is enabled yet.",
+    "Chickandidate outcomes require Acoustic or Spam Bytes respectively; thresholds remain pending.",
+    "V31 terminology and equal Configuration Byte distribution are authored canon, not runtime implementation.",
     "FrigiDjinn coolant quantity and rare defeat source are preserved; drop probability, consumption and other requirements remain pending.",
     "No draft species, combination, branching, conditional or special-form upgrades are activated. Existing owned forms remain valid."
   ],

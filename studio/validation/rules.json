@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "0.3.0",
+  "schemaVersion": "0.3.1",
   "generatedBy": "VoltanLabs Studio Validation Engine",
   "description": "Active Studio registry validation and production static inspection contracts. Not gameplay certification.",
   "validationEngine": {
@@ -265,5 +265,18 @@
     "gameData": "/studio/databytesprites/game-data.production.json",
     "executionVerified": false,
     "exclusiveOwnershipVerified": false
+  },
+  "canonicalProgression": {
+    "registry": "/studio/databytesprites/species-registry.v28.json",
+    "sourceVersion": "V31-Numbered",
+    "audit": "/studio/databytesprites/version-upgrade-audit.json",
+    "validator": "scripts/species-roster-contract.mjs",
+    "checks": [
+      "sourceVersionMatches",
+      "progressionMatchesStaticAudit",
+      "specialRulesMatchStaticAudit",
+      "executionDisabled"
+    ],
+    "scope": "authored-canon-static-only"
   }
 }

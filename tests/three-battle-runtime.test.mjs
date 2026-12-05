@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync,existsSync,statSync} from 'node:fs';
 import {resolve,dirname} from 'node:path';
 import vm from 'node:vm';
+import {validateRoster} from '../scripts/species-roster-contract.mjs';
 import {spawnSync} from 'node:child_process';
 const root=resolve('three-battle');
 const read=p=>readFileSync(p,'utf8');
@@ -264,4 +265,22 @@ test('Version Upgrade fails closed for missing owner or target and preserves all
  }
  assert.equal(enabled,41);assert.equal(blocked,1);
  assert.equal(p.wildMinAdminLevel({id:'octocable'}),30);assert.equal(p.wildMinAdminLevel({id:'fiberoptopus'}),65);
+});
+
+test('V31 canon validates confirmed requirements without enabling new runtime behavior',()=>{
+ const registry=JSON.parse(read(resolve('studio/databytesprites/species-registry.v28.json')));
+ const audit=JSON.parse(read(resolve('studio/databytesprites/version-upgrade-audit.json')));
+ const live=JSON.parse(read(resolve(root,'data/species.json'))).species;
+ assert.equal(registry.sourceVersion,'V31-Numbered');assert.equal(registry.species.length,128);
+ assert.equal(live.length,83);assert.equal(validateRoster(registry,live.map(s=>s.id)).errors.length,0);
+ assert.deepEqual(audit.progression,registry.progression);assert.equal(audit.summary.confirmedCanonRequirements,4);
+ assert.equal(audit.summary.fullyConfirmedRules,1);assert.equal(audit.summary.activatedProposedRules,0);
+ assert.equal(registry.upgrades.filter(x=>x.executionEnabled).length,0);
+ for(const change of [
+  r=>r.progression.byteOrigin.dualConfigurationShare=[1,1],
+  r=>r.upgrades.find(x=>x.id==='landline-octocable').conditions.storedQuantity=6,
+  r=>r.upgrades.find(x=>x.id==='chickandidate-hen').conditions.configurationBytes.configuration='Acoustic',
+  r=>r.upgrades.find(x=>x.id==='chickandidate-rooster').conditions.configurationBytes.minimumBytes=500,
+  r=>r.upgrades.find(x=>x.id==='landline-octocable').executionEnabled=true
+ ]){const invalid=structuredClone(registry);change(invalid);assert.ok(validateRoster(invalid).errors.length);}
 });
