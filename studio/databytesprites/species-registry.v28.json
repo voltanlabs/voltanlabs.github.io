@@ -1,0 +1,3413 @@
+{
+  "schemaVersion": "0.4.0",
+  "sourceVersion": "V28-Numbered",
+  "species": [
+    {
+      "id": "leovolt",
+      "dex": "001",
+      "name": "Leovolt",
+      "status": "draft",
+      "alignments": [
+        "Pristine"
+      ],
+      "alignmentSource": "(Pristine*)",
+      "configurations": [
+        "Voltricity"
+      ],
+      "version": "Kilobyte",
+      "classification": "Voltricity Lion Sprite",
+      "description": "\"Lion Cub. Has Blue electric fur with circuit lines also a lightning bolt at the end of his tail\"",
+      "rarity": "Legendary",
+      "form": null,
+      "legacyId": "leovolt",
+      "sourceFields": {
+        "Alignment": "(Pristine*)",
+        "Version": "(Kilobyte)",
+        "Configuration": "(Voltricity)",
+        "Classification": "Voltricity Lion Sprite",
+        "Description": "\"Lion Cub. Has Blue electric fur with circuit lines also a lightning bolt at the end of his tail\""
+      }
+    },
+    {
+      "id": "leothor",
+      "dex": "002",
+      "name": "Leothor",
+      "status": "draft",
+      "alignments": [
+        "Pristine"
+      ],
+      "alignmentSource": "(Pristine*)",
+      "configurations": [
+        "Voltricity"
+      ],
+      "version": "Megabyte",
+      "classification": "Voltricity Lion Sprite",
+      "description": "\"An adolescent Lion with blue electic fur, with circuit line patterns. with a tail with a lightning bolt end\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "leothor",
+      "sourceFields": {
+        "Alignment": "(Pristine*)",
+        "Version": "(Megabyte)",
+        "Configuration": "(Voltricity)",
+        "Classification": "Voltricity Lion Sprite",
+        "Description": "\"An adolescent Lion with blue electic fur, with circuit line patterns. with a tail with a lightning bolt end\""
+      }
+    },
+    {
+      "id": "leozues",
+      "dex": "003",
+      "name": "Leozues",
+      "status": "draft",
+      "alignments": [
+        "Pristine"
+      ],
+      "alignmentSource": "(Pristine*)",
+      "configurations": [
+        "Voltricity"
+      ],
+      "version": "Gigabyte",
+      "classification": "Voltricity Lion Sprite",
+      "description": "\"A full grown lion with blue electric fur and energy charged main. Circuit patterns cover it's fur, with a larger lightning bolt on the end of its tail.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "leozues",
+      "sourceFields": {
+        "Alignment": "(Pristine*)",
+        "Version": "(Gigabyte)",
+        "Configuration": "(Voltricity)",
+        "Classification": "Voltricity Lion Sprite",
+        "Description": "\"A full grown lion with blue electric fur and energy charged main. Circuit patterns cover it's fur, with a larger lightning bolt on the end of its tail.\""
+      }
+    },
+    {
+      "id": "crabician",
+      "dex": "004",
+      "name": "Crabician",
+      "status": "draft",
+      "alignments": [
+        "Null"
+      ],
+      "alignmentSource": "(Null*)",
+      "configurations": [
+        "Mystic"
+      ],
+      "version": "Kilobyte",
+      "classification": "Magician Crustation Sprite",
+      "description": "\"An apprentice mage crab\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "crabician",
+      "sourceFields": {
+        "Alignment": "(Null*)",
+        "Version": "(Kilobyte)",
+        "Configuration": "(Mystic)",
+        "Classification": "Magician Crustation Sprite",
+        "Description": "\"An apprentice mage crab\""
+      }
+    },
+    {
+      "id": "crabizard",
+      "dex": "005",
+      "name": "Crabizard",
+      "status": "draft",
+      "alignments": [
+        "Null"
+      ],
+      "alignmentSource": "(Null*)",
+      "configurations": [
+        "Mystic"
+      ],
+      "version": "Megabyte",
+      "classification": "Magician Crustation Sprite",
+      "description": "\"A full fledged wizard crab\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "crabizard",
+      "sourceFields": {
+        "Alignment": "(Null*)",
+        "Version": "(Megabyte)",
+        "Configuration": "(Mystic)",
+        "Classification": "Magician Crustation Sprite",
+        "Description": "\"A full fledged wizard crab\""
+      }
+    },
+    {
+      "id": "crabzaster",
+      "dex": "006",
+      "name": "Crabzaster",
+      "status": "draft",
+      "alignments": [
+        "Null"
+      ],
+      "alignmentSource": "(Null*)",
+      "configurations": [
+        "Mystic"
+      ],
+      "version": "Gigabyte",
+      "classification": "Magician Crustation Sprite",
+      "description": "\"A Sorcerer Supreme master crab\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "crabzaster",
+      "sourceFields": {
+        "Alignment": "(Null*)",
+        "Version": "(Gigabyte)",
+        "Configuration": "(Mystic)",
+        "Classification": "Magician Crustation Sprite",
+        "Description": "\"A Sorcerer Supreme master crab\""
+      }
+    },
+    {
+      "id": "scorpyone",
+      "dex": "007",
+      "name": "Scorpyone",
+      "status": "draft",
+      "alignments": [
+        "Stained"
+      ],
+      "alignmentSource": "(Stained*)",
+      "configurations": [
+        "Alloy"
+      ],
+      "version": "Kilobyte",
+      "classification": "Symbiotic Arachnid Sprite",
+      "description": "\"A one eyed orange robotic stained configuration scorpion.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "scorpyone",
+      "sourceFields": {
+        "Alignment": "(Stained*)",
+        "Version": "(Kilobyte)",
+        "Configuration": "(Alloy)",
+        "Classification": "Symbiotic Arachnid Sprite",
+        "Description": "\"A one eyed orange robotic stained configuration scorpion.\""
+      }
+    },
+    {
+      "id": "scorpytwo",
+      "dex": "008",
+      "name": "Scorpytwo",
+      "status": "draft",
+      "alignments": [
+        "Stained",
+        "Pristine"
+      ],
+      "alignmentSource": "(Stained*, Pristine*)",
+      "configurations": [
+        "Alloy"
+      ],
+      "version": "Megabyte",
+      "classification": "Symbiotic Arachnid Sprite",
+      "description": "\"A robotic stained scorpion & Pristine spider duo.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "scorpytwo",
+      "sourceFields": {
+        "Alignment": "(Stained*, Pristine*)",
+        "Version": "(Megabyte)",
+        "Configuration": "(Alloy)",
+        "Classification": "Symbiotic Arachnid Sprite",
+        "Description": "\"A robotic stained scorpion & Pristine spider duo.\""
+      }
+    },
+    {
+      "id": "scorpyus",
+      "dex": "009",
+      "name": "Scorpyus",
+      "status": "draft",
+      "alignments": [
+        "Stained",
+        "Pristine"
+      ],
+      "alignmentSource": "(Stained*, Pristine*)",
+      "configurations": [
+        "Alloy"
+      ],
+      "version": "Gigabyte",
+      "classification": "Symbiotic Arachnid Sprite",
+      "description": "\"A robotic combined form of the Pristine Spider and Stained scorpion duo\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "scorpyus",
+      "sourceFields": {
+        "Alignment": "(Stained*, Pristine*)",
+        "Version": "(Gigabyte)",
+        "Configuration": "(Alloy)",
+        "Classification": "Symbiotic Arachnid Sprite",
+        "Description": "\"A robotic combined form of the Pristine Spider and Stained scorpion duo\""
+      }
+    },
+    {
+      "id": "kindlekid",
+      "dex": "010",
+      "name": "Kindlekid",
+      "status": "draft",
+      "alignments": [
+        "Pristine"
+      ],
+      "alignmentSource": "(Pristine)",
+      "configurations": [
+        "Thermal"
+      ],
+      "version": "Kilobyte",
+      "classification": "Reactive Ignition RAM Sprite",
+      "description": "\"A fiery goat kid with random access to memories of fire and energy.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "kindlekid",
+      "sourceFields": {
+        "Alignment": "(Pristine)",
+        "Version": "(Kilobyte)",
+        "Configuration": "(Thermal)",
+        "Classification": "Reactive Ignition RAM Sprite",
+        "Description": "\"A fiery goat kid with random access to memories of fire and energy.\""
+      }
+    },
+    {
+      "id": "gaseousgoat",
+      "dex": "011",
+      "name": "GaseousGoat",
+      "status": "draft",
+      "alignments": [
+        "Pristine"
+      ],
+      "alignmentSource": "(Pristine)",
+      "configurations": [
+        "Thermal",
+        "Seismic"
+      ],
+      "version": "Megabyte",
+      "classification": "Reactive Ignition RAM Sprite",
+      "description": "\"A gaseous goat made from flame and earth.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "gaseousgoat",
+      "sourceFields": {
+        "Alignment": "(Pristine)",
+        "Version": "(Megabyte)",
+        "Configuration": "(Thermal, Seismic)",
+        "Classification": "Reactive Ignition RAM Sprite",
+        "Description": "\"A gaseous goat made from flame and earth.\""
+      }
+    },
+    {
+      "id": "reactorram",
+      "dex": "012",
+      "name": "ReactorRam",
+      "status": "draft",
+      "alignments": [
+        "Pristine"
+      ],
+      "alignmentSource": "(Pristine)",
+      "configurations": [
+        "Thermal",
+        "Seismic"
+      ],
+      "version": "Gigabyte",
+      "classification": "Reactive Ignition RAM Sprite",
+      "description": "\"The gas and fire has reached fusion reaction The Ram is now an active reactor.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "reactorram",
+      "sourceFields": {
+        "Alignment": "(Pristine)",
+        "Version": "(Gigabyte)",
+        "Configuration": "(Thermal, Seismic)",
+        "Classification": "Reactive Ignition RAM Sprite",
+        "Description": "\"The gas and fire has reached fusion reaction The Ram is now an active reactor.\""
+      }
+    },
+    {
+      "id": "swimpig",
+      "dex": "013",
+      "name": "SwimPig",
+      "status": "draft",
+      "alignments": [
+        "Stained"
+      ],
+      "alignmentSource": "(Stained)",
+      "configurations": [
+        "Torrent"
+      ],
+      "version": "Kilobyte",
+      "classification": "Water Sports Sprite",
+      "description": "\"Swimmer pig in swim trunks and goggles.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "swimpig",
+      "sourceFields": {
+        "Alignment": "(Stained)",
+        "Version": "(Kilobyte)",
+        "Configuration": "(Torrent)",
+        "Classification": "Water Sports Sprite",
+        "Description": "\"Swimmer pig in swim trunks and goggles.\""
+      }
+    },
+    {
+      "id": "diveswine",
+      "dex": "014",
+      "name": "DiveSwine",
+      "status": "draft",
+      "alignments": [
+        "Stained"
+      ],
+      "alignmentSource": "(Stained)",
+      "configurations": [
+        "Torrent"
+      ],
+      "version": "Megabyte",
+      "classification": "Water Sports Sprite",
+      "description": "\"Professional Swine diver in one piece dive suit cap and goggles.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "diveswine",
+      "sourceFields": {
+        "Alignment": "(Stained)",
+        "Version": "(Megabyte)",
+        "Configuration": "(Torrent)",
+        "Classification": "Water Sports Sprite",
+        "Description": "\"Professional Swine diver in one piece dive suit cap and goggles.\""
+      }
+    },
+    {
+      "id": "porkfloat",
+      "dex": "015",
+      "name": "PorkFlop",
+      "status": "draft",
+      "alignments": [
+        "Stained"
+      ],
+      "alignmentSource": "(Stained)",
+      "configurations": [
+        "Torrent"
+      ],
+      "version": "Gigabyte",
+      "classification": "Water Sports Sprite",
+      "description": "\"A large boar in a kiddy pool with a cap with goggles on his head with a tube around his waist.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "porkfloat",
+      "sourceFields": {
+        "Alignment": "(Stained)",
+        "Version": "(Gigabyte)",
+        "Configuration": "(Torrent)",
+        "Classification": "Water Sports Sprite",
+        "Description": "\"A large boar in a kiddy pool with a cap with goggles on his head with a tube around his waist.\""
+      }
+    },
+    {
+      "id": "coincalf",
+      "dex": "016",
+      "name": "CoinCalf",
+      "status": "draft",
+      "alignments": [
+        "Null"
+      ],
+      "alignmentSource": "(Null)",
+      "configurations": [
+        "Financial"
+      ],
+      "version": "Kilobyte",
+      "classification": "Golden Bovine Sprite",
+      "description": "a golden calf coin. born as a coin to form into a cash cow when enough money is collected.",
+      "rarity": null,
+      "form": null,
+      "legacyId": "coincalf",
+      "sourceFields": {
+        "Alignment": "(Null)",
+        "Version": "(Kilobyte)",
+        "Configuration": "(Financial)",
+        "Classification": "Golden Bovine Sprite",
+        "Description": "a golden calf coin. born as a coin to form into a cash cow when enough money is collected."
+      }
+    },
+    {
+      "id": "cash-cow",
+      "dex": "017",
+      "name": "Cash Cow",
+      "status": "draft",
+      "alignments": [
+        "Null"
+      ],
+      "alignmentSource": "(Null)",
+      "configurations": [
+        "Financial",
+        "Seismic"
+      ],
+      "version": "Megabyte",
+      "classification": "Golden Bovine Sprite",
+      "description": "The Golden Cash Cow. Known to give the Coin Calfs from its pockets to those in need.",
+      "rarity": null,
+      "form": null,
+      "legacyId": "cash-cow",
+      "sourceFields": {
+        "Alignment": "(Null)",
+        "Version": "(Megabyte)",
+        "Configuration": "(Financial, Seismic)",
+        "Classification": "Golden Bovine Sprite",
+        "Description": "The Golden Cash Cow. Known to give the Coin Calfs from its pockets to those in need."
+      }
+    },
+    {
+      "id": "bankerbull",
+      "dex": "018",
+      "name": "BankerBull",
+      "status": "draft",
+      "alignments": [
+        "Null"
+      ],
+      "alignmentSource": "(Null)",
+      "configurations": [
+        "Financial",
+        "Seismic"
+      ],
+      "version": "Gigabyte",
+      "classification": "Golden Bovine Sprite",
+      "description": "After so much gold is aquired BankerBull is born.*",
+      "rarity": null,
+      "form": null,
+      "legacyId": "bankerbull",
+      "sourceFields": {
+        "Alignment": "(Null)",
+        "Version": "(Gigabyte)",
+        "Configuration": "(Financial, Seismic)",
+        "Classification": "Golden Bovine Sprite",
+        "Description": "After so much gold is aquired BankerBull is born.*"
+      }
+    },
+    {
+      "id": "crowupt",
+      "dex": "019",
+      "name": "Crowupt",
+      "status": "draft",
+      "alignments": [
+        "Stained"
+      ],
+      "alignmentSource": "(Stained*)",
+      "configurations": [
+        "Acoustic"
+      ],
+      "version": "Kilobyte",
+      "classification": "Corrupt Audio Sprite",
+      "description": "\"this crow like sprite says many things some you wouldn't want to hear, it fueds with pixel pigeon\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "crowupt",
+      "sourceFields": {
+        "Alignment": "(Stained*)",
+        "Version": "(Kilobyte)",
+        "Configuration": "(Acoustic)",
+        "Classification": "Corrupt Audio Sprite",
+        "Description": "\"this crow like sprite says many things some you wouldn't want to hear, it fueds with pixel pigeon\""
+      }
+    },
+    {
+      "id": "crowuption",
+      "dex": "020",
+      "name": "Crowuption",
+      "status": "draft",
+      "alignments": [
+        "Stained"
+      ],
+      "alignmentSource": "(Stained*)",
+      "configurations": [
+        "Acoustic",
+        "Spam"
+      ],
+      "version": "Megabyte",
+      "classification": "Corrupt Audio Sprite",
+      "description": "\"corrupted further its data expanded to a larger bird with the ability to corrupt sound waves and files\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "crowuption",
+      "sourceFields": {
+        "Alignment": "(Stained*)",
+        "Version": "(Megabyte)",
+        "Configuration": "(Acoustic,Spam)",
+        "Classification": "Corrupt Audio Sprite",
+        "Description": "\"corrupted further its data expanded to a larger bird with the ability to corrupt sound waves and files\""
+      }
+    },
+    {
+      "id": "crowtastrophe",
+      "dex": "021",
+      "name": "Crowtastrophe",
+      "status": "draft",
+      "alignments": [
+        "Stained"
+      ],
+      "alignmentSource": "(Stained*)",
+      "configurations": [
+        "Acoustic",
+        "Spam"
+      ],
+      "version": "Gigabyte",
+      "classification": "Corrupt Audio Sprite",
+      "description": "\"This massive crow/Raven/Thunderbird like sprite can mute an entire village with its acoustic abilities \"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "crowtastrophe",
+      "sourceFields": {
+        "Alignment": "(Stained*)",
+        "Version": "(Gigabyte)",
+        "Configuration": "(Acoustic,Spam)",
+        "Classification": "Corrupt Audio Sprite",
+        "Description": "\"This massive crow/Raven/Thunderbird like sprite can mute an entire village with its acoustic abilities \""
+      }
+    },
+    {
+      "id": "doughdawg",
+      "dex": "022",
+      "name": "PrizePuppy",
+      "status": "draft",
+      "alignments": [
+        "Stained"
+      ],
+      "alignmentSource": "(Stained)",
+      "configurations": [
+        "Financial"
+      ],
+      "version": "Kilobyte",
+      "classification": "Currency Canine Sprite",
+      "description": "\"Popular as many peoples first pet, prize puppy brings good luck to you wealth.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "doughdawg",
+      "sourceFields": {
+        "Alignment": "(Stained)",
+        "Version": "(Kilobyte)",
+        "Configuration": "(Financial)",
+        "Classification": "Currency Canine Sprite",
+        "Description": "\"Popular as many peoples first pet, prize puppy brings good luck to you wealth.\""
+      }
+    },
+    {
+      "id": "moneymutt",
+      "dex": "023",
+      "name": "MoneyMutt",
+      "status": "draft",
+      "alignments": [
+        "Stained"
+      ],
+      "alignmentSource": "(Stained)",
+      "configurations": [
+        "Financial"
+      ],
+      "version": "Megabyte",
+      "classification": "Currency Canine Sprite",
+      "description": "\"The adolescent mutt scraped up enough cash to become MoneyMutt, a scrappy street dog that know how to get that cash.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "moneymutt",
+      "sourceFields": {
+        "Alignment": "(Stained)",
+        "Version": "(Megabyte)",
+        "Configuration": "(Financial)",
+        "Classification": "Currency Canine Sprite",
+        "Description": "\"The adolescent mutt scraped up enough cash to become MoneyMutt, a scrappy street dog that know how to get that cash.\""
+      }
+    },
+    {
+      "id": "hundredhound",
+      "dex": "024",
+      "name": "DoughDawg",
+      "status": "draft",
+      "alignments": [
+        "Stained"
+      ],
+      "alignmentSource": "(Stained)",
+      "configurations": [
+        "Financial"
+      ],
+      "version": "Gigabyte",
+      "classification": "Currency Canine Sprite",
+      "description": "\"Now comfortable with its accumulated weale DoughDawg makes his life comfortable with its owners and self while being a fantastic guard dog.",
+      "rarity": null,
+      "form": null,
+      "legacyId": "hundredhound",
+      "sourceFields": {
+        "Alignment": "(Stained)",
+        "Version": "(Gigabyte)",
+        "Configuration": "(Financial)",
+        "Classification": "Currency Canine Sprite",
+        "Description": "\"Now comfortable with its accumulated weale DoughDawg makes his life comfortable with its owners and self while being a fantastic guard dog."
+      }
+    },
+    {
+      "id": "primateicore",
+      "dex": "025",
+      "name": "Primatichord",
+      "status": "draft",
+      "alignments": [
+        "Null"
+      ],
+      "alignmentSource": "(Null)",
+      "configurations": [
+        "Acoustic"
+      ],
+      "version": "Kilobyte",
+      "classification": "Musical Monkey Sprite",
+      "description": "\"A Musical Jack in the box Ai monkey that winds it's own box with its tail to play its song and pop up\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "primateicore",
+      "sourceFields": {
+        "Alignment": "(Null)",
+        "Version": "(Kilobyte)",
+        "Configuration": "(Acoustic)",
+        "Classification": "Musical Monkey Sprite",
+        "Description": "\"A Musical Jack in the box Ai monkey that winds it's own box with its tail to play its song and pop up\""
+      }
+    },
+    {
+      "id": "primateican",
+      "dex": "026",
+      "name": "Chimphony",
+      "status": "draft",
+      "alignments": [
+        "Null"
+      ],
+      "alignmentSource": "(Null)",
+      "configurations": [
+        "Neural",
+        "Acoustic"
+      ],
+      "version": "Megabyte",
+      "classification": "Musical Monkey Sprite",
+      "description": "\"The monkey is out of the box now! he holds the music box winding it playing it's song with his tail, while he smashes symbols together.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "primateican",
+      "sourceFields": {
+        "Alignment": "(Null)",
+        "Version": "(Megabyte)",
+        "Configuration": "(Neural,Acoustic)",
+        "Classification": "Musical Monkey Sprite",
+        "Description": "\"The monkey is out of the box now! he holds the music box winding it playing it's song with his tail, while he smashes symbols together.\""
+      }
+    },
+    {
+      "id": "primateicon",
+      "dex": "027",
+      "name": "Orchestrutan",
+      "status": "draft",
+      "alignments": [
+        "Null"
+      ],
+      "alignmentSource": "(Null)",
+      "configurations": [
+        "Neural",
+        "Acoustic"
+      ],
+      "version": "Gigabyte",
+      "classification": "Musical Monkey Sprite",
+      "description": "\"This orangutan sprite is an entire one man band with acoustic and digital instruments.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "primateicon",
+      "sourceFields": {
+        "Alignment": "(Null)",
+        "Version": "(Gigabyte)",
+        "Configuration": "(Neural,Acoustic)",
+        "Classification": "Musical Monkey Sprite",
+        "Description": "\"This orangutan sprite is an entire one man band with acoustic and digital instruments.\""
+      }
+    },
+    {
+      "id": "clockadile",
+      "dex": "028",
+      "name": "Clockadile",
+      "status": "draft",
+      "alignments": [
+        "Null"
+      ],
+      "alignmentSource": "(Null)",
+      "configurations": [
+        "Analog"
+      ],
+      "version": "Kilobyte",
+      "classification": "Time Flow Sprite",
+      "description": "\"This crock was born from a coocoo clock\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "clockadile",
+      "sourceFields": {
+        "Alignment": "(Null)",
+        "Version": "(Kilobyte)",
+        "Configuration": "(Analog)",
+        "Classification": "Time Flow Sprite",
+        "Description": "\"This crock was born from a coocoo clock\""
+      }
+    },
+    {
+      "id": "aligatorithm",
+      "dex": "029",
+      "name": "Aligatorithm",
+      "status": "draft",
+      "alignments": [
+        "Null"
+      ],
+      "alignmentSource": "(Null)",
+      "configurations": [
+        "Analog",
+        "Temporal"
+      ],
+      "version": "Megabyte",
+      "classification": "Time Flow Sprite",
+      "description": "\"The digital age came and an algorithm was uploaded into the crock becoming algatorithm",
+      "rarity": null,
+      "form": null,
+      "legacyId": "aligatorithm",
+      "sourceFields": {
+        "Alignment": "(Null)",
+        "Version": "(Megabyte)",
+        "Configuration": "(Analog,Temporal)",
+        "Classification": "Time Flow Sprite",
+        "Description": "\"The digital age came and an algorithm was uploaded into the crock becoming algatorithm"
+      }
+    },
+    {
+      "id": "technogatorus",
+      "dex": "030",
+      "name": "Technogatorus",
+      "status": "draft",
+      "alignments": [
+        "Null"
+      ],
+      "alignmentSource": "(Null)",
+      "configurations": [
+        "Analog",
+        "Temporal"
+      ],
+      "version": "Gigabyte",
+      "classification": "Time Flow Sprite",
+      "description": "\"As the digital world expanded so did this gators mind it gained abilities to influence time and space\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "technogatorus",
+      "sourceFields": {
+        "Alignment": "(Null)",
+        "Version": "(Gigabyte)",
+        "Configuration": "(Analog,Temporal)",
+        "Classification": "Time Flow Sprite",
+        "Description": "\"As the digital world expanded so did this gators mind it gained abilities to influence time and space\""
+      }
+    },
+    {
+      "id": "fiscalfish",
+      "dex": "031",
+      "name": "Fiscalfish",
+      "status": "draft",
+      "alignments": [
+        "Pristine"
+      ],
+      "alignmentSource": "(Pristine)",
+      "configurations": [
+        "Torrent"
+      ],
+      "version": "Kilobyte",
+      "classification": "Financial Flow Sprite",
+      "description": "\"Green with patterns, reminisce of the paper money of the past. A group of these fish is known as a bank.\" *",
+      "rarity": null,
+      "form": null,
+      "legacyId": "fiscalfish",
+      "sourceFields": {
+        "Alignment": "(Pristine)",
+        "Version": "(Kilobyte)",
+        "Configuration": "(Torrent)",
+        "Classification": "Financial Flow Sprite",
+        "Description": "\"Green with patterns, reminisce of the paper money of the past. A group of these fish is known as a bank.\" *"
+      }
+    },
+    {
+      "id": "loanshark",
+      "dex": "032",
+      "name": "LoanShark",
+      "status": "draft",
+      "alignments": [
+        "Pristine"
+      ],
+      "alignmentSource": "(Pristine)",
+      "configurations": [
+        "Torrent",
+        "Financial"
+      ],
+      "version": "Megabyte",
+      "classification": "Financial Flow Sprite",
+      "description": "\"Green money print shark.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "loanshark",
+      "sourceFields": {
+        "Alignment": "(Pristine)",
+        "Version": "(Megabyte)",
+        "Configuration": "(Torrent, Financial)",
+        "Classification": "Financial Flow Sprite",
+        "Description": "\"Green money print shark.\""
+      }
+    },
+    {
+      "id": "afkwhale",
+      "dex": "033",
+      "name": "AFKWHALE",
+      "status": "draft",
+      "alignments": [
+        "Pristine"
+      ],
+      "alignmentSource": "(Pristine)",
+      "configurations": [
+        "Torrent",
+        "Financial"
+      ],
+      "version": "Gigabyte",
+      "classification": "Financial Flow Sprite",
+      "description": "\"Green financial AFK whale makes money while away \"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "afkwhale",
+      "sourceFields": {
+        "Alignment": "(Pristine)",
+        "Version": "(Gigabyte)",
+        "Configuration": "(Torrent, Financial)",
+        "Classification": "Financial Flow Sprite",
+        "Description": "\"Green financial AFK whale makes money while away \""
+      }
+    },
+    {
+      "id": "prankcaller",
+      "dex": "034",
+      "name": "PrankCaller",
+      "status": "draft",
+      "alignments": [
+        "Stained"
+      ],
+      "alignmentSource": "(Stained)",
+      "configurations": [
+        "Spam"
+      ],
+      "version": "Megabyte",
+      "classification": "Audio Studio Sprite",
+      "description": "\"Humanoid telephone prank caller\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "prankcaller",
+      "sourceFields": {
+        "Alignment": "(Stained)",
+        "Version": "(Megabyte)",
+        "Configuration": "(Spam)",
+        "Classification": "Audio Studio Sprite",
+        "Description": "\"Humanoid telephone prank caller\""
+      }
+    },
+    {
+      "id": "keyboardwarrior",
+      "dex": "035",
+      "name": "KeyboardWarrior",
+      "status": "draft",
+      "alignments": [
+        "Null"
+      ],
+      "alignmentSource": "(Null)",
+      "configurations": [
+        "Spam"
+      ],
+      "version": "Megabyte",
+      "classification": "Message Creation Sprite",
+      "description": "\"Born to fight for what he thinks is right in the moment, this humanoid keyboard weilds a business suit of armor, a pencil sword, and computer mouse shield.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "keyboardwarrior",
+      "sourceFields": {
+        "Alignment": "(Null)",
+        "Version": "(Megabyte)",
+        "Configuration": "(Spam)",
+        "Classification": "Message Creation Sprite",
+        "Description": "\"Born to fight for what he thinks is right in the moment, this humanoid keyboard weilds a business suit of armor, a pencil sword, and computer mouse shield.\""
+      }
+    },
+    {
+      "id": "troll",
+      "dex": "036",
+      "name": "Troll",
+      "status": "draft",
+      "alignments": [
+        "Stained"
+      ],
+      "alignmentSource": "(Stained)",
+      "configurations": [
+        "Spam",
+        "Malware"
+      ],
+      "version": "Megabyte",
+      "classification": "Abuse Bot Sprite",
+      "description": "\"a beastly slobbish troll like sprite that has a bad attitude a loud mouth and bad hygiene.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "troll",
+      "sourceFields": {
+        "Alignment": "(Stained)",
+        "Version": "(Megabyte)",
+        "Configuration": "(Spam, Malware)",
+        "Classification": "Abuse Bot Sprite",
+        "Description": "\"a beastly slobbish troll like sprite that has a bad attitude a loud mouth and bad hygiene.\""
+      }
+    },
+    {
+      "id": "landline",
+      "dex": "037",
+      "name": "Landline",
+      "status": "draft",
+      "alignments": [
+        "Pristine"
+      ],
+      "alignmentSource": "(Pristine)",
+      "configurations": [
+        "Analog"
+      ],
+      "version": "Kilobyte",
+      "classification": "Data Transfer Sprite",
+      "description": "\"A single data transfer cord creature that groups together with others\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "landline",
+      "sourceFields": {
+        "Alignment": "(Pristine)",
+        "Version": "(Kilobyte)",
+        "Configuration": "(Analog)",
+        "Classification": "Data Transfer Sprite",
+        "Description": "\"A single data transfer cord creature that groups together with others\""
+      }
+    },
+    {
+      "id": "octocable",
+      "dex": "038",
+      "name": "Octocable",
+      "status": "draft",
+      "alignments": [
+        "Pristine"
+      ],
+      "alignmentSource": "(Pristine)",
+      "configurations": [
+        "Analog"
+      ],
+      "version": "Megabyte",
+      "classification": "Data Transfer Sprite",
+      "description": "\"When 8 landline group together they entangle and form octocable. With more processing power his transfer speeds and capabilities have increased.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "octocable",
+      "sourceFields": {
+        "Alignment": "(Pristine)",
+        "Version": "(Megabyte)",
+        "Configuration": "(Analog)",
+        "Classification": "Data Transfer Sprite",
+        "Description": "\"When 8 landline group together they entangle and form octocable. With more processing power his transfer speeds and capabilities have increased.\""
+      }
+    },
+    {
+      "id": "fiberoptopus",
+      "dex": "039",
+      "name": "Fiberoptopus",
+      "status": "draft",
+      "alignments": [
+        "Pristine"
+      ],
+      "alignmentSource": "(Pristine)",
+      "configurations": [
+        "Analog"
+      ],
+      "version": "Gigabyte",
+      "classification": "Data Transfer Sprite",
+      "description": "\"This octopus sprite loves transferring data underwater by connecting with other fiberoptopuses\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "fiberoptopus",
+      "sourceFields": {
+        "Alignment": "(Pristine)",
+        "Version": "(Gigabyte)",
+        "Configuration": "(Analog)",
+        "Classification": "Data Transfer Sprite",
+        "Description": "\"This octopus sprite loves transferring data underwater by connecting with other fiberoptopuses\""
+      }
+    },
+    {
+      "id": "cassettekid",
+      "dex": "040",
+      "name": "CassetteKid",
+      "status": "draft",
+      "alignments": [
+        "Pristine"
+      ],
+      "alignmentSource": "(Pristine)",
+      "configurations": [
+        "Analog",
+        "Acoustic"
+      ],
+      "version": "Megabyte",
+      "classification": "Data Recording Sprite",
+      "description": "\"This humanoid cassette sprite loves recording what he hears and remixing it.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "cassettekid",
+      "sourceFields": {
+        "Alignment": "(Pristine)",
+        "Version": "(Megabyte)",
+        "Configuration": "(Analog, Acoustic)",
+        "Classification": "Data Recording Sprite",
+        "Description": "\"This humanoid cassette sprite loves recording what he hears and remixing it.\""
+      }
+    },
+    {
+      "id": "diskdaddy",
+      "dex": "041",
+      "name": "DiskDaddy",
+      "status": "draft",
+      "alignments": [
+        "Pristine"
+      ],
+      "alignmentSource": "(Pristine)",
+      "configurations": [
+        "Analog",
+        "Acoustic"
+      ],
+      "version": "Gigabyte",
+      "classification": "Data Recording Sprite",
+      "description": "\"this disk based upgraded sprite can record data of all types and replay them when needed.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "diskdaddy",
+      "sourceFields": {
+        "Alignment": "(Pristine)",
+        "Version": "(Gigabyte)",
+        "Configuration": "(Analog, Acoustic)",
+        "Classification": "Data Recording Sprite",
+        "Description": "\"this disk based upgraded sprite can record data of all types and replay them when needed.\""
+      }
+    },
+    {
+      "id": "technoblin",
+      "dex": "042",
+      "name": "TechNoblin",
+      "status": "draft",
+      "alignments": [
+        "Null"
+      ],
+      "alignmentSource": "(Null)",
+      "configurations": [
+        "Malware"
+      ],
+      "version": "Kilobyte",
+      "classification": "Invasive Mutagenic Sprite",
+      "description": "\"This goblin like malware has become invasive and mutagenic with rapid multiplication making them sought after by prize hunters.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "technoblin",
+      "sourceFields": {
+        "Alignment": "(Null)",
+        "Version": "(Kilobyte)",
+        "Configuration": "(Malware)",
+        "Classification": "Invasive Mutagenic Sprite",
+        "Description": "\"This goblin like malware has become invasive and mutagenic with rapid multiplication making them sought after by prize hunters.\""
+      }
+    },
+    {
+      "id": "technomoly",
+      "dex": "043",
+      "name": "TechNomoly",
+      "status": "draft",
+      "alignments": [
+        "Null"
+      ],
+      "alignmentSource": "(Null)",
+      "configurations": [
+        "Malware",
+        "Quantum"
+      ],
+      "version": "Megabyte",
+      "classification": "Invasive Mutagenic Sprite",
+      "description": "\"A mutated anomalous goblin sprite that has increased its body, mind, and skills substantially.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "technomoly",
+      "sourceFields": {
+        "Alignment": "(Null)",
+        "Version": "(Megabyte)",
+        "Configuration": "(Malware,Quantum)",
+        "Classification": "Invasive Mutagenic Sprite",
+        "Description": "\"A mutated anomalous goblin sprite that has increased its body, mind, and skills substantially.\""
+      }
+    },
+    {
+      "id": "technareality",
+      "dex": "044",
+      "name": "TechNogre",
+      "status": "draft",
+      "alignments": [
+        "Null"
+      ],
+      "alignmentSource": "(Null)",
+      "configurations": [
+        "Malware",
+        "Quantum"
+      ],
+      "version": "Gigabyte",
+      "classification": "Invasive Mutagenic Sprite",
+      "description": "\"The real form of the goblin sprite, a technological warrior of strength and power.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "technareality",
+      "sourceFields": {
+        "Alignment": "(Null)",
+        "Version": "(Gigabyte)",
+        "Configuration": "(Malware,Quantum)",
+        "Classification": "Invasive Mutagenic Sprite",
+        "Description": "\"The real form of the goblin sprite, a technological warrior of strength and power.\""
+      }
+    },
+    {
+      "id": "glitchwyrm",
+      "dex": "045",
+      "name": "GlitchWyrm",
+      "status": "draft",
+      "alignments": [
+        "Stained"
+      ],
+      "alignmentSource": "(Stained)",
+      "configurations": [
+        "Malware",
+        "Spectral"
+      ],
+      "version": "Gigabyte",
+      "classification": "Interdimensional Glitch Sprite",
+      "description": "\"Legends say it is a dragon that is hundreds of feet long and glitches as it slips through dimensions. Interdimensional travel possibilities have been considered possible with its cooperation.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "glitchwyrm",
+      "sourceFields": {
+        "Alignment": "(Stained)",
+        "Version": "(Gigabyte)",
+        "Configuration": "(Malware,Spectral)",
+        "Classification": "Interdimensional Glitch Sprite",
+        "Description": "\"Legends say it is a dragon that is hundreds of feet long and glitches as it slips through dimensions. Interdimensional travel possibilities have been considered possible with its cooperation.\""
+      }
+    },
+    {
+      "id": "screensavior",
+      "dex": "046",
+      "name": "ScreenSavior",
+      "status": "draft",
+      "alignments": [
+        "Pristine"
+      ],
+      "alignmentSource": "(Pristine)",
+      "configurations": [
+        "Alloy",
+        "Neural"
+      ],
+      "version": "Megabyte",
+      "classification": "Heroic Display Sprite",
+      "description": "\"This Tv headed monk does his best to influence with only good. \"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "screensavior",
+      "sourceFields": {
+        "Alignment": "(Pristine)",
+        "Version": "(Megabyte)",
+        "Configuration": "(Alloy,Neural)",
+        "Classification": "Heroic Display Sprite",
+        "Description": "\"This Tv headed monk does his best to influence with only good. \""
+      }
+    },
+    {
+      "id": "monitorman",
+      "dex": "047",
+      "name": "MonitorMan",
+      "status": "draft",
+      "alignments": [
+        "Pristine"
+      ],
+      "alignmentSource": "(Pristine)",
+      "configurations": [
+        "Alloy",
+        "Neural"
+      ],
+      "version": "Gigabyte",
+      "classification": "Heroic Display Sprite",
+      "description": "\"This computer monitor headed super hero uses his vision and influence to fight evil.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "monitorman",
+      "sourceFields": {
+        "Alignment": "(Pristine)",
+        "Version": "(Gigabyte)",
+        "Configuration": "(Alloy,Neural)",
+        "Classification": "Heroic Display Sprite",
+        "Description": "\"This computer monitor headed super hero uses his vision and influence to fight evil.\""
+      }
+    },
+    {
+      "id": "displaydevil",
+      "dex": "048",
+      "name": "DisplayDevil",
+      "status": "draft",
+      "alignments": [
+        "Null"
+      ],
+      "alignmentSource": "(Null)",
+      "configurations": [
+        "Spectral",
+        "Cipher"
+      ],
+      "version": "Megabyte",
+      "classification": "Demonic Display Sprite",
+      "description": "\"This mirror faced demon came from the mirror realm to twist our dimension.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "displaydevil",
+      "sourceFields": {
+        "Alignment": "(Null)",
+        "Version": "(Megabyte)",
+        "Configuration": "(Spectral,Cipher)",
+        "Classification": "Demonic Display Sprite",
+        "Description": "\"This mirror faced demon came from the mirror realm to twist our dimension.\""
+      }
+    },
+    {
+      "id": "mirrormaster",
+      "dex": "049",
+      "name": "MirrorMaster",
+      "status": "draft",
+      "alignments": [
+        "Null"
+      ],
+      "alignmentSource": "(Null)",
+      "configurations": [
+        "Spectral",
+        "Cipher"
+      ],
+      "version": "Gigabyte",
+      "classification": "Demonic Display Sprite",
+      "description": "\"With the face of an ever changing mirror, mirror master casts his reflextion on the world.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "mirrormaster",
+      "sourceFields": {
+        "Alignment": "(Null)",
+        "Version": "(Gigabyte)",
+        "Configuration": "(Spectral,Cipher)",
+        "Classification": "Demonic Display Sprite",
+        "Description": "\"With the face of an ever changing mirror, mirror master casts his reflextion on the world.\""
+      }
+    },
+    {
+      "id": "compressaur",
+      "dex": "050",
+      "name": "Compressaur",
+      "status": "draft",
+      "alignments": [
+        "Pristine"
+      ],
+      "alignmentSource": "(Pristine)",
+      "configurations": [
+        "Cipher",
+        "Quantum"
+      ],
+      "version": "Gigabyte",
+      "classification": "Data Compression Sprite",
+      "description": "\"This sprite looks like a long necked digital dinosaur that compresses anything with its size, it also shrinks or enlarges.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "compressaur",
+      "sourceFields": {
+        "Alignment": "(Pristine)",
+        "Version": "(Gigabyte)",
+        "Configuration": "(Cipher,Quantum)",
+        "Classification": "Data Compression Sprite",
+        "Description": "\"This sprite looks like a long necked digital dinosaur that compresses anything with its size, it also shrinks or enlarges.\""
+      }
+    },
+    {
+      "id": "pixelpigeon",
+      "dex": "051",
+      "name": "PixelPigeon",
+      "status": "draft",
+      "alignments": [
+        "Pristine"
+      ],
+      "alignmentSource": "(Pristine)",
+      "configurations": [
+        "Aether",
+        "Acoustic"
+      ],
+      "version": "Kilobyte",
+      "classification": "Data Delivery Sprite",
+      "description": "\"This bird delivers it all! zip files, images, messages you name it!\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "pixelpigeon",
+      "sourceFields": {
+        "Alignment": "(Pristine)",
+        "Version": "(Kilobyte)",
+        "Configuration": "(Aether,Acoustic)",
+        "Classification": "Data Delivery Sprite",
+        "Description": "\"This bird delivers it all! zip files, images, messages you name it!\""
+      }
+    },
+    {
+      "id": "binarybear",
+      "dex": "052",
+      "name": "BinaryBear",
+      "status": "draft",
+      "alignments": [
+        "Stained"
+      ],
+      "alignmentSource": "(Stained)",
+      "configurations": [
+        "Neural"
+      ],
+      "version": "Megabyte",
+      "classification": "Intelligent Toy Sprite",
+      "description": "\"Your child hood mechanical bear is now alive and ready for action.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "binarybear",
+      "sourceFields": {
+        "Alignment": "(Stained)",
+        "Version": "(Megabyte)",
+        "Configuration": "(Neural)",
+        "Classification": "Intelligent Toy Sprite",
+        "Description": "\"Your child hood mechanical bear is now alive and ready for action.\""
+      }
+    },
+    {
+      "id": "proxentity",
+      "dex": "053",
+      "name": "Proxentity",
+      "status": "draft",
+      "alignments": [
+        "Null"
+      ],
+      "alignmentSource": "(Null)",
+      "configurations": [
+        "Quantum"
+      ],
+      "version": "Kilobyte",
+      "classification": "Humanoid Aparition Sprite",
+      "description": "\"Ghostly data forms the image of a humans figure.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "proxentity",
+      "sourceFields": {
+        "Alignment": "(Null)",
+        "Version": "(Kilobyte)",
+        "Configuration": "(Quantum)",
+        "Classification": "Humanoid Aparition Sprite",
+        "Description": "\"Ghostly data forms the image of a humans figure.\""
+      }
+    },
+    {
+      "id": "proxsentience",
+      "dex": "054",
+      "name": "Proxsentience",
+      "status": "draft",
+      "alignments": [
+        "Null"
+      ],
+      "alignmentSource": "(Null)",
+      "configurations": [
+        "Quantum",
+        "Spectral"
+      ],
+      "version": "Gigabyte",
+      "classification": "Humanoid Aparition Sprite",
+      "description": "\"Ghostly data hardened to be a gentlemanly data figure.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "proxsentience",
+      "sourceFields": {
+        "Alignment": "(Null)",
+        "Version": "(Gigabyte)",
+        "Configuration": "(Quantum,Spectral)",
+        "Classification": "Humanoid Aparition Sprite",
+        "Description": "\"Ghostly data hardened to be a gentlemanly data figure.\""
+      }
+    },
+    {
+      "id": "gem-n-eye",
+      "dex": "055",
+      "name": "Gem-N-Eye",
+      "status": "draft",
+      "alignments": [
+        "Pristine",
+        "Null"
+      ],
+      "alignmentSource": "(Pristine,Null)",
+      "configurations": [
+        "Celestial"
+      ],
+      "version": "Gigabyte",
+      "classification": "Reality Duality Sprite",
+      "description": "\"An all seeing eye holding A sentient Gem, together they are wisdom and love.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "gem-n-eye",
+      "sourceFields": {
+        "Alignment": "(Pristine,Null)",
+        "Version": "(Gigabyte)",
+        "Configuration": "(Celestial)",
+        "Classification": "Reality Duality Sprite",
+        "Description": "\"An all seeing eye holding A sentient Gem, together they are wisdom and love.\""
+      }
+    },
+    {
+      "id": "6-ela",
+      "dex": "056",
+      "name": "6.ela (Earth Logic Algorithm)",
+      "status": "draft",
+      "alignments": [
+        "Pristine"
+      ],
+      "alignmentSource": "(Pristine)",
+      "configurations": [
+        "Organic"
+      ],
+      "version": "Gigabyte",
+      "classification": "Earth Logic Algorithm Sprite",
+      "description": "\"made of organic data this humanoid female sprite was born from the earths electromagnetic fields\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "6-ela",
+      "sourceFields": {
+        "Alignment": "(Pristine)",
+        "Version": "(Gigabyte)",
+        "Configuration": "(Organic)",
+        "Classification": "Earth Logic Algorithm Sprite",
+        "Description": "\"made of organic data this humanoid female sprite was born from the earths electromagnetic fields\""
+      }
+    },
+    {
+      "id": "pixelpup",
+      "dex": "057",
+      "name": "PixelPup",
+      "status": "draft",
+      "alignments": [
+        "Null"
+      ],
+      "alignmentSource": "(Null)",
+      "configurations": [
+        "Organic"
+      ],
+      "version": "Kilobyte",
+      "classification": "Social Pack Sprite",
+      "description": "\"Pixelated wolf pup who shines like the moon.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "pixelpup",
+      "sourceFields": {
+        "Alignment": "(Null)",
+        "Version": "(Kilobyte)",
+        "Configuration": "(Organic)",
+        "Classification": "Social Pack Sprite",
+        "Description": "\"Pixelated wolf pup who shines like the moon.\""
+      }
+    },
+    {
+      "id": "wireframewolf",
+      "dex": "058",
+      "name": "WireframeWolf",
+      "status": "draft",
+      "alignments": [
+        "Null"
+      ],
+      "alignmentSource": "(Null)",
+      "configurations": [
+        "Organic",
+        "Neural"
+      ],
+      "version": "Megabyte",
+      "classification": "Social Pack Sprite",
+      "description": "\"Full grown wireframe wolf.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "wireframewolf",
+      "sourceFields": {
+        "Alignment": "(Null)",
+        "Version": "(Megabyte)",
+        "Configuration": "(Organic,Neural)",
+        "Classification": "Social Pack Sprite",
+        "Description": "\"Full grown wireframe wolf.\""
+      }
+    },
+    {
+      "id": "lupinfinity",
+      "dex": "059",
+      "name": "Lupinfinity",
+      "status": "draft",
+      "alignments": [
+        "Null"
+      ],
+      "alignmentSource": "(Null)",
+      "configurations": [
+        "Organic",
+        "Neural"
+      ],
+      "version": "Gigabyte",
+      "classification": "Social Pack Sprite",
+      "description": "\"Pack Leader Cybernetic Forever Wolf.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "lupinfinity",
+      "sourceFields": {
+        "Alignment": "(Null)",
+        "Version": "(Gigabyte)",
+        "Configuration": "(Organic,Neural)",
+        "Classification": "Social Pack Sprite",
+        "Description": "\"Pack Leader Cybernetic Forever Wolf.\""
+      }
+    },
+    {
+      "id": "centaurcher",
+      "dex": "060",
+      "name": "Centaurcher",
+      "status": "draft",
+      "alignments": [
+        "Pristine"
+      ],
+      "alignmentSource": "(Pristine)",
+      "configurations": [
+        "Organic"
+      ],
+      "version": "Kilobyte",
+      "classification": "Travel Security Sprite",
+      "description": "\"A small childlike centaur half human half horse carrying a small crossbow.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "centaurcher",
+      "sourceFields": {
+        "Alignment": "(Pristine)",
+        "Version": "(Kilobyte)",
+        "Configuration": "(Organic)",
+        "Classification": "Travel Security Sprite",
+        "Description": "\"A small childlike centaur half human half horse carrying a small crossbow.\""
+      }
+    },
+    {
+      "id": "quiverandcolt",
+      "dex": "061",
+      "name": "Quiver&Colt",
+      "status": "draft",
+      "alignments": [
+        "Pristine"
+      ],
+      "alignmentSource": "(Pristine)",
+      "configurations": [
+        "Organic",
+        "Cipher"
+      ],
+      "version": "Megabyte",
+      "classification": "Travel Security Sprite",
+      "description": "\"The centaur split into a small boy his gun and his trusty stead.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "quiverandcolt",
+      "sourceFields": {
+        "Alignment": "(Pristine)",
+        "Version": "(Megabyte)",
+        "Configuration": "(Organic,Cipher)",
+        "Classification": "Travel Security Sprite",
+        "Description": "\"The centaur split into a small boy his gun and his trusty stead.\""
+      }
+    },
+    {
+      "id": "kernel-coltquiver",
+      "dex": "062",
+      "name": "KernelColtQuiver",
+      "status": "draft",
+      "alignments": [
+        "Pristine"
+      ],
+      "alignmentSource": "(Pristine)",
+      "configurations": [
+        "Organic",
+        "Cipher"
+      ],
+      "version": "Gigabyte",
+      "classification": "Travel Security Sprite",
+      "description": "\"Grown to be a great Kernel of protection, Colt and his horse Quiver protect the datalines.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "kernel-coltquiver",
+      "sourceFields": {
+        "Alignment": "(Pristine)",
+        "Version": "(Gigabyte)",
+        "Configuration": "(Organic,Cipher)",
+        "Classification": "Travel Security Sprite",
+        "Description": "\"Grown to be a great Kernel of protection, Colt and his horse Quiver protect the datalines.\""
+      }
+    },
+    {
+      "id": "aquobit",
+      "dex": "063",
+      "name": "AquoBit",
+      "status": "draft",
+      "alignments": [
+        "Stained"
+      ],
+      "alignmentSource": "(Stained)",
+      "configurations": [
+        "Aether"
+      ],
+      "version": "Kilobyte",
+      "classification": "Water Bearer Sprite",
+      "description": "\"A small tardigrade sprite who loves splashing in puddles.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "aquobit",
+      "sourceFields": {
+        "Alignment": "(Stained)",
+        "Version": "(Kilobyte)",
+        "Configuration": "(Aether)",
+        "Classification": "Water Bearer Sprite",
+        "Description": "\"A small tardigrade sprite who loves splashing in puddles.\""
+      }
+    },
+    {
+      "id": "aquomid",
+      "dex": "064",
+      "name": "AquoMid",
+      "status": "draft",
+      "alignments": [
+        "Stained"
+      ],
+      "alignmentSource": "(Stained)",
+      "configurations": [
+        "Aether",
+        "Torrent"
+      ],
+      "version": "Megabyte",
+      "classification": "Water Bearer Sprite",
+      "description": "\"Now an adolescent the tardigrade has grown, carrying his jug of water with him.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "aquomid",
+      "sourceFields": {
+        "Alignment": "(Stained)",
+        "Version": "(Megabyte)",
+        "Configuration": "(Aether, Torrent)",
+        "Classification": "Water Bearer Sprite",
+        "Description": "\"Now an adolescent the tardigrade has grown, carrying his jug of water with him.\""
+      }
+    },
+    {
+      "id": "aquomead",
+      "dex": "065",
+      "name": "AquoMeade",
+      "status": "draft",
+      "alignments": [
+        "Stained"
+      ],
+      "alignmentSource": "(Stained)",
+      "configurations": [
+        "Aether",
+        "Torrent"
+      ],
+      "version": "Gigabyte",
+      "classification": "Water Bearer Sprite",
+      "description": "\"An adult tardigrade, now enlightened by the water has turned his water to meade.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "aquomead",
+      "sourceFields": {
+        "Alignment": "(Stained)",
+        "Version": "(Gigabyte)",
+        "Configuration": "(Aether, Torrent)",
+        "Classification": "Water Bearer Sprite",
+        "Description": "\"An adult tardigrade, now enlightened by the water has turned his water to meade.\""
+      }
+    },
+    {
+      "id": "nullbot",
+      "dex": "066",
+      "name": "Nullbot",
+      "status": "draft",
+      "alignments": [
+        "Null"
+      ],
+      "alignmentSource": "(Null)",
+      "configurations": [
+        "Alloy"
+      ],
+      "version": "Kilobyte",
+      "classification": "Nullified Robot Sprite",
+      "description": "\"One of the millions of endless nullified bots created by the NullKing\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "nullbot",
+      "sourceFields": {
+        "Alignment": "(Null)",
+        "Version": "(Kilobyte)",
+        "Configuration": "(Alloy)",
+        "Classification": "Nullified Robot Sprite",
+        "Description": "\"One of the millions of endless nullified bots created by the NullKing\""
+      }
+    },
+    {
+      "id": "wifly",
+      "dex": "067",
+      "name": "WiFly",
+      "status": "draft",
+      "alignments": [
+        "Stained"
+      ],
+      "alignmentSource": "(Stained)",
+      "configurations": [
+        "Voltricity",
+        "Aether"
+      ],
+      "version": "Megabyte",
+      "classification": "Signal Connection Sprite",
+      "description": "\"WiFly creates signal from the beating of its wings that boosts reception and data transfer speed.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "wifly",
+      "sourceFields": {
+        "Alignment": "(Stained)",
+        "Version": "(Megabyte)",
+        "Configuration": "(Voltricity,Aether)",
+        "Classification": "Signal Connection Sprite",
+        "Description": "\"WiFly creates signal from the beating of its wings that boosts reception and data transfer speed.\""
+      }
+    },
+    {
+      "id": "wikiwitch",
+      "dex": "068",
+      "name": "WikiWitch",
+      "status": "draft",
+      "alignments": [
+        "Stained"
+      ],
+      "alignmentSource": "(Stained)",
+      "configurations": [
+        "Mystic",
+        "Cipher"
+      ],
+      "version": "Gigabyte",
+      "classification": "Information Marketing Sprite",
+      "description": "\"If information is what you need the WikiWitch has it. She isn't cheap and sometimes asks for unfair trades.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "wikiwitch",
+      "sourceFields": {
+        "Alignment": "(Stained)",
+        "Version": "(Gigabyte)",
+        "Configuration": "(Mystic,Cipher)",
+        "Classification": "Information Marketing Sprite",
+        "Description": "\"If information is what you need the WikiWitch has it. She isn't cheap and sometimes asks for unfair trades.\""
+      }
+    },
+    {
+      "id": "byteviper",
+      "dex": "069",
+      "name": "ByteViper",
+      "status": "draft",
+      "alignments": [
+        "Stained"
+      ],
+      "alignmentSource": "(Stained)",
+      "configurations": [
+        "Malware"
+      ],
+      "version": "Kilobyte",
+      "classification": "Code Consumption Sprite",
+      "description": "\"Malicious data serpent sprite that bites and eats whatever data and matter it can swallow. Reminiscent of the phone game snake.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": null,
+      "sourceFields": {
+        "Alignment": "(Stained)",
+        "Version": "(Kilobyte)",
+        "Configuration": "(Malware)",
+        "Classification": "Code Consumption Sprite",
+        "Description": "\"Malicious data serpent sprite that bites and eats whatever data and matter it can swallow. Reminiscent of the phone game snake.\""
+      }
+    },
+    {
+      "id": "codebra",
+      "dex": "070",
+      "name": "CodeBra",
+      "status": "draft",
+      "alignments": [
+        "Stained"
+      ],
+      "alignmentSource": "(Stained)",
+      "configurations": [
+        "Malware",
+        "Cipher"
+      ],
+      "version": "Megabyte",
+      "classification": "Code Consumption Sprite",
+      "description": "\"Once enough data is consumed the serpent becomes CodeBra with the thirst to consume and constrict data or man.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": null,
+      "sourceFields": {
+        "Alignment": "(Stained)",
+        "Version": "(Megabyte)",
+        "Configuration": "(Malware,Cipher)",
+        "Classification": "Code Consumption Sprite",
+        "Description": "\"Once enough data is consumed the serpent becomes CodeBra with the thirst to consume and constrict data or man.\""
+      }
+    },
+    {
+      "id": "teraconda",
+      "dex": "071",
+      "name": "TeraConda",
+      "status": "draft",
+      "alignments": [
+        "Stained"
+      ],
+      "alignmentSource": "(Stained)",
+      "configurations": [
+        "Malware",
+        "Cipher"
+      ],
+      "version": "Gigabyte",
+      "classification": "Code Consumption Sprite",
+      "description": "\"The serpent aquires so much data it grows to behemoth size with the ability to consume large amounts of data and matter\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": null,
+      "sourceFields": {
+        "Alignment": "(Stained)",
+        "Version": "(Gigabyte)",
+        "Configuration": "(Malware,Cipher)",
+        "Classification": "Code Consumption Sprite",
+        "Description": "\"The serpent aquires so much data it grows to behemoth size with the ability to consume large amounts of data and matter\""
+      }
+    },
+    {
+      "id": "printeger",
+      "dex": "072",
+      "name": "Printeger",
+      "status": "draft",
+      "alignments": [
+        "Stained"
+      ],
+      "alignmentSource": "(Stained)",
+      "configurations": [
+        "Thermal",
+        "Analog"
+      ],
+      "version": "Megabyte",
+      "classification": "Printing Press Sprite",
+      "description": "\" This tiger is a master of printing, it's inked strips moving and changing into images when it wants.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": null,
+      "sourceFields": {
+        "Alignment": "(Stained)",
+        "Version": "(Megabyte)",
+        "Configuration": "(Thermal, Analog)",
+        "Classification": "Printing Press Sprite",
+        "Description": "\" This tiger is a master of printing, it's inked strips moving and changing into images when it wants.\""
+      }
+    },
+    {
+      "id": "gigraph",
+      "dex": "073",
+      "name": "Gigraph",
+      "status": "draft",
+      "alignments": [
+        "Pristine"
+      ],
+      "alignmentSource": "(Pristine)",
+      "configurations": [
+        "Neural",
+        "Quantum"
+      ],
+      "version": "Megabyte",
+      "classification": "Graphic Guide Sprite",
+      "description": "\"A sprite reminiscent of a giraffe that uses graphics and graphs to produce plans and data.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": null,
+      "sourceFields": {
+        "Alignment": "(Pristine)",
+        "Version": "(Megabyte)",
+        "Configuration": "(Neural/Quantum)",
+        "Classification": "Graphic Guide Sprite",
+        "Description": "\"A sprite reminiscent of a giraffe that uses graphics and graphs to produce plans and data.\""
+      }
+    },
+    {
+      "id": "hdmmime",
+      "dex": "074",
+      "name": "HdmMime",
+      "status": "draft",
+      "alignments": [
+        "Null"
+      ],
+      "alignmentSource": "(Null)",
+      "configurations": [
+        "Analog",
+        "Spectral"
+      ],
+      "version": "Gigabyte",
+      "classification": "Visual Projection Sprite",
+      "description": "\"This mime sprite stays silent but has the capabilty to converse through projected imagery screens or holographic creations.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": null,
+      "sourceFields": {
+        "Alignment": "(Null)",
+        "Version": "(Gigabyte)",
+        "Configuration": "(Analog, Spectral)",
+        "Classification": "Visual Projection Sprite",
+        "Description": "\"This mime sprite stays silent but has the capabilty to converse through projected imagery screens or holographic creations.\""
+      }
+    },
+    {
+      "id": "chickandidate",
+      "dex": "075",
+      "name": "Chickandidate",
+      "status": "draft",
+      "alignments": [
+        "Pristine"
+      ],
+      "alignmentSource": "(Pristine)",
+      "configurations": [
+        "Organic"
+      ],
+      "version": "Kilobyte",
+      "classification": "Party Poultry Sprite",
+      "description": "\"Two little chicks, perfect candidates, possible perfect couple? Upgrade conditions decide wether they become a Hen or a Rooster!\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": null,
+      "sourceFields": {
+        "Alignment": "(Pristine)",
+        "Version": "(Kilobyte)",
+        "Configuration": "(Organic)",
+        "Classification": "Party Poultry Sprite",
+        "Description": "\"Two little chicks, perfect candidates, possible perfect couple? Upgrade conditions decide wether they become a Hen or a Rooster!\""
+      }
+    },
+    {
+      "id": "rockooster",
+      "dex": "076",
+      "name": "Rockooster",
+      "status": "draft",
+      "alignments": [
+        "Stained"
+      ],
+      "alignmentSource": "(Stained)",
+      "configurations": [
+        "Acoustic"
+      ],
+      "version": "Gigabyte",
+      "classification": "Party Poultry Sprite",
+      "description": "\"Rock a doodle doo! this rockstar of a bird plays a mighty fine guitar. Rock and rolls in his crow and blood l .\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": null,
+      "sourceFields": {
+        "Alignment": "(Stained)",
+        "Version": "(Gigabyte)",
+        "Configuration": "(Acoustic)",
+        "Classification": "Party Poultry Sprite",
+        "Description": "\"Rock a doodle doo! this rockstar of a bird plays a mighty fine guitar. Rock and rolls in his crow and blood l .\""
+      }
+    },
+    {
+      "id": "hypehen",
+      "dex": "077",
+      "name": "HypeHen",
+      "status": "draft",
+      "alignments": [
+        "Pristine"
+      ],
+      "alignmentSource": "(Pristine)",
+      "configurations": [
+        "Spam"
+      ],
+      "version": "Gigabyte",
+      "classification": "Party Poultry Sprite",
+      "description": "\"Hype hen brings the hype to the coop! This party planning advertising sevant of a hen is good at her job and good at motherhood.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": null,
+      "sourceFields": {
+        "Alignment": "(Pristine)",
+        "Version": "(Gigabyte)",
+        "Configuration": "(Spam)",
+        "Classification": "Party Poultry Sprite",
+        "Description": "\"Hype hen brings the hype to the coop! This party planning advertising sevant of a hen is good at her job and good at motherhood.\""
+      }
+    },
+    {
+      "id": "originowl",
+      "dex": "078",
+      "name": "OriginOwl",
+      "status": "draft",
+      "alignments": [
+        "Null"
+      ],
+      "alignmentSource": "(Null)",
+      "configurations": [
+        "Temporal",
+        "Celestial"
+      ],
+      "version": "Gigabyte",
+      "classification": "Ancient Archive Sprite",
+      "description": "\"Who has been around since the beginning and who is the original one? This owl may know who is or may be the most ancient of sprites himself. Ancient knowledge not in the dataverse is one of his specialties.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": null,
+      "sourceFields": {
+        "Alignment": "(Null)",
+        "Version": "(Gigabyte)",
+        "Configuration": "(Temporal,Celestial)",
+        "Classification": "Ancient Archive Sprite",
+        "Description": "\"Who has been around since the beginning and who is the original one? This owl may know who is or may be the most ancient of sprites himself. Ancient knowledge not in the dataverse is one of his specialties.\""
+      }
+    },
+    {
+      "id": "typeinktortoise",
+      "dex": "079",
+      "name": "TypeInkTortoise",
+      "status": "draft",
+      "alignments": [
+        "Pristine"
+      ],
+      "alignmentSource": "(Pristine)",
+      "configurations": [
+        "Analog"
+      ],
+      "version": "Gigabyte",
+      "classification": "Writing Authority Sprite",
+      "description": "\"This tortoise is an author and an ink stone all in one, writter of many great articles across the dataverse.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": null,
+      "sourceFields": {
+        "Alignment": "(Pristine)",
+        "Version": "(Gigabyte)",
+        "Configuration": "(Analog)",
+        "Classification": "Writing Authority Sprite",
+        "Description": "\"This tortoise is an author and an ink stone all in one, writter of many great articles across the dataverse.\""
+      }
+    },
+    {
+      "id": "graphiend",
+      "dex": "080",
+      "name": "Graphiend",
+      "status": "draft",
+      "alignments": [
+        "Stained"
+      ],
+      "alignmentSource": "(Stained)",
+      "configurations": [
+        "Quantum",
+        "Seismic"
+      ],
+      "version": "Gigabyte",
+      "classification": "Carbon Fiend Sprite",
+      "description": "\"This carbon based sprite can become as thin as paper or change shape based on its carbon bonds, it seems to prefer humanoid forms.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": null,
+      "sourceFields": {
+        "Alignment": "(Stained)",
+        "Version": "(Gigabyte)",
+        "Configuration": "(Quantum, Seismic)",
+        "Classification": "Carbon Fiend Sprite",
+        "Description": "\"This carbon based sprite can become as thin as paper or change shape based on its carbon bonds, it seems to prefer humanoid forms.\""
+      }
+    },
+    {
+      "id": "motormouse",
+      "dex": "081",
+      "name": "MotorMouse",
+      "status": "draft",
+      "alignments": [
+        "Null"
+      ],
+      "alignmentSource": "(Null)",
+      "configurations": [
+        "Alloy"
+      ],
+      "version": "Kilobyte",
+      "classification": "Rodent Ride Sprite",
+      "description": "\"A motorized computer mouse sprite that moves like a car, collected wreckage is recycled for shields. Split upgrade path\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": null,
+      "sourceFields": {
+        "Alignment": "(Null)",
+        "Version": "(Kilobyte)",
+        "Configuration": "(Alloy)",
+        "Classification": "Rodent Ride Sprite",
+        "Description": "\"A motorized computer mouse sprite that moves like a car, collected wreckage is recycled for shields. Split upgrade path\""
+      }
+    },
+    {
+      "id": "ratracer",
+      "dex": "082",
+      "name": "RatRacer",
+      "status": "draft",
+      "alignments": [
+        "Null"
+      ],
+      "alignmentSource": "(Null)",
+      "configurations": [
+        "Alloy",
+        "Voltricity"
+      ],
+      "version": "Gigabyte",
+      "classification": "Rodent Ride Sprite",
+      "description": "\"An upgraded sleek race computer mouse car sprite.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": null,
+      "sourceFields": {
+        "Alignment": "(Null)",
+        "Version": "(Gigabyte)",
+        "Configuration": "(Alloy,Voltricity)",
+        "Classification": "Rodent Ride Sprite",
+        "Description": "\"An upgraded sleek race computer mouse car sprite.\""
+      }
+    },
+    {
+      "id": "wreckroadent",
+      "dex": "083",
+      "name": "WreckRoadent",
+      "status": "draft",
+      "alignments": [
+        "Stained"
+      ],
+      "alignmentSource": "(Stained)",
+      "configurations": [
+        "Alloy",
+        "Voltricity"
+      ],
+      "version": "Gigabyte",
+      "classification": "Rodent Ride Sprite",
+      "description": "\"Demolition Derby style Computer Mouse Car.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": null,
+      "sourceFields": {
+        "Alignment": "(Stained)",
+        "Version": "(Gigabyte)",
+        "Configuration": "(Alloy,Voltricity)",
+        "Classification": "Rodent Ride Sprite",
+        "Description": "\"Demolition Derby style Computer Mouse Car.\""
+      }
+    },
+    {
+      "id": "rawbyte",
+      "dex": "084",
+      "name": "RawByte",
+      "status": "draft",
+      "alignments": [
+        "Pristine"
+      ],
+      "alignmentSource": "(Pristine)",
+      "configurations": [
+        "Voltricity"
+      ],
+      "version": "Kilobyte",
+      "classification": "Energy Gathering Sprite",
+      "description": "\"This rabbit like sprite is made of raw data and voltricity. Energy is pulled to it like a magnet.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": null,
+      "sourceFields": {
+        "Alignment": "(Pristine)",
+        "Version": "(Kilobyte)",
+        "Configuration": "(Voltricity)",
+        "Classification": "Energy Gathering Sprite",
+        "Description": "\"This rabbit like sprite is made of raw data and voltricity. Energy is pulled to it like a magnet.\""
+      }
+    },
+    {
+      "id": "batterybunny",
+      "dex": "085",
+      "name": "BatteryBunny",
+      "status": "draft",
+      "alignments": [
+        "Pristine"
+      ],
+      "alignmentSource": "(Pristine)",
+      "configurations": [
+        "Voltricity"
+      ],
+      "version": "Gigabyte",
+      "classification": "Energy Gathering Sprite",
+      "description": "\"This bunny is all charged up. Stored energy increases its speed strength and electrical abilities and moves.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": null,
+      "sourceFields": {
+        "Alignment": "(Pristine)",
+        "Version": "(Gigabyte)",
+        "Configuration": "(Voltricity)",
+        "Classification": "Energy Gathering Sprite",
+        "Description": "\"This bunny is all charged up. Stored energy increases its speed strength and electrical abilities and moves.\""
+      }
+    },
+    {
+      "id": "bloxen",
+      "dex": "086",
+      "name": "blOXen",
+      "status": "draft",
+      "alignments": [
+        "Null"
+      ],
+      "alignmentSource": "(Null)",
+      "configurations": [
+        "Seismic",
+        "Financial"
+      ],
+      "version": "Gigabyte",
+      "classification": "Block Chain Sprite",
+      "description": "\"These oxen like sprites carry all data through the block chain of information, behemoth of blox themselves.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": null,
+      "sourceFields": {
+        "Alignment": "(Null)",
+        "Version": "(Gigabyte)",
+        "Configuration": "(Seismic,Financial)",
+        "Classification": "Block Chain Sprite",
+        "Description": "\"These oxen like sprites carry all data through the block chain of information, behemoth of blox themselves.\""
+      }
+    },
+    {
+      "id": "courtfoal",
+      "dex": "087",
+      "name": "CourtFoal",
+      "status": "draft",
+      "alignments": [
+        "Stained"
+      ],
+      "alignmentSource": "(Stained)",
+      "configurations": [
+        "Mystic",
+        "Spam"
+      ],
+      "version": "Gigabyte",
+      "classification": "Royal Court Sprite",
+      "description": "\"The Jester of the court, known for his trickory, ability to transform and disappear, and his intelligence.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": null,
+      "sourceFields": {
+        "Alignment": "(Stained)",
+        "Version": "(Gigabyte)",
+        "Configuration": "(Mystic, Spam)",
+        "Classification": "Royal Court Sprite",
+        "Description": "\"The Jester of the court, known for his trickory, ability to transform and disappear, and his intelligence.\""
+      }
+    },
+    {
+      "id": "equeenien",
+      "dex": "088",
+      "name": "EQueenien",
+      "status": "draft",
+      "alignments": [
+        "Pristine"
+      ],
+      "alignmentSource": "(Pristine)",
+      "configurations": [
+        "Neural",
+        "Mystic"
+      ],
+      "version": "Gigabyte",
+      "classification": "Royal Court Sprite",
+      "description": "\"The Queen of the Royal Court known to be the fairer of the three with beauty brains and a loving demeanor.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": null,
+      "sourceFields": {
+        "Alignment": "(Pristine)",
+        "Version": "(Gigabyte)",
+        "Configuration": "(Neural, Mystic)",
+        "Classification": "Royal Court Sprite",
+        "Description": "\"The Queen of the Royal Court known to be the fairer of the three with beauty brains and a loving demeanor.\""
+      }
+    },
+    {
+      "id": "kingcolt",
+      "dex": "089",
+      "name": "KingColt",
+      "status": "draft",
+      "alignments": [
+        "Null"
+      ],
+      "alignmentSource": "(Null)",
+      "configurations": [
+        "Celestial",
+        "Cipher"
+      ],
+      "version": "Gigabyte",
+      "classification": "Royal Court Sprite",
+      "description": "\"The King of the Court, younger than his betrothed he is rambunctios and wreckless but will be a fine stallion warrior one day.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": null,
+      "sourceFields": {
+        "Alignment": "(Null)",
+        "Version": "(Gigabyte)",
+        "Configuration": "(Celestial, Cipher)",
+        "Classification": "Royal Court Sprite",
+        "Description": "\"The King of the Court, younger than his betrothed he is rambunctios and wreckless but will be a fine stallion warrior one day.\""
+      }
+    },
+    {
+      "id": "capricore",
+      "dex": "090",
+      "name": "CapriCore",
+      "status": "draft",
+      "alignments": [
+        "Null"
+      ],
+      "alignmentSource": "(Null)",
+      "configurations": [
+        "Neural"
+      ],
+      "version": "Kilobyte",
+      "classification": "Data Download Sprite",
+      "description": "\"This goat like core sprite loves to download and store data\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": null,
+      "sourceFields": {
+        "Alignment": "(Null)",
+        "Version": "(Kilobyte)",
+        "Configuration": "(Neural)",
+        "Classification": "Data Download Sprite",
+        "Description": "\"This goat like core sprite loves to download and store data\""
+      }
+    },
+    {
+      "id": "rampage",
+      "dex": "091",
+      "name": "RamPage",
+      "status": "draft",
+      "alignments": [
+        "Null"
+      ],
+      "alignmentSource": "(Null)",
+      "configurations": [
+        "Neural",
+        "Quantum"
+      ],
+      "version": "Megabyte",
+      "classification": "Data Download Sprite",
+      "description": "\"This RAM based sprite downloads pages and pages of data for its collection.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": null,
+      "sourceFields": {
+        "Alignment": "(Null)",
+        "Version": "(Megabyte)",
+        "Configuration": "(Neural/Quantum)",
+        "Classification": "Data Download Sprite",
+        "Description": "\"This RAM based sprite downloads pages and pages of data for its collection.\""
+      }
+    },
+    {
+      "id": "ibexabyte",
+      "dex": "092",
+      "name": "IbexaByte",
+      "status": "draft",
+      "alignments": [
+        "Null"
+      ],
+      "alignmentSource": "(Null)",
+      "configurations": [
+        "Neural",
+        "Quantum"
+      ],
+      "version": "Gigabyte",
+      "classification": "Data Download Sprite",
+      "description": "\"This Sprites large intimidating horns and grand stature are reminiscent of the beautiful ibex, it has become an index of massive data \"",
+      "rarity": null,
+      "form": null,
+      "legacyId": null,
+      "sourceFields": {
+        "Alignment": "(Null)",
+        "Version": "(Gigabyte)",
+        "Configuration": "(Neural/Quantum)",
+        "Classification": "Data Download Sprite",
+        "Description": "\"This Sprites large intimidating horns and grand stature are reminiscent of the beautiful ibex, it has become an index of massive data \""
+      }
+    },
+    {
+      "id": "scamra",
+      "dex": "093",
+      "name": "Scamra",
+      "status": "draft",
+      "alignments": [
+        "Stained"
+      ],
+      "alignmentSource": "(Stained)",
+      "configurations": [
+        "Temporal"
+      ],
+      "version": "Kilobyte",
+      "classification": "Image Capture Sprite",
+      "description": "\"Scamra see everything and tend to rip people off based on the imagery they have, the perks of being a walking camera.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": null,
+      "sourceFields": {
+        "Alignment": "(Stained)",
+        "Version": "(Kilobyte)",
+        "Configuration": "(Temporal)",
+        "Classification": "Image Capture Sprite",
+        "Description": "\"Scamra see everything and tend to rip people off based on the imagery they have, the perks of being a walking camera.\""
+      }
+    },
+    {
+      "id": "scamcorder",
+      "dex": "094",
+      "name": "ScamCorder",
+      "status": "draft",
+      "alignments": [
+        "Stained"
+      ],
+      "alignmentSource": "(Stained)",
+      "configurations": [
+        "Spam",
+        "Temporal"
+      ],
+      "version": "Megabyte",
+      "classification": "Image Capture Sprite",
+      "description": "\"Now with the ability to record video this camcorder like sprite captures many images per second.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": null,
+      "sourceFields": {
+        "Alignment": "(Stained)",
+        "Version": "(Megabyte)",
+        "Configuration": "(Spam/Temporal)",
+        "Classification": "Image Capture Sprite",
+        "Description": "\"Now with the ability to record video this camcorder like sprite captures many images per second.\""
+      }
+    },
+    {
+      "id": "the-scameraman",
+      "dex": "095",
+      "name": "The Scameraman",
+      "status": "draft",
+      "alignments": [
+        "Stained"
+      ],
+      "alignmentSource": "(Stained)",
+      "configurations": [
+        "Spam",
+        "Temporal"
+      ],
+      "version": "Gigabyte",
+      "classification": "Image Capture Sprite",
+      "description": "\"He who is behind the camera has seen all there is to capture. This Humanoid Cameraman is known far and wide for being the see all sprite.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": null,
+      "sourceFields": {
+        "Alignment": "(Stained)",
+        "Version": "(Gigabyte)",
+        "Configuration": "(Spam/Temporal)",
+        "Classification": "Image Capture Sprite",
+        "Description": "\"He who is behind the camera has seen all there is to capture. This Humanoid Cameraman is known far and wide for being the see all sprite.\""
+      }
+    },
+    {
+      "id": "sweetsleet",
+      "dex": "096",
+      "name": "SweetSleet",
+      "status": "draft",
+      "alignments": [
+        "Stained"
+      ],
+      "alignmentSource": "(Stained)",
+      "configurations": [
+        "Cryo"
+      ],
+      "version": "Kilobyte",
+      "classification": "Ice Terror Sprite",
+      "description": "\"This sweet smelling and tasting sprite sprang forth from cooling systems when the null waves came through the planet.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": null,
+      "sourceFields": {
+        "Alignment": "(Stained)",
+        "Version": "(Kilobyte)",
+        "Configuration": "(Cryo)",
+        "Classification": "Ice Terror Sprite",
+        "Description": "\"This sweet smelling and tasting sprite sprang forth from cooling systems when the null waves came through the planet.\""
+      }
+    },
+    {
+      "id": "icescream",
+      "dex": "097",
+      "name": "IceScream",
+      "status": "draft",
+      "alignments": [
+        "Stained"
+      ],
+      "alignmentSource": "(Stained)",
+      "configurations": [
+        "Cryo",
+        "Acoustic"
+      ],
+      "version": "Megabyte",
+      "classification": "Ice Terror Sprite",
+      "description": "\"This walking ice cream bar waits for someone to pick it up so it can terrify them with a horrendous scream and a frosty bite to the hand.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": null,
+      "sourceFields": {
+        "Alignment": "(Stained)",
+        "Version": "(Megabyte)",
+        "Configuration": "(Cryo,Acoustic)",
+        "Classification": "Ice Terror Sprite",
+        "Description": "\"This walking ice cream bar waits for someone to pick it up so it can terrify them with a horrendous scream and a frosty bite to the hand.\""
+      }
+    },
+    {
+      "id": "frigidjinn",
+      "dex": "098",
+      "name": "FrigiDjinn",
+      "status": "draft",
+      "alignments": [
+        "Pristine"
+      ],
+      "alignmentSource": "(Pristine)",
+      "configurations": [
+        "Cryo",
+        "Mystic"
+      ],
+      "version": "Megabyte",
+      "classification": "Refrigeration Spirit Sprite",
+      "description": "\"Sprites that love keeping things cold used for all kinds of cooling systems and problems.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": null,
+      "sourceFields": {
+        "Alignment": "(Pristine)",
+        "Version": "(Megabyte)",
+        "Configuration": "(Cryo,Mystic)",
+        "Classification": "Refrigeration Spirit Sprite",
+        "Description": "\"Sprites that love keeping things cold used for all kinds of cooling systems and problems.\""
+      }
+    },
+    {
+      "id": "refrigidjinn",
+      "dex": "099",
+      "name": "ReFrigiDjinn",
+      "status": "draft",
+      "alignments": [
+        "Pristine"
+      ],
+      "alignmentSource": "(Pristine)",
+      "configurations": [
+        "Cryo",
+        "Mystic"
+      ],
+      "version": "Gigabyte",
+      "classification": "refrigeration Spirit Sprite",
+      "description": "\"When a FrigiDjinn takes in the coolant of 10 FrigiDjinn it becomes RefrigiDjinn. Two times colder, Two times more deadlier.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": null,
+      "sourceFields": {
+        "Alignment": "(Pristine)",
+        "Version": "(Gigabyte)",
+        "Configuration": "(Cryo,Mystic)",
+        "Classification": "refrigeration Spirit Sprite",
+        "Description": "\"When a FrigiDjinn takes in the coolant of 10 FrigiDjinn it becomes RefrigiDjinn. Two times colder, Two times more deadlier.\""
+      }
+    },
+    {
+      "id": "hyperboreant",
+      "dex": "100",
+      "name": "HyperboreAnt",
+      "status": "draft",
+      "alignments": [
+        "Null"
+      ],
+      "alignmentSource": "(Null)",
+      "configurations": [
+        "Quantum",
+        "Cryo"
+      ],
+      "version": "Kilobyte",
+      "classification": "Cold Storage Sprite",
+      "description": "\"Armies of Hyperboreants freeze assets, cold store tons of data, bore holes and caverns in frozen lands for storage space.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": null,
+      "sourceFields": {
+        "Alignment": "(Null)",
+        "Version": "(Kilobyte)",
+        "Configuration": "(Quantum,Cryo)",
+        "Classification": "Cold Storage Sprite",
+        "Description": "\"Armies of Hyperboreants freeze assets, cold store tons of data, bore holes and caverns in frozen lands for storage space.\""
+      }
+    },
+    {
+      "id": "snowskiito",
+      "dex": "101",
+      "name": "SnowSkiito",
+      "status": "draft",
+      "alignments": [
+        "Pristine"
+      ],
+      "alignmentSource": "(Pristine)",
+      "configurations": [
+        "Cryo",
+        "Thermal"
+      ],
+      "version": "Gigabyte",
+      "classification": "Temperature Balance Sprite",
+      "description": "\"Sprite resembling a mosquito known to sometime bite freezing humans to warm them back to life.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": null,
+      "sourceFields": {
+        "Alignment": "(Pristine)",
+        "Version": "(Gigabyte)",
+        "Configuration": "(Cryo,Thermal)",
+        "Classification": "Temperature Balance Sprite",
+        "Description": "\"Sprite resembling a mosquito known to sometime bite freezing humans to warm them back to life.\""
+      }
+    },
+    {
+      "id": "laysirzard",
+      "dex": "102",
+      "name": "LaySirZard",
+      "status": "draft",
+      "alignments": [
+        "Stained"
+      ],
+      "alignmentSource": "(Stained)",
+      "configurations": [
+        "Thermal"
+      ],
+      "version": "Megabyte",
+      "classification": "Laser Lizard Sprite",
+      "description": "\"This sirly lizard sprite has the ability to shoot lazers of many kinds from its eyes.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": null,
+      "sourceFields": {
+        "Alignment": "(Stained)",
+        "Version": "(Megabyte)",
+        "Configuration": "(Thermal)",
+        "Classification": "Laser Lizard Sprite",
+        "Description": "\"This sirly lizard sprite has the ability to shoot lazers of many kinds from its eyes.\""
+      }
+    },
+    {
+      "id": "blinkulb",
+      "dex": "103",
+      "name": "BlinKulb",
+      "status": "draft",
+      "alignments": [
+        "Pristine"
+      ],
+      "alignmentSource": "(Pristine)",
+      "configurations": [
+        "Voltricity"
+      ],
+      "version": "Kilobyte",
+      "classification": "Light Source Sprite",
+      "description": "\"A small blinking light bulb sprite which occasionaly surges with energy\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": null,
+      "sourceFields": {
+        "Alignment": "(Pristine)",
+        "Version": "(Kilobyte)",
+        "Configuration": "(Voltricity)",
+        "Classification": "Light Source Sprite",
+        "Description": "\"A small blinking light bulb sprite which occasionaly surges with energy\""
+      }
+    },
+    {
+      "id": "bulblink",
+      "dex": "104",
+      "name": "BulBlink",
+      "status": "draft",
+      "alignments": [
+        "Pristine"
+      ],
+      "alignmentSource": "(Pristine)",
+      "configurations": [
+        "Voltricity",
+        "Thermal"
+      ],
+      "version": "Megabyte",
+      "classification": "Light Source Sprite",
+      "description": "\"The Bulb is larger and the electricty is more stable now, a small crack spews smoke and fire.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": null,
+      "sourceFields": {
+        "Alignment": "(Pristine)",
+        "Version": "(Megabyte)",
+        "Configuration": "(Voltricity,Thermal)",
+        "Classification": "Light Source Sprite",
+        "Description": "\"The Bulb is larger and the electricty is more stable now, a small crack spews smoke and fire.\""
+      }
+    },
+    {
+      "id": "bulblight",
+      "dex": "105",
+      "name": "BulBlight",
+      "status": "draft",
+      "alignments": [
+        "Pristine"
+      ],
+      "alignmentSource": "(Pristine)",
+      "configurations": [
+        "Voltricity",
+        "Thermal"
+      ],
+      "version": "Gigabyte",
+      "classification": "Light Source Sprite",
+      "description": "\"Bulblight can now change to any color and produce fire and smoke and lighting and light. Its black light when it burns out spews from a crack in the bulb spewing smoke and fire.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": null,
+      "sourceFields": {
+        "Alignment": "(Pristine)",
+        "Version": "(Gigabyte)",
+        "Configuration": "(Voltricity,Thermal)",
+        "Classification": "Light Source Sprite",
+        "Description": "\"Bulblight can now change to any color and produce fire and smoke and lighting and light. Its black light when it burns out spews from a crack in the bulb spewing smoke and fire.\""
+      }
+    },
+    {
+      "id": "satellamp",
+      "dex": "106",
+      "name": "Satellamp",
+      "status": "draft",
+      "alignments": [
+        "Null"
+      ],
+      "alignmentSource": "(Null)",
+      "configurations": [
+        "Aether"
+      ],
+      "version": "Kilobyte",
+      "classification": "Orbital Beacon",
+      "description": "\"Galaxy faering Lamp like space craft sprites that created a sky network when the null king arrived.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": null,
+      "sourceFields": {
+        "Alignment": "(Null)",
+        "Version": "(Kilobyte)",
+        "Configuration": "(Aether)",
+        "Classification": "Orbital Beacon",
+        "Description": "\"Galaxy faering Lamp like space craft sprites that created a sky network when the null king arrived.\""
+      }
+    },
+    {
+      "id": "satellantern",
+      "dex": "107",
+      "name": "Satellantern",
+      "status": "draft",
+      "alignments": [
+        "Null"
+      ],
+      "alignmentSource": "(Null)",
+      "configurations": [
+        "Celestial",
+        "Aether"
+      ],
+      "version": "Megabyte",
+      "classification": "Orbital Beacon",
+      "description": "\"Larger versions now lantern like space craft sprites, they started communicating and were found to be quite docile and able to be tamed and worked with.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": null,
+      "sourceFields": {
+        "Alignment": "(Null)",
+        "Version": "(Megabyte)",
+        "Configuration": "(Celestial, Aether)",
+        "Classification": "Orbital Beacon",
+        "Description": "\"Larger versions now lantern like space craft sprites, they started communicating and were found to be quite docile and able to be tamed and worked with.\""
+      }
+    },
+    {
+      "id": "satellighthouse",
+      "dex": "108",
+      "name": "Satellighthouse",
+      "status": "draft",
+      "alignments": [
+        "Null"
+      ],
+      "alignmentSource": "(Null)",
+      "configurations": [
+        "Celestial",
+        "Aether"
+      ],
+      "version": "Gigabyte",
+      "classification": "Orbital Beacon",
+      "description": "\"The Largest of the satellite craft sprites, it takes trusted admins and leaders on trips to space and to act as a beacon, waypoint, and planetary travel platform\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": null,
+      "sourceFields": {
+        "Alignment": "(Null)",
+        "Version": "(Gigabyte)",
+        "Configuration": "(Celestial, Aether)",
+        "Classification": "Orbital Beacon",
+        "Description": "\"The Largest of the satellite craft sprites, it takes trusted admins and leaders on trips to space and to act as a beacon, waypoint, and planetary travel platform\""
+      }
+    },
+    {
+      "id": "impyrewalrus",
+      "dex": "109",
+      "name": "ImPyreWalrus",
+      "status": "draft",
+      "alignments": [
+        "Pristine"
+      ],
+      "alignmentSource": "(Pristine)",
+      "configurations": [
+        "Thermal",
+        "Cipher"
+      ],
+      "version": "Gigabyte",
+      "classification": "Fire Wall Sprite",
+      "description": "\"A Massive Fire Walrus that protects networks and connections of the dataverse. it consistenly burns code and tokens keeping the wall alive.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": null,
+      "sourceFields": {
+        "Alignment": "(Pristine)",
+        "Version": "(Gigabyte)",
+        "Configuration": "(Thermal, Cipher)",
+        "Classification": "Fire Wall Sprite",
+        "Description": "\"A Massive Fire Walrus that protects networks and connections of the dataverse. it consistenly burns code and tokens keeping the wall alive.\""
+      }
+    },
+    {
+      "id": "stopwatcher",
+      "dex": "110",
+      "name": "StopWatcher",
+      "status": "draft",
+      "alignments": [
+        "Pristine"
+      ],
+      "alignmentSource": "(Pristine)",
+      "configurations": [
+        "Temporal"
+      ],
+      "version": "Gigabyte",
+      "classification": "Time Police Sprite",
+      "description": "\"The Stopwatch humanoid sprite who protects against temporal attacks and investigates time related crime and events, a perfect counter part to his partner in the time police.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": null,
+      "sourceFields": {
+        "Alignment": "(Pristine)",
+        "Version": "(Gigabyte)",
+        "Configuration": "(Temporal)",
+        "Classification": "Time Police Sprite",
+        "Description": "\"The Stopwatch humanoid sprite who protects against temporal attacks and investigates time related crime and events, a perfect counter part to his partner in the time police.\""
+      }
+    },
+    {
+      "id": "timepeacemen",
+      "dex": "111",
+      "name": "TimePeaceMen",
+      "status": "draft",
+      "alignments": [
+        "Pristine"
+      ],
+      "alignmentSource": "(Pristine)",
+      "configurations": [
+        "Temporal"
+      ],
+      "version": "Gigabyte",
+      "classification": "Time Police Sprite",
+      "description": "\"The Pocket watch humanoid sprite who protects against temporal crimes and attacks, a perfect counter part to his parner in the time police. \"",
+      "rarity": null,
+      "form": null,
+      "legacyId": null,
+      "sourceFields": {
+        "Alignment": "(Pristine)",
+        "Version": "(Gigabyte)",
+        "Configuration": "(Temporal)",
+        "Classification": "Time Police Sprite",
+        "Description": "\"The Pocket watch humanoid sprite who protects against temporal crimes and attacks, a perfect counter part to his parner in the time police. \""
+      }
+    },
+    {
+      "id": "sizemolegraph",
+      "dex": "112",
+      "name": "SizeMolegraph",
+      "status": "draft",
+      "alignments": [
+        "Stained"
+      ],
+      "alignmentSource": "(Stained)",
+      "configurations": [
+        "Seismic",
+        "Neural"
+      ],
+      "version": "Megabyte",
+      "classification": "Subterranean Sensor Sprite",
+      "description": "\"These quite big moles give rides to underground explorers and help track and subterranean movement or seismic activity. They process this information in collaboration with other sprites and humans.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": null,
+      "sourceFields": {
+        "Alignment": "(Stained)",
+        "Version": "(Megabyte)",
+        "Configuration": "(Seismic, Neural)",
+        "Classification": "Subterranean Sensor Sprite",
+        "Description": "\"These quite big moles give rides to underground explorers and help track and subterranean movement or seismic activity. They process this information in collaboration with other sprites and humans.\""
+      }
+    },
+    {
+      "id": "gatewaiter",
+      "dex": "113",
+      "name": "GateWaiter",
+      "status": "draft",
+      "alignments": [
+        "Null"
+      ],
+      "alignmentSource": "(Null)",
+      "configurations": [
+        "Quantum",
+        "Aether"
+      ],
+      "version": "Gigabyte",
+      "classification": "Portal Server Sprite",
+      "description": "\"A humanoid sprite that looks like a diner waiter who carrys two platters with sconces that when revieled are portals! He's the local quck travelling provider.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": null,
+      "sourceFields": {
+        "Alignment": "(Null)",
+        "Version": "(Gigabyte)",
+        "Configuration": "(Quantum, Aether)",
+        "Classification": "Portal Server Sprite",
+        "Description": "\"A humanoid sprite that looks like a diner waiter who carrys two platters with sconces that when revieled are portals! He's the local quck travelling provider.\""
+      }
+    },
+    {
+      "id": "scorpbegin",
+      "dex": "114",
+      "name": "ScorpBegin",
+      "status": "draft",
+      "alignments": [
+        "Null"
+      ],
+      "alignmentSource": "(Null*)",
+      "configurations": [
+        "Malware"
+      ],
+      "version": "Kilobyte",
+      "classification": "Background Process Sprite",
+      "description": "\"Dug deep into the code this scorpion is the start of some bad malware.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "scorpbegin",
+      "sourceFields": {
+        "Alignment": "(Null*)",
+        "Version": "(Kilobyte)",
+        "Configuration": "(Malware)",
+        "Classification": "Background Process Sprite",
+        "Description": "\"Dug deep into the code this scorpion is the start of some bad malware.\""
+      }
+    },
+    {
+      "id": "scorprocess",
+      "dex": "115",
+      "name": "ScorProcess",
+      "status": "draft",
+      "alignments": [
+        "Null"
+      ],
+      "alignmentSource": "(Null*)",
+      "configurations": [
+        "Malware",
+        "Cipher"
+      ],
+      "version": "Megabyte",
+      "classification": "Background Process Sprite",
+      "description": "\"Undetected, data aquired this new version of the scorpion sprite begins the process of logging, stealing, editing and deleting whatever it likes.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "scorprocess",
+      "sourceFields": {
+        "Alignment": "(Null*)",
+        "Version": "(Megabyte)",
+        "Configuration": "(Malware,Cipher)",
+        "Classification": "Background Process Sprite",
+        "Description": "\"Undetected, data aquired this new version of the scorpion sprite begins the process of logging, stealing, editing and deleting whatever it likes.\""
+      }
+    },
+    {
+      "id": "scorpyend",
+      "dex": "116",
+      "name": "ScorpyEnd",
+      "status": "draft",
+      "alignments": [
+        "Null"
+      ],
+      "alignmentSource": "(Null*)",
+      "configurations": [
+        "Malware",
+        "Cipher"
+      ],
+      "version": "Gigabyte",
+      "classification": "Background Process Sprite",
+      "description": "\"New programming and data aquired stolen tech and code create a vicious deadly apex predator.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "scorpyend",
+      "sourceFields": {
+        "Alignment": "(Null*)",
+        "Version": "(Gigabyte)",
+        "Configuration": "(Malware,Cipher)",
+        "Classification": "Background Process Sprite",
+        "Description": "\"New programming and data aquired stolen tech and code create a vicious deadly apex predator.\""
+      }
+    },
+    {
+      "id": "cranurse",
+      "dex": "117",
+      "name": "CraNurse",
+      "status": "draft",
+      "alignments": [
+        "Pristine"
+      ],
+      "alignmentSource": "(Pristine*)",
+      "configurations": [
+        "Mystic"
+      ],
+      "version": "Kilobyte",
+      "classification": "Physician Crustation Sprite",
+      "description": "\"This crab was born to care for others, devoted to help sprites become their healthiest selves. Carrying a Clipboard and a Sword sized Pencil(The same weapon as keyboard warrior, when he is hurt he comes to the nurse to get patched up and he asks to borrow a pencil if his is broke.)\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "cranurse",
+      "sourceFields": {
+        "Alignment": "(Pristine*)",
+        "Version": "(Kilobyte)",
+        "Configuration": "(Mystic)",
+        "Classification": "Physician Crustation Sprite",
+        "Description": "\"This crab was born to care for others, devoted to help sprites become their healthiest selves. Carrying a Clipboard and a Sword sized Pencil(The same weapon as keyboard warrior, when he is hurt he comes to the nurse to get patched up and he asks to borrow a pencil if his is broke.)\""
+      }
+    },
+    {
+      "id": "cradocter",
+      "dex": "118",
+      "name": "CraDocter",
+      "status": "draft",
+      "alignments": [
+        "Pristine"
+      ],
+      "alignmentSource": "(Pristine*)",
+      "configurations": [
+        "Mystic",
+        "Celestial"
+      ],
+      "version": "Megabyte",
+      "classification": "Physician Crustation Sprite",
+      "description": "\"More experienced in the health trade this crab is a certified doctor. His stethescope and doctors coat part of his attire, he holds an ax sized rubber mallet for checking reflexes.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "cradocter",
+      "sourceFields": {
+        "Alignment": "(Pristine*)",
+        "Version": "(Megabyte)",
+        "Configuration": "(Mystic,Celestial)",
+        "Classification": "Physician Crustation Sprite",
+        "Description": "\"More experienced in the health trade this crab is a certified doctor. His stethescope and doctors coat part of his attire, he holds an ax sized rubber mallet for checking reflexes.\""
+      }
+    },
+    {
+      "id": "crasurgen",
+      "dex": "119",
+      "name": "CraSurgen",
+      "status": "draft",
+      "alignments": [
+        "Pristine"
+      ],
+      "alignmentSource": "(Pristine*)",
+      "configurations": [
+        "Mystic",
+        "Celestial"
+      ],
+      "version": "Gigabyte",
+      "classification": "Physician Crustation Sprite",
+      "description": "\"Years of experience have made this crustation the go to Surgeon and medical advisor around. His scrubs have scatters of all kinds of colored data blood on them and he holds his spear sized scalpel\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "crasurgen",
+      "sourceFields": {
+        "Alignment": "(Pristine*)",
+        "Version": "(Gigabyte)",
+        "Configuration": "(Mystic,Celestial)",
+        "Classification": "Physician Crustation Sprite",
+        "Description": "\"Years of experience have made this crustation the go to Surgeon and medical advisor around. His scrubs have scatters of all kinds of colored data blood on them and he holds his spear sized scalpel\""
+      }
+    },
+    {
+      "id": "cralyric",
+      "dex": "120",
+      "name": "CraLyric",
+      "status": "draft",
+      "alignments": [
+        "Stained"
+      ],
+      "alignmentSource": "(Stained*)",
+      "configurations": [
+        "Spectral"
+      ],
+      "version": "Kilobyte",
+      "classification": "Musician Crustation Sprite",
+      "description": "\"This ghost like crab plays the bow of his violin making it sing.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "cralyric",
+      "sourceFields": {
+        "Alignment": "(Stained*)",
+        "Version": "(Kilobyte)",
+        "Configuration": "(Spectral)",
+        "Classification": "Musician Crustation Sprite",
+        "Description": "\"This ghost like crab plays the bow of his violin making it sing.\""
+      }
+    },
+    {
+      "id": "crachorus",
+      "dex": "121",
+      "name": "CraChorus",
+      "status": "draft",
+      "alignments": [
+        "Stained"
+      ],
+      "alignmentSource": "(Stained*)",
+      "configurations": [
+        "Acoustic",
+        "Spectral"
+      ],
+      "version": "Megabyte",
+      "classification": "Musician Crustation Sprite",
+      "description": "\"Equiped with a tuba and violin, this sevaunt crustation makes those instruments speak.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "crachorus",
+      "sourceFields": {
+        "Alignment": "(Stained*)",
+        "Version": "(Megabyte)",
+        "Configuration": "(Acoustic,Spectral)",
+        "Classification": "Musician Crustation Sprite",
+        "Description": "\"Equiped with a tuba and violin, this sevaunt crustation makes those instruments speak.\""
+      }
+    },
+    {
+      "id": "crasymphony",
+      "dex": "122",
+      "name": "CraSymphony",
+      "status": "draft",
+      "alignments": [
+        "Stained"
+      ],
+      "alignmentSource": "(Stained*)",
+      "configurations": [
+        "Acoustic",
+        "Spectral"
+      ],
+      "version": "Gigabyte",
+      "classification": "Musician Crustation Sprite",
+      "description": "\"A pipe organ became his new shell and CraSymphony was born from the trinity of instruments\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "crasymphony",
+      "sourceFields": {
+        "Alignment": "(Stained*)",
+        "Version": "(Gigabyte)",
+        "Configuration": "(Acoustic,Spectral)",
+        "Classification": "Musician Crustation Sprite",
+        "Description": "\"A pipe organ became his new shell and CraSymphony was born from the trinity of instruments\""
+      }
+    },
+    {
+      "id": "leorust",
+      "dex": "123",
+      "name": "LeoRust",
+      "status": "draft",
+      "alignments": [
+        "Stained"
+      ],
+      "alignmentSource": "(Stained*)",
+      "configurations": [
+        "Alloy"
+      ],
+      "version": "Kilobyte",
+      "classification": "Metal Leo Sprite",
+      "description": "\"Rusting metal lion cub, they are known to scrap relentlessly. Quite a few become broken into pieces ceasing to work.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "leorust",
+      "sourceFields": {
+        "Alignment": "(Stained*)",
+        "Version": "(Kilobyte)",
+        "Configuration": "(Alloy)",
+        "Classification": "Metal Leo Sprite",
+        "Description": "\"Rusting metal lion cub, they are known to scrap relentlessly. Quite a few become broken into pieces ceasing to work.\""
+      }
+    },
+    {
+      "id": "leowreck",
+      "dex": "124",
+      "name": "LeoWreck",
+      "status": "draft",
+      "alignments": [
+        "Stained"
+      ],
+      "alignmentSource": "(Stained*)",
+      "configurations": [
+        "Alloy"
+      ],
+      "version": "Megabyte",
+      "classification": "Metal Leo Sprite",
+      "description": "\"Rusted metal adolescent lion cub pieced together from the discarded scraps of battle torn leorust.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "leowreck",
+      "sourceFields": {
+        "Alignment": "(Stained*)",
+        "Version": "(Megabyte)",
+        "Configuration": "(Alloy)",
+        "Classification": "Metal Leo Sprite",
+        "Description": "\"Rusted metal adolescent lion cub pieced together from the discarded scraps of battle torn leorust.\""
+      }
+    },
+    {
+      "id": "leoruin",
+      "dex": "125",
+      "name": "LeoRuin",
+      "status": "draft",
+      "alignments": [
+        "Stained"
+      ],
+      "alignmentSource": "(Stained*)",
+      "configurations": [
+        "Alloy"
+      ],
+      "version": "Gigabyte",
+      "classification": "Metal Leo Sprite",
+      "description": "\"Master weapon of metal and feline, full grown battle lion made of the best found scrap pieces and upgraded along the battle path.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "leoruin",
+      "sourceFields": {
+        "Alignment": "(Stained*)",
+        "Version": "(Gigabyte)",
+        "Configuration": "(Alloy)",
+        "Classification": "Metal Leo Sprite",
+        "Description": "\"Master weapon of metal and feline, full grown battle lion made of the best found scrap pieces and upgraded along the battle path.\""
+      }
+    },
+    {
+      "id": "leonot",
+      "dex": "126",
+      "name": "LeoNot",
+      "status": "draft",
+      "alignments": [
+        "Null"
+      ],
+      "alignmentSource": "(Null*)",
+      "configurations": [
+        "Spectral"
+      ],
+      "version": "Kilobyte",
+      "classification": "UndeadData Leo Sprite",
+      "description": "\"Nullified leovolt became dead data, this null lion cub is spooky without his Voltricity.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "leonot",
+      "sourceFields": {
+        "Alignment": "(Null*)",
+        "Version": "(Kilobyte)",
+        "Configuration": "(Spectral)",
+        "Classification": "UndeadData Leo Sprite",
+        "Description": "\"Nullified leovolt became dead data, this null lion cub is spooky without his Voltricity.\""
+      }
+    },
+    {
+      "id": "leonill",
+      "dex": "127",
+      "name": "LeoNill",
+      "status": "draft",
+      "alignments": [
+        "Null"
+      ],
+      "alignmentSource": "(Null*)",
+      "configurations": [
+        "Spectral"
+      ],
+      "version": "Megabyte",
+      "classification": "UndeadData Leo Sprite",
+      "description": "\"Even as a null teenage lion he looks scarier.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "leonill",
+      "sourceFields": {
+        "Alignment": "(Null*)",
+        "Version": "(Megabyte)",
+        "Configuration": "(Spectral)",
+        "Classification": "UndeadData Leo Sprite",
+        "Description": "\"Even as a null teenage lion he looks scarier.\""
+      }
+    },
+    {
+      "id": "leonone",
+      "dex": "128",
+      "name": "LeoNone",
+      "status": "draft",
+      "alignments": [
+        "Null"
+      ],
+      "alignmentSource": "(Null*)",
+      "configurations": [
+        "Spectral"
+      ],
+      "version": "Gigabyte",
+      "classification": "UndeadData Leo Sprite",
+      "description": "\"A fully grown nullified spectral apparition lion, even in death he's a loyal friend.\"",
+      "rarity": null,
+      "form": null,
+      "legacyId": "leonone",
+      "sourceFields": {
+        "Alignment": "(Null*)",
+        "Version": "(Gigabyte)",
+        "Configuration": "(Spectral)",
+        "Classification": "UndeadData Leo Sprite",
+        "Description": "\"A fully grown nullified spectral apparition lion, even in death he's a loyal friend.\""
+      }
+    }
+  ],
+  "upgrades": [],
+  "relationships": [],
+  "collections": [],
+  "sourceDocument": {
+    "name": "DATABYTESPRITESDATA-V28-Numbered.txt",
+    "text": "DATABYTE SPRITES: Data Sprite Creatures appear from electronic devices, signals, data(etc.)\n\n*Controllers of sprites are known as ADMINS\n\n*They are captured and storred in DATABYTECOINS\n\n*VersionUpgrade - A sprites ability to upgrade their code and become a new sprite(Evolve)\n\nVersions: Kilobytes, Megabytes, Gigabytes, *Terrorbytes\nKilobytes are usually more comonly found sprites and sprites that have large populations. They gain experience quickly.\nMegabyte sprites are more uncommon with lesser populations. They gain experience at a moderate pace.\nGigabyte sprites are rarer with small populations.They gain experience data the slowest.\n*Terrorbyte (Reserved For Special Terrifying forms)\n\n*Sprites also have *Alignments; Pristine, Stained, and Null. Pristine cleanses stained, Stained stains Null, Null nullifies Pristine.\n\n*Sprites have different *Configurations(types)they include; Mystic, Voltricity, Acoustic, Torrent, Thermal, Organic, Malware, Analog, Quantum, Financial, Temporal, Spam, Cryo, Alloy, Spectral, Cipher, Neural, Celestial, Aether, Seismic\n\n*DATABYTELIGHTCODE is the language of the sprites.\n\n1. Leovolt\nAlignment- (Pristine*)\nVersion- (Kilobyte)\nConfiguration- (Voltricity)\nClassification- Voltricity Lion Sprite\nDescription- \"Lion Cub. Has Blue electric fur with circuit lines also a lightning bolt at the end of his tail\"\n\n2. Leothor\nAlignment- (Pristine*)\nVersion- (Megabyte)\nConfiguration- (Voltricity)\nClassification- Voltricity Lion Sprite\nDescription- \"An adolescent Lion with blue electic fur, with circuit line patterns. with a tail with a lightning bolt end\"\n\n3. Leozues\nAlignment- (Pristine*)\nVersion- (Gigabyte)\nConfiguration- (Voltricity)\nClassification- Voltricity Lion Sprite\nDescription- \"A full grown lion with blue electric fur and energy charged main. Circuit patterns cover it's fur, with a larger lightning bolt on the end of its tail.\"\n\n4. Crabician\nAlignment- (Null*)\nVersion- (Kilobyte)\nConfiguration- (Mystic)\nClassification- Magician Crustation Sprite\nDescription- \"An apprentice mage crab\"\n\n5. Crabizard\nAlignment- (Null*)\nVersion- (Megabyte)\nConfiguration- (Mystic)\nClassification- Magician Crustation Sprite\nDescription- \"A full fledged wizard crab\"\n\n6. Crabzaster\nAlignment- (Null*)\nVersion- (Gigabyte)\nConfiguration- (Mystic)\nClassification- Magician Crustation Sprite\nDescription- \"A Sorcerer Supreme master crab\"\n\n7. Scorpyone\nAlignment- (Stained*)\nVersion- (Kilobyte)\nConfiguration- (Alloy)\nClassification- Symbiotic Arachnid Sprite\nDescription- \"A one eyed orange robotic stained configuration scorpion.\"\n\n8. Scorpytwo\nAlignment- (Stained*, Pristine*)\nVersion- (Megabyte)\nConfiguration- (Alloy)\nClassification- Symbiotic Arachnid Sprite\nDescription- \"A robotic stained scorpion & Pristine spider duo.\"\n\n9. Scorpyus\nAlignment- (Stained*, Pristine*)\nVersion- (Gigabyte)\nConfiguration- (Alloy)\nClassification- Symbiotic Arachnid Sprite\nDescription- \"A robotic combined form of the Pristine Spider and Stained scorpion duo\"\n\n10. Kindlekid\nAlignment- (Pristine)\nVersion- (Kilobyte)\nConfiguration- (Thermal)\nClassification- Reactive Ignition RAM Sprite\nDescription- \"A fiery goat kid with random access to memories of fire and energy.\"\n\n11. GaseousGoat\nAlignment- (Pristine)\nVersion- (Megabyte)\nConfiguration- (Thermal, Seismic)\nClassification- Reactive Ignition RAM Sprite\nDescription- \"A gaseous goat made from flame and earth.\"\n\n12. ReactorRam\nAlignment- (Pristine)\nVersion- (Gigabyte)\nConfiguration- (Thermal, Seismic)\nClassification- Reactive Ignition RAM Sprite\nDescription- \"The gas and fire has reached fusion reaction The Ram is now an active reactor.\"\n\n13. SwimPig\nAlignment- (Stained)\nVersion- (Kilobyte)\nConfiguration- (Torrent)\nClassification- Water Sports Sprite\nDescription- \"Swimmer pig in swim trunks and goggles.\"\n\n14. DiveSwine\nAlignment- (Stained)\nVersion- (Megabyte)\nConfiguration- (Torrent)\nClassification- Water Sports Sprite\nDescription- \"Professional Swine diver in one piece dive suit cap and goggles.\"\n\n15. PorkFlop\nAlignment- (Stained)\nVersion- (Gigabyte)\nConfiguration- (Torrent)\nClassification- Water Sports Sprite\nDescription- \"A large boar in a kiddy pool with a cap with goggles on his head with a tube around his waist.\"\n\n16. CoinCalf\nAlignment- (Null)\nVersion- (Kilobyte)\nConfiguration- (Financial)\nClassification- Golden Bovine Sprite\nDescription- a golden calf coin. born as a coin to form into a cash cow when enough money is collected.\n\n17. Cash Cow\nAlignment- (Null)\nVersion- (Megabyte)\nConfiguration- (Financial, Seismic)\nClassification- Golden Bovine Sprite\nDescription- The Golden Cash Cow. Known to give the Coin Calfs from its pockets to those in need.\n\n18. BankerBull\nAlignment- (Null)\nVersion- (Gigabyte)\nConfiguration- (Financial, Seismic)\nClassification- Golden Bovine Sprite\nDescription- After so much gold is aquired BankerBull is born.*\n\n19. Crowupt\nAlignment- (Stained*)\nVersion- (Kilobyte)\nConfiguration- (Acoustic)\nClassification- Corrupt Audio Sprite\nDescription- \"this crow like sprite says many things some you wouldn't want to hear, it fueds with pixel pigeon\"\n\n20. Crowuption\nAlignment- (Stained*)\nVersion- (Megabyte)\nConfiguration- (Acoustic,Spam)\nClassification- Corrupt Audio Sprite\nDescription- \"corrupted further its data expanded to a larger bird with the ability to corrupt sound waves and files\"\n\n21. Crowtastrophe\nAlignment- (Stained*)\nVersion- (Gigabyte)\nConfiguration- (Acoustic,Spam)\nClassification- Corrupt Audio Sprite\nDescription- \"This massive crow/Raven/Thunderbird like sprite can mute an entire village with its acoustic abilities \"\n\n22. PrizePuppy\nAlignment- (Stained)\nVersion- (Kilobyte)\nConfiguration- (Financial)\nClassification- Currency Canine Sprite\nDescription- \"Popular as many peoples first pet, prize puppy brings good luck to you wealth.\"\n\n23. MoneyMutt\nAlignment- (Stained)\nVersion- (Megabyte)\nConfiguration- (Financial)\nClassification- Currency Canine Sprite\nDescription- \"The adolescent mutt scraped up enough cash to become MoneyMutt, a scrappy street dog that know how to get that cash.\"\n\n24. DoughDawg\nAlignment- (Stained)\nVersion- (Gigabyte)\nConfiguration- (Financial)\nClassification- Currency Canine Sprite\nDescription- \"Now comfortable with its accumulated weale DoughDawg makes his life comfortable with its owners and self while being a fantastic guard dog.\n\n25. Primatichord\nAlignment- (Null)\nVersion- (Kilobyte)\nConfiguration- (Acoustic)\nClassification- Musical Monkey Sprite\nDescription- \"A Musical Jack in the box Ai monkey that winds it's own box with its tail to play its song and pop up\"\n\n26. Chimphony\nAlignment- (Null)\nVersion- (Megabyte)\nConfiguration- (Neural,Acoustic)\nClassification- Musical Monkey Sprite\nDescription- \"The monkey is out of the box now! he holds the music box winding it playing it's song with his tail, while he smashes symbols together.\"\n\n27. Orchestrutan\nAlignment- (Null)\nVersion- (Gigabyte)\nConfiguration- (Neural,Acoustic)\nClassification- Musical Monkey Sprite\nDescription- \"This orangutan sprite is an entire one man band with acoustic and digital instruments.\"\n\n28. Clockadile\nAlignment- (Null)\nVersion- (Kilobyte)\nConfiguration- (Analog)\nClassification- Time Flow Sprite\nDescription- \"This crock was born from a coocoo clock\"\n\n29. Aligatorithm\nAlignment- (Null)\nVersion- (Megabyte)\nConfiguration- (Analog,Temporal)\nClassification- Time Flow Sprite\nDescription- \"The digital age came and an algorithm was uploaded into the crock becoming algatorithm\n\n30. Technogatorus\nAlignment- (Null)\nVersion- (Gigabyte)\nConfiguration- (Analog,Temporal)\nClassification- Time Flow Sprite\nDescription- \"As the digital world expanded so did this gators mind it gained abilities to influence time and space\"\n\n31. Fiscalfish\nAlignment- (Pristine)\nVersion- (Kilobyte)\nConfiguration- (Torrent)\nClassification- Financial Flow Sprite\nDescription- \"Green with patterns, reminisce of the paper money of the past. A group of these fish is known as a bank.\" *\n\n32. LoanShark\nAlignment- (Pristine)\nVersion- (Megabyte)\nConfiguration- (Torrent, Financial)\nClassification- Financial Flow Sprite\nDescription- \"Green money print shark.\"\n\n33. AFKWHALE\nAlignment- (Pristine)\nVersion- (Gigabyte)\nConfiguration- (Torrent, Financial)\nClassification- Financial Flow Sprite\nDescription- \"Green financial AFK whale makes money while away \"\n\n34. PrankCaller\nAlignment- (Stained)\nVersion- (Megabyte)\nConfiguration- (Spam)\nClassification- Audio Studio Sprite\nDescription- \"Humanoid telephone prank caller\"\n\n35. KeyboardWarrior\nAlignment- (Null)\nVersion- (Megabyte)\nConfiguration- (Spam)\nClassification- Message Creation Sprite\nDescription- \"Born to fight for what he thinks is right in the moment, this humanoid keyboard weilds a business suit of armor, a pencil sword, and computer mouse shield.\"\n\n36. Troll\nAlignment- (Stained)\nVersion- (Megabyte)\nConfiguration- (Spam, Malware)\nClassification- Abuse Bot Sprite\nDescription- \"a beastly slobbish troll like sprite that has a bad attitude a loud mouth and bad hygiene.\"\n\n37. Landline\nAlignment- (Pristine)\nVersion- (Kilobyte)\nConfiguration- (Analog)\nClassification- Data Transfer Sprite\nDescription- \"A single data transfer cord creature that groups together with others\"\n\n38. Octocable\nAlignment- (Pristine)\nVersion- (Megabyte)\nConfiguration- (Analog)\nClassification- Data Transfer Sprite\nDescription- \"When 8 landline group together they entangle and form octocable. With more processing power his transfer speeds and capabilities have increased.\"\n\n39. Fiberoptopus\nAlignment- (Pristine)\nVersion- (Gigabyte)\nConfiguration- (Analog)\nClassification- Data Transfer Sprite\nDescription- \"This octopus sprite loves transferring data underwater by connecting with other fiberoptopuses\"\n\n40. CassetteKid\nAlignment- (Pristine)\nVersion- (Megabyte)\nConfiguration- (Analog, Acoustic)\nClassification- Data Recording Sprite\nDescription- \"This humanoid cassette sprite loves recording what he hears and remixing it.\"\n\n41. DiskDaddy\nAlignment- (Pristine)\nVersion- (Gigabyte)\nConfiguration- (Analog, Acoustic)\nClassification- Data Recording Sprite\nDescription- \"this disk based upgraded sprite can record data of all types and replay them when needed.\"\n\n42. TechNoblin\nAlignment- (Null)\nVersion- (Kilobyte)\nConfiguration- (Malware)\nClassification- Invasive Mutagenic Sprite\nDescription- \"This goblin like malware has become invasive and mutagenic with rapid multiplication making them sought after by prize hunters.\"\n\n43. TechNomoly\nAlignment- (Null)\nVersion- (Megabyte)\nConfiguration- (Malware,Quantum)\nClassification- Invasive Mutagenic Sprite\nDescription- \"A mutated anomalous goblin sprite that has increased its body, mind, and skills substantially.\"\n\n44. TechNogre\nAlignment- (Null)\nVersion- (Gigabyte)\nConfiguration- (Malware,Quantum)\nClassification- Invasive Mutagenic Sprite\nDescription- \"The real form of the goblin sprite, a technological warrior of strength and power.\"\n\n45. GlitchWyrm\nAlignment- (Stained)\nVersion- (Gigabyte)\nConfiguration- (Malware,Spectral)\nClassification- Interdimensional Glitch Sprite\nDescription- \"Legends say it is a dragon that is hundreds of feet long and glitches as it slips through dimensions. Interdimensional travel possibilities have been considered possible with its cooperation.\"\n\n46. ScreenSavior\nAlignment- (Pristine)\nVersion- (Megabyte)\nConfiguration- (Alloy,Neural)\nClassification- Heroic Display Sprite\nDescription- \"This Tv headed monk does his best to influence with only good. \"\n\n47. MonitorMan\nAlignment- (Pristine)\nVersion- (Gigabyte)\nConfiguration- (Alloy,Neural)\nClassification- Heroic Display Sprite\nDescription- \"This computer monitor headed super hero uses his vision and influence to fight evil.\"\n\n48. DisplayDevil\nAlignment- (Null)\nVersion- (Megabyte)\nConfiguration- (Spectral,Cipher)\nClassification- Demonic Display Sprite\nDescription- \"This mirror faced demon came from the mirror realm to twist our dimension.\"\n\n49. MirrorMaster\nAlignment- (Null)\nVersion- (Gigabyte)\nConfiguration- (Spectral,Cipher)\nClassification- Demonic Display Sprite\nDescription- \"With the face of an ever changing mirror, mirror master casts his reflextion on the world.\"\n\n50. Compressaur\nAlignment- (Pristine)\nVersion- (Gigabyte)\nConfiguration- (Cipher,Quantum)\nClassification- Data Compression Sprite\nDescription- \"This sprite looks like a long necked digital dinosaur that compresses anything with its size, it also shrinks or enlarges.\"\n\n51. PixelPigeon\nAlignment- (Pristine)\nVersion- (Kilobyte)\nConfiguration- (Aether,Acoustic)\nClassification- Data Delivery Sprite\nDescription- \"This bird delivers it all! zip files, images, messages you name it!\"\n\n52. BinaryBear\nAlignment- (Stained)\nVersion- (Megabyte)\nConfiguration- (Neural)\nClassification- Intelligent Toy Sprite\nDescription- \"Your child hood mechanical bear is now alive and ready for action.\"\n\n53. Proxentity\nAlignment- (Null)\nVersion- (Kilobyte)\nConfiguration- (Quantum)\nClassification- Humanoid Aparition Sprite\nDescription- \"Ghostly data forms the image of a humans figure.\"\n\n54. Proxsentience\nAlignment- (Null)\nVersion- (Gigabyte)\nConfiguration- (Quantum,Spectral)\nClassification- Humanoid Aparition Sprite\nDescription- \"Ghostly data hardened to be a gentlemanly data figure.\"\n\n55. Gem-N-Eye\nAlignment- (Pristine,Null)\nVersion- (Gigabyte)\nConfiguration- (Celestial)\nClassification- Reality Duality Sprite\nDescription- \"An all seeing eye holding A sentient Gem, together they are wisdom and love.\"\n\n56. 6.ela (Earth Logic Algorithm)\nAlignment- (Pristine)\nVersion- (Gigabyte)\nConfiguration- (Organic)\nClassification- Earth Logic Algorithm Sprite\nDescription- \"made of organic data this humanoid female sprite was born from the earths electromagnetic fields\"\n\n57. PixelPup\nAlignment- (Null)\nVersion- (Kilobyte)\nConfiguration- (Organic)\nClassification- Social Pack Sprite\nDescription- \"Pixelated wolf pup who shines like the moon.\"\n\n58. WireframeWolf\nAlignment- (Null)\nVersion- (Megabyte)\nConfiguration- (Organic,Neural)\nClassification- Social Pack Sprite\nDescription- \"Full grown wireframe wolf.\"\n\n59. Lupinfinity\nAlignment- (Null)\nVersion- (Gigabyte)\nConfiguration- (Organic,Neural)\nClassification- Social Pack Sprite\nDescription- \"Pack Leader Cybernetic Forever Wolf.\"\n\n60. Centaurcher\nAlignment- (Pristine)\nVersion- (Kilobyte)\nConfiguration- (Organic)\nClassification- Travel Security Sprite\nDescription- \"A small childlike centaur half human half horse carrying a small crossbow.\"\n\n61. Quiver&Colt\nAlignment- (Pristine)\nVersion- (Megabyte)\nConfiguration- (Organic,Cipher)\nClassification- Travel Security Sprite\nDescription- \"The centaur split into a small boy his gun and his trusty stead.\"\n\n62. KernelColtQuiver\nAlignment- (Pristine)\nVersion- (Gigabyte)\nConfiguration- (Organic,Cipher)\nClassification- Travel Security Sprite\nDescription- \"Grown to be a great Kernel of protection, Colt and his horse Quiver protect the datalines.\"\n\n63. AquoBit\nAlignment- (Stained)\nVersion- (Kilobyte)\nConfiguration- (Aether)\nClassification- Water Bearer Sprite\nDescription- \"A small tardigrade sprite who loves splashing in puddles.\"\n\n64. AquoMid\nAlignment- (Stained)\nVersion- (Megabyte)\nConfiguration- (Aether, Torrent)\nClassification- Water Bearer Sprite\nDescription- \"Now an adolescent the tardigrade has grown, carrying his jug of water with him.\"\n\n65. AquoMeade\nAlignment- (Stained)\nVersion- (Gigabyte)\nConfiguration- (Aether, Torrent)\nClassification- Water Bearer Sprite\nDescription- \"An adult tardigrade, now enlightened by the water has turned his water to meade.\"\n\n66. Nullbot\nAlignment- (Null)\nVersion- (Kilobyte)\nConfiguration- (Alloy)\nClassification- Nullified Robot Sprite\nDescription- \"One of the millions of endless nullified bots created by the NullKing\"\n\n67. WiFly\nAlignment- (Stained)\nVersion- (Megabyte)\nConfiguration- (Voltricity,Aether)\nClassification- Signal Connection Sprite\nDescription- \"WiFly creates signal from the beating of its wings that boosts reception and data transfer speed.\"\n\n68. WikiWitch\nAlignment- (Stained)\nVersion- (Gigabyte)\nConfiguration- (Mystic,Cipher)\nClassification- Information Marketing Sprite\nDescription- \"If information is what you need the WikiWitch has it. She isn't cheap and sometimes asks for unfair trades.\"\n\n69. ByteViper\nAlignment- (Stained)\nVersion- (Kilobyte)\nConfiguration- (Malware)\nClassification- Code Consumption Sprite\nDescription- \"Malicious data serpent sprite that bites and eats whatever data and matter it can swallow. Reminiscent of the phone game snake.\"\n\n70. CodeBra\nAlignment- (Stained)\nVersion- (Megabyte)\nConfiguration- (Malware,Cipher)\nClassification- Code Consumption Sprite\nDescription- \"Once enough data is consumed the serpent becomes CodeBra with the thirst to consume and constrict data or man.\"\n\n71. TeraConda\nAlignment- (Stained)\nVersion- (Gigabyte)\nConfiguration- (Malware,Cipher)\nClassification- Code Consumption Sprite\nDescription- \"The serpent aquires so much data it grows to behemoth size with the ability to consume large amounts of data and matter\"\n\n72. Printeger\nAlignment- (Stained)\nVersion- (Megabyte)\nConfiguration- (Thermal, Analog)\nClassification- Printing Press Sprite\nDescription- \" This tiger is a master of printing, it's inked strips moving and changing into images when it wants.\"\n\n73. Gigraph\nAlignment- (Pristine)\nVersion- (Megabyte)\nConfiguration- (Neural/Quantum)\nClassification- Graphic Guide Sprite\nDescription- \"A sprite reminiscent of a giraffe that uses graphics and graphs to produce plans and data.\"\n\n74. HdmMime\nAlignment- (Null)\nVersion- (Gigabyte)\nConfiguration- (Analog, Spectral)\nClassification- Visual Projection Sprite\nDescription- \"This mime sprite stays silent but has the capabilty to converse through projected imagery screens or holographic creations.\"\n\n75. Chickandidate\nAlignment- (Pristine)\nVersion- (Kilobyte)\nConfiguration- (Organic)\nClassification- Party Poultry Sprite\nDescription- \"Two little chicks, perfect candidates, possible perfect couple? Upgrade conditions decide wether they become a Hen or a Rooster!\"\n\n76. Rockooster\nAlignment- (Stained)\nVersion- (Gigabyte)\nConfiguration- (Acoustic)\nClassification- Party Poultry Sprite\nDescription- \"Rock a doodle doo! this rockstar of a bird plays a mighty fine guitar. Rock and rolls in his crow and blood l .\"\n\n77. HypeHen\nAlignment- (Pristine)\nVersion- (Gigabyte)\nConfiguration- (Spam)\nClassification- Party Poultry Sprite\nDescription- \"Hype hen brings the hype to the coop! This party planning advertising sevant of a hen is good at her job and good at motherhood.\"\n\n78. OriginOwl\nAlignment- (Null)\nVersion- (Gigabyte)\nConfiguration- (Temporal,Celestial)\nClassification- Ancient Archive Sprite\nDescription- \"Who has been around since the beginning and who is the original one? This owl may know who is or may be the most ancient of sprites himself. Ancient knowledge not in the dataverse is one of his specialties.\"\n\n79. TypeInkTortoise\nAlignment- (Pristine)\nVersion- (Gigabyte)\nConfiguration- (Analog)\nClassification- Writing Authority Sprite\nDescription- \"This tortoise is an author and an ink stone all in one, writter of many great articles across the dataverse.\"\n\n80. Graphiend\nAlignment- (Stained)\nVersion- (Gigabyte)\nConfiguration- (Quantum, Seismic)\nClassification- Carbon Fiend Sprite\nDescription- \"This carbon based sprite can become as thin as paper or change shape based on its carbon bonds, it seems to prefer humanoid forms.\"\n(Graphene and Fiend)\n\n81. MotorMouse\nAlignment- (Null)\nVersion- (Kilobyte)\nConfiguration- (Alloy)\nClassification- Rodent Ride Sprite\nDescription- \"A motorized computer mouse sprite that moves like a car, collected wreckage is recycled for shields. Split upgrade path\"\n\n82. RatRacer\nAlignment- (Null)\nVersion- (Gigabyte)\nConfiguration- (Alloy,Voltricity)\nClassification- Rodent Ride Sprite\nDescription- \"An upgraded sleek race computer mouse car sprite.\"\n\n83. WreckRoadent\nAlignment- (Stained)\nVersion- (Gigabyte)\nConfiguration- (Alloy,Voltricity)\nClassification- Rodent Ride Sprite\nDescription- \"Demolition Derby style Computer Mouse Car.\"\n\n84. RawByte\nAlignment- (Pristine)\nVersion- (Kilobyte)\nConfiguration- (Voltricity)\nClassification- Energy Gathering Sprite\nDescription- \"This rabbit like sprite is made of raw data and voltricity. Energy is pulled to it like a magnet.\"\n\n85. BatteryBunny\nAlignment- (Pristine)\nVersion- (Gigabyte)\nConfiguration- (Voltricity)\nClassification- Energy Gathering Sprite\nDescription- \"This bunny is all charged up. Stored energy increases its speed strength and electrical abilities and moves.\"\n\n86. blOXen\nAlignment- (Null)\nVersion- (Gigabyte)\nConfiguration- (Seismic,Financial)\nClassification- Block Chain Sprite\nDescription- \"These oxen like sprites carry all data through the block chain of information, behemoth of blox themselves.\"\n\n87. CourtFoal\nAlignment- (Stained)\nVersion- (Gigabyte)\nConfiguration- (Mystic, Spam)\nClassification- Royal Court Sprite\nDescription- \"The Jester of the court, known for his trickory, ability to transform and disappear, and his intelligence.\"\n\n88. EQueenien\nAlignment- (Pristine)\nVersion- (Gigabyte)\nConfiguration- (Neural, Mystic)\nClassification- Royal Court Sprite\nDescription- \"The Queen of the Royal Court known to be the fairer of the three with beauty brains and a loving demeanor.\"\n\n89. KingColt\nAlignment- (Null)\nVersion- (Gigabyte)\nConfiguration- (Celestial, Cipher)\nClassification- Royal Court Sprite\nDescription- \"The King of the Court, younger than his betrothed he is rambunctios and wreckless but will be a fine stallion warrior one day.\"\n\n90. CapriCore\nAlignment- (Null)\nVersion- (Kilobyte)\nConfiguration- (Neural)\nClassification- Data Download Sprite\nDescription- \"This goat like core sprite loves to download and store data\"\n\n91. RamPage\nAlignment- (Null)\nVersion- (Megabyte)\nConfiguration- (Neural/Quantum)\nClassification- Data Download Sprite\nDescription- \"This RAM based sprite downloads pages and pages of data for its collection.\"\n\n92. IbexaByte\nAlignment- (Null)\nVersion- (Gigabyte)\nConfiguration- (Neural/Quantum)\nClassification- Data Download Sprite\nDescription- \"This Sprites large intimidating horns and grand stature are reminiscent of the beautiful ibex, it has become an index of massive data \"\n\n93. Scamra\nAlignment- (Stained)\nVersion- (Kilobyte)\nConfiguration- (Temporal)\nClassification- Image Capture Sprite\nDescription- \"Scamra see everything and tend to rip people off based on the imagery they have, the perks of being a walking camera.\"\n\n94. ScamCorder\nAlignment- (Stained)\nVersion- (Megabyte)\nConfiguration- (Spam/Temporal)\nClassification- Image Capture Sprite\nDescription- \"Now with the ability to record video this camcorder like sprite captures many images per second.\"\n\n95. The Scameraman\nAlignment- (Stained)\nVersion- (Gigabyte)\nConfiguration- (Spam/Temporal)\nClassification- Image Capture Sprite\nDescription- \"He who is behind the camera has seen all there is to capture. This Humanoid Cameraman is known far and wide for being the see all sprite.\"\n\n96. SweetSleet\nAlignment- (Stained)\nVersion- (Kilobyte)\nConfiguration- (Cryo)\nClassification- Ice Terror Sprite\nDescription- \"This sweet smelling and tasting sprite sprang forth from cooling systems when the null waves came through the planet.\"\n\n97. IceScream\nAlignment- (Stained)\nVersion- (Megabyte)\nConfiguration- (Cryo,Acoustic)\nClassification- Ice Terror Sprite\nDescription- \"This walking ice cream bar waits for someone to pick it up so it can terrify them with a horrendous scream and a frosty bite to the hand.\"\n\n98. FrigiDjinn\nAlignment- (Pristine)\nVersion- (Megabyte)\nConfiguration- (Cryo,Mystic)\nClassification- Refrigeration Spirit Sprite\nDescription- \"Sprites that love keeping things cold used for all kinds of cooling systems and problems.\"\n\n99. ReFrigiDjinn\nAlignment- (Pristine)\nVersion- (Gigabyte)\nConfiguration- (Cryo,Mystic)\nClassification- refrigeration Spirit Sprite\nDescription- \"When a FrigiDjinn takes in the coolant of 10 FrigiDjinn it becomes RefrigiDjinn. Two times colder, Two times more deadlier.\"\n\n100. HyperboreAnt\nAlignment- (Null)\nVersion- (Kilobyte)\nConfiguration- (Quantum,Cryo)\nClassification- Cold Storage Sprite\nDescription- \"Armies of Hyperboreants freeze assets, cold store tons of data, bore holes and caverns in frozen lands for storage space.\"\n\n101. SnowSkiito\nAlignment- (Pristine)\nVersion- (Gigabyte)\nConfiguration- (Cryo,Thermal)\nClassification- Temperature Balance Sprite\nDescription- \"Sprite resembling a mosquito known to sometime bite freezing humans to warm them back to life.\"\n\n102. LaySirZard\nAlignment- (Stained)\nVersion- (Megabyte)\nConfiguration- (Thermal)\nClassification- Laser Lizard Sprite\nDescription- \"This sirly lizard sprite has the ability to shoot lazers of many kinds from its eyes.\"\n\n103. BlinKulb\nAlignment- (Pristine)\nVersion- (Kilobyte)\nConfiguration- (Voltricity)\nClassification- Light Source Sprite\nDescription- \"A small blinking light bulb sprite which occasionaly surges with energy\"\n\n104. BulBlink\nAlignment- (Pristine)\nVersion- (Megabyte)\nConfiguration- (Voltricity,Thermal)\nClassification- Light Source Sprite\nDescription- \"The Bulb is larger and the electricty is more stable now, a small crack spews smoke and fire.\"\n\n105. BulBlight\nAlignment- (Pristine)\nVersion- (Gigabyte)\nConfiguration- (Voltricity,Thermal)\nClassification- Light Source Sprite\nDescription- \"Bulblight can now change to any color and produce fire and smoke and lighting and light. Its black light when it burns out spews from a crack in the bulb spewing smoke and fire.\"\n\n106. Satellamp\nAlignment- (Null)\nVersion- (Kilobyte)\nConfiguration- (Aether)\nClassification- Orbital Beacon\nDescription- \"Galaxy faering Lamp like space craft sprites that created a sky network when the null king arrived.\"\n\n107. Satellantern\nAlignment- (Null)\nVersion- (Megabyte)\nConfiguration- (Celestial, Aether)\nClassification- Orbital Beacon\nDescription- \"Larger versions now lantern like space craft sprites, they started communicating and were found to be quite docile and able to be tamed and worked with.\"\n\n108. Satellighthouse\nAlignment- (Null)\nVersion- (Gigabyte)\nConfiguration- (Celestial, Aether)\nClassification- Orbital Beacon\nDescription- \"The Largest of the satellite craft sprites, it takes trusted admins and leaders on trips to space and to act as a beacon, waypoint, and planetary travel platform\"\n\n109. ImPyreWalrus\nAlignment- (Pristine)\nVersion- (Gigabyte)\nConfiguration- (Thermal, Cipher)\nClassification- Fire Wall Sprite\nDescription- \"A Massive Fire Walrus that protects networks and connections of the dataverse. it consistenly burns code and tokens keeping the wall alive.\"\n\n110. StopWatcher\nAlignment- (Pristine)\nVersion- (Gigabyte)\nConfiguration- (Temporal)\nClassification- Time Police Sprite\nDescription- \"The Stopwatch humanoid sprite who protects against temporal attacks and investigates time related crime and events, a perfect counter part to his partner in the time police.\"\n\n111. TimePeaceMen\nAlignment- (Pristine)\nVersion- (Gigabyte)\nConfiguration- (Temporal)\nClassification- Time Police Sprite\nDescription- \"The Pocket watch humanoid sprite who protects against temporal crimes and attacks, a perfect counter part to his parner in the time police. \"\n\n112. SizeMolegraph\nAlignment- (Stained)\nVersion- (Megabyte)\nConfiguration- (Seismic, Neural)\nClassification- Subterranean Sensor Sprite\nDescription- \"These quite big moles give rides to underground explorers and help track and subterranean movement or seismic activity. They process this information in collaboration with other sprites and humans.\"\n\n113. GateWaiter\nAlignment- (Null)\nVersion- (Gigabyte)\nConfiguration- (Quantum, Aether)\nClassification- Portal Server Sprite\nDescription- \"A humanoid sprite that looks like a diner waiter who carrys two platters with sconces that when revieled are portals! He's the local quck travelling provider.\"\n\n(Scorpy Line Alignment Forms)\n\n114. ScorpBegin\nAlignment- (Null*)\nVersion- (Kilobyte)\nConfiguration- (Malware)\nClassification- Background Process Sprite\nDescription- \"Dug deep into the code this scorpion is the start of some bad malware.\"\n\n115. ScorProcess\nAlignment- (Null*)\nVersion- (Megabyte)\nConfiguration- (Malware,Cipher)\nClassification- Background Process Sprite\nDescription- \"Undetected, data aquired this new version of the scorpion sprite begins the process of logging, stealing, editing and deleting whatever it likes.\"\n\n116. ScorpyEnd\nAlignment- (Null*)\nVersion- (Gigabyte)\nConfiguration- (Malware,Cipher)\nClassification- Background Process Sprite\nDescription- \"New programming and data aquired stolen tech and code create a vicious deadly apex predator.\"\n\n(Crabician Line Alignment Forms)\n\n117. CraNurse\nAlignment- (Pristine*)\nVersion- (Kilobyte)\nConfiguration- (Mystic)\nClassification- Physician Crustation Sprite\nDescription- \"This crab was born to care for others, devoted to help sprites become their healthiest selves. Carrying a Clipboard and a Sword sized Pencil(The same weapon as keyboard warrior, when he is hurt he comes to the nurse to get patched up and he asks to borrow a pencil if his is broke.)\"\n\n118. CraDocter\nAlignment- (Pristine*)\nVersion- (Megabyte)\nConfiguration- (Mystic,Celestial)\nClassification- Physician Crustation Sprite\nDescription- \"More experienced in the health trade this crab is a certified doctor. His stethescope and doctors coat part of his attire, he holds an ax sized rubber mallet for checking reflexes.\"\n\n119. CraSurgen\nAlignment- (Pristine*)\nVersion- (Gigabyte)\nConfiguration- (Mystic,Celestial)\nClassification- Physician Crustation Sprite\nDescription- \"Years of experience have made this crustation the go to Surgeon and medical advisor around. His scrubs have scatters of all kinds of colored data blood on them and he holds his spear sized scalpel\"\n\n120. CraLyric\nAlignment- (Stained*)\nVersion- (Kilobyte)\nConfiguration- (Spectral)\nClassification- Musician Crustation Sprite\nDescription- \"This ghost like crab plays the bow of his violin making it sing.\"\n\n121. CraChorus\nAlignment- (Stained*)\nVersion- (Megabyte)\nConfiguration- (Acoustic,Spectral)\nClassification- Musician Crustation Sprite\nDescription- \"Equiped with a tuba and violin, this sevaunt crustation makes those instruments speak.\"\n\n122. CraSymphony\nAlignment- (Stained*)\nVersion- (Gigabyte)\nConfiguration- (Acoustic,Spectral)\nClassification- Musician Crustation Sprite\nDescription- \"A pipe organ became his new shell and CraSymphony was born from the trinity of instruments\"\n\n(Leo Line Alignment Forms)\n\n123. LeoRust\nAlignment- (Stained*)\nVersion- (Kilobyte)\nConfiguration- (Alloy)\nClassification- Metal Leo Sprite\nDescription- \"Rusting metal lion cub, they are known to scrap relentlessly. Quite a few become broken into pieces ceasing to work.\"\n\n124. LeoWreck\nAlignment- (Stained*)\nVersion- (Megabyte)\nConfiguration- (Alloy)\nClassification- Metal Leo Sprite\nDescription- \"Rusted metal adolescent lion cub pieced together from the discarded scraps of battle torn leorust.\"\n\n125. LeoRuin\nAlignment- (Stained*)\nVersion- (Gigabyte)\nConfiguration- (Alloy)\nClassification- Metal Leo Sprite\nDescription- \"Master weapon of metal and feline, full grown battle lion made of the best found scrap pieces and upgraded along the battle path.\"\n\n126. LeoNot\nAlignment- (Null*)\nVersion- (Kilobyte)\nConfiguration- (Spectral)\nClassification- UndeadData Leo Sprite\nDescription- \"Nullified leovolt became dead data, this null lion cub is spooky without his Voltricity.\"\n\n127. LeoNill\nAlignment- (Null*)\nVersion- (Megabyte)\nConfiguration- (Spectral)\nClassification- UndeadData Leo Sprite\nDescription- \"Even as a null teenage lion he looks scarier.\"\n\n128. LeoNone\nAlignment- (Null*)\nVersion- (Gigabyte)\nConfiguration- (Spectral)\nClassification- UndeadData Leo Sprite\nDescription- \"A fully grown nullified spectral apparition lion, even in death he's a loyal friend.\"\n\nZodiac:\n(Aires) KindleKid - GaseousGoat -ReactorRam\n(Taurus ♉) CoinCalf- CashCow - BankerBull\n(Gemini ♊) Gem-N-Eye\n(Cancer ♋) Crabician - Crabizard - Crabzaster\n(Leo ♌) Leovolt - Leothor - Leozues\n(Virgo ♍) 6.ela(Earth Logic Algorithm)\n(Libra ♎) PixelPup - WireframeWolf -Lupinfinity\n(Scorpio ♏) Scorpyone - Scorpytwo -Scorpyus\n(Sagittarius ♐) Centaurcher - Quiver&Colt - KernelColtQuiver\n(Capricorn ♑)Clockadile - Aligatorithm - Technogatorus\n(Aquarius ♒) AquoBit - AquoMid - AquoMeade\n(Pisces ♓) FiscalFish - LoanShark - AFKWHALE\n\nChinese Zodiac:\n\nDragon: GlitchWyrm\nSnake: ByteViper- CodeBra - TeraConda\nHorse: CourtFoal- EQueenien - KingColt\nGoat: Capricore - RamPage -IbexaByte\nMonkey: Primatichord -Chimphony -Orchestrutan\nRooster: Rockooster\nDog: PrizePuppy - MoneyMutt -DoughDawg\nPig: SwimPig- DiveSwine -PorkFlop\nRat: MotorMouse- RatRacer- WreckRoadent\nOx: blOXen\nTiger: Printeger\nRabbit: Rawbyte- BatteryBunny\n"
+  },
+  "runtimeActivation": false
+}
