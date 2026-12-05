@@ -217,3 +217,51 @@ test('legacy owned metadata refreshes by stable ID without changing instance ide
  }
  assert.equal(session.party()[0].uid,'saved-dog');assert.equal(session.repository()[0].uid,'saved-dog-2');assert.equal(session.starter(),'saved-dog');
 });
+
+function upgradeRuntime(live){
+ const result=codeRuntime(live);
+ for(const file of ['instance-storage.js','evolution-gate.js','storage-sync.js'])vm.runInContext(read(resolve(root,file)),result.context);
+ return result;
+}
+test('Version Upgrade preserves exact UID, stats, HP ratio, slot holes and permanent species code',()=>{
+ const live=JSON.parse(read(resolve(root,'data/species.json'))).species;
+ const {window,localStorage}=upgradeRuntime(live),s=window.DataByteSession;
+ const make=(id,uid)=>s.refreshInstance({...live.find(x=>x.id===id),uid,xp:208000,version:1,upgrade:1,captureHp:80,hp:70,statRolls:{attack:60,defense:61,speed:62},stats:{crit:13}});
+ const lead=make('leovolt','lead'),other=make('leovolt','other'),stored=make('leovolt','stored'),landline=make('landline','lan');
+ localStorage.setItem('vl_three_battle_party',JSON.stringify([lead,other,landline]));
+ localStorage.setItem('vl_three_battle_slots',JSON.stringify([lead,null,other,landline,null]));
+ localStorage.setItem('vl_three_battle_repository',JSON.stringify([stored]));
+ localStorage.setItem('vl_three_battle_starter','lead');
+ assert.equal(s.evolutionPreview('leovolt').reason,'ambiguous-instance');
+ assert.equal(s.evolutionPreview('lead').ok,true);
+ assert.equal(s.evolutionPreview('lan').reason,'pending-combination');
+ assert.equal(s.evolve('lan','landline').ok,false);
+ assert.equal(s.evolve('lead','leovolt').ok,true);
+ const upgraded=s.slots()[0];
+ assert.equal(upgraded.id,'leothor');assert.equal(upgraded.uid,'lead');assert.equal(upgraded.scanCode,'VL-DB002');
+ assert.equal(upgraded.version,2);assert.equal(upgraded.upgrade,2);assert.equal(upgraded.xp,lead.xp);assert.equal(upgraded.captureHp,lead.captureHp);
+ assert.equal(upgraded.hp,Math.round(upgraded.maxHp*lead.hp/lead.maxHp));assert.equal(upgraded.stats.crit,13);
+ assert.equal(JSON.stringify(upgraded.statRolls),JSON.stringify(lead.statRolls));
+ assert.equal(s.starter(),'lead');assert.equal(s.slots()[1],null);assert.equal(s.slots()[2].id,'leovolt');assert.equal(s.slots()[3].id,'landline');
+ assert.equal(s.party()[0].id,'leothor');assert.equal(s.repository()[0].id,'leovolt');
+ assert.equal(s.evolve('lead','leovolt').reason,'stale-upgrade');
+ assert.equal(s.evolve('stored','leovolt').ok,true);assert.equal(s.repository()[0].id,'leothor');assert.equal(s.repository()[0].uid,'stored');
+ assert.equal(s.evolve('lead','leothor').ok,true);assert.equal(s.slots()[0].id,'leozues');assert.equal(s.slots()[0].version,3);
+ assert.equal(s.evolutionPreview('lead').reason,'max-version');
+ assert.equal(s.evolutionPreview('missing').reason,'not-found');
+});
+test('Version Upgrade fails closed for missing owner or target and preserves all other XP thresholds',()=>{
+ const live=JSON.parse(read(resolve(root,'data/species.json'))).species;
+ assert.equal(codeRuntime(live).window.DataByteSession.evolve('leovolt').reason,'upgrade-owner-unavailable');
+ const {window,localStorage}=upgradeRuntime(live.filter(x=>x.id!=='leothor')),s=window.DataByteSession,p=window.DataByteProgressionData;
+ localStorage.setItem('vl_three_battle_party',JSON.stringify([{...live.find(x=>x.id==='leovolt'),uid:'one',xp:208000}]));
+ assert.equal(s.evolutionPreview('one').reason,'target-unavailable');assert.equal(s.evolve('one').ok,false);assert.equal(s.party()[0].id,'leovolt');
+ let enabled=0,blocked=0;
+ for(const chain of p.chains)for(let i=0;i<2;i++){
+  const rule=p.ownedUpgradeFor(chain[i]);assert.equal(rule.nextId,chain[i+1]);
+  if(rule.reason){assert.equal(chain[i],'landline');assert.equal(rule.reason,'pending-combination');blocked++;}
+  else {assert.equal(rule.required,p.evolutionXpFor(chain[0],i));assert.equal(rule.requiredLevel,p.evolutionLevelFor(chain[0],i));enabled++;}
+ }
+ assert.equal(enabled,41);assert.equal(blocked,1);
+ assert.equal(p.wildMinAdminLevel({id:'octocable'}),30);assert.equal(p.wildMinAdminLevel({id:'fiberoptopus'}),65);
+});

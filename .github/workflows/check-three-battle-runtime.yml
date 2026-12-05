@@ -9,6 +9,7 @@ jobs:
         with:
           node-version: '22'
       - run: node scripts/reconcile-species-v28.mjs --check
+      - run: node studio/tools/audit-version-upgrades.mjs --check
       - run: node studio/tools/reconstruct-species-index.mjs --check
       - run: node --test tests/three-battle-runtime.test.mjs
       - run: node studio/tools/generate-production-game-data.mjs --check

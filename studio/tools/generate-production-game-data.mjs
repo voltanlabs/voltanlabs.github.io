@@ -99,6 +99,20 @@ const manifest = {
       "relatedRuntime": "/three-battle/region-encounters.js"
     },
     {
+      "id": "version-upgrade-transaction",
+      "name": "version-upgrade-transaction",
+      "path": "/three-battle/evolution-gate.js",
+      "role": "runtime-implementation",
+      "relatedRuntime": "/three-battle/instance-storage.js"
+    },
+    {
+      "id": "version-upgrade-audit",
+      "name": "version-upgrade-audit",
+      "path": "/studio/databytesprites/version-upgrade-audit.json",
+      "role": "static-audit",
+      "relatedRuntime": "/three-battle/species-progression.js"
+    },
+    {
       "id": "capture",
       "name": "capture",
       "path": "/three-battle/capture-coins.js",

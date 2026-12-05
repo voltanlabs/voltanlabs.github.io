@@ -17,8 +17,8 @@ Production entry: `three-battle/index.html`. The original v4 runtime is a separa
 | Battle rendering | battle-render.js / renderBattleView | imported by main |
 | Profile boundary | session.js / DataByteSession | documented owner; overrides below |
 | Instance persistence and stats | instance-storage.js / session overrides | active implementation; refresh species metadata by stable ID without changing UID or numeric progression |
-| Evolution timing | species-progression.js / DataByteProgressionData | confirmed API |
-| Evolution transaction | evolution-gate.js / evolutionPreview, evolve | overrides session; direct writes |
+| Version Upgrade timing and eligibility | species-progression.js / DataByteProgressionData.ownedUpgradeFor | retains XP thresholds; blocks pending Landline combination |
+| Version Upgrade transaction | evolution-gate.js / evolutionPreview, evolve | exact UID selection and revalidation; delegates persistence to instance-storage.js / commitVersionUpgrade |
 | Party handoff | party-handoff.js / setStarter | compatibility override; direct writes |
 | Slot reconciliation | storage-sync.js / slots | compatibility override; read writes storage |
 | Profile cleanup | profile-normalizer.js | startup direct repository write |
@@ -36,8 +36,8 @@ Production entry: `three-battle/index.html`. The original v4 runtime is a separa
 ## Confirmed architecture risks
 
 - A 40 ms interval in reward-flow.js rewrites the capture modal based on visible text and changes multiple screen hosts. Conflicts with original architecture rules 3–6. Replace only after tracing the canonical reward presentation path and adding regression coverage.
-- storage-sync.js writes party and slot data from a read method. party-handoff.js, evolution-gate.js and profile-normalizer.js write profile keys outside the documented session boundary. Consolidation must preserve existing saves and UID identity.
-- instance-storage.js and evolution-gate.js accept species ID fallbacks alongside UIDs. Verify duplicate-species operations before removing compatibility.
+- storage-sync.js writes party and slot data from a read method. party-handoff.js and profile-normalizer.js write profile keys outside the documented session boundary. Consolidation must preserve existing saves and UID identity.
+- instance-storage.js has other species ID fallbacks; Version Upgrade resolves exact UID first and rejects ambiguous species IDs. Other duplicate-species operations remain a separate audit.
 - capture-coins.js wraps spending and polls installation every 250 ms, plus observes modal mutations. Verify single-spend transaction ownership before retirement.
 - roster-loader.js uses synchronous requests and prefers bundled sprite values over catalog sprite values. Public Dex may differ from effective game art. Do not replace art until F: source comparison.
 - pwa.js badge 0.1.5 differs from registration query release-0.1.14. Audit actual service worker cache before changing release.
@@ -53,10 +53,10 @@ Production entry: `three-battle/index.html`. The original v4 runtime is a separa
 6. `battle-guards.js?v=fainted-capture-1` (classic)
 7. `reward-flow.js?v=reward-flow-1` (classic)
 8. `roster-loader.js?v=v28-metadata-1` (classic)
-9. `session.js?v=profile-session-2` (classic)
-10. `species-progression.js?v=wild-form-gates-1` (classic)
-11. `instance-storage.js?v=v28-metadata-1` (classic)
-12. `evolution-gate.js?v=upgrade-result-1` (classic)
+9. `session.js?v=version-upgrade-1` (classic)
+10. `species-progression.js?v=version-upgrade-1` (classic)
+11. `instance-storage.js?v=version-upgrade-1` (classic)
+12. `evolution-gate.js?v=version-upgrade-1` (classic)
 13. `party-handoff.js?v=preserve-hp-handoff-1` (classic)
 14. `storage-sync.js?v=party-xp-merge-2` (classic)
 15. `profile-normalizer.js?v=profile-normalizer-1` (classic)
@@ -87,7 +87,7 @@ Production entry: `three-battle/index.html`. The original v4 runtime is a separa
 40. `world-map.js?v=region-level-gates-1` (classic)
 41. `discovery-codes.js?v=permanent-species-codes-1` (classic)
 42. `starter.js?v=starter-preview-1` (classic)
-43. `slots-ui.js?v=v28-metadata-1` (classic)
+43. `slots-ui.js?v=version-upgrade-1` (classic)
 44. `switch-ui.js?v=switch-instance-4` (classic)
 45. `os-nav.js?v=items-popup` (classic)
 46. `save-tools.js?v=save-safety-1` (classic)

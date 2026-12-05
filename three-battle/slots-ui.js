@@ -112,11 +112,12 @@
     if (!modal) { modal = document.createElement('div'); modal.id = 'upgradeModal'; modal.className = 'capture-modal'; document.body.appendChild(modal); }
     const nextSprite = `./data/sprites/${plan.next.sprite || 'placeholder.png'}`;
     const ready = plan.ok;
-    modal.innerHTML = `<div class="capture-card upgrade-card"><button class="party-info-close ghost" data-upgrade-close type="button">CLOSE</button><span class="eyebrow">DATABYTE UPGRADE // READY</span><div class="upgrade-stage"><img class="upgrade-old-sprite" src="${detail.sprite}" alt="${detail.name}"><div class="upgrade-particle-field" aria-hidden="true">${Array.from({length:28},(_,i)=>`<i style="--i:${i}"></i>`).join('')}</div><img class="upgrade-new-sprite" src="${nextSprite}" alt="${plan.next.name}"></div><h2>${detail.name} <span>→</span> ${plan.next.name}</h2><p>${ready?`Upgrade ${detail.name} to its next form?`:`Earn ${Math.max(0,plan.required-plan.xp)} more XP before this upgrade is ready.`}</p><div class="outcome-actions"><button class="ghost" data-upgrade-close type="button">CANCEL</button>${ready?'<button class="scan-button" data-upgrade-confirm type="button">CONFIRM UPGRADE</button>':''}</div></div>`;
+    const message = ready ? `Upgrade ${detail.name} to its next form?` : plan.reason === 'pending-combination' ? 'Octocable requires eight Landlines. Combination mechanics are not available yet.' : `Earn ${Math.max(0, plan.required - plan.xp)} more XP before this upgrade is ready.`;
+    modal.innerHTML = `<div class="capture-card upgrade-card"><button class="party-info-close ghost" data-upgrade-close type="button">CLOSE</button><span class="eyebrow">DATABYTE UPGRADE // ${ready ? 'READY' : 'LOCKED'}</span><div class="upgrade-stage"><img class="upgrade-old-sprite" src="${detail.sprite}" alt="${detail.name}"><div class="upgrade-particle-field" aria-hidden="true">${Array.from({length:28},(_,i)=>`<i style="--i:${i}"></i>`).join('')}</div><img class="upgrade-new-sprite" src="${nextSprite}" alt="${plan.next.name}"></div><h2>${detail.name} <span>→</span> ${plan.next.name}</h2><p>${message}</p><div class="outcome-actions"><button class="ghost" data-upgrade-close type="button">CANCEL</button>${ready?'<button class="scan-button" data-upgrade-confirm type="button">CONFIRM UPGRADE</button>':''}</div></div>`;
     modal.classList.add('is-open');
     modal.querySelectorAll('[data-upgrade-close]').forEach(button => button.onclick = () => modal.classList.remove('is-open'));
     modal.querySelector('[data-upgrade-confirm]')?.addEventListener('click', () => {
-      const result = session().evolve?.(detail.uid || detail.id);
+      const result = session().evolve?.(detail.uid || detail.id, plan.current.id);
       if (!result?.ok) return;
       modal.querySelector('.upgrade-card')?.classList.add('is-upgrading');
       modal.querySelector('[data-upgrade-confirm]').disabled = true;

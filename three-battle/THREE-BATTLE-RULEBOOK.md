@@ -90,9 +90,12 @@ This is the working rulebook for the standalone `three-battle` game. It is the s
 
 ## 7. Evolution and upgrade
 
-- Evolution is manually confirmed from the instance details window.
-- A base form may upgrade to its second form when its family threshold is reached.
-- A second form may upgrade to its third form when its family threshold is reached.
+- Version Upgrade is manually confirmed from the instance details window. The progression owner determines available XP paths, the gate verifies exact UID and eligibility, and instance-storage commits party, slots and repository together.
+- V28 explicitly requires eight Landlines for Octocable. The former one-Landline XP transition is disabled; the combination transaction is pending and neither existing Octocable nor Fiberoptopus is removed. Their existing wild ADMIN thresholds are unchanged.
+- The six V28 explicit upgrade rules (branching, conditional and combination) remain non-executable pending design/production endpoints. FrigiDjinn requires 10 coolant from rare defeat drops; probability, consumption and other requirements are not yet specified. Pair separation and special-form relationships do not automatically create new upgrades.
+- Static Version Upgrade audit: `studio/databytesprites/version-upgrade-audit.json`, generated from the V28 registry, production catalog and progression owner by `node studio/tools/audit-version-upgrades.mjs --check`. Existing linear runtime paths are retained, not canon-certified by this audit.
+- For enabled XP paths, a base form may upgrade to its second form when its family threshold is reached.
+- For enabled XP paths, a second form may upgrade to its third form when its family threshold is reached.
 - XP is not spent when upgrading; the instance keeps its cumulative XP.
 - UID, crit, stat-roll variation, HP ratio, and individual identity are preserved.
 - Species ID, name, sprite, form/version, stage bonus, and form HP bonus change to the next form.

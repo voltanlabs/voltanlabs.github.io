@@ -4,7 +4,7 @@
 (function () {
   const SOURCE_REGISTRY = "/studio/diagnostics/sources.json";
   const RULES_MANIFEST = "/studio/validation/rules.json";
-  const ENGINE_VERSION = "1.8.0";
+  const ENGINE_VERSION = "1.9.0";
   let latestReport = null;
 
   function asArray(value) { return Array.isArray(value) ? value : []; }
@@ -449,8 +449,10 @@
   function renderSpeciesCoverage(report) {
     const s=report.speciesCoverage;
     if(!s||s.status!=="measured")return '<article class="rounded-2xl border border-white/10 p-5"><h2 class="text-xl font-bold">Generation I Coverage</h2><p>Canonical coverage unavailable.</p></article>';
+    const u=report.versionUpgradeAudit;
+    const upgradeSummary=u?.status==="measured" ? '<p class="mt-2">Version Upgrade audit: '+u.summary.retainedXpEdges+' retained XP paths • '+u.summary.blockedXpEdges+' conflicting path blocked • '+u.summary.proposedRules+' proposed rules (none activated).</p>' : '<p class="mt-2">Version Upgrade audit unavailable.</p>';
     const rows=Object.entries(s.fieldCoverage).map(([k,v])=>'<li>'+escapeHtml(k)+': '+v+'/'+s.total+'</li>').join("");
-    return '<article class="rounded-2xl border border-white/10 bg-black/25 p-5"><h2 class="text-2xl font-bold text-[#FFD700]">Generation I Coverage</h2><p>Creative metadata: '+s.creativeComplete+'/'+s.target+'; production catalog matches: '+s.matchedProduction+'/'+s.total+'.</p><ul class="mt-3 text-sm">'+rows+'</ul><p class="mt-3">Collections: '+s.collectionCount+' • Relationships: '+s.relationshipCount+' • Proposed upgrades: '+s.upgradeCount+' • Invalid references: '+s.invalidReferences.length+'</p><p class="mt-2">Linked species: '+s.linkedSpecies+'/'+s.total+' • Sprite declarations: '+s.productionMetadata.spriteDeclared+' • Battle stats declarations: '+s.productionMetadata.battleStatsDeclared+'</p><p class="text-gray-400 text-sm mt-2">Catalog presence and metadata are not proof of gameplay readiness or asset validity.</p></article>';
+    return '<article class="rounded-2xl border border-white/10 bg-black/25 p-5"><h2 class="text-2xl font-bold text-[#FFD700]">Generation I Coverage</h2><p>Creative metadata: '+s.creativeComplete+'/'+s.target+'; production catalog matches: '+s.matchedProduction+'/'+s.total+'.</p><ul class="mt-3 text-sm">'+rows+'</ul><p class="mt-3">Collections: '+s.collectionCount+' • Relationships: '+s.relationshipCount+' • Proposed upgrades: '+s.upgradeCount+' • Invalid references: '+s.invalidReferences.length+'</p>'+upgradeSummary+'<p class="mt-2">Linked species: '+s.linkedSpecies+'/'+s.total+' • Sprite declarations: '+s.productionMetadata.spriteDeclared+' • Battle stats declarations: '+s.productionMetadata.battleStatsDeclared+'</p><p class="text-gray-400 text-sm mt-2">Catalog presence and metadata are not proof of gameplay readiness or asset validity.</p></article>';
   }
   async function initValidationEngine() {
     const [sourceRegistry, rules] = await Promise.all([fetchJson(SOURCE_REGISTRY), fetchJson(RULES_MANIFEST)]);
@@ -475,6 +477,13 @@
       const [registry, production] = await Promise.all([fetchJson("/studio/databytesprites/species-registry.v28.json"),fetchJson("/three-battle/data/species.json")]);
       latestReport.speciesCoverage = measureSpeciesCoverage(registry,production.species);
     } catch(error) { latestReport.speciesCoverage = {status:"unavailable",error:String(error)}; }
+    // Separate static audit from creative coverage; it never certifies execution.
+    try {
+      const audit = await fetchJson("/studio/databytesprites/version-upgrade-audit.json");
+      if (audit.scope !== "production-static-upgrade-audit" || audit.executionVerified !== false || !audit.summary || !Array.isArray(audit.runtimeEdges) || !Array.isArray(audit.proposedRules)) throw Error("Invalid Version Upgrade audit");
+      latestReport.versionUpgradeAudit = {status:"measured",...audit};
+      if (latestReport.speciesCoverage?.status === "measured") latestReport.speciesCoverage.versionUpgradeAudit = latestReport.versionUpgradeAudit;
+    } catch(error) { latestReport.versionUpgradeAudit = {status:"unavailable",error:String(error),executionVerified:false}; }
     latestReport.productionSource = {status:"pending",executionVerified:false};
     latestReport.milestones = buildMilestoneStatus(latestReport);
     window.VOLTAN_VALIDATION_REPORT = latestReport;

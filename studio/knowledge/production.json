@@ -370,6 +370,14 @@
       "path": "/studio/databytesprites/game-data.production.json",
       "collection": "sources",
       "status": "production-observed"
+    },
+    {
+      "id": "version-upgrade-audit-source",
+      "recordType": "documentation",
+      "name": "Version Upgrade static audit",
+      "path": "/studio/databytesprites/version-upgrade-audit.json",
+      "collection": "file",
+      "status": "current"
     }
   ],
   "repositoryOnlySources": [
@@ -424,14 +432,14 @@
         "status": "active implementation"
       },
       {
-        "name": "Evolution timing",
-        "implementation": "species-progression.js / DataByteProgressionData",
-        "status": "confirmed API"
+        "name": "Version Upgrade timing and eligibility",
+        "implementation": "species-progression.js / DataByteProgressionData.ownedUpgradeFor",
+        "status": "41 retained XP paths; Landline combination pending"
       },
       {
-        "name": "Evolution transaction",
-        "implementation": "evolution-gate.js / evolutionPreview, evolve",
-        "status": "overrides session; direct writes"
+        "name": "Version Upgrade transaction",
+        "implementation": "evolution-gate.js / evolutionPreview, evolve; instance-storage.js / commitVersionUpgrade",
+        "status": "exact UID gate; one persistence owner for party, slots and repository"
       },
       {
         "name": "Party handoff",

@@ -1,0 +1,53 @@
+#!/usr/bin/env node
+// Deterministic Studio audit, not an executable upgrade catalog.
+import { readFile, writeFile, rename } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import { resolve } from 'node:path';
+import vm from 'node:vm';
+import { validateRoster } from '../../scripts/species-roster-contract.mjs';
+const root=fileURLToPath(new URL('../../', import.meta.url));
+const registryPath='/studio/databytesprites/species-registry.v28.json';
+const catalogPath='/three-battle/data/species.json';
+const progressionPath='/three-battle/species-progression.js';
+const outputPath=resolve(root,'studio/databytesprites/version-upgrade-audit.json');
+const read=path=>readFile(resolve(root,path.slice(1)),'utf8');
+const registry=JSON.parse(await read(registryPath)), catalog=JSON.parse(await read(catalogPath));
+const errors=validateRoster(registry,catalog.species.map(s=>s.id)).errors;
+if(errors.length)throw new Error(errors.join('\n'));
+const canon=new Map(registry.species.map(s=>[s.id,s])), live=new Set(catalog.species.map(s=>s.id));
+const window={};vm.runInNewContext(await read(progressionPath),{window});
+const rules=window.DataByteProgressionData;
+const runtimeEdges=[], blockedIds=new Set();
+for(const chain of rules.chains){
+ for(let from=0;from<chain.length-1;from++){
+  const input=chain[from],output=chain[from+1],plan=rules.ownedUpgradeFor(input);
+  if(!live.has(input)||!live.has(output)||!canon.has(input)||!canon.has(output)||plan.nextId!==output)throw Error('Invalid runtime upgrade edge '+input+' -> '+output);
+  const tiers=['Kilobyte','Megabyte','Gigabyte'];
+  if(canon.get(input).version!==tiers[from]||canon.get(output).version!==tiers[from+1])throw Error('Version mismatch '+input+' -> '+output);
+  const explicit=registry.upgrades.filter(u=>u.inputs.some(e=>e.speciesId===input)&&u.outputs.some(e=>e.speciesId===output));
+  if(explicit.some(u=>u.kind!=='linear')&&!plan.reason)throw Error('Unapproved special upgrade is executable: '+input+' -> '+output);
+  if(plan.reason){
+   if(!explicit.some(u=>u.id===plan.pendingRuleId))throw Error('Blocked edge lacks canonical rule '+input);
+   blockedIds.add(plan.pendingRuleId);
+  }else if(!Number.isFinite(plan.required)||plan.required<1)throw Error('Missing XP gate '+input);
+  runtimeEdges.push({input,output,kind:plan.reason?'combination':'linear',status:plan.reason?'blocked-pending-canon-mechanics':'retained-production-rule',requiredLevel:plan.requiredLevel??null,requiredXp:plan.required??null,canonicalRuleId:plan.pendingRuleId??null,executionEnabled:!plan.reason});
+ }
+}
+const proposedRules=registry.upgrades.map(u=>{
+ const endpoints=[...u.inputs,...u.outputs], missingProductionIds=[...new Set(endpoints.map(e=>e.speciesId).filter(id=>!live.has(id)))];
+ if(u.executionEnabled!==false)throw Error('Authored upgrade execution flag needs separate approval '+u.id);
+ return {...u,missingProductionIds,implementationStatus:blockedIds.has(u.id)?'conflicting-xp-path-blocked':missingProductionIds.length?'draft-endpoints':'pending-mechanics'};
+});
+const audit={schemaVersion:'1.0.0',scope:'production-static-upgrade-audit',sourceVersion:registry.sourceVersion,sources:{registry:registryPath,catalog:catalogPath,progression:progressionPath,transaction:'/three-battle/evolution-gate.js',persistence:'/three-battle/instance-storage.js'},summary:{runtimeChains:rules.chains.length,runtimeEdges:runtimeEdges.length,retainedXpEdges:runtimeEdges.filter(e=>e.executionEnabled).length,blockedXpEdges:runtimeEdges.filter(e=>!e.executionEnabled).length,proposedRules:proposedRules.length,proposedRulesWithDraftEndpoints:proposedRules.filter(e=>e.missingProductionIds.length).length,activatedProposedRules:0,productionSpecies:live.size,canonicalSpecies:canon.size},runtimeEdges,proposedRules,reviewNotes:[
+ 'Existing XP thresholds and wild ADMIN gates are retained except the conflicting single-Landline XP transition.',
+ 'Retained runtime edges are observed production rules, not newly confirmed canon requirements.',
+ 'Canonical Version labels and runtime stage are distinct; no new linear routes inferred from shared family IDs, collections, lore, or Version labels.',
+ 'Pair separation, alternate alignment and material-source relationships are not executable upgrade rules without explicit transaction requirements.',
+ 'FrigiDjinn coolant quantity and rare defeat source are preserved; drop probability, consumption and other requirements remain pending.',
+ 'No draft species, combination, branching, conditional or special-form upgrades are activated. Existing owned forms remain valid.'
+],executionVerified:false,gameplayReadinessVerified:false};
+const content=JSON.stringify(audit,null,2)+'\n', args=process.argv.slice(2);
+if(args.length!==1||!['--check','--write'].includes(args[0]))throw Error('Usage: audit-version-upgrades.mjs --check|--write');
+if(args[0]==='--check'){if(await readFile(outputPath,'utf8')!==content)throw Error('Version Upgrade audit out of date');}
+else{const temp=outputPath+'.tmp-'+process.pid;await writeFile(temp,content);await rename(temp,outputPath);}
+console.log('Version Upgrade audit:',audit.summary);

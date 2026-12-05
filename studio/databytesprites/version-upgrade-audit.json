@@ -1,0 +1,611 @@
+{
+  "schemaVersion": "1.0.0",
+  "scope": "production-static-upgrade-audit",
+  "sourceVersion": "V28-Numbered",
+  "sources": {
+    "registry": "/studio/databytesprites/species-registry.v28.json",
+    "catalog": "/three-battle/data/species.json",
+    "progression": "/three-battle/species-progression.js",
+    "transaction": "/three-battle/evolution-gate.js",
+    "persistence": "/three-battle/instance-storage.js"
+  },
+  "summary": {
+    "runtimeChains": 21,
+    "runtimeEdges": 42,
+    "retainedXpEdges": 41,
+    "blockedXpEdges": 1,
+    "proposedRules": 6,
+    "proposedRulesWithDraftEndpoints": 5,
+    "activatedProposedRules": 0,
+    "productionSpecies": 83,
+    "canonicalSpecies": 128
+  },
+  "runtimeEdges": [
+    {
+      "input": "leovolt",
+      "output": "leothor",
+      "kind": "linear",
+      "status": "retained-production-rule",
+      "requiredLevel": 30,
+      "requiredXp": 43500,
+      "canonicalRuleId": null,
+      "executionEnabled": true
+    },
+    {
+      "input": "leothor",
+      "output": "leozues",
+      "kind": "linear",
+      "status": "retained-production-rule",
+      "requiredLevel": 65,
+      "requiredXp": 208000,
+      "canonicalRuleId": null,
+      "executionEnabled": true
+    },
+    {
+      "input": "crabician",
+      "output": "crabizard",
+      "kind": "linear",
+      "status": "retained-production-rule",
+      "requiredLevel": 30,
+      "requiredXp": 43500,
+      "canonicalRuleId": null,
+      "executionEnabled": true
+    },
+    {
+      "input": "crabizard",
+      "output": "crabzaster",
+      "kind": "linear",
+      "status": "retained-production-rule",
+      "requiredLevel": 65,
+      "requiredXp": 208000,
+      "canonicalRuleId": null,
+      "executionEnabled": true
+    },
+    {
+      "input": "scorpyone",
+      "output": "scorpytwo",
+      "kind": "linear",
+      "status": "retained-production-rule",
+      "requiredLevel": 30,
+      "requiredXp": 43500,
+      "canonicalRuleId": null,
+      "executionEnabled": true
+    },
+    {
+      "input": "scorpytwo",
+      "output": "scorpyus",
+      "kind": "linear",
+      "status": "retained-production-rule",
+      "requiredLevel": 65,
+      "requiredXp": 208000,
+      "canonicalRuleId": null,
+      "executionEnabled": true
+    },
+    {
+      "input": "kindlekid",
+      "output": "gaseousgoat",
+      "kind": "linear",
+      "status": "retained-production-rule",
+      "requiredLevel": 22,
+      "requiredXp": 23100,
+      "canonicalRuleId": null,
+      "executionEnabled": true
+    },
+    {
+      "input": "gaseousgoat",
+      "output": "reactorram",
+      "kind": "linear",
+      "status": "retained-production-rule",
+      "requiredLevel": 50,
+      "requiredXp": 122500,
+      "canonicalRuleId": null,
+      "executionEnabled": true
+    },
+    {
+      "input": "swimpig",
+      "output": "diveswine",
+      "kind": "linear",
+      "status": "retained-production-rule",
+      "requiredLevel": 40,
+      "requiredXp": 78000,
+      "canonicalRuleId": null,
+      "executionEnabled": true
+    },
+    {
+      "input": "diveswine",
+      "output": "porkfloat",
+      "kind": "linear",
+      "status": "retained-production-rule",
+      "requiredLevel": 78,
+      "requiredXp": 300300,
+      "canonicalRuleId": null,
+      "executionEnabled": true
+    },
+    {
+      "input": "coincalf",
+      "output": "cash-cow",
+      "kind": "linear",
+      "status": "retained-production-rule",
+      "requiredLevel": 22,
+      "requiredXp": 23100,
+      "canonicalRuleId": null,
+      "executionEnabled": true
+    },
+    {
+      "input": "cash-cow",
+      "output": "bankerbull",
+      "kind": "linear",
+      "status": "retained-production-rule",
+      "requiredLevel": 50,
+      "requiredXp": 122500,
+      "canonicalRuleId": null,
+      "executionEnabled": true
+    },
+    {
+      "input": "crowupt",
+      "output": "crowuption",
+      "kind": "linear",
+      "status": "retained-production-rule",
+      "requiredLevel": 30,
+      "requiredXp": 43500,
+      "canonicalRuleId": null,
+      "executionEnabled": true
+    },
+    {
+      "input": "crowuption",
+      "output": "crowtastrophe",
+      "kind": "linear",
+      "status": "retained-production-rule",
+      "requiredLevel": 65,
+      "requiredXp": 208000,
+      "canonicalRuleId": null,
+      "executionEnabled": true
+    },
+    {
+      "input": "doughdawg",
+      "output": "moneymutt",
+      "kind": "linear",
+      "status": "retained-production-rule",
+      "requiredLevel": 30,
+      "requiredXp": 43500,
+      "canonicalRuleId": null,
+      "executionEnabled": true
+    },
+    {
+      "input": "moneymutt",
+      "output": "hundredhound",
+      "kind": "linear",
+      "status": "retained-production-rule",
+      "requiredLevel": 65,
+      "requiredXp": 208000,
+      "canonicalRuleId": null,
+      "executionEnabled": true
+    },
+    {
+      "input": "primateicore",
+      "output": "primateican",
+      "kind": "linear",
+      "status": "retained-production-rule",
+      "requiredLevel": 40,
+      "requiredXp": 78000,
+      "canonicalRuleId": null,
+      "executionEnabled": true
+    },
+    {
+      "input": "primateican",
+      "output": "primateicon",
+      "kind": "linear",
+      "status": "retained-production-rule",
+      "requiredLevel": 78,
+      "requiredXp": 300300,
+      "canonicalRuleId": null,
+      "executionEnabled": true
+    },
+    {
+      "input": "clockadile",
+      "output": "aligatorithm",
+      "kind": "linear",
+      "status": "retained-production-rule",
+      "requiredLevel": 22,
+      "requiredXp": 23100,
+      "canonicalRuleId": null,
+      "executionEnabled": true
+    },
+    {
+      "input": "aligatorithm",
+      "output": "technogatorus",
+      "kind": "linear",
+      "status": "retained-production-rule",
+      "requiredLevel": 50,
+      "requiredXp": 122500,
+      "canonicalRuleId": null,
+      "executionEnabled": true
+    },
+    {
+      "input": "fiscalfish",
+      "output": "loanshark",
+      "kind": "linear",
+      "status": "retained-production-rule",
+      "requiredLevel": 22,
+      "requiredXp": 23100,
+      "canonicalRuleId": null,
+      "executionEnabled": true
+    },
+    {
+      "input": "loanshark",
+      "output": "afkwhale",
+      "kind": "linear",
+      "status": "retained-production-rule",
+      "requiredLevel": 50,
+      "requiredXp": 122500,
+      "canonicalRuleId": null,
+      "executionEnabled": true
+    },
+    {
+      "input": "landline",
+      "output": "octocable",
+      "kind": "combination",
+      "status": "blocked-pending-canon-mechanics",
+      "requiredLevel": null,
+      "requiredXp": null,
+      "canonicalRuleId": "landline-octocable",
+      "executionEnabled": false
+    },
+    {
+      "input": "octocable",
+      "output": "fiberoptopus",
+      "kind": "linear",
+      "status": "retained-production-rule",
+      "requiredLevel": 65,
+      "requiredXp": 208000,
+      "canonicalRuleId": null,
+      "executionEnabled": true
+    },
+    {
+      "input": "technoblin",
+      "output": "technomoly",
+      "kind": "linear",
+      "status": "retained-production-rule",
+      "requiredLevel": 30,
+      "requiredXp": 43500,
+      "canonicalRuleId": null,
+      "executionEnabled": true
+    },
+    {
+      "input": "technomoly",
+      "output": "technareality",
+      "kind": "linear",
+      "status": "retained-production-rule",
+      "requiredLevel": 65,
+      "requiredXp": 208000,
+      "canonicalRuleId": null,
+      "executionEnabled": true
+    },
+    {
+      "input": "pixelpup",
+      "output": "wireframewolf",
+      "kind": "linear",
+      "status": "retained-production-rule",
+      "requiredLevel": 22,
+      "requiredXp": 23100,
+      "canonicalRuleId": null,
+      "executionEnabled": true
+    },
+    {
+      "input": "wireframewolf",
+      "output": "lupinfinity",
+      "kind": "linear",
+      "status": "retained-production-rule",
+      "requiredLevel": 50,
+      "requiredXp": 122500,
+      "canonicalRuleId": null,
+      "executionEnabled": true
+    },
+    {
+      "input": "centaurcher",
+      "output": "quiverandcolt",
+      "kind": "linear",
+      "status": "retained-production-rule",
+      "requiredLevel": 40,
+      "requiredXp": 78000,
+      "canonicalRuleId": null,
+      "executionEnabled": true
+    },
+    {
+      "input": "quiverandcolt",
+      "output": "kernel-coltquiver",
+      "kind": "linear",
+      "status": "retained-production-rule",
+      "requiredLevel": 78,
+      "requiredXp": 300300,
+      "canonicalRuleId": null,
+      "executionEnabled": true
+    },
+    {
+      "input": "aquobit",
+      "output": "aquomid",
+      "kind": "linear",
+      "status": "retained-production-rule",
+      "requiredLevel": 22,
+      "requiredXp": 23100,
+      "canonicalRuleId": null,
+      "executionEnabled": true
+    },
+    {
+      "input": "aquomid",
+      "output": "aquomead",
+      "kind": "linear",
+      "status": "retained-production-rule",
+      "requiredLevel": 50,
+      "requiredXp": 122500,
+      "canonicalRuleId": null,
+      "executionEnabled": true
+    },
+    {
+      "input": "leorust",
+      "output": "leowreck",
+      "kind": "linear",
+      "status": "retained-production-rule",
+      "requiredLevel": 30,
+      "requiredXp": 43500,
+      "canonicalRuleId": null,
+      "executionEnabled": true
+    },
+    {
+      "input": "leowreck",
+      "output": "leoruin",
+      "kind": "linear",
+      "status": "retained-production-rule",
+      "requiredLevel": 65,
+      "requiredXp": 208000,
+      "canonicalRuleId": null,
+      "executionEnabled": true
+    },
+    {
+      "input": "leonot",
+      "output": "leonill",
+      "kind": "linear",
+      "status": "retained-production-rule",
+      "requiredLevel": 30,
+      "requiredXp": 43500,
+      "canonicalRuleId": null,
+      "executionEnabled": true
+    },
+    {
+      "input": "leonill",
+      "output": "leonone",
+      "kind": "linear",
+      "status": "retained-production-rule",
+      "requiredLevel": 65,
+      "requiredXp": 208000,
+      "canonicalRuleId": null,
+      "executionEnabled": true
+    },
+    {
+      "input": "cranurse",
+      "output": "cradocter",
+      "kind": "linear",
+      "status": "retained-production-rule",
+      "requiredLevel": 30,
+      "requiredXp": 43500,
+      "canonicalRuleId": null,
+      "executionEnabled": true
+    },
+    {
+      "input": "cradocter",
+      "output": "crasurgen",
+      "kind": "linear",
+      "status": "retained-production-rule",
+      "requiredLevel": 65,
+      "requiredXp": 208000,
+      "canonicalRuleId": null,
+      "executionEnabled": true
+    },
+    {
+      "input": "cralyric",
+      "output": "crachorus",
+      "kind": "linear",
+      "status": "retained-production-rule",
+      "requiredLevel": 30,
+      "requiredXp": 43500,
+      "canonicalRuleId": null,
+      "executionEnabled": true
+    },
+    {
+      "input": "crachorus",
+      "output": "crasymphony",
+      "kind": "linear",
+      "status": "retained-production-rule",
+      "requiredLevel": 65,
+      "requiredXp": 208000,
+      "canonicalRuleId": null,
+      "executionEnabled": true
+    },
+    {
+      "input": "scorpbegin",
+      "output": "scorprocess",
+      "kind": "linear",
+      "status": "retained-production-rule",
+      "requiredLevel": 30,
+      "requiredXp": 43500,
+      "canonicalRuleId": null,
+      "executionEnabled": true
+    },
+    {
+      "input": "scorprocess",
+      "output": "scorpyend",
+      "kind": "linear",
+      "status": "retained-production-rule",
+      "requiredLevel": 65,
+      "requiredXp": 208000,
+      "canonicalRuleId": null,
+      "executionEnabled": true
+    }
+  ],
+  "proposedRules": [
+    {
+      "id": "chickandidate-rooster",
+      "kind": "conditional",
+      "inputs": [
+        {
+          "speciesId": "chickandidate",
+          "quantity": 1
+        }
+      ],
+      "outputs": [
+        {
+          "speciesId": "rockooster",
+          "quantity": 1
+        }
+      ],
+      "status": "proposed",
+      "conditions": "Rooster outcome; exact condition pending",
+      "executionEnabled": false,
+      "missingProductionIds": [
+        "chickandidate",
+        "rockooster"
+      ],
+      "implementationStatus": "draft-endpoints"
+    },
+    {
+      "id": "chickandidate-hen",
+      "kind": "conditional",
+      "inputs": [
+        {
+          "speciesId": "chickandidate",
+          "quantity": 1
+        }
+      ],
+      "outputs": [
+        {
+          "speciesId": "hypehen",
+          "quantity": 1
+        }
+      ],
+      "status": "proposed",
+      "conditions": "Hen outcome; exact condition pending",
+      "executionEnabled": false,
+      "missingProductionIds": [
+        "chickandidate",
+        "hypehen"
+      ],
+      "implementationStatus": "draft-endpoints"
+    },
+    {
+      "id": "motormouse-ratracer",
+      "kind": "branching",
+      "inputs": [
+        {
+          "speciesId": "motormouse",
+          "quantity": 1
+        }
+      ],
+      "outputs": [
+        {
+          "speciesId": "ratracer",
+          "quantity": 1
+        }
+      ],
+      "status": "proposed",
+      "conditions": "Split path; exact condition pending",
+      "executionEnabled": false,
+      "missingProductionIds": [
+        "motormouse",
+        "ratracer"
+      ],
+      "implementationStatus": "draft-endpoints"
+    },
+    {
+      "id": "motormouse-wreckroadent",
+      "kind": "branching",
+      "inputs": [
+        {
+          "speciesId": "motormouse",
+          "quantity": 1
+        }
+      ],
+      "outputs": [
+        {
+          "speciesId": "wreckroadent",
+          "quantity": 1
+        }
+      ],
+      "status": "proposed",
+      "conditions": "Split path; exact condition pending",
+      "executionEnabled": false,
+      "missingProductionIds": [
+        "motormouse",
+        "wreckroadent"
+      ],
+      "implementationStatus": "draft-endpoints"
+    },
+    {
+      "id": "frigidjinn-refrigidjinn",
+      "kind": "conditional",
+      "inputs": [
+        {
+          "speciesId": "frigidjinn",
+          "quantity": 1
+        }
+      ],
+      "outputs": [
+        {
+          "speciesId": "refrigidjinn",
+          "quantity": 1
+        }
+      ],
+      "status": "proposed",
+      "conditions": {
+        "material": {
+          "id": "frigidjinn-coolant",
+          "name": "FrigiDjinn coolant",
+          "quantity": 10,
+          "sourceSpeciesId": "frigidjinn",
+          "sourceEvent": "defeat",
+          "dropFrequency": "rare",
+          "dropProbability": null,
+          "consumeOnUpgrade": null
+        },
+        "otherRequirements": null
+      },
+      "executionEnabled": false,
+      "canonStatus": "confirmed-material-requirement",
+      "missingProductionIds": [
+        "frigidjinn",
+        "refrigidjinn"
+      ],
+      "implementationStatus": "draft-endpoints"
+    },
+    {
+      "id": "landline-octocable",
+      "kind": "combination",
+      "inputs": [
+        {
+          "speciesId": "landline",
+          "quantity": 8
+        }
+      ],
+      "outputs": [
+        {
+          "speciesId": "octocable",
+          "quantity": 1
+        }
+      ],
+      "status": "proposed",
+      "conditions": "Eight Landlines combine; transaction mechanics pending",
+      "executionEnabled": false,
+      "missingProductionIds": [],
+      "implementationStatus": "conflicting-xp-path-blocked"
+    }
+  ],
+  "reviewNotes": [
+    "Existing XP thresholds and wild ADMIN gates are retained except the conflicting single-Landline XP transition.",
+    "Retained runtime edges are observed production rules, not newly confirmed canon requirements.",
+    "Canonical Version labels and runtime stage are distinct; no new linear routes inferred from shared family IDs, collections, lore, or Version labels.",
+    "Pair separation, alternate alignment and material-source relationships are not executable upgrade rules without explicit transaction requirements.",
+    "FrigiDjinn coolant quantity and rare defeat source are preserved; drop probability, consumption and other requirements remain pending.",
+    "No draft species, combination, branching, conditional or special-form upgrades are activated. Existing owned forms remain valid."
+  ],
+  "executionVerified": false,
+  "gameplayReadinessVerified": false
+}

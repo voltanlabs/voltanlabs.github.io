@@ -178,6 +178,13 @@
       "path": "/three-battle/OWNERSHIP-MAP.md",
       "kind": "documentation",
       "collection": "file"
+    },
+    {
+      "id": "version-upgrade-audit-source",
+      "label": "Version Upgrade static audit",
+      "path": "/studio/databytesprites/version-upgrade-audit.json",
+      "kind": "documentation",
+      "collection": "file"
     }
   ],
   "validationHints": {

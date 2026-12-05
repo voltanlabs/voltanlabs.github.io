@@ -41,6 +41,16 @@
     const id = typeof itemOrId === 'string' ? itemOrId : itemOrId?.id;
     return chains.find(chain => chain.includes(id)) || null;
   }
+  // V28 combination rules supersede the old single-instance XP transition.
+  // Keep the historical chain for wild ADMIN gating and existing stage bonuses.
+  const pendingUpgradeEdges = { 'landline:octocable': 'landline-octocable' };
+  function ownedUpgradeFor(id) {
+    const chain = chainFor(id), from = chain?.indexOf(id) ?? -1;
+    if (!chain || from < 0 || from >= chain.length - 1) return { reason: chain ? 'max-version' : 'no-evolution-data' };
+    const nextId = chain[from + 1], pendingRuleId = pendingUpgradeEdges[id + ':' + nextId];
+    if (pendingRuleId) return { from, nextId, pendingRuleId, reason: 'pending-combination' };
+    return { from, nextId, required: evolutionXpFor(chain[0], from), requiredLevel: evolutionLevelFor(chain[0], from) };
+  }
   function stageFor(item) {
     if (Number(item?.version) >= 1) return Math.min(3, Number(item.version));
     return stageBySpecies[item?.id] || 1;
@@ -60,5 +70,5 @@
   function wildEligible(item, profileXp) {
     return adminLevel(profileXp) >= wildMinAdminLevel(item);
   }
-  window.DataByteProgressionData = { chains, stageBySpecies, stageFor, adminLevel, timingByFamily, evolutionLevels, familyTiming, evolutionLevelFor, evolutionXpFor, chainFor, wildMinAdminLevel, wildEligible };
+  window.DataByteProgressionData = { chains, stageBySpecies, stageFor, adminLevel, timingByFamily, evolutionLevels, familyTiming, evolutionLevelFor, evolutionXpFor, chainFor, ownedUpgradeFor, wildMinAdminLevel, wildEligible };
 })();
