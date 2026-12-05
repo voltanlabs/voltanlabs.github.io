@@ -4,7 +4,7 @@
 (function () {
   const SOURCE_REGISTRY = "/studio/diagnostics/sources.json";
   const RULES_MANIFEST = "/studio/validation/rules.json";
-  const ENGINE_VERSION = "1.7.0";
+  const ENGINE_VERSION = "1.8.0";
   let latestReport = null;
 
   function asArray(value) { return Array.isArray(value) ? value : []; }
@@ -401,7 +401,7 @@
     }).join("");
     const sourceCards = report.sources.map((item) => `<article class="rounded-2xl border ${item.ok ? "border-emerald-300/40 bg-emerald-950/20" : "border-red-400/50 bg-red-950/30"} p-5"><p class="text-[#FFD700] text-xs uppercase tracking-wide">${escapeHtml(item.kind)}</p><h2 class="text-xl font-bold mt-1">${escapeHtml(item.label)}</h2><p class="text-gray-300 text-sm mt-3">${escapeHtml(item.path)}</p><p class="text-gray-400 text-xs mt-2">Records: ${item.count} • ${item.ms}ms</p>${item.ok ? "<p class=\"text-emerald-200 text-sm mt-4\">Loaded.</p>" : `<p class="text-red-200 text-sm mt-4">${escapeHtml(item.error)}</p>`}</article>`).join("");
     const lead = report.findings.length ? grouped : "<p class=\"text-emerald-200 mt-4\">No repository integrity findings.</p>";
-    output.innerHTML = `<article class="lg:col-span-2 rounded-2xl border border-white/10 bg-black/25 p-5"><p class="text-xs uppercase tracking-wide text-[#FFD700]">Phase 1.2</p><h2 class="text-2xl font-bold text-[#FFD700] mt-1">Repository Integrity Report</h2><p class="text-gray-300 mt-3">Engine ${ENGINE_VERSION} validates source availability, required fields, cross-index references, mechanics graph edges, runtime load order, duplicate IDs, orphan records, knowledge coverage, documentation drift, and actionable repair paths.</p>${lead}</article>${renderMilestoneStatus(report)}${renderCoverage(report)}${renderDependencyExplorer(report)}${renderRepairSuggestions(report)}${sourceCards}`;
+    output.innerHTML = `<article class="lg:col-span-2 rounded-2xl border border-white/10 bg-black/25 p-5"><p class="text-xs uppercase tracking-wide text-[#FFD700]">Phase 1.2</p><h2 class="text-2xl font-bold text-[#FFD700] mt-1">Repository Integrity Report</h2><p class="text-gray-300 mt-3">Engine ${ENGINE_VERSION} validates source availability, required fields, cross-index references, mechanics graph edges, runtime load order, duplicate IDs, orphan records, knowledge coverage, documentation drift, and actionable repair paths.</p>${lead}</article>${renderMilestoneStatus(report)}${renderCoverage(report)}${renderSpeciesCoverage(report)}${renderDependencyExplorer(report)}${renderRepairSuggestions(report)}${sourceCards}`;
   }
 
   async function loadSource(source) {
@@ -433,6 +433,25 @@
     return {status:"measured",directEntryCount:observed.size,registeredEntryCount:known.size,directEntryCoverage:percent(observed.size-missing.length,observed.size),missing,obsolete,orderMismatches,modeMismatches,duplicateRegisteredEntries:registered.length-known.size,duplicateObservedEntries:entries.length-observed.size,transitiveCount:transitive.length,transitiveInventoryCoverage:percent(transitive.filter(p=>allKnown.has(p)).length,transitive.length),unregisteredTransitive:transitive.filter(p=>!allKnown.has(p)),staticReachability:percent(graph.nodes.filter(n=>n.status==="reachable").length,graph.nodes.length),executionVerified:false,exclusiveOwnershipVerified:false};
   }
 
+  function measureSpeciesCoverage(registry, production) {
+    if (!registry || !Array.isArray(registry.species) || !Array.isArray(production)) return {status:"unavailable"};
+    const species=registry.species, ids=new Set(species.map(s=>s.id)), live=new Map(production.map(s=>[s.id,s]));
+    const fields=["name","dex","alignments","configurations","version","classification","description","rarity"];
+    const filled=v=>Array.isArray(v)?v.length>0:typeof v==="string"?v.trim().length>0:v!=null;
+    const fieldCoverage=Object.fromEntries(fields.map(k=>[k,species.filter(s=>filled(s[k])).length]));
+    const linked=new Set(), invalidReferences=[];
+    const check=(id,ref)=>{if(ids.has(id))linked.add(id);else invalidReferences.push({id,ref});};
+    for(const c of asArray(registry.collections))for(const id of asArray(c.members))check(id,c.id);
+    for(const rel of asArray(registry.relationships))for(const id of [rel.from,rel.to])check(id,rel.id);
+    for(const u of asArray(registry.upgrades))for(const e of [...asArray(u.inputs),...asArray(u.outputs)])check(e.speciesId,u.id);
+    return {status:"measured",target:128,total:species.length,uniqueIds:ids.size,fieldCoverage,creativeComplete:species.filter(s=>fields.filter(k=>k!=="rarity").every(k=>filled(s[k]))).length,productionCatalogCount:production.length,matchedProduction:species.filter(s=>live.has(s.id)).length,missingProductionIds:production.filter(s=>!ids.has(s.id)).map(s=>s.id),unimplementedIds:species.filter(s=>!live.has(s.id)).map(s=>s.id),collectionCount:asArray(registry.collections).length,relationshipCount:asArray(registry.relationships).length,upgradeCount:asArray(registry.upgrades).length,linkedSpecies:linked.size,invalidReferences,productionMetadata:{spriteDeclared:species.filter(s=>filled(live.get(s.id)?.sprite)).length,battleStatsDeclared:species.filter(s=>filled(live.get(s.id)?.battleStats)).length},executionVerified:false,gameplayReadinessVerified:false};
+  }
+  function renderSpeciesCoverage(report) {
+    const s=report.speciesCoverage;
+    if(!s||s.status!=="measured")return '<article class="rounded-2xl border border-white/10 p-5"><h2 class="text-xl font-bold">Generation I Coverage</h2><p>Canonical coverage unavailable.</p></article>';
+    const rows=Object.entries(s.fieldCoverage).map(([k,v])=>'<li>'+escapeHtml(k)+': '+v+'/'+s.total+'</li>').join("");
+    return '<article class="rounded-2xl border border-white/10 bg-black/25 p-5"><h2 class="text-2xl font-bold text-[#FFD700]">Generation I Coverage</h2><p>Creative metadata: '+s.creativeComplete+'/'+s.target+'; production catalog matches: '+s.matchedProduction+'/'+s.total+'.</p><ul class="mt-3 text-sm">'+rows+'</ul><p class="mt-3">Collections: '+s.collectionCount+' • Relationships: '+s.relationshipCount+' • Proposed upgrades: '+s.upgradeCount+' • Invalid references: '+s.invalidReferences.length+'</p><p class="mt-2">Linked species: '+s.linkedSpecies+'/'+s.total+' • Sprite declarations: '+s.productionMetadata.spriteDeclared+' • Battle stats declarations: '+s.productionMetadata.battleStatsDeclared+'</p><p class="text-gray-400 text-sm mt-2">Catalog presence and metadata are not proof of gameplay readiness or asset validity.</p></article>';
+  }
   async function initValidationEngine() {
     const [sourceRegistry, rules] = await Promise.all([fetchJson(SOURCE_REGISTRY), fetchJson(RULES_MANIFEST)]);
     const sources = await Promise.all(asArray(sourceRegistry.sources).filter(source => source.verification !== "git-history-only" && source.scope !== "historical-review").map(loadSource));
@@ -452,6 +471,10 @@
     const legacyHealthScore = Math.max(0, Math.round(100 - errorCount * 10 - warningCount * 4 - infoCount - Math.max(0, 100 - coverageScore) * 0.15));
     const healthScore = integrityScore(errorCount, warningCount);
     latestReport = { scope: 'production-studio-registry', executionVerified: false, generatedAt: new Date().toISOString(), engineVersion: ENGINE_VERSION, rulesVersion: rules.schemaVersion, healthScore, scoringVersion:"integrity-v2", legacyHealthScore, coverageScore, errorCount, warningCount, infoCount, recordCount, idCount: model.ids.size, linkCount: model.references.length, sources, findings, coverage, dependencyExplorer, repairSuggestions };
+    try {
+      const [registry, production] = await Promise.all([fetchJson("/studio/databytesprites/species-registry.v28.json"),fetchJson("/three-battle/data/species.json")]);
+      latestReport.speciesCoverage = measureSpeciesCoverage(registry,production.species);
+    } catch(error) { latestReport.speciesCoverage = {status:"unavailable",error:String(error)}; }
     latestReport.productionSource = {status:"pending",executionVerified:false};
     latestReport.milestones = buildMilestoneStatus(latestReport);
     window.VOLTAN_VALIDATION_REPORT = latestReport;
@@ -483,7 +506,7 @@
     });
   }
 
-  window.VoltnValidationEngine = { init: initValidationEngine, version: ENGINE_VERSION, integrityScore, verifyDependencyFiles, measureProductionCoverage };
+  window.VoltnValidationEngine = { init: initValidationEngine, version: ENGINE_VERSION, integrityScore, verifyDependencyFiles, measureProductionCoverage, measureSpeciesCoverage };
   window.VoltanValidationEngine = window.VoltnValidationEngine;
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => { wireCopyButton(); initValidationEngine(); });
   else { wireCopyButton(); initValidationEngine(); }
