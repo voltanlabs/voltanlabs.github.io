@@ -66,9 +66,44 @@
     let roll = Math.random() * total;
     return weighted.find(entry => (roll -= entry.weight) < 0)?.sprite || available[0];
   }
+  function makeEncounter(selected, region, level) {
+    const stability = Math.max(100, Number(selected.runtime?.stability) || 100);
+    const scanCode = window.DataByteDiscoveryCodes?.codeFor?.(selected.id) || '';
+    return {
+      ...selected,
+      captureChance: Number(selected.runtime?.captureChance) || undefined,
+      maxStability: stability,
+      stability,
+      rarity: selected.rarity || rarity(region),
+      region,
+      evolutionStage: window.DataByteProgressionData?.stageFor?.(selected) || 1,
+      level,
+      scanCode
+    };
+  }
+  function createCodeEncounter(code) {
+    const result = window.DataByteDiscoveryCodes?.resolve(code);
+    if (!result?.ok) return result || { ok: false, message: 'Discovery Code registry unavailable.' };
+    const region = window.DataByteRegions?.current?.();
+    const target = assignRegion(result.species);
+    if (!region || region.id !== target) {
+      const name = window.DataByteRegions?.regions?.find(item => item.id === target)?.name || target;
+      return { ok: false, message: `This signal belongs to ${name}. Change region and retry, or clear the code.` };
+    }
+    if (!window.DataByteRegions?.access?.(region)?.allowed) return { ok: false, message: 'This region is locked. Meet its discovery and lead-level requirements first.' };
+    const progression = window.DataByteProgressionData;
+    const xp = window.DataByteProgression?.xp?.() || 0;
+    if (!progression?.wildEligible?.(result.species, xp)) {
+      const minimum = progression?.wildMinAdminLevel?.(result.species);
+      return { ok: false, message: minimum ? `This signal requires ADMIN level ${minimum}. Clear the code or retry after leveling up.` : 'Species progression data unavailable.' };
+    }
+    const adminLevel = progression.adminLevel(xp);
+    const encounter = makeEncounter(result.species, target, encounterLevel(target, adminLevel));
+    return { ok: true, encounter };
+  }
   function install() {
     const session = window.DataByteSession;
-    if (!session || session.createEncounter.__regionAware) return;
+    if (!session || session.createCodeEncounter === createCodeEncounter) return;
     const original = session.createEncounter;
     buildPools();
     const wrapped = function (playerId, currentId) {
@@ -81,22 +116,13 @@
           (window.DataByteProgressionData?.stageFor?.(sprite) || 1) === 1);
       const level = encounterLevel(region, adminLevel);
       window.__threeBattleEncounterLevel = level;
-      if (!selected) return { ...base, region, rarity: rarity(region), level };
-      return {
-        ...selected,
-        // Only encounter context survives a species replacement.
-        captureChance: Number(selected.runtime?.captureChance) || undefined,
-        maxStability: Math.max(100, Number(selected.runtime?.stability) || 100),
-        stability: Math.max(100, Number(selected.runtime?.stability) || 100),
-        rarity: selected.rarity || rarity(region),
-        region,
-        evolutionStage: window.DataByteProgressionData?.stageFor?.(selected) || 1,
-        level,
-        scanCode: base.scanCode
-      };
+      const encounter = !selected ? { ...base, region, rarity: rarity(region), level } : makeEncounter(selected, region, level);
+      window.__threeBattleEncounterCode = encounter.scanCode || '';
+      return encounter;
     };
     wrapped.__regionAware = true;
     session.createEncounter = wrapped;
+    session.createCodeEncounter = createCodeEncounter;
   }
   install();
   window.addEventListener('DOMContentLoaded', install);

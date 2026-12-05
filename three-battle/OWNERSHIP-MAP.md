@@ -22,7 +22,8 @@ Production entry: `three-battle/index.html`. The original v4 runtime is a separa
 | Party handoff | party-handoff.js / setStarter | compatibility override; direct writes |
 | Slot reconciliation | storage-sync.js / slots | compatibility override; read writes storage |
 | Profile cleanup | profile-normalizer.js | startup direct repository write |
-| Encounter selection | session.js, encounter-levels.js, region-encounters.js | competing layers; trace final call |
+| Encounter selection | region-encounters.js; session.js random base; encounter-levels.js adapter | Regional owner selects species and applies authored metadata; explicit code encounters share its metadata builder and enforce region/ADMIN gates. |
+| Permanent Discovery Codes | discovery-codes.js | Immutable V28-seeded species-ID mapping, profile queue and completed-code history; main.js redeems only at scanner handoff. |
 | Reward settlement | battle-rewards.js / DataByteBattleRewards | confirmed API |
 | Reward presentation | reward-flow.js | polling compatibility layer; conflict |
 | Coin spending | capture-coins.js / spendCoin wrapper | compatibility guard plus modal observer |
@@ -52,7 +53,7 @@ Production entry: `three-battle/index.html`. The original v4 runtime is a separa
 6. `battle-guards.js?v=fainted-capture-1` (classic)
 7. `reward-flow.js?v=reward-flow-1` (classic)
 8. `roster-loader.js?v=roster-v3` (classic)
-9. `session.js?v=profile-session-1` (classic)
+9. `session.js?v=profile-session-2` (classic)
 10. `species-progression.js?v=wild-form-gates-1` (classic)
 11. `instance-storage.js?v=save-normalization-1` (classic)
 12. `evolution-gate.js?v=upgrade-result-1` (classic)
@@ -73,18 +74,18 @@ Production entry: `three-battle/index.html`. The original v4 runtime is a separa
 27. `battle-levels.js?v=admin-signal-level-2` (classic)
 28. `battle-rewards.js?v=reward-xp-stages-1` (classic)
 29. `missions.js?v=profile-missions-1` (classic)
-30. `main.js?v=type-chart-runtime-1` (module)
+30. `main.js?v=permanent-species-codes-1` (module)
 31. `move-info.js?v=long-press-info-3` (classic)
 32. `recovery.js?v=signal-reboot-3` (classic)
-33. `encounter.js?v=discovery-sprite-path-1` (classic)
+33. `encounter.js?v=permanent-species-codes-1` (classic)
 34. `dex-ui.js?v=dex-instance-count-1` (classic)
-35. `dex-details.js?v=dex-grid-search-1` (classic)
+35. `dex-details.js?v=permanent-species-codes-1` (classic)
 36. `regions.js?v=region-level-gates-1` (classic)
-37. `region-encounters.js?v=pristine-grove-pool-1` (classic)
+37. `region-encounters.js?v=permanent-species-codes-1` (classic)
 38. `events.js?v=profile-events-1` (classic)
 39. `reward-history.js?v=reward-xp-stages-1` (classic)
 40. `world-map.js?v=region-level-gates-1` (classic)
-41. `discovery-codes.js?v=profile-discovery-codes-1` (classic)
+41. `discovery-codes.js?v=permanent-species-codes-1` (classic)
 42. `starter.js?v=starter-preview-1` (classic)
 43. `slots-ui.js?v=instance-deploy-3` (classic)
 44. `switch-ui.js?v=switch-instance-4` (classic)

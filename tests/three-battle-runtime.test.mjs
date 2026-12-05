@@ -59,3 +59,105 @@ test('public Data Discovery entry forwards to production without retired bootstr
  assert.doesNotMatch(legacy,/dd-app-bootstrap\.js|dd-runtime-bundle\.js/);
  assert.ok(entries.some(entry=>clean(entry)==='./main.js'));
 });
+
+test('permanent Discovery Codes map the V28 registry and all production species without activating drafts',()=>{
+ const draft=JSON.parse(read(resolve('studio/databytesprites/species-registry.v28.json'))).species;
+ const live=JSON.parse(read(resolve(root,'data/species.json'))).species;
+ const {window}=codeRuntime(live);
+ const codes=window.DataByteDiscoveryCodes;
+ assert.equal(draft.length,128);
+ assert.equal(new Set(draft.map(s=>codes.codeFor(s.id))).size,draft.length);
+ for(const s of draft)assert.equal(codes.codeFor(s.id),'VL-DB'+s.dex);
+ for(const s of live)assert.equal(codes.resolve(codes.codeFor(s.id)).species.id,s.id);
+ for(const s of draft.filter(d=>!live.some(l=>l.id===d.id)))assert.equal(codes.resolve(codes.codeFor(s.id)).ok,false);
+ assert.equal(codes.resolve('VL-SIGNAL7').ok,false);
+ assert.equal(codes.resolve('VL-DB999').ok,false);
+ assert.equal(codes.codeFor('constructor'),'');
+});
+function codeRuntime(species){
+ const local=new Map(),listeners={};
+ const localStorage={getItem:k=>local.get(k)??null,setItem:(k,v)=>local.set(k,String(v)),removeItem:k=>local.delete(k)};
+ const window={THREE_BATTLE_DATA:{species},DataByteProgression:{xp:()=>Number(localStorage.getItem('test-xp'))||0},addEventListener:(name,fn)=>(listeners[name]??=[]).push(fn),dispatchEvent(){}};
+ const context=vm.createContext({window,localStorage,document:{getElementById:()=>null},CustomEvent:class{}});
+ for(const file of ['session.js','species-progression.js','encounter-code.js','stability-normalizer.js','encounter-levels.js','regions.js','region-encounters.js','discovery-codes.js'])vm.runInContext(read(resolve(root,file)),context);
+ for(const fn of listeners.DOMContentLoaded||[])fn();
+ return {window,localStorage,context};
+}
+test('queued code resolves exact species, never hashes or substitutes, and respects region and ADMIN gates',()=>{
+ const species=[
+  {id:'leovolt',name:'Leovolt',sprite:'leovolt.png',alignment:'Pristine',runtime:{captureChance:18,stability:150}},
+  {id:'leothor',name:'Leothor',sprite:'leothor.png',alignment:'Pristine',version:2},
+  {id:'kindlekid',name:'Kindlekid',sprite:'kindlekid.png',alignment:'Pristine',runtime:{captureChance:75,stability:80}},
+  {id:'scorpyone',name:'Scorpyone',sprite:'scorpyone.png',alignment:'Stained'}
+ ];
+ const {window,localStorage}=codeRuntime(species),session=window.DataByteSession,codes=window.DataByteDiscoveryCodes;
+ assert.equal(codes.queue(' vl-db001 ').ok,true);
+ assert.equal(localStorage.getItem('vl_three_battle_pending_code'),'"VL-DB001"');
+ assert.equal(codes.read().length,0);
+ for(let i=0;i<20;i++){
+  const random=session.createEncounter('leovolt','leothor');
+  assert.equal(random.id,'kindlekid');assert.equal(random.scanCode,'VL-DB010');assert.equal(random.captureChance,75);assert.equal(random.stability,100);
+  assert.equal(codes.pending(),'VL-DB001');
+  const result=session.createCodeEncounter(codes.pending());
+  assert.equal(result.ok,true);assert.equal(result.encounter.id,'leovolt');assert.equal(result.encounter.scanCode,'VL-DB001');
+  assert.equal(result.encounter.captureChance,18);assert.equal(result.encounter.maxStability,150);
+  assert.ok(result.encounter.level>=1&&result.encounter.level<=15);
+ }
+ assert.equal(codes.complete('VL-DB001','kindlekid'),false);
+ assert.equal(codes.pending(),'VL-DB001');
+ session.markSeen(session.createCodeEncounter(codes.pending()).encounter);
+ assert.equal(session.dex()[0].scanCode,'VL-DB001');
+ assert.equal(codes.complete('VL-DB001','leovolt'),true);
+ assert.equal(codes.pending(),'');assert.equal(codes.read().join(','),'VL-DB001');
+ assert.equal(codes.queue('VL-DB001').ok,true);assert.equal(session.createCodeEncounter(codes.pending()).encounter.id,'leovolt');
+ codes.complete('VL-DB001','leovolt');assert.equal(codes.read().length,1);
+ assert.equal(codes.queue('VL-DB007').ok,true);
+ assert.match(session.createCodeEncounter(codes.pending()).message,/Stained Rift/);
+ session.profileSet('vl_three_battle_region','rift');
+ assert.match(session.createCodeEncounter(codes.pending()).message,/region is locked/i);
+ assert.equal(codes.pending(),'VL-DB007');
+ session.profileSet('vl_three_battle_region','grove');
+ assert.equal(codes.queue('VL-DB002').ok,true);
+ assert.match(session.createCodeEncounter(codes.pending()).message,/ADMIN level 30/);
+ localStorage.setItem('test-xp',String(50*29*30));
+ assert.equal(session.createCodeEncounter(codes.pending()).encounter.id,'leothor');
+ assert.equal(codes.pending(),'VL-DB002');
+ codes.clear();assert.equal(codes.pending(),'');
+ assert.equal(codes.queue('VL-DB999').ok,false);assert.equal(codes.pending(),'');
+ // Reordering, extending or reducing the active roster cannot change a code's identity.
+ species.reverse();species.push({id:'unregistered',sprite:'unregistered.png'});
+ assert.equal(codes.resolve('VL-DB001').species.id,'leovolt');
+ species.splice(species.findIndex(s=>s.id==='leovolt'),1);
+ assert.equal(codes.resolve('VL-DB001').ok,false);
+});
+
+test('scanner redeems only at completed handoff, and cancellation preserves the pending code',()=>{
+ const species=[{id:'leovolt',name:'Leovolt',sprite:'leovolt.png',alignment:'Pristine'}];
+ const {window,context}=codeRuntime(species),session=window.DataByteSession,codes=window.DataByteDiscoveryCodes;
+ const element=()=>({classList:{add(){},remove(){}},style:{},dataset:{}});
+ const elements={scanBtn:element(),scanProgress:element(),scannerView:element(),scannerStatus:element(),arenaView:element(),controlView:element(),encounterView:element()};
+ const $=id=>elements[id];
+ let interval,handoff;
+ Object.assign(context,{...elements,$,session,creatures:{enemy:{}},scanTimer:null,scanHandoffTimer:null,
+  reset:code=>{const r=session.createCodeEncounter(code);if(!r.ok)return r;context.creatures.enemy=r.encounter;},
+  setInterval:fn=>{interval=fn;return 1},clearInterval:()=>{interval=null},
+  setTimeout:fn=>{handoff=fn;return 2},clearTimeout:()=>{handoff=null}
+ });
+ const main=read(resolve(root,'main.js'));
+ vm.runInContext(main.slice(main.indexOf('function stopActiveScan()'),main.indexOf('function start(){')),context);
+ codes.queue('VL-DB001');
+ vm.runInContext('beginScan()',context);
+ assert.equal(codes.pending(),'VL-DB001');assert.equal(session.seen().length,0);
+ for(let i=0;i<5;i++)interval();
+ assert.equal(codes.pending(),'VL-DB001');assert.ok(handoff);
+ vm.runInContext('stopActiveScan()',context);
+ assert.equal(handoff,null);assert.equal(codes.pending(),'VL-DB001');assert.equal(session.seen().length,0);
+ vm.runInContext('beginScan()',context);
+ for(let i=0;i<5;i++)interval();
+ handoff();
+ assert.equal(codes.pending(),'');assert.equal(session.seen()[0],'leovolt');assert.equal(codes.read()[0],'VL-DB001');
+ session.profileSet('vl_three_battle_pending_code','VL-OLD123');
+ vm.runInContext('beginScan()',context);
+ assert.match(elements.scannerStatus.textContent,/unknown permanent/i);
+ assert.equal(interval,null);assert.equal(codes.pending(),'VL-OLD123');
+});

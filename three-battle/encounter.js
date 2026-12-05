@@ -14,7 +14,7 @@
     const enemy= battleEnemy || window.DataByteSession?.roster().find(item=>item.name.toUpperCase()===name.toUpperCase());
     if(!enemy)return;
     encounter.querySelector('h2').textContent=enemy.name;
-    encounter.querySelector('p').textContent=`A wild signal has entered the field. ${enemy.rarity||'Common'} signal · Scan code ${window.__threeBattleEncounterCode||'VL-SIGNAL'}.`;
+    encounter.querySelector('p').textContent=`A wild signal has entered the field. ${enemy.rarity||'Common'} signal · Scan code ${enemy.scanCode||window.DataByteDiscoveryCodes?.codeFor?.(enemy.id)||'unavailable'}.`;
     document.getElementById('encounterType').textContent=enemy.configurations?.length?enemy.configurations.join(' / '):enemy.alignment||'Wild Signal';
     document.getElementById('encounterRarity').textContent=enemy.rarity||'Common';
     document.getElementById('encounterAlignment').textContent=enemy.alignment||'Unknown';

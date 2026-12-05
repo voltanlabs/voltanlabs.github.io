@@ -29,7 +29,7 @@ This is the working rulebook for the standalone `three-battle` game. It is the s
 - Capture does not reset a wild instance to level 1 or reroll its stats.
 - A defeated wild instance can be captured at 0 HP; it must be recovered before becoming lead.
 - Capture chance is based on rarity, wild level, evolution stage, remaining HP, capture pressure, and stability.
-- Regional species replacement uses the selected species' authored runtime capture chance, or the rarity fallback when absent. Only encounter context (scan code, region, level) is retained; stability retains the existing minimum of 100.
+- Regional species replacement uses the selected species' authored runtime capture chance, or the rarity fallback when absent. Only region and level are retained; the scan code is derived from the selected species ID; stability retains the existing minimum of 100.
 - Base rarity chances are Common 85%, Uncommon 76%, Rare 66%, Epic 56%, Legendary 46%, and Mythic 36%, before modifiers and final bounds.
 - Final capture chance is bounded between 5% and 95%.
 - A capture attempt spends one DataByteCoin. Failed captures reduce stability and may allow the enemy to act if battle is still active.
@@ -190,6 +190,9 @@ Regions are selected through the World Map and live inside the map system.
 - Scanning marks a species as seen and creates its Dex record.
 - Capturing marks the Dex record as captured.
 - Discovery records use species IDs; owned party operations use UIDs.
+- Permanent Discovery Codes (`VL-DB001` through `VL-DB128`) are assigned explicitly to stable V28 species IDs in `discovery-codes.js`. Never renumber or reuse them; reserve new codes for new species. This registry does not activate draft species. A currently playable record with placeholder artwork retains its own identity and existing placeholder presentation.
+- Regular encounters and unlocked Dex records display the species' permanent code. A queued code resolves exactly that species, requires its assigned region (including discovery and lead-level requirements) and ADMIN wild-form gate, and does not substitute another species or bypass locks. The code is consumed and recorded only after the scan completes; resets or region changes do not consume it. Clear a queued code to resume normal scans.
+- Legacy randomly generated codes are not globally resolvable and cannot be redeemed; historical Dex records remain intact. Existing seen species display their new permanent code in the Dex.
 - The scanner resets its encounter state when returning from battle or changing regions.
 - A scanner cannot begin a new scan while its current scan timer is active.
 - A 0-HP active lead is blocked from scanning until Signal Reboot or a healthy replacement is selected.
