@@ -284,13 +284,15 @@ test('V31 canon enables only the implemented Landline combination',()=>{
  assert.equal(registry.sourceVersion,'V31-Numbered');assert.equal(registry.species.length,128);
  assert.equal(live.length,83);assert.equal(validateRoster(registry,live.map(s=>s.id)).errors.length,0);
  assert.deepEqual(audit.progression,registry.progression);assert.equal(audit.summary.confirmedCanonRequirements,4);
- assert.equal(audit.summary.fullyConfirmedRules,1);assert.equal(audit.summary.activatedProposedRules,1);
+ assert.equal(audit.summary.fullyConfirmedRules,1);assert.equal(audit.summary.activatedProposedRules,1);assert.equal(audit.summary.implementedDisabledBranchRules,2);
  assert.equal(registry.upgrades.filter(x=>x.executionEnabled).length,1);
  for(const change of [
   r=>r.progression.byteOrigin.dualConfigurationShare=[1,1],
   r=>r.upgrades.find(x=>x.id==='landline-octocable').conditions.storedQuantity=6,
   r=>r.upgrades.find(x=>x.id==='chickandidate-hen').conditions.configurationBytes.configuration='Acoustic',
   r=>r.upgrades.find(x=>x.id==='chickandidate-rooster').conditions.configurationBytes.minimumBytes=500,
+  r=>r.upgrades.find(x=>x.id==='chickandidate-rooster').conditions.configurationBytes.trialMinimumBytes=1,
+  r=>r.progression.simultaneousPathEligibility='automatic',
   r=>r.upgrades.find(x=>x.id==='landline-octocable').executionEnabled=false,
   r=>r.upgrades.find(x=>x.id==='chickandidate-hen').executionEnabled=true
  ]){const invalid=structuredClone(registry);change(invalid);assert.ok(validateRoster(invalid).errors.length);}
@@ -494,4 +496,69 @@ test('Landline confirmation is recoverable after interrupted persistence and res
  assert.equal(localStorage.getItem(key),null);assert.equal(s.slots()[0].id,'octocable');assert.equal(s.repository().length,2);
  assert.equal(s.evolve('selected','landline',plan.confirmation).ok,false);
  localStorage.setItem(key,'{}');s.resetSave();assert.equal(localStorage.getItem(key),null);assert.equal(s.repository().length,0);
+});
+
+function branchFixture({enabled=true,missingTarget=false,draftTarget=false,xp=10000,origins={Acoustic:5000,Spam:5000},stored=false}={}){
+ const live=JSON.parse(read(resolve(root,'data/species.json'))).species;
+ const registry=JSON.parse(read(resolve('studio/databytesprites/species-registry.v28.json')));
+ // Synthetic catalog fixtures only; no production assets or encounters are added.
+ const fixture=registry.species.filter(x=>['chickandidate','rockooster','hypehen'].includes(x.id))
+  .filter(x=>!missingTarget||x.id!=='rockooster').map(x=>({...x,status:draftTarget&&x.id==='rockooster'?'draft':'canon-roster',sprite:x.id+'.png',alignment:x.alignments[0],configurationStatus:'assigned'}));
+ const runtime=upgradeRuntime([...live,...fixture]),{window,context,localStorage}=runtime,s=window.DataByteSession;
+ if(enabled)vm.runInContext(read(resolve(root,'species-progression.js')).replaceAll('executionEnabled: false','executionEnabled: true'),context);
+ const selected=s.refreshInstance({...fixture[0],uid:'chick',version:1,upgrade:1,xp,byteOrigins:origins,captureHp:80,hp:40,statRolls:{attack:60,defense:61,speed:62},stats:{crit:13}});
+ const other=s.refreshInstance({...live[0],uid:'other',xp:0});
+ const slots=[stored?other:selected,null,null,null,null];
+ localStorage.setItem('vl_three_battle_party',JSON.stringify(slots.filter(Boolean)));
+ localStorage.setItem('vl_three_battle_slots',JSON.stringify(slots));
+ localStorage.setItem('vl_three_battle_repository',JSON.stringify(stored?[selected]:[other]));
+ localStorage.setItem('vl_three_battle_starter',slots[0].uid);
+ return {...runtime,s,selected,fixture};
+}
+test('Configuration branches stay disabled in production and fail closed on missing or draft endpoints',()=>{
+ const {s,fixture}=branchFixture({enabled:false});
+ assert.equal(s.evolutionPreview('chick').reason,'no-evolution-data');
+ assert.equal(s.evolve('chick','chickandidate','forged','rockooster').ok,false);
+ assert.equal(s.commitVersionUpgrade('chick','chickandidate',fixture[1],3,'forged').ok,false);
+ for(const config of [{missingTarget:true},{draftTarget:true}]){
+  const {s:t}=branchFixture(config);
+  assert.equal(t.evolutionPreview('chick').branches.length,1);
+  assert.equal(t.evolutionPreview('chick','rockooster').reason,'invalid-branch');
+ }
+});
+test('Configuration branches check attributed Bytes only, exact half-Byte boundary, and reject corrupt ledgers',()=>{
+ const {s}=branchFixture({xp:9000,origins:{Acoustic:4999.5,Spam:0}});
+ assert.equal(s.evolutionPreview('chick','rockooster').ok,false);
+ assert.equal(s.evolutionPreview('chick','hypehen').ok,false);
+ assert.equal(s.addSpriteBytes('chick',1,'crowuption').ok,true);
+ assert.equal(s.evolutionPreview('chick','rockooster').ok,true);
+ assert.equal(s.evolutionPreview('chick','hypehen').bytes,0.5);
+ for(const origins of [{},{Acoustic:10001},{Acoustic:-1},{Acoustic:5000.25}]){
+  const {s:t}=branchFixture({origins});
+  assert.equal(t.evolutionPreview('chick','rockooster').ok,false);
+ }
+});
+test('Configuration branching requires an explicit target and bound confirmation, preserves UID and Bytes at Gigabyte stage',()=>{
+ for(const [target,code,stored] of [['rockooster','VL-DB076',false],['hypehen','VL-DB077',true]]){
+  const {s,selected,window,fixture}=branchFixture({stored});
+  const choices=s.evolutionPreview('chick');
+  assert.equal(choices.reason,'choose-branch');assert.equal(choices.branches.filter(x=>x.ok).length,2);
+  assert.equal(s.evolve('chick','chickandidate').ok,false);
+  const plan=s.evolutionPreview('chick',target),other=choices.branches.find(x=>x.nextId!==target);
+  assert.equal(plan.ok,true);
+  assert.equal(s.evolve('chick','chickandidate',other.confirmation,target).reason,'stale-confirmation');
+  assert.equal(s.commitVersionUpgrade('chick','chickandidate',plan.next,2,plan.confirmation).ok,false);
+  assert.equal(s.evolve('chick','chickandidate',null,target).reason,'stale-confirmation');
+  const result=s.evolve('chick','chickandidate',plan.confirmation,target);
+  assert.equal(result.ok,true);assert.equal(result.speciesTo,target);assert.equal(result.upgrade,3);
+  const upgraded=(stored?s.repository():s.slots()).find(x=>x?.uid==='chick');
+  assert.equal(upgraded.id,target);assert.equal(upgraded.scanCode,code);assert.equal(upgraded.xp,selected.xp);
+  assert.equal(upgraded.byteOrigins.Acoustic,5000);assert.equal(upgraded.byteOrigins.Spam,5000);
+  assert.equal(JSON.stringify(upgraded.statRolls),JSON.stringify(selected.statRolls));
+  assert.equal(upgraded.hp,Math.round(upgraded.maxHp*selected.hp/selected.maxHp));
+  assert.equal(s.starter(),stored?'other':'chick');assert.equal(s.repository().length,1);
+  assert.equal(s.evolve('chick','chickandidate',plan.confirmation,target).ok,false);
+  assert.equal(window.DataByteProgressionData.stageFor(fixture.find(x=>x.id===target)),3);
+  assert.equal(window.DataByteProgressionData.wildMinAdminLevel(fixture.find(x=>x.id===target)),65);
+ }
 });

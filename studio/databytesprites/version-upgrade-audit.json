@@ -32,7 +32,7 @@
       "conditional",
       "special-form"
     ],
-    "simultaneousPathEligibility": null,
+    "simultaneousPathEligibility": "explicit-player-choice",
     "executionEnabled": false
   },
   "sources": {
@@ -48,6 +48,7 @@
     "retainedXpEdges": 41,
     "blockedXpEdges": 1,
     "activeCombinationEdges": 1,
+    "implementedDisabledBranchRules": 2,
     "proposedRules": 6,
     "confirmedCanonRequirements": 4,
     "fullyConfirmedRules": 1,
@@ -478,6 +479,28 @@
       "executionEnabled": true
     }
   ],
+  "draftConfigurationBranches": [
+    {
+      "ruleId": "chickandidate-rooster",
+      "sourceId": "chickandidate",
+      "nextId": "rockooster",
+      "configuration": "Acoustic",
+      "minimumBytes": 5000,
+      "fromStage": 1,
+      "targetStage": 3,
+      "executionEnabled": false
+    },
+    {
+      "ruleId": "chickandidate-hen",
+      "sourceId": "chickandidate",
+      "nextId": "hypehen",
+      "configuration": "Spam",
+      "minimumBytes": 5000,
+      "fromStage": 1,
+      "targetStage": 3,
+      "executionEnabled": false
+    }
+  ],
   "proposedRules": [
     {
       "id": "chickandidate-rooster",
@@ -498,7 +521,8 @@
       "conditions": {
         "configurationBytes": {
           "configuration": "Acoustic",
-          "minimumBytes": null
+          "minimumBytes": null,
+          "trialMinimumBytes": 5000
         },
         "otherRequirements": null
       },
@@ -508,7 +532,7 @@
         "chickandidate",
         "rockooster"
       ],
-      "implementationStatus": "draft-endpoints"
+      "implementationStatus": "implemented-disabled-draft-endpoints"
     },
     {
       "id": "chickandidate-hen",
@@ -529,7 +553,8 @@
       "conditions": {
         "configurationBytes": {
           "configuration": "Spam",
-          "minimumBytes": null
+          "minimumBytes": null,
+          "trialMinimumBytes": 5000
         },
         "otherRequirements": null
       },
@@ -539,7 +564,7 @@
         "chickandidate",
         "hypehen"
       ],
-      "implementationStatus": "draft-endpoints"
+      "implementationStatus": "implemented-disabled-draft-endpoints"
     },
     {
       "id": "motormouse-ratracer",
@@ -663,7 +688,7 @@
     "Canonical Version labels and runtime stage are distinct; no new linear routes inferred from shared family IDs, collections, lore, or Version labels.",
     "Pair separation, alternate alignment and material-source relationships are not executable upgrade rules without explicit transaction requirements.",
     "V31 confirms seven stored Landlines consumed on confirmation; selected UID survives. The Landline combination is implemented; the conflicting single-instance XP path remains blocked.",
-    "Chickandidate outcomes require Acoustic or Spam Bytes respectively; thresholds remain pending.",
+    "Chickandidate trial paths require 5,000 Acoustic or Spam Bytes respectively; explicit player choice, direct Kilobyte-to-Gigabyte, no consumption. Final balancing and species activation remain pending.",
     "Byte origin accumulation and battle reward attribution are implemented; final balancing decisions remain pending.",
     "FrigiDjinn coolant quantity and rare defeat source are preserved; drop probability, consumption and other requirements remain pending.",
     "No draft species, branching, conditional or special-form upgrades are activated. Existing owned forms remain valid."

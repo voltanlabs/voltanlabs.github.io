@@ -41,11 +41,11 @@ export function validateRoster(doc, previousIds=[]){
   if(p?.status!=="confirmed-canon-partially-implemented"||p.executionEnabled!==false||doc.runtimeActivation!==false)fail("V31 blanket activation must remain disabled");
   if(terms?.currency!=="Bytecoins"||terms?.spriteContainer!=="DataByteCoins"||terms?.experience!=="Bytes"||terms?.upgrade!=="VersionUpgrade")fail("Invalid V31 terminology");
   if(origin?.scope!=="individual-sprite"||origin.singleConfigurationShare!==1||JSON.stringify(origin.dualConfigurationShare)!=="[0.5,0.5]"||origin.conserveTotal!==true||origin.legacyXpOrigin!=="unknown")fail("Invalid V31 Byte origin conservation");
-  if(!["fractionalHandling","rewardEvents","rewardAmounts","versionExperienceRates"].every(k=>origin?.[k]===null)||p?.simultaneousPathEligibility!==null)fail("Pending V31 progression decisions must remain unset");
+  if(!["fractionalHandling","rewardEvents","rewardAmounts","versionExperienceRates"].every(k=>origin?.[k]===null)||p?.simultaneousPathEligibility!=="explicit-player-choice")fail("Invalid V31 pending reward decisions or explicit branch choice policy");
   const byId=new Map(doc.upgrades.map(u=>[u.id,u]));
   for(const [id,target,configuration] of [["chickandidate-rooster","rockooster","Acoustic"],["chickandidate-hen","hypehen","Spam"]]){
    const u=byId.get(id),c=u?.conditions?.configurationBytes;
-   if(u?.inputs?.length!==1||u.inputs[0].speciesId!=="chickandidate"||u.inputs[0].quantity!==1||u?.outputs?.length!==1||u.outputs[0].speciesId!==target||u.outputs[0].quantity!==1||c?.configuration!==configuration||c.minimumBytes!==null||u.executionEnabled!==false)fail("Invalid V31 configuration requirement: "+id);
+   if(u?.inputs?.length!==1||u.inputs[0].speciesId!=="chickandidate"||u.inputs[0].quantity!==1||u?.outputs?.length!==1||u.outputs[0].speciesId!==target||u.outputs[0].quantity!==1||c?.configuration!==configuration||c.minimumBytes!==null||c.trialMinimumBytes!==5000||u.executionEnabled!==false)fail("Invalid V31 configuration requirement: "+id);
   }
   const u=byId.get("landline-octocable"),c=u?.conditions;
   if(u?.kind!=="combination"||u.status!=="confirmed"||u.executionEnabled!==true||u.inputs?.length!==1||u.inputs[0].speciesId!=="landline"||u.inputs[0].quantity!==8||u.outputs?.length!==1||u.outputs[0].speciesId!=="octocable"||u.outputs[0].quantity!==1||c?.selectedSpeciesId!=="landline"||c.storedSpeciesId!=="landline"||c.storedQuantity!==7||c.location!=="repository"||c.consumeStoredOnConfirmation!==true||c.retainSelectedUid!==true||c.showOnlyWhenEligible!==true)fail("Invalid V31 Landline combination");

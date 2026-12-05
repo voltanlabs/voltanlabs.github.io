@@ -51,7 +51,7 @@
     const modal = ensureModal();
     const detail = spriteDetails(item, location);
     const upgradePlan = session().evolutionPreview?.(detail.uid || detail.id);
-    const canUpgrade = Boolean(upgradePlan?.next && (!upgradePlan.combination || upgradePlan.ok));
+    const canUpgrade = Boolean(upgradePlan?.branches?.length || (upgradePlan?.next && (!upgradePlan.combination || upgradePlan.ok)));
     const isLead = location === 'party' && slotIndex === 0;
     const isFainted = detail.hp <= 0;
     modal.innerHTML = `<div class="capture-card party-info-card">
@@ -70,7 +70,7 @@
       </div>
       <div class="party-info-actions">
         ${detail.location === 'party' ? `<button class="ghost" data-party-lead type="button" ${isFainted ? 'disabled' : ''}>${isFainted ? 'FAINTED CANNOT LEAD' : session().starter() === (detail.uid || detail.id) ? 'CURRENT LEAD' : 'SET AS LEAD'}</button><button class="ghost" data-party-store type="button" ${isLead ? 'disabled' : ''}>${isLead ? 'LEAD CANNOT BE STORED' : 'SEND TO REPOSITORY'}</button>` : '<button class="scan-button" data-party-deploy type="button">SEND TO TEAM</button>'}<button class="ghost danger-action" data-party-delete type="button">DELETE</button>
-        ${canUpgrade ? '<button class="scan-button" data-party-upgrade type="button">'+(upgradePlan.combination?'COMBINE':'UPGRADE')+'</button>' : ''}
+        ${canUpgrade ? '<button class="scan-button" data-party-upgrade type="button">'+(upgradePlan.combination?'COMBINE':upgradePlan.branches?'CHOOSE UPGRADE':'UPGRADE')+'</button>' : ''}
       </div>
     </div>`;
     modal.classList.add('is-open');
@@ -106,14 +106,34 @@
     modal.querySelector('[data-party-upgrade]')?.addEventListener('click', () => openUpgrade(detail, location));
   }
 
-  function openUpgrade(detail, location) {
-    const plan = session().evolutionPreview?.(detail.uid || detail.id);
+  function openBranchChoices(detail, location, plan) {
+    if (!plan?.branches?.length) { document.getElementById('upgradeModal')?.classList.remove('is-open'); return; }
+    let modal = document.getElementById('upgradeModal');
+    if (!modal) { modal = document.createElement('div'); modal.id = 'upgradeModal'; modal.className = 'capture-modal'; document.body.appendChild(modal); }
+    modal.innerHTML = '<div class="capture-card upgrade-card"><button class="party-info-close ghost" data-upgrade-close type="button">CLOSE</button><span class="eyebrow">DATABYTE UPGRADE // CHOOSE PATH</span><h2>Configuration VersionUpgrade</h2><p>Only Bytes earned from the required Configuration count. Choose one form to retain this sprite and its progression.</p><div data-branch-choices></div></div>';
+    const choices = modal.querySelector('[data-branch-choices]');
+    for (const branch of plan.branches) {
+      const section = document.createElement('div'), label = document.createElement('p'), button = document.createElement('button');
+      label.textContent = branch.next.name + ' · ' + branch.configuration + ' Bytes: ' + branch.bytes + ' / ' + branch.minimumBytes;
+      button.type = 'button'; button.className = 'scan-button'; button.textContent = branch.ok ? 'CHOOSE ' + branch.next.name : 'LOCKED';
+      button.disabled = !branch.ok;
+      button.addEventListener('click', () => openUpgrade(detail, location, branch.nextId));
+      section.appendChild(label); section.appendChild(button); choices.appendChild(section);
+    }
+    modal.querySelector('[data-upgrade-close]').onclick = () => modal.classList.remove('is-open');
+    modal.classList.add('is-open');
+  }
+
+  function openUpgrade(detail, location, targetId) {
+    const plan = session().evolutionPreview?.(detail.uid || detail.id, targetId);
+    if (!targetId && plan?.branches?.length) return openBranchChoices(detail, location, plan);
+    if (targetId && !plan?.ok) return openBranchChoices(detail, location, session().evolutionPreview(detail.uid || detail.id));
     if (!plan?.next || (plan.combination && !plan.ok)) return;
     let modal = document.getElementById('upgradeModal');
     if (!modal) { modal = document.createElement('div'); modal.id = 'upgradeModal'; modal.className = 'capture-modal'; document.body.appendChild(modal); }
     const nextSprite = `./data/sprites/${plan.next.sprite || 'placeholder.png'}`;
     const ready = plan.ok;
-    const message = plan.combination ? 'Combine this Landline with seven additional stored Landlines? The seven listed below will be permanently destroyed, including their Bytes. The selected Landline retains its identity and progression. Lowest-Byte copies are selected first.' : ready ? `Upgrade ${detail.name} to its next form?` : `Earn ${Math.max(0, plan.required - plan.xp)} more XP before this upgrade is ready.`;
+    const message = plan.branch ? ('Confirm your chosen form: '+plan.bytes+' / '+plan.minimumBytes+' '+plan.configuration+' Bytes. This is a permanent VersionUpgrade, and all accumulated Bytes are retained.') : plan.combination ? 'Combine this Landline with seven additional stored Landlines? The seven listed below will be permanently destroyed, including their Bytes. The selected Landline retains its identity and progression. Lowest-Byte copies are selected first.' : ready ? `Upgrade ${detail.name} to its next form?` : `Earn ${Math.max(0, plan.required - plan.xp)} more XP before this upgrade is ready.`;
     modal.innerHTML = `<div class="capture-card upgrade-card"><button class="party-info-close ghost" data-upgrade-close type="button">CLOSE</button><span class="eyebrow">DATABYTE UPGRADE // ${ready ? 'READY' : 'LOCKED'}</span><div class="upgrade-stage"><img class="upgrade-old-sprite" src="${detail.sprite}" alt="${detail.name}"><div class="upgrade-particle-field" aria-hidden="true">${Array.from({length:28},(_,i)=>`<i style="--i:${i}"></i>`).join('')}</div><img class="upgrade-new-sprite" src="${nextSprite}" alt="${plan.next.name}"></div><h2>${detail.name} <span>→</span> ${plan.next.name}</h2><p>${message}</p><div data-combination-details></div><p data-upgrade-error role="status"></p><div class="outcome-actions"><button class="ghost" data-upgrade-close type="button">CANCEL</button>${ready?'<button class="scan-button" data-upgrade-confirm type="button">CONFIRM UPGRADE</button>':''}</div></div>`;
     if (plan.combination) {
       const list = document.createElement('ol');
@@ -129,9 +149,9 @@
     modal.classList.add('is-open');
     modal.querySelectorAll('[data-upgrade-close]').forEach(button => button.onclick = () => modal.classList.remove('is-open'));
     modal.querySelector('[data-upgrade-confirm]')?.addEventListener('click', () => {
-      const result = session().evolve?.(plan.id, plan.current.id, plan.confirmation);
+      const result = session().evolve?.(plan.id, plan.current.id, plan.confirmation, plan.branch ? plan.nextId : undefined);
       if (!result?.ok) {
-        modal.querySelector('[data-upgrade-error]').textContent = result?.reason === 'upgrade-recovery-pending' ? 'Combination saved; reload to complete recovery.' : 'Upgrade could not be completed. Close and reopen this signal to refresh eligibility.';
+        modal.querySelector('[data-upgrade-error]').textContent = result?.reason === 'upgrade-recovery-pending' ? 'Upgrade saved; reload to complete recovery.' : 'Upgrade could not be completed. Close and reopen this signal to refresh eligibility.';
         modal.querySelector('[data-upgrade-confirm]').disabled = true;
         return;
       }

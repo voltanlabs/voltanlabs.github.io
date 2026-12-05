@@ -3422,7 +3422,8 @@
       "conditions": {
         "configurationBytes": {
           "configuration": "Acoustic",
-          "minimumBytes": null
+          "minimumBytes": null,
+          "trialMinimumBytes": 5000
         },
         "otherRequirements": null
       },
@@ -3448,7 +3449,8 @@
       "conditions": {
         "configurationBytes": {
           "configuration": "Spam",
-          "minimumBytes": null
+          "minimumBytes": null,
+          "trialMinimumBytes": 5000
         },
         "otherRequirements": null
       },
@@ -7738,7 +7740,7 @@
       "conditional",
       "special-form"
     ],
-    "simultaneousPathEligibility": null,
+    "simultaneousPathEligibility": "explicit-player-choice",
     "executionEnabled": false
   }
 }
