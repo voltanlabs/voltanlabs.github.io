@@ -83,8 +83,11 @@
       window.__threeBattleEncounterLevel = level;
       if (!selected) return { ...base, region, rarity: rarity(region), level };
       return {
-        ...base,
         ...selected,
+        // Only encounter context survives a species replacement.
+        captureChance: Number(selected.runtime?.captureChance) || undefined,
+        maxStability: Math.max(100, Number(selected.runtime?.stability) || 100),
+        stability: Math.max(100, Number(selected.runtime?.stability) || 100),
         rarity: selected.rarity || rarity(region),
         region,
         evolutionStage: window.DataByteProgressionData?.stageFor?.(selected) || 1,

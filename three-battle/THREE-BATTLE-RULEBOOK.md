@@ -29,6 +29,7 @@ This is the working rulebook for the standalone `three-battle` game. It is the s
 - Capture does not reset a wild instance to level 1 or reroll its stats.
 - A defeated wild instance can be captured at 0 HP; it must be recovered before becoming lead.
 - Capture chance is based on rarity, wild level, evolution stage, remaining HP, capture pressure, and stability.
+- Regional species replacement uses the selected species' authored runtime capture chance, or the rarity fallback when absent. Only encounter context (scan code, region, level) is retained; stability retains the existing minimum of 100.
 - Base rarity chances are Common 85%, Uncommon 76%, Rare 66%, Epic 56%, Legendary 46%, and Mythic 36%, before modifiers and final bounds.
 - Final capture chance is bounded between 5% and 95%.
 - A capture attempt spends one DataByteCoin. Failed captures reduce stability and may allow the enemy to act if battle is still active.
