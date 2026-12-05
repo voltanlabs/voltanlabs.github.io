@@ -3495,8 +3495,21 @@
         }
       ],
       "status": "proposed",
-      "conditions": "Takes coolant of 10 FrigiDjinn; donor fate and mechanics pending",
-      "executionEnabled": false
+      "conditions": {
+        "material": {
+          "id": "frigidjinn-coolant",
+          "name": "FrigiDjinn coolant",
+          "quantity": 10,
+          "sourceSpeciesId": "frigidjinn",
+          "sourceEvent": "defeat",
+          "dropFrequency": "rare",
+          "dropProbability": null,
+          "consumeOnUpgrade": null
+        },
+        "otherRequirements": null
+      },
+      "executionEnabled": false,
+      "canonStatus": "confirmed-material-requirement"
     },
     {
       "id": "landline-octocable",
