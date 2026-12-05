@@ -36,7 +36,7 @@
       return makeRecord("module", item, sourceIndex, { id: item.id, title: item.name, category: item.category, project: item.name, status: item.status, description: asArray(item.keywords).join(" • "), keywords: item.keywords, dependencies: item.dependencies, location: item.entry, preview: item.manifest });
     },
     spriteSpecies(item, sourceIndex) {
-      return makeRecord("spriteSpecies", item, sourceIndex, { id: item.id, title: item.name, category: item.speciesType, project: item.project, status: item.status, description: item.description || item.lore, keywords: [item.rarity, item.elements, item.tags, item.lore, item.discovery, item.capture, item.battleStats, item.assetRefs, item.dexRefs], dependencies: item.dependencies, location: "/studio/databytesprites/species.json#" + item.id, preview: "/studio/databytesprites/species.json" });
+      return makeRecord("spriteSpecies", item, sourceIndex, { id: item.id, title: item.name, category: item.classification || item.speciesType, project: item.project || "DataByteSprites", status: item.status, description: item.description || item.lore, keywords: [item.dex, item.alignments, item.configurations, item.version, item.legacyId, item.rarity, item.elements, item.tags, item.lore, item.discovery, item.capture, item.battleStats, item.assetRefs, item.dexRefs], dependencies: item.dependencies, location: "/studio/databytesprites/species.json#" + item.id, preview: "/studio/databytesprites/species.json" });
     },
     lore(item, sourceIndex) {
       return makeRecord("lore", item, sourceIndex, { id: item.id, title: item.name, category: item.loreType, project: item.project, status: item.status, description: item.summary || item.canon, keywords: [item.tags, item.canon, item.timeline, item.relatedCharacters, item.relatedSpecies, item.relatedSystems], dependencies: item.dependencies, location: item.path, preview: item.preview });
@@ -142,9 +142,12 @@
   async function buildGlobalIndex() {
     const index = await fetchJson(KNOWLEDGE_INDEX_URL);
     const records = asArray(index.modules).map((item) => adapters.module(item, "studio-modules"));
-    const loaded = await Promise.allSettled(asArray(index.indexes).map(loadDescriptor));
-    loaded.forEach((result,i) => { if(result.status === "fulfilled") records.push(...result.value); else console.warn("Studio index unavailable",index.indexes[i].path,result.reason); });
-    window.VOLTAN_KNOWLEDGE_FAILED_INDEXES = loaded.flatMap((result,i)=>result.status === "rejected" ? [index.indexes[i].path] : []);
+    // Creative registry owns species search; production remains gameplay authority.
+    const descriptors = asArray(index.indexes).filter(item => item.recordType !== "spriteSpecies");
+    descriptors.push({id:"canonical-species-v28",recordType:"spriteSpecies",path:"/studio/databytesprites/species-registry.v28.json",collection:"species",status:"creative-canon"});
+    const loaded = await Promise.allSettled(descriptors.map(loadDescriptor));
+    loaded.forEach((result,i) => { if(result.status === "fulfilled") records.push(...result.value); else console.warn("Studio index unavailable",descriptors[i].path,result.reason); });
+    window.VOLTAN_KNOWLEDGE_FAILED_INDEXES = loaded.flatMap((result,i)=>result.status === "rejected" ? [descriptors[i].path] : []);
     const seen = new Set();
     return records.filter((record) => {
       const key = record.recordType + ":" + record.id + ":" + record.sourceIndex;
