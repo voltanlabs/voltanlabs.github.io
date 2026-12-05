@@ -18,6 +18,12 @@
       const selected=branches.find(choice=>choice.nextId===targetId);
       return selected?{...selected,branch:true,id:instanceId,current:item,xp,branches}:{ok:false,reason:'invalid-branch',id:instanceId,current:item,xp,branches};
     }
+    const material=owner?.materialRuleFor?.(item.id,session.roster?.());
+    if(material&&!targetId){
+      const available=window.DataByteInventory?.count?.(material.materialId)||0;
+      const validStage=owner.stageFor(item)===material.fromStage,ok=validStage&&available>=material.quantity;
+      return {...material,material:true,available,ok,reason:!validStage?'invalid-stage':ok?null:'requires-material',id:instanceId,current:item,xp,confirmation:ok?owner.materialConfirmation(instanceId,material,available):null};
+    }
     if(targetId)return {ok:false,reason:'invalid-branch',id:instanceId,current:item,xp};
     if(!rule?.nextId)return {ok:false,reason:rule?.reason||'upgrade-owner-unavailable',id:instanceId,xp};
     const next=(session.roster?.()||[]).find(entry=>entry.id===rule.nextId);
@@ -33,6 +39,6 @@
     const plan=preview(id,targetId);
     if(expectedSpeciesId&&plan.current&&plan.current.id!==expectedSpeciesId)return {ok:false,reason:'stale-upgrade'};
     if(!plan.ok)return {ok:false,reason:plan.reason,required:plan.required,xp:plan.xp};
-    return session.commitVersionUpgrade?.(plan.id,plan.current.id,plan.next,plan.branch?plan.targetStage:plan.from+2,confirmation)||{ok:false,reason:'storage-owner-unavailable'};
+    return session.commitVersionUpgrade?.(plan.id,plan.current.id,plan.next,(plan.branch||plan.material)?plan.targetStage:plan.from+2,confirmation)||{ok:false,reason:'storage-owner-unavailable'};
   };
 })();

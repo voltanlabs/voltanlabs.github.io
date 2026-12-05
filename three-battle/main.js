@@ -57,7 +57,7 @@ function showRewardScreen(kind){
   const profileCopy=captured?`+${baseXp} battle ADMIN XP and +${bonusXp} Download bonus ADMIN XP.`:`+${baseXp} ADMIN XP. +${reward.coins||0} DataByteCoin. Item found: ${itemNames[reward.item]||'Field Item'}.`;
   modal.innerHTML='<div class="capture-card"><span class="eyebrow">BATTLE REWARDS</span><h2></h2><p data-profile-reward></p><p data-byte-reward></p><button class="scan-button" data-capture-close>CONTINUE SCANNING</button></div>';
   modal.querySelector('h2').textContent=title;
-  modal.querySelector('[data-profile-reward]').textContent=profileCopy+(captured?` Signal added to your ${state.captureLocation||'party'}.`:'');
+  modal.querySelector('[data-profile-reward]').textContent=profileCopy+(reward.material?' Material found: '+reward.material.name+' ×'+reward.material.quantity+'.':'')+(captured?` Signal added to your ${state.captureLocation||'party'}.`:'');
   const shares=Object.entries(reward.byteOrigins||{}).map(([configuration,amount])=>`${amount} ${configuration}`);
   if(reward.unknownBytes>0)shares.push(`${reward.unknownBytes} unknown origin`);
   modal.querySelector('[data-byte-reward]').textContent=reward.spriteBytes>0?`+${reward.spriteBytes} Bytes to ${reward.leadName||'active DataByte'}${shares.length?` (${shares.join(' / ')})`:''}.`:'No individual sprite Bytes awarded.';

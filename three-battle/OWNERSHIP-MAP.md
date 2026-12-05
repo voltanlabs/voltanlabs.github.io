@@ -18,15 +18,16 @@ Production entry: `three-battle/index.html`. The original v4 runtime is a separa
 | Profile boundary | session.js / DataByteSession | documented owner; overrides below |
 | Instance persistence and stats | instance-storage.js / session overrides | active implementation; refresh species metadata by stable ID without changing UID or numeric progression |
 | Individual Byte accumulation | instance-storage.js / addSpriteBytes, byteProgress; addSpriteXp compatibility alias | active owner; total in xp, per-Configuration origins in byteOrigins, unknown derived; battle settlement supplies canonical source species ID |
-| Version Upgrade timing and eligibility | species-progression.js / DataByteProgressionData.ownedUpgradeFor | retains XP thresholds; routes Landline to the repository combination; Configuration branch plans implemented but draft rules disabled |
-| Version Upgrade transaction | evolution-gate.js / evolutionPreview, evolve | exact UID and explicit branch selection; delegates repository eligibility and journaled combination/branch persistence to instance-storage.js / previewCombination, commitVersionUpgrade |
+| Version Upgrade timing and eligibility | species-progression.js / DataByteProgressionData.ownedUpgradeFor | retains XP thresholds; routes Landline to the repository combination; material and Configuration branch plans implemented but draft rules disabled |
+| Version Upgrade transaction | evolution-gate.js / evolutionPreview, evolve | exact UID and explicit branch selection; delegates repository eligibility and journaled combination/branch/material persistence to instance-storage.js / previewCombination, commitVersionUpgrade |
 | Party handoff | party-handoff.js / setStarter | compatibility override; direct writes |
 | Slot reconciliation | storage-sync.js / slots | compatibility override; read writes storage |
 | Profile cleanup | profile-normalizer.js | startup direct repository write |
 | Encounter selection | region-encounters.js; session.js random base; encounter-levels.js adapter | Regional owner selects species and applies authored metadata; explicit code encounters share its metadata builder and enforce region/ADMIN gates. |
 | Permanent Discovery Codes | discovery-codes.js | Immutable V28-seeded species-ID mapping, profile queue and completed-code history; main.js redeems only at scanner handoff. |
-| Reward settlement | battle-rewards.js / DataByteBattleRewards | active; encounter source snapshot and exact recipient UID locked on first settlement, victory and successful Download each settle once; delegates Bytes to instance-storage.js |
-| Reward attribution display/history | main.js / showRewardScreen; reward-history.js / record | displays and records actual Byte awards separately from ADMIN XP; no independent reward calculation for new entries |
+| Material inventory | inventory.js / DataByteInventory | shared item save owner; materials cannot be used as battle items; journaled consumption delegated to instance-storage.js; imported/exported with saves |
+| Reward settlement | battle-rewards.js / DataByteBattleRewards | active; encounter source snapshot and exact recipient UID locked on first settlement, victory and successful Download each settle once; delegates Bytes to instance-storage.js and defeat-only material drops to inventory.js |
+| Reward attribution display/history | main.js / showRewardScreen; reward-history.js / record | displays and records actual Byte awards separately from ADMIN XP and material loot; no independent reward calculation for new entries |
 | Reward presentation | reward-flow.js | polling compatibility layer; conflict |
 | Coin spending | capture-coins.js / spendCoin wrapper | compatibility guard plus modal observer |
 | Species data | data/runtime-data.js + roster-loader.js + data/species.json | catalog metadata wins; bundled sprite/color retained; V28 reconciliation script owns authored metadata projection |
@@ -55,15 +56,15 @@ Production entry: `three-battle/index.html`. The original v4 runtime is a separa
 6. `battle-guards.js?v=fainted-capture-1` (classic)
 7. `reward-flow.js?v=reward-flow-1` (classic)
 8. `roster-loader.js?v=v28-metadata-1` (classic)
-9. `session.js?v=landline-combination-1` (classic)
-10. `species-progression.js?v=configuration-branch-1` (classic)
-11. `instance-storage.js?v=configuration-branch-1` (classic)
-12. `evolution-gate.js?v=configuration-branch-1` (classic)
+9. `session.js?v=material-upgrade-1` (classic)
+10. `species-progression.js?v=material-upgrade-1` (classic)
+11. `instance-storage.js?v=material-upgrade-1` (classic)
+12. `evolution-gate.js?v=material-upgrade-1` (classic)
 13. `party-handoff.js?v=preserve-hp-handoff-1` (classic)
 14. `storage-sync.js?v=party-xp-merge-2` (classic)
 15. `profile-normalizer.js?v=profile-normalizer-1` (classic)
 16. `progression.js?v=progression-balance-1` (classic)
-17. `inventory.js?v=battle-item-turns-1` (classic)
+17. `inventory.js?v=material-upgrade-1` (classic)
 18. `capture-pressure.js?v=pressure-loop-3` (classic)
 19. `environment.js?v=signal-environments` (classic)
 20. `combat-effects.js?v=combat-motion-3` (classic)
@@ -74,9 +75,9 @@ Production entry: `three-battle/index.html`. The original v4 runtime is a separa
 25. `stability-normalizer.js?v=stability-floor-1` (classic)
 26. `encounter-levels.js?v=admin-signal-level-1` (classic)
 27. `battle-levels.js?v=admin-signal-level-2` (classic)
-28. `battle-rewards.js?v=byte-rewards-1` (classic)
+28. `battle-rewards.js?v=material-upgrade-1` (classic)
 29. `missions.js?v=profile-missions-1` (classic)
-30. `main.js?v=byte-rewards-1` (module)
+30. `main.js?v=material-upgrade-1` (module)
 31. `move-info.js?v=long-press-info-3` (classic)
 32. `recovery.js?v=signal-reboot-3` (classic)
 33. `encounter.js?v=permanent-species-codes-1` (classic)
@@ -85,11 +86,11 @@ Production entry: `three-battle/index.html`. The original v4 runtime is a separa
 36. `regions.js?v=region-level-gates-1` (classic)
 37. `region-encounters.js?v=v28-regions-1` (classic)
 38. `events.js?v=profile-events-1` (classic)
-39. `reward-history.js?v=byte-rewards-1` (classic)
+39. `reward-history.js?v=material-upgrade-1` (classic)
 40. `world-map.js?v=region-level-gates-1` (classic)
 41. `discovery-codes.js?v=permanent-species-codes-1` (classic)
 42. `starter.js?v=starter-preview-1` (classic)
-43. `slots-ui.js?v=configuration-branch-1` (classic)
+43. `slots-ui.js?v=material-upgrade-1` (classic)
 44. `switch-ui.js?v=switch-instance-4` (classic)
 45. `os-nav.js?v=items-popup` (classic)
 46. `save-tools.js?v=save-safety-1` (classic)

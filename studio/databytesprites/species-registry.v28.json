@@ -3520,7 +3520,9 @@
           "sourceEvent": "defeat",
           "dropFrequency": "rare",
           "dropProbability": null,
-          "consumeOnUpgrade": null
+          "consumeOnUpgrade": null,
+          "trialDropProbability": 0.1,
+          "trialConsumeOnUpgrade": true
         },
         "otherRequirements": null
       },

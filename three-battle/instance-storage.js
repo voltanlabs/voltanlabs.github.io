@@ -2,18 +2,21 @@
   const session = window.DataByteSession;
   if (!session || session.__instanceStorage) return;
   const PARTY_KEY = 'vl_three_battle_party', SLOTS_KEY = 'vl_three_battle_slots', REPO_KEY = 'vl_three_battle_repository';
+  const INVENTORY_KEY = 'vl_three_battle_inventory';
   const UPGRADE_JOURNAL = 'vl_three_battle_upgrade_journal';
-  // Replay a confirmed destructive combination after an interrupted mirror write.
+  // Replay a confirmed special VersionUpgrade after an interrupted mirror write.
   function recoverUpgrade() {
     const raw = localStorage.getItem(UPGRADE_JOURNAL);
     if (raw === null) return;
     const journal = JSON.parse(raw);
     if (journal.version !== 1 || !Array.isArray(journal.slots) || journal.slots.length !== 5 || !Array.isArray(journal.repository)
         || (journal.starter !== null && typeof journal.starter !== 'string')) throw Error('Invalid upgrade journal');
+    if (journal.inventory !== undefined && (!journal.inventory || typeof journal.inventory !== 'object' || Array.isArray(journal.inventory) || !Object.values(journal.inventory).every(n => Number.isSafeInteger(n) && n >= 0))) throw Error('Invalid upgrade inventory journal');
     localStorage.setItem(SLOTS_KEY, JSON.stringify(journal.slots));
     localStorage.setItem(PARTY_KEY, JSON.stringify(journal.slots.filter(Boolean)));
     localStorage.setItem(REPO_KEY, JSON.stringify(journal.repository));
     if (journal.starter !== null) localStorage.setItem('vl_three_battle_starter', journal.starter);
+    if (journal.inventory !== undefined) localStorage.setItem(INVENTORY_KEY, JSON.stringify(journal.inventory));
     localStorage.removeItem(UPGRADE_JOURNAL);
   }
   // Temporary ceiling for wild stat generation only. Owned instances may grow beyond it.
@@ -204,18 +207,26 @@
     const owner = window.DataByteProgressionData, roster = session.roster?.() || [];
     const branch = owner?.configurationBranchPlans?.(expectedSpeciesId, byteProgress(matches[0]), roster)?.find(plan => plan.nextId === source.id);
     const rule = owner?.ownedUpgradeFor?.(expectedSpeciesId);
-    const canonicalSource = branch?.next || roster.find(entry => entry.id === rule?.nextId);
+    const material = owner?.materialRuleFor?.(expectedSpeciesId, roster);
+    const canonicalSource = branch?.next || material?.next || roster.find(entry => entry.id === rule?.nextId);
     if (!canonicalSource?.sprite || source.id !== canonicalSource.id) return { ok: false, reason: 'stale-upgrade' };
     if (branch) {
       if (stage !== branch.targetStage || stageFor(matches[0]) !== branch.fromStage) return { ok: false, reason: 'stale-upgrade' };
       if (!branch.ok) return { ok: false, reason: branch.reason };
       if (confirmation !== owner.branchConfirmation(instanceId, branch)) return { ok: false, reason: 'stale-confirmation' };
+    } else if (material) {
+      if (stage !== material.targetStage || stageFor(matches[0]) !== material.fromStage) return { ok: false, reason: 'stale-upgrade' };
+      const available = window.DataByteInventory?.count?.(material.materialId) || 0;
+      if (available < material.quantity) return { ok: false, reason: 'requires-material' };
+      if (confirmation !== owner.materialConfirmation(instanceId, material, available)) return { ok: false, reason: 'stale-confirmation' };
     } else if (source.id !== rule?.nextId || stage !== rule.from + 2 || rule.reason) return { ok: false, reason: 'stale-upgrade' };
     source = canonicalSource;
-    const combination = !branch && rule.combination ? combinationPlan(instanceId, active, stored, rule.combination) : null;
+    const combination = !branch && !material && rule.combination ? combinationPlan(instanceId, active, stored, rule.combination) : null;
     if (combination && (!combination.ok || !confirmation || confirmation !== combination.confirmation)) return { ok: false, reason: combination.ok ? 'stale-confirmation' : combination.reason };
-    if (!combination && !branch && confirmation != null) return { ok: false, reason: 'stale-confirmation' };
-    if (!combination && !branch && session.spriteProgress(matches[0]).xp < rule.required) return { ok: false, reason: 'requires-xp' };
+    const inventory = material ? window.DataByteInventory?.prepareMaterialConsumption?.(material.materialId, material.quantity) : null;
+    if (material && !inventory) return { ok: false, reason: 'requires-material' };
+    if (!combination && !branch && !material && confirmation != null) return { ok: false, reason: 'stale-confirmation' };
+    if (!combination && !branch && !material && session.spriteProgress(matches[0]).xp < rule.required) return { ok: false, reason: 'requires-xp' };
     const item = matches[0], wasLead = starter() === instanceId || (starter() === expectedSpeciesId && uid(active[0]) === instanceId);
     const hpRatio = Number(item.maxHp) > 0 ? Math.max(0, Math.min(1, Number(item.hp || 0) / Number(item.maxHp))) : 1;
     const upgraded = normalizeInstance({ ...item, ...source, uid: item.uid, sprite: source.sprite.startsWith('./') ? source.sprite : './data/sprites/' + source.sprite,
@@ -223,9 +234,9 @@
       wildInstance: false, upgrade: stage, version: stage });
     upgraded.hp = Math.round(upgraded.maxHp * hpRatio);
     Object.assign(item, upgraded);
-    if (combination || branch) {
+    if (combination || branch || material) {
       const consumedIds = new Set((combination?.consumed || []).map(entry => entry.uid));
-      const journal = { version: 1, slots: active, repository: stored.filter(entry => !consumedIds.has(uid(entry))), starter: wasLead ? instanceId : null };
+      const journal = { version: 1, slots: active, repository: stored.filter(entry => !consumedIds.has(uid(entry))), starter: wasLead ? instanceId : null, ...(material ? { inventory } : {}) };
       try { localStorage.setItem(UPGRADE_JOURNAL, JSON.stringify(journal)); }
       catch { return { ok: false, reason: 'storage-unavailable' }; }
       try { recoverUpgrade(); }
@@ -234,12 +245,13 @@
       save(active, stored);
       if (wasLead) localStorage.setItem('vl_three_battle_starter', instanceId);
     }
+    if (material) window.dispatchEvent(new CustomEvent('databyte:inventory-updated'));
     if (wasLead) window.dispatchEvent(new CustomEvent('databyte:starter-updated', { detail: { id: upgraded.id, uid: instanceId } }));
     window.dispatchEvent(new CustomEvent('databyte:evolved', { detail: { from: instanceId, to: upgraded.id } }));
     window.dispatchEvent(new CustomEvent('databyte:party-updated'));
-    return { ok: true, from: expectedSpeciesId, to: instanceId, speciesTo: upgraded.id, xp: upgraded.xp, upgrade: stage, ruleId: branch?.ruleId || rule?.combination?.ruleId || null, consumed: combination?.consumed.map(entry => entry.uid) || [] };
+    return { ok: true, from: expectedSpeciesId, to: instanceId, speciesTo: upgraded.id, xp: upgraded.xp, upgrade: stage, ruleId: branch?.ruleId || material?.ruleId || rule?.combination?.ruleId || null, ...(material ? { consumedMaterial: { id: material.materialId, quantity: material.quantity } } : {}), consumed: combination?.consumed.map(entry => entry.uid) || [] };
   }
-  function importSave(payload) { let data = payload; try { if (typeof payload === 'string') data = JSON.parse(payload); } catch { return { ok: false, reason: 'invalid-json' }; } if (!data || !Array.isArray(data.party) || !Array.isArray(data.repository)) return { ok: false, reason: 'invalid-save' }; const normalize = (list, prefix) => { const used = new Set(); return list.filter(Boolean).map((item, index) => { const next = { ...item, uid: item.uid || `${item.id || 'databyte'}-${prefix}-${index + 1}` }; while (used.has(next.uid)) next.uid = makeUid(next.id); used.add(next.uid); return normalizeInstance(next); }); }; const active = normalize(data.party, 'import-party').slice(0, 5), stored = normalize(data.repository, 'import-repo').filter(item => !active.some(entry => uid(entry) === uid(item))); const placement = Array(5).fill(null), placed = new Set(); if (Array.isArray(data.slots)) for (let i = 0; i < 5; i++) { const match = active.find(item => item.uid === data.slots[i]?.uid && !placed.has(item.uid)); if (match) { placement[i] = match; placed.add(match.uid); } } for (const item of active) if (!placed.has(item.uid)) placement[placement.indexOf(null)] = item; save(placement, stored); const requested = data.starter || ''; const lead = active.find(item => uid(item) === requested || item.id === requested); if (lead && Number(lead.hp ?? 100) > 0) localStorage.setItem('vl_three_battle_starter', uid(lead)); else localStorage.removeItem('vl_three_battle_starter'); window.dispatchEvent(new CustomEvent('databyte:party-updated')); window.dispatchEvent(new CustomEvent('databyte:dex-updated')); return { ok: true }; }
-    session.party = party; session.repository = repository; session.slots = slots; session.starter = starter; session.setStarter = setStarter; session.setLead = setLead; session.updateHp = updateHp; session.addSpriteBytes = addSpriteBytes; session.addSpriteXp = addSpriteBytes; session.byteProgress = byteProgress; session.capture = capture; session.store = store; session.storeSlot = storeSlot; session.deploy = deploy; session.swapSlots = swapSlots; session.assignSlot = assignSlot; session.deleteInstance = deleteInstance; session.importSave = importSave; session.identity = uid; session.createInstanceStats = statsFor; session.createWildInstance = createWildInstance; session.refreshInstance = normalizeInstance; session.previewCombination = previewCombination; session.commitVersionUpgrade = commitVersionUpgrade; session.__instanceStorage = true;
+  function importSave(payload) { let data = payload; try { if (typeof payload === 'string') data = JSON.parse(payload); } catch { return { ok: false, reason: 'invalid-json' }; } if (!data || !Array.isArray(data.party) || !Array.isArray(data.repository)) return { ok: false, reason: 'invalid-save' }; const normalize = (list, prefix) => { const used = new Set(); return list.filter(Boolean).map((item, index) => { const next = { ...item, uid: item.uid || `${item.id || 'databyte'}-${prefix}-${index + 1}` }; while (used.has(next.uid)) next.uid = makeUid(next.id); used.add(next.uid); return normalizeInstance(next); }); }; const active = normalize(data.party, 'import-party').slice(0, 5), stored = normalize(data.repository, 'import-repo').filter(item => !active.some(entry => uid(entry) === uid(item))); const placement = Array(5).fill(null), placed = new Set(); if (Array.isArray(data.slots)) for (let i = 0; i < 5; i++) { const match = active.find(item => item.uid === data.slots[i]?.uid && !placed.has(item.uid)); if (match) { placement[i] = match; placed.add(match.uid); } } for (const item of active) if (!placed.has(item.uid)) placement[placement.indexOf(null)] = item; save(placement, stored); window.DataByteInventory?.replace?.(data.inventory); const requested = data.starter || ''; const lead = active.find(item => uid(item) === requested || item.id === requested); if (lead && Number(lead.hp ?? 100) > 0) localStorage.setItem('vl_three_battle_starter', uid(lead)); else localStorage.removeItem('vl_three_battle_starter'); window.dispatchEvent(new CustomEvent('databyte:party-updated')); window.dispatchEvent(new CustomEvent('databyte:dex-updated')); return { ok: true }; }
+    session.party = party; session.repository = repository; session.slots = slots; session.starter = starter; session.setStarter = setStarter; session.setLead = setLead; session.updateHp = updateHp; session.addSpriteBytes = addSpriteBytes; session.addSpriteXp = addSpriteBytes; session.byteProgress = byteProgress; session.capture = capture; session.store = store; session.storeSlot = storeSlot; session.deploy = deploy; session.swapSlots = swapSlots; session.assignSlot = assignSlot; session.deleteInstance = deleteInstance; session.importSave = importSave; session.identity = uid; session.createInstanceStats = statsFor; session.createWildInstance = createWildInstance; session.refreshInstance = normalizeInstance; session.previewCombination = previewCombination; session.recoverVersionUpgrade = recoverUpgrade; session.commitVersionUpgrade = commitVersionUpgrade; session.__instanceStorage = true;
   recoverUpgrade();
 })();

@@ -49,7 +49,12 @@
     window.DataByteSession?.addCoins?.(coins);
     const item = ['patch', 'repair', 'boost'][Math.floor(Math.random() * 3)];
     window.DataByteInventory?.add?.(item, 1);
-    const details = { ...context, ...attribution, xp, coins, item, outcome: 'defeat' };
+    let material = null;
+    const rule = window.DataByteProgressionData?.materialRuleFor?.(context.sourceSpeciesId, window.DataByteSession?.roster?.());
+    if (state.outcome === 'victory' && rule?.sourceEvent === 'defeat' && Math.random() < rule.dropProbability && window.DataByteInventory?.awardMaterial?.(rule.materialId)) {
+      material = { id: rule.materialId, name: rule.materialName, quantity: 1 };
+    }
+    const details = { ...context, ...attribution, xp, coins, item, ...(material ? { material } : {}), outcome: 'defeat' };
     state.__victoryRewardDetails = details;
     window.DataByteRewardHistory?.record?.('Victory', xp, details);
     window.dispatchEvent(new CustomEvent('databyte:battle-rewarded', { detail: details }));

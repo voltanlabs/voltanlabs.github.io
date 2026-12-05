@@ -47,12 +47,24 @@ for(const branch of rules.configurationBranches){
  branchIds.add(branch.ruleId);
 }
 if(branchIds.size!==2)throw Error('Expected both Chickandidate draft branches');
+const materialIds=new Set();
+for(const rule of rules.materialRules){
+ const u=registry.upgrades.find(u=>u.id===rule.ruleId),m=u?.conditions?.material;
+ if(materialIds.has(rule.ruleId)||!u||u.executionEnabled!==false||rule.executionEnabled!==false
+  ||u.inputs[0]?.speciesId!==rule.sourceId||u.outputs[0]?.speciesId!==rule.nextId
+  ||m?.sourceSpeciesId!==rule.sourceId||m.id!==rule.materialId||m.name!==rule.materialName||m.quantity!==rule.quantity||m.sourceEvent!==rule.sourceEvent
+  ||m.trialDropProbability!==rule.dropProbability||m.trialConsumeOnUpgrade!==rule.consumeOnUpgrade
+  ||canon.get(rule.sourceId)?.version!=='Megabyte'||canon.get(rule.nextId)?.version!=='Gigabyte'||rule.fromStage!==2||rule.targetStage!==3
+  ||live.has(rule.sourceId)||live.has(rule.nextId))throw Error('Draft material contract mismatch '+rule.ruleId);
+ materialIds.add(rule.ruleId);
+}
+if(materialIds.size!==1)throw Error('Expected one draft material rule');
 const proposedRules=registry.upgrades.map(u=>{
  const endpoints=[...u.inputs,...u.outputs], missingProductionIds=[...new Set(endpoints.map(e=>e.speciesId).filter(id=>!live.has(id)))];
  if(u.executionEnabled!==combinationIds.has(u.id))throw Error('Authored upgrade execution flag needs implementation '+u.id);
- return {...u,missingProductionIds,implementationStatus:combinationIds.has(u.id)?'implemented-combination':branchIds.has(u.id)?'implemented-disabled-draft-endpoints':missingProductionIds.length?'draft-endpoints':'pending-implementation'};
+ return {...u,missingProductionIds,implementationStatus:combinationIds.has(u.id)?'implemented-combination':(branchIds.has(u.id)||materialIds.has(u.id))?'implemented-disabled-draft-endpoints':missingProductionIds.length?'draft-endpoints':'pending-implementation'};
 });
-const audit={schemaVersion:'1.0.0',scope:'production-static-upgrade-audit',sourceVersion:registry.sourceVersion,progression:registry.progression,sources:{registry:registryPath,catalog:catalogPath,progression:progressionPath,transaction:'/three-battle/evolution-gate.js',persistence:'/three-battle/instance-storage.js'},summary:{runtimeChains:rules.chains.length,runtimeEdges:runtimeEdges.length,retainedXpEdges:runtimeEdges.filter(e=>e.kind==="linear"&&e.executionEnabled).length,blockedXpEdges:combinationIds.size,activeCombinationEdges:combinationIds.size,implementedDisabledBranchRules:branchIds.size,proposedRules:proposedRules.length,confirmedCanonRequirements:proposedRules.filter(e=>e.canonStatus?.startsWith('confirmed-')).length,fullyConfirmedRules:proposedRules.filter(e=>e.status==='confirmed').length,proposedRulesWithDraftEndpoints:proposedRules.filter(e=>e.missingProductionIds.length).length,activatedProposedRules:combinationIds.size,productionSpecies:live.size,canonicalSpecies:canon.size},runtimeEdges,draftConfigurationBranches:rules.configurationBranches,proposedRules,reviewNotes:[
+const audit={schemaVersion:'1.0.0',scope:'production-static-upgrade-audit',sourceVersion:registry.sourceVersion,progression:registry.progression,sources:{registry:registryPath,catalog:catalogPath,progression:progressionPath,transaction:'/three-battle/evolution-gate.js',persistence:'/three-battle/instance-storage.js'},summary:{runtimeChains:rules.chains.length,runtimeEdges:runtimeEdges.length,retainedXpEdges:runtimeEdges.filter(e=>e.kind==="linear"&&e.executionEnabled).length,blockedXpEdges:combinationIds.size,activeCombinationEdges:combinationIds.size,implementedDisabledBranchRules:branchIds.size,implementedDisabledMaterialRules:materialIds.size,proposedRules:proposedRules.length,confirmedCanonRequirements:proposedRules.filter(e=>e.canonStatus?.startsWith('confirmed-')).length,fullyConfirmedRules:proposedRules.filter(e=>e.status==='confirmed').length,proposedRulesWithDraftEndpoints:proposedRules.filter(e=>e.missingProductionIds.length).length,activatedProposedRules:combinationIds.size,productionSpecies:live.size,canonicalSpecies:canon.size},runtimeEdges,draftConfigurationBranches:rules.configurationBranches,draftMaterialRules:rules.materialRules,proposedRules,reviewNotes:[
  'Existing XP thresholds and wild ADMIN gates are retained except the conflicting single-Landline XP transition.',
  'Retained runtime edges are observed production rules, not newly confirmed canon requirements.',
  'Canonical Version labels and runtime stage are distinct; no new linear routes inferred from shared family IDs, collections, lore, or Version labels.',
@@ -60,7 +72,7 @@ const audit={schemaVersion:'1.0.0',scope:'production-static-upgrade-audit',sourc
  'V31 confirms seven stored Landlines consumed on confirmation; selected UID survives. The Landline combination is implemented; the conflicting single-instance XP path remains blocked.',
  'Chickandidate trial paths require 5,000 Acoustic or Spam Bytes respectively; explicit player choice, direct Kilobyte-to-Gigabyte, no consumption. Final balancing and species activation remain pending.',
  'Byte origin accumulation and battle reward attribution are implemented; final balancing decisions remain pending.',
- 'FrigiDjinn coolant quantity and rare defeat source are preserved; drop probability, consumption and other requirements remain pending.',
+ 'FrigiDjinn material progression is implemented but disabled: one coolant per successful 10% trial defeat roll, ten consumed on confirmation. Final probability, consumption and other requirements remain pending.',
  'No draft species, branching, conditional or special-form upgrades are activated. Existing owned forms remain valid.'
 ],executionVerified:false,gameplayReadinessVerified:false};
 const content=JSON.stringify(audit,null,2)+'\n', args=process.argv.slice(2);

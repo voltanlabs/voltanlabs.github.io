@@ -505,7 +505,7 @@ function branchFixture({enabled=true,missingTarget=false,draftTarget=false,xp=10
  const fixture=registry.species.filter(x=>['chickandidate','rockooster','hypehen'].includes(x.id))
   .filter(x=>!missingTarget||x.id!=='rockooster').map(x=>({...x,status:draftTarget&&x.id==='rockooster'?'draft':'canon-roster',sprite:x.id+'.png',alignment:x.alignments[0],configurationStatus:'assigned'}));
  const runtime=upgradeRuntime([...live,...fixture]),{window,context,localStorage}=runtime,s=window.DataByteSession;
- if(enabled)vm.runInContext(read(resolve(root,'species-progression.js')).replaceAll('executionEnabled: false','executionEnabled: true'),context);
+ if(enabled)vm.runInContext(read(resolve(root,'species-progression.js')).replace(/(ruleId: 'chickandidate-[^\n]+executionEnabled: )false/g,'$1true'),context);
  const selected=s.refreshInstance({...fixture[0],uid:'chick',version:1,upgrade:1,xp,byteOrigins:origins,captureHp:80,hp:40,statRolls:{attack:60,defense:61,speed:62},stats:{crit:13}});
  const other=s.refreshInstance({...live[0],uid:'other',xp:0});
  const slots=[stored?other:selected,null,null,null,null];
@@ -561,4 +561,97 @@ test('Configuration branching requires an explicit target and bound confirmation
   assert.equal(window.DataByteProgressionData.stageFor(fixture.find(x=>x.id===target)),3);
   assert.equal(window.DataByteProgressionData.wildMinAdminLevel(fixture.find(x=>x.id===target)),65);
  }
+});
+
+function materialFixture({enabled=true,missingTarget=false,draftTarget=false,count=0,stored=false}={}){
+ const live=JSON.parse(read(resolve(root,'data/species.json'))).species;
+ const registry=JSON.parse(read(resolve('studio/databytesprites/species-registry.v28.json')));
+ const fixture=registry.species.filter(x=>['frigidjinn','refrigidjinn'].includes(x.id))
+  .filter(x=>!missingTarget||x.id!=='refrigidjinn').map(x=>({...x,status:draftTarget&&x.id==='refrigidjinn'?'draft':'canon-roster',sprite:x.id+'.png',alignment:x.alignments[0],configurationStatus:'assigned'}));
+ const runtime=upgradeRuntime([...live,...fixture]),{window,context,localStorage}=runtime,s=window.DataByteSession;
+ if(enabled)vm.runInContext(read(resolve(root,'species-progression.js')).replace(/(ruleId: 'frigidjinn-refrigidjinn'[^\n]+executionEnabled: )false/g,'$1true'),context);
+ context.document.addEventListener=()=>{};
+ vm.runInContext(read(resolve(root,'inventory.js')),context);
+ const selected=s.refreshInstance({...fixture[0],uid:'frigi',version:2,upgrade:2,xp:100,byteOrigins:{Cryo:50,Mystic:50},captureHp:80,hp:65,statRolls:{attack:60,defense:61,speed:62},stats:{crit:13}});
+ const other=s.refreshInstance({...live[0],uid:'other',xp:0});
+ const slots=[stored?other:selected,null,null,null,null];
+ localStorage.setItem('vl_three_battle_party',JSON.stringify(slots.filter(Boolean)));
+ localStorage.setItem('vl_three_battle_slots',JSON.stringify(slots));
+ localStorage.setItem('vl_three_battle_repository',JSON.stringify(stored?[selected]:[other]));
+ localStorage.setItem('vl_three_battle_starter',slots[0].uid);
+ localStorage.setItem('vl_three_battle_inventory',JSON.stringify({patch:7,boost:2,repair:1,'frigidjinn-coolant':count}));
+ return {...runtime,s,selected,fixture,inv:window.DataByteInventory};
+}
+test('material rule fails closed in production and if either endpoint is missing or draft',()=>{
+ for(const config of [{enabled:false},{missingTarget:true},{draftTarget:true}]){
+  const {s,inv,fixture,window}=materialFixture({...config,count:10});
+  assert.equal(s.evolutionPreview('frigi').ok,false);
+  assert.equal(inv.awardMaterial('frigidjinn-coolant'),false);
+  assert.equal(inv.prepareMaterialConsumption('frigidjinn-coolant',10),null);
+  assert.equal(s.commitVersionUpgrade('frigi','frigidjinn',fixture[1],3,'bad').ok,false);
+  assert.equal(window.DataByteProgressionData.materialRuleFor('frigidjinn',s.roster()),null);
+  assert.equal(inv.count('frigidjinn-coolant'),10);
+ }
+});
+test('only actual FrigiDjinn defeats yield a single rare coolant; no direct Download or replay',()=>{
+ const {window,context,inv}=materialFixture();
+ vm.runInContext('Math.random=()=>0.099999',context);
+ vm.runInContext(read(resolve(root,'battle-rewards.js')),context);
+ const r=window.DataByteBattleRewards,enemy={id:'frigidjinn',level:2},victory={rewardEnemy:enemy,outcome:'victory'};
+ assert.equal(r.settleVictory(victory).material.quantity,1);
+ assert.equal(r.settleVictory(victory).material.quantity,1);
+ victory.captureSucceeded=true;
+ assert.equal(r.settle(victory,'captured').material.quantity,1);
+ assert.equal(inv.count('frigidjinn-coolant'),1);
+ assert.equal(r.settle({rewardEnemy:enemy,captureSucceeded:true},'captured').material,undefined);
+ assert.equal(r.settleVictory({rewardEnemy:{id:'leovolt'},enemy,outcome:'victory'}).material,undefined);
+ assert.equal(r.settleVictory({rewardEnemy:enemy,outcome:'defeat'}),null);
+ vm.runInContext('Math.random=()=>0.1',context);
+ assert.equal(r.settleVictory({rewardEnemy:enemy,outcome:'victory'}).material,undefined);
+ assert.equal(inv.count('frigidjinn-coolant'),1);
+ assert.equal(inv.use('frigidjinn-coolant'),false);
+ assert.equal(inv.add('frigidjinn-coolant',2),false);
+});
+test('material upgrades require ten coolant, explicit fresh confirmation and preserve identity and extra material',()=>{
+ for(const stored of [false,true]){
+  const {s,inv,selected,fixture}=materialFixture({count:9,stored});
+  assert.equal(s.evolutionPreview('frigi').reason,'requires-material');
+  assert.equal(inv.awardMaterial('frigidjinn-coolant'),true);
+  const plan=s.evolutionPreview('frigi');assert.equal(plan.ok,true);
+  assert.equal(s.evolve('frigi','frigidjinn').ok,false);
+  assert.equal(inv.awardMaterial('frigidjinn-coolant'),true);
+  assert.equal(s.evolve('frigi','frigidjinn',plan.confirmation).reason,'stale-confirmation');
+  const fresh=s.evolutionPreview('frigi');
+  assert.equal(s.commitVersionUpgrade('frigi','frigidjinn',fixture[1],2,fresh.confirmation).ok,false);
+  const result=s.evolve('frigi','frigidjinn',fresh.confirmation);assert.equal(result.ok,true);
+  assert.equal(result.consumedMaterial.quantity,10);
+  const upgraded=(stored?s.repository():s.slots()).find(x=>x?.uid==='frigi');
+  assert.equal(upgraded.id,'refrigidjinn');assert.equal(upgraded.scanCode,'VL-DB099');
+  assert.equal(upgraded.xp,100);assert.equal(upgraded.byteOrigins.Cryo,50);
+  assert.equal(upgraded.hp,Math.round(upgraded.maxHp*selected.hp/selected.maxHp));assert.equal(upgraded.stats.crit,13);
+  assert.equal(inv.count('frigidjinn-coolant'),1);assert.equal(inv.count('patch'),7);
+  assert.equal(s.evolve('frigi','frigidjinn',fresh.confirmation).ok,false);
+ }
+});
+test('material consumption survives interrupted journal write and inventory round trip; malformed counts fail closed',()=>{
+ const {s,inv,localStorage}=materialFixture({count:12});
+ const plan=s.evolutionPreview('frigi'),original=localStorage.setItem;
+ let fail=true;
+ localStorage.setItem=(key,value)=>{if(key==='vl_three_battle_inventory'&&fail){fail=false;throw Error('interrupted');}original(key,value);};
+ assert.equal(s.evolve('frigi','frigidjinn',plan.confirmation).reason,'upgrade-recovery-pending');
+ assert.ok(localStorage.getItem('vl_three_battle_upgrade_journal'));
+ assert.equal(inv.count('frigidjinn-coolant'),2); // inventory read must replay transaction
+ assert.equal(s.party()[0].id,'refrigidjinn');
+ assert.equal(localStorage.getItem('vl_three_battle_upgrade_journal'),null);
+ const save=s.exportSave();
+ const restored=materialFixture({count:99});
+ assert.equal(restored.s.importSave(save).ok,true);
+ assert.equal(restored.inv.count('frigidjinn-coolant'),2);
+ assert.equal(restored.inv.count('patch'),7);
+ for(const count of [-1,9.5,'10',Number.MAX_SAFE_INTEGER+1,null]){
+  const bad=materialFixture({count});
+  assert.equal(bad.inv.count('frigidjinn-coolant'),0);
+  assert.equal(bad.s.evolutionPreview('frigi').reason,'requires-material');
+ }
+ restored.s.resetSave();assert.equal(restored.inv.count('frigidjinn-coolant'),0);
 });

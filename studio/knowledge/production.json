@@ -439,12 +439,12 @@
       {
         "name": "Version Upgrade timing and eligibility",
         "implementation": "species-progression.js / DataByteProgressionData.ownedUpgradeFor",
-        "status": "41 retained XP paths; Landline combination active; two Configuration branch rules implemented but disabled pending draft endpoints and final balance"
+        "status": "41 retained XP paths; Landline combination active; two Configuration branch rules and one material rule implemented but disabled pending draft endpoints and final balance"
       },
       {
         "name": "Version Upgrade transaction",
         "implementation": "evolution-gate.js / evolutionPreview, evolve; instance-storage.js / commitVersionUpgrade",
-        "status": "exact UID and target-bound confirmation; journaled combination and disabled Configuration branch transaction by storage owner"
+        "status": "exact UID and target-bound confirmation; journaled combination and disabled Configuration branch/material transactions by storage owner"
       },
       {
         "name": "Party handoff",

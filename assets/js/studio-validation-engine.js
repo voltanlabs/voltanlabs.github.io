@@ -4,7 +4,7 @@
 (function () {
   const SOURCE_REGISTRY = "/studio/diagnostics/sources.json";
   const RULES_MANIFEST = "/studio/validation/rules.json";
-  const ENGINE_VERSION = "1.12.0";
+  const ENGINE_VERSION = "1.13.0";
   let latestReport = null;
 
   function asArray(value) { return Array.isArray(value) ? value : []; }
@@ -450,7 +450,7 @@
     const s=report.speciesCoverage;
     if(!s||s.status!=="measured")return '<article class="rounded-2xl border border-white/10 p-5"><h2 class="text-xl font-bold">Generation I Coverage</h2><p>Canonical coverage unavailable.</p></article>';
     const u=report.versionUpgradeAudit;
-    const upgradeSummary=u?.status==="measured" ? '<p class="mt-2">Version Upgrade audit: '+u.summary.retainedXpEdges+' retained XP paths • '+u.summary.blockedXpEdges+' conflicting path blocked • '+u.summary.proposedRules+' explicit rules • '+u.summary.confirmedCanonRequirements+' with confirmed requirements • '+u.summary.activatedProposedRules+' active special rule(s) • '+u.summary.implementedDisabledBranchRules+' implemented draft branch rules (disabled).</p>' : '<p class="mt-2">Version Upgrade audit unavailable.</p>';
+    const upgradeSummary=u?.status==="measured" ? '<p class="mt-2">Version Upgrade audit: '+u.summary.retainedXpEdges+' retained XP paths • '+u.summary.blockedXpEdges+' conflicting path blocked • '+u.summary.proposedRules+' explicit rules • '+u.summary.confirmedCanonRequirements+' with confirmed requirements • '+u.summary.activatedProposedRules+' active special rule(s) • '+u.summary.implementedDisabledBranchRules+' implemented draft branch rules • '+u.summary.implementedDisabledMaterialRules+' implemented draft material rule (all disabled).</p>' : '<p class="mt-2">Version Upgrade audit unavailable.</p>';
     const p=report.canonicalProgression;
     const progressionSummary=p?.status==="measured" ? '<p class="mt-2">V31 canon: Bytecoins = currency • DataByteCoins = containers • Bytes = experience. Single source 100%; dual sources 50/50. Byte attribution and Landline combination implemented; Chickandidate trial branches implemented but disabled pending production endpoints and balance.</p>' : '<p class="mt-2">Canonical progression verification unavailable or invalid.</p>';
     const rows=Object.entries(s.fieldCoverage).map(([k,v])=>'<li>'+escapeHtml(k)+': '+v+'/'+s.total+'</li>').join("");

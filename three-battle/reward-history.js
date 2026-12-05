@@ -10,6 +10,7 @@
     if (Object.hasOwn(reward, 'spriteBytes')) Object.assign(entry, { sourceSpeciesId: reward.sourceSpeciesId, lead: reward.lead,
       leadName: reward.leadName, spriteBytes: reward.spriteBytes, byteOrigins: reward.byteOrigins, unknownBytes: reward.unknownBytes,
       byteAwardReason: reward.byteAwardReason });
+    if(reward.material) entry.material = reward.material;
     history.unshift(entry); window.DataByteSession?.profileSet?.(KEY, history.slice(0, 20)); render();
   }
   function render() {
@@ -30,6 +31,7 @@
       }
       if (item.coins) copy += ` · +${item.coins} Coin`;
       if (item.item) copy += ` · ${item.item}`;
+      if (item.material) copy += ` · ${item.material.name} ×${item.material.quantity}`;
       line.appendChild(document.createTextNode(copy)); host.appendChild(line);
     }
   }

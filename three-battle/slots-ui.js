@@ -133,7 +133,7 @@
     if (!modal) { modal = document.createElement('div'); modal.id = 'upgradeModal'; modal.className = 'capture-modal'; document.body.appendChild(modal); }
     const nextSprite = `./data/sprites/${plan.next.sprite || 'placeholder.png'}`;
     const ready = plan.ok;
-    const message = plan.branch ? ('Confirm your chosen form: '+plan.bytes+' / '+plan.minimumBytes+' '+plan.configuration+' Bytes. This is a permanent VersionUpgrade, and all accumulated Bytes are retained.') : plan.combination ? 'Combine this Landline with seven additional stored Landlines? The seven listed below will be permanently destroyed, including their Bytes. The selected Landline retains its identity and progression. Lowest-Byte copies are selected first.' : ready ? `Upgrade ${detail.name} to its next form?` : `Earn ${Math.max(0, plan.required - plan.xp)} more XP before this upgrade is ready.`;
+    const message = plan.material ? (ready ? 'Consume exactly '+plan.quantity+' '+plan.materialName+' to permanently upgrade this sprite? Its identity and Bytes are retained.' : plan.available+' / '+plan.quantity+' '+plan.materialName+' collected. Defeat FrigiDjinn for a chance to find coolant.') : plan.branch ? ('Confirm your chosen form: '+plan.bytes+' / '+plan.minimumBytes+' '+plan.configuration+' Bytes. This is a permanent VersionUpgrade, and all accumulated Bytes are retained.') : plan.combination ? 'Combine this Landline with seven additional stored Landlines? The seven listed below will be permanently destroyed, including their Bytes. The selected Landline retains its identity and progression. Lowest-Byte copies are selected first.' : ready ? `Upgrade ${detail.name} to its next form?` : `Earn ${Math.max(0, plan.required - plan.xp)} more XP before this upgrade is ready.`;
     modal.innerHTML = `<div class="capture-card upgrade-card"><button class="party-info-close ghost" data-upgrade-close type="button">CLOSE</button><span class="eyebrow">DATABYTE UPGRADE // ${ready ? 'READY' : 'LOCKED'}</span><div class="upgrade-stage"><img class="upgrade-old-sprite" src="${detail.sprite}" alt="${detail.name}"><div class="upgrade-particle-field" aria-hidden="true">${Array.from({length:28},(_,i)=>`<i style="--i:${i}"></i>`).join('')}</div><img class="upgrade-new-sprite" src="${nextSprite}" alt="${plan.next.name}"></div><h2>${detail.name} <span>→</span> ${plan.next.name}</h2><p>${message}</p><div data-combination-details></div><p data-upgrade-error role="status"></p><div class="outcome-actions"><button class="ghost" data-upgrade-close type="button">CANCEL</button>${ready?'<button class="scan-button" data-upgrade-confirm type="button">CONFIRM UPGRADE</button>':''}</div></div>`;
     if (plan.combination) {
       const list = document.createElement('ol');
@@ -146,6 +146,7 @@
       modal.querySelector('[data-combination-details]').appendChild(list);
       modal.querySelector('[data-upgrade-confirm]').textContent = 'CONFIRM · CONSUME 7';
     }
+    if (plan.material && ready) modal.querySelector('[data-upgrade-confirm]').textContent = 'CONFIRM · CONSUME '+plan.quantity;
     modal.classList.add('is-open');
     modal.querySelectorAll('[data-upgrade-close]').forEach(button => button.onclick = () => modal.classList.remove('is-open'));
     modal.querySelector('[data-upgrade-confirm]')?.addEventListener('click', () => {

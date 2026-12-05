@@ -49,6 +49,8 @@ export function validateRoster(doc, previousIds=[]){
   }
   const u=byId.get("landline-octocable"),c=u?.conditions;
   if(u?.kind!=="combination"||u.status!=="confirmed"||u.executionEnabled!==true||u.inputs?.length!==1||u.inputs[0].speciesId!=="landline"||u.inputs[0].quantity!==8||u.outputs?.length!==1||u.outputs[0].speciesId!=="octocable"||u.outputs[0].quantity!==1||c?.selectedSpeciesId!=="landline"||c.storedSpeciesId!=="landline"||c.storedQuantity!==7||c.location!=="repository"||c.consumeStoredOnConfirmation!==true||c.retainSelectedUid!==true||c.showOnlyWhenEligible!==true)fail("Invalid V31 Landline combination");
+  const m=byId.get("frigidjinn-refrigidjinn"),material=m?.conditions?.material;
+  if(m?.kind!=="conditional"||m.executionEnabled!==false||m.inputs?.length!==1||m.inputs[0].speciesId!=="frigidjinn"||m.inputs[0].quantity!==1||m.outputs?.length!==1||m.outputs[0].speciesId!=="refrigidjinn"||m.outputs[0].quantity!==1||material?.id!=="frigidjinn-coolant"||material.sourceSpeciesId!=="frigidjinn"||material.sourceEvent!=="defeat"||material.dropFrequency!=="rare"||material.quantity!==10||material.dropProbability!==null||material.consumeOnUpgrade!==null||material.trialDropProbability!==0.1||material.trialConsumeOnUpgrade!==true||m.conditions.otherRequirements!==null)fail("Invalid V31 draft material requirement");
   if(doc.upgrades.some(u=>u.executionEnabled!==(u.id==="landline-octocable")))fail("Only the implemented V31 Landline combination may be active");
  }
  for(const rel of doc.relationships){key(rel);if(!["rivalry","creator-of","material-source","breeding-pair","paired-counterpart","alternate-alignment","lore-association"].includes(rel.kind)||!refs([rel.from,rel.to]))fail("Invalid relationship: "+rel.id);}

@@ -50,6 +50,24 @@
     Object.freeze({ ruleId: 'chickandidate-rooster', sourceId: 'chickandidate', nextId: 'rockooster', configuration: 'Acoustic', minimumBytes: 5000, fromStage: 1, targetStage: 3, executionEnabled: false }),
     Object.freeze({ ruleId: 'chickandidate-hen', sourceId: 'chickandidate', nextId: 'hypehen', configuration: 'Spam', minimumBytes: 5000, fromStage: 1, targetStage: 3, executionEnabled: false })
   ]);
+  // Trial values, not final canon. Both endpoints and an explicit activation flag are required.
+  const materialRules = Object.freeze([
+    Object.freeze({ ruleId: 'frigidjinn-refrigidjinn', sourceId: 'frigidjinn', nextId: 'refrigidjinn', materialId: 'frigidjinn-coolant', materialName: 'FrigiDjinn coolant', quantity: 10, sourceEvent: 'defeat', dropProbability: 0.1, consumeOnUpgrade: true, fromStage: 2, targetStage: 3, executionEnabled: false })
+  ]);
+  function materialRuleFor(id, roster) {
+    if (!Array.isArray(roster)) return null;
+    const rule = materialRules.find(r => r.sourceId === id && r.executionEnabled === true);
+    if (!rule) return null;
+    function endpoint(speciesId, version) {
+      const matches = roster.filter(e => e.id === speciesId), e = matches[0];
+      return matches.length === 1 && ['canon-roster','sheet-addition','playable'].includes(e.status) && e.version === version && typeof e.sprite === 'string' && e.sprite.length > 0 && !e.sprite.includes('placeholder') ? e : null;
+    }
+    const current = endpoint(rule.sourceId, 'Megabyte'), next = endpoint(rule.nextId, 'Gigabyte');
+    return current && next ? { ...rule, next } : null;
+  }
+  function materialConfirmation(uid, rule, available) {
+    return JSON.stringify(['material-upgrade', uid, rule.ruleId, rule.sourceId, rule.nextId, rule.materialId, rule.quantity, available, rule.targetStage]);
+  }
   const simultaneousPathEligibility = 'explicit-player-choice';
   function configurationBranchPlans(id, progress, roster) {
     if (!Array.isArray(roster)) return [];
@@ -80,6 +98,8 @@
   }
   function stageFor(item) {
     if (Number(item?.version) >= 1) return Math.min(3, Number(item.version));
+    const material = materialRules.find(r => r.executionEnabled && (r.sourceId === item?.id || r.nextId === item?.id));
+    if (material) return material.sourceId === item.id ? material.fromStage : material.targetStage;
     return stageBySpecies[item?.id] || configurationBranches.find(rule => rule.executionEnabled && rule.nextId === item?.id)?.targetStage || 1;
   }
   function adminLevel(xp) {
@@ -92,6 +112,8 @@
     const chain = chainFor(item);
     const stage = stageFor(item);
     const branch = configurationBranches.find(rule => rule.executionEnabled && rule.nextId === item?.id);
+    const material = materialRules.find(r => r.executionEnabled && (r.sourceId === item?.id || r.nextId === item?.id));
+    if (material) return evolutionLevelFor(material.sourceId, stage - 2);
     if (branch) return evolutionLevelFor(branch.sourceId, branch.targetStage - 2);
     if (!chain || stage <= 1) return 1;
     return evolutionLevelFor(chain[0], stage - 2) || 1;
@@ -99,5 +121,5 @@
   function wildEligible(item, profileXp) {
     return adminLevel(profileXp) >= wildMinAdminLevel(item);
   }
-  window.DataByteProgressionData = { chains, stageBySpecies, stageFor, adminLevel, timingByFamily, evolutionLevels, familyTiming, evolutionLevelFor, evolutionXpFor, chainFor, ownedUpgradeFor, configurationBranches, configurationBranchPlans, branchConfirmation, simultaneousPathEligibility, wildMinAdminLevel, wildEligible };
+  window.DataByteProgressionData = { chains, stageBySpecies, stageFor, adminLevel, timingByFamily, evolutionLevels, familyTiming, evolutionLevelFor, evolutionXpFor, chainFor, ownedUpgradeFor, configurationBranches, configurationBranchPlans, branchConfirmation, materialRules, materialRuleFor, materialConfirmation, simultaneousPathEligibility, wildMinAdminLevel, wildEligible };
 })();

@@ -49,6 +49,7 @@
     "blockedXpEdges": 1,
     "activeCombinationEdges": 1,
     "implementedDisabledBranchRules": 2,
+    "implementedDisabledMaterialRules": 1,
     "proposedRules": 6,
     "confirmedCanonRequirements": 4,
     "fullyConfirmedRules": 1,
@@ -501,6 +502,22 @@
       "executionEnabled": false
     }
   ],
+  "draftMaterialRules": [
+    {
+      "ruleId": "frigidjinn-refrigidjinn",
+      "sourceId": "frigidjinn",
+      "nextId": "refrigidjinn",
+      "materialId": "frigidjinn-coolant",
+      "materialName": "FrigiDjinn coolant",
+      "quantity": 10,
+      "sourceEvent": "defeat",
+      "dropProbability": 0.1,
+      "consumeOnUpgrade": true,
+      "fromStage": 2,
+      "targetStage": 3,
+      "executionEnabled": false
+    }
+  ],
   "proposedRules": [
     {
       "id": "chickandidate-rooster",
@@ -639,7 +656,9 @@
           "sourceEvent": "defeat",
           "dropFrequency": "rare",
           "dropProbability": null,
-          "consumeOnUpgrade": null
+          "consumeOnUpgrade": null,
+          "trialDropProbability": 0.1,
+          "trialConsumeOnUpgrade": true
         },
         "otherRequirements": null
       },
@@ -649,7 +668,7 @@
         "frigidjinn",
         "refrigidjinn"
       ],
-      "implementationStatus": "draft-endpoints"
+      "implementationStatus": "implemented-disabled-draft-endpoints"
     },
     {
       "id": "landline-octocable",
@@ -690,7 +709,7 @@
     "V31 confirms seven stored Landlines consumed on confirmation; selected UID survives. The Landline combination is implemented; the conflicting single-instance XP path remains blocked.",
     "Chickandidate trial paths require 5,000 Acoustic or Spam Bytes respectively; explicit player choice, direct Kilobyte-to-Gigabyte, no consumption. Final balancing and species activation remain pending.",
     "Byte origin accumulation and battle reward attribution are implemented; final balancing decisions remain pending.",
-    "FrigiDjinn coolant quantity and rare defeat source are preserved; drop probability, consumption and other requirements remain pending.",
+    "FrigiDjinn material progression is implemented but disabled: one coolant per successful 10% trial defeat roll, ten consumed on confirmation. Final probability, consumption and other requirements remain pending.",
     "No draft species, branching, conditional or special-form upgrades are activated. Existing owned forms remain valid."
   ],
   "executionVerified": false,

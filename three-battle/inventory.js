@@ -1,21 +1,56 @@
 (function () {
   const KEY = 'vl_three_battle_inventory';
   const defaults = { patch: 3, boost: 2, repair: 1 };
-  function read() { return { ...defaults, ...(window.DataByteSession?.profileGet?.(KEY, {}) || {}) }; }
-  function save(value, used = false) { window.DataByteSession?.profileSet?.(KEY, value); if (used) window.DataByteSession?.profileSet?.('vl_three_battle_items_used', Number(window.DataByteSession?.profileGet?.('vl_three_battle_items_used', 0) || 0) + 1); window.dispatchEvent(new CustomEvent('databyte:inventory-updated')); render(); return value; }
+  const materials = () => window.DataByteProgressionData?.materialRules || [];
+  const validCount = value => Number.isSafeInteger(value) && value >= 0;
+  function normalize(value) {
+    const next = {...defaults};
+    // Retain valid legacy inventory entries without allowing them to act as materials.
+    if (value && typeof value === 'object' && !Array.isArray(value)) for (const [id,count] of Object.entries(value)) {
+      if (validCount(count) && !['__proto__','constructor','prototype'].includes(id)) next[id] = count;
+    }
+    return next;
+  }
+  function read() {
+    window.DataByteSession?.recoverVersionUpgrade?.();
+    return normalize(window.DataByteSession?.profileGet?.(KEY, {}));
+  }
+  function replace(value) { window.DataByteSession?.profileSet?.(KEY, normalize(value)); }
+  function materialRule(id) {
+    return materials().map(rule => window.DataByteProgressionData.materialRuleFor(rule.sourceId, window.DataByteSession?.roster?.())).find(rule => rule?.materialId === id);
+  }
+  function prepareMaterialConsumption(id, quantity) {
+    const rule = materialRule(id), next = read();
+    if (!rule || quantity !== rule.quantity || (next[id] || 0) < quantity) return null;
+    next[id] -= quantity;
+    return next;
+  }
+  function awardMaterial(id) {
+    const next = read();
+    if (!materialRule(id) || !Number.isSafeInteger((next[id] || 0) + 1)) return false;
+    next[id] = (next[id] || 0) + 1;
+    save(next); return true;
+  }
+  function save(value, used = false) { window.DataByteSession?.profileSet?.(KEY, value); if (used) window.DataByteSession?.profileSet?.('vl_three_battle_items_used', Number(window.DataByteSession?.profileGet?.('vl_three_battle_items_used', 0) || 0) + 1); window.dispatchEvent(new CustomEvent('databyte:inventory-updated')); return value; }
   function count(id = 'patch') { return Math.max(0, Number(read()[id] || 0)); }
-  function add(id, amount = 1) { const next = read(); next[id] = count(id) + amount; return save(next); }
-  function use(id = 'patch') { const next = read(); if (!next[id]) return false; next[id] -= 1; save(next, true); return true; }
+  function add(id, amount = 1) { const next = read(); if (!Object.hasOwn(defaults,id) || !Number.isSafeInteger(amount) || amount <= 0 || !Number.isSafeInteger(next[id] + amount)) return false; next[id] += amount; return save(next); }
+  function use(id = 'patch') { const next = read(); if (!Object.hasOwn(defaults,id) || !next[id]) return false; next[id] -= 1; save(next, true); return true; }
   function render() {
     const list = document.getElementById('itemsList'); if (!list) return;
     const coins = window.DataByteSession?.coins?.() ?? 0;
     list.innerHTML = `<div class="coin-balance"><span><strong>DATABYTECOINS</strong><small>Capture currency</small></span><b>◈ ${coins}</b></div>` + [['patch', 'REPAIR PATCH', 'Restore 25 HP'], ['boost', 'SIGNAL BOOST', 'Increase capture pressure'], ['repair', 'REPAIR PULSE', 'Restore 35 HP']].map(([id, name, copy]) => `<button class="ghost" data-item-id="${id}"><span><strong>${name}</strong><small>${copy}</small></span><b>×${count(id)}</b></button>`).join('');
+    for (const rule of materials()) {
+      if (!materialRule(rule.materialId)) continue;
+      const line = document.createElement('p');
+      line.textContent = rule.materialName + ' ×' + count(rule.materialId) + ' · VersionUpgrade material (not a battle item)';
+      list.appendChild(line);
+    }
     list.querySelectorAll('[data-item-id]').forEach(button => button.onclick = () => { const id = button.dataset.itemId; const action = id === 'patch' ? 'healPlayer' : id; const inBattle = !document.getElementById('arenaView')?.classList.contains('hidden'); if (!inBattle) { if (id === 'boost') return; const active = window.DataByteSession?.starter?.(); const item = window.DataByteSession?.party?.().find(entry => (entry.uid || entry.id) === active || entry.id === active); if (!item) return; if (!use(id)) return; const amount = id === 'patch' ? 25 : 35; window.DataByteSession.updateHp(item.uid || item.id, Math.min(item.maxHp ?? 100, Number(item.hp ?? 100) + amount)); render(); return; } const battle = window.DataByteBattle, battleState = battle?.getState?.(); if (!battle?.[action] || battleState?.busy || battleState?.over) return; if (!count(id)) { battle.message(`No ${button.querySelector('strong').textContent} items remaining.`); return; } if (!battle[action](id === 'patch' ? 25 : undefined)) return; use(id); });
     const mission = document.getElementById('missionProgress'); if (mission && window.DataByteProgression) mission.textContent = `${window.DataByteProgression.snapshot().rank} · ${window.DataByteProgression.xp()} XP · Signal Boosts: ${count('boost')} · Repair Pulses: ${count('repair')}`;
   }
   function install() { if (document.getElementById('itemsList')) render(); }
-  window.DataByteInventory = { read, count, add, use, render };
-  install(); window.addEventListener('DOMContentLoaded', install); window.addEventListener('databyte:progression-updated', render); window.addEventListener('databyte:coins-updated', render); window.addEventListener('databyte:dex-updated', render); window.addEventListener('databyte:mission-rewarded', render);
+  window.DataByteInventory = { read, count, add, use, render, replace, awardMaterial, prepareMaterialConsumption };
+  install(); window.addEventListener('DOMContentLoaded', install); window.addEventListener('databyte:progression-updated', render); window.addEventListener('databyte:coins-updated', render); window.addEventListener('databyte:dex-updated', render); window.addEventListener('databyte:mission-rewarded', render); window.addEventListener('databyte:inventory-updated', render);
 })();
 (function(){
   function closePicker(){document.getElementById('healPicker')?.remove()}
