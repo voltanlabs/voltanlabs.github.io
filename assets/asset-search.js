@@ -128,9 +128,26 @@
     const adapter = adapters[descriptor.recordType];
     if (!adapter) return [makeRecord(descriptor.recordType, descriptor, descriptor.id, {id:descriptor.id,title:descriptor.name,status:descriptor.status,description:descriptor.description,location:descriptor.path})];
     const data = await fetchJson(descriptor.path);
+    // Derive searchable connections from the canonical registry, not a second data owner.
+    const speciesById = new Map(asArray(data.species).map(s => [s.id,s.name]));
+    function connections(id) {
+      const terms = [];
+      for (const c of asArray(data.collections)) {
+        if (asArray(c.members).includes(id)) terms.push(c.name,c.kind);
+      }
+      for (const rel of asArray(data.relationships)) {
+        if (rel.from === id || rel.to === id) terms.push(rel.kind,rel.description,speciesById.get(rel.from === id ? rel.to : rel.from));
+      }
+      for (const u of asArray(data.upgrades)) {
+        const endpoints = [...asArray(u.inputs),...asArray(u.outputs)];
+        if (endpoints.some(e => e.speciesId === id)) terms.push("VersionUpgrade",u.kind,u.status,u.conditions,...endpoints.filter(e=>e.speciesId!==id).map(e=>speciesById.get(e.speciesId)));
+      }
+      return unique(flatten(terms));
+    }
     return collectionItems(data, descriptor).map((item) => {
       const record = adapter(item, descriptor.id);
       record.status = descriptor.status || record.status;
+      if (descriptor.id === "canonical-species-v28") record.keywords = unique([...record.keywords,...connections(item.id)]);
       if (["spriteSpecies","move","typeChart","ability"].includes(descriptor.recordType)) {
         record.location = descriptor.path;
         record.preview = descriptor.path;
