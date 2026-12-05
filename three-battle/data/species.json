@@ -1,10 +1,11 @@
 {
   "schemaVersion": "0.3.0",
   "generatedBy": "VoltanLabs Studio DataByteSprites Species Reconstructor",
-  "description": "Canonical DataByteSprites species metadata reconstructed from the active 83-species roster. Unknown Studio metadata remains explicitly pending rather than inferred.",
+  "description": "Playable DataByteSprites catalog reconciled with V28 authored metadata. Gameplay and audited encounter regions retain their existing owners.",
   "sourceOfTruth": {
-    "playableRoster": "/assets/js/dd-canon-roster.js",
-    "moveReferences": "/studio/databytesprites/moves.json"
+    "playableRoster": "/three-battle/data/species.json",
+    "moveReferences": "/studio/databytesprites/moves.json",
+    "authoredMetadata": "/studio/databytesprites/species-registry.v28.json"
   },
   "model": {
     "idField": "id",
@@ -55,10 +56,10 @@
     "species": 83,
     "alignments": 3,
     "configurations": 20,
-    "assignedAlignments": 24,
-    "pendingAlignments": 59,
-    "assignedConfigurations": 48,
-    "pendingConfigurations": 35
+    "assignedAlignments": 82,
+    "pendingAlignments": 1,
+    "assignedConfigurations": 83,
+    "pendingConfigurations": 0
   },
   "species": [
     {
@@ -78,8 +79,8 @@
       "familyId": "leo-family",
       "zodiac": "Leo",
       "rarity": "Legendary",
-      "lore": "Lion cub with blue electric fur, circuit lines, and a lightning bolt tail.",
-      "description": "Lion cub with blue electric fur, circuit lines, and a lightning bolt tail.",
+      "lore": "Lion Cub. Has Blue electric fur with circuit lines also a lightning bolt at the end of his tail",
+      "description": "Lion Cub. Has Blue electric fur with circuit lines also a lightning bolt at the end of his tail",
       "runtime": {
         "icon": "🦁",
         "color": "#FFD700",
@@ -101,13 +102,26 @@
       "assetRefs": [],
       "dexRefs": [],
       "dependencies": [
-        "/assets/js/dd-canon-roster.js"
+        "/studio/databytesprites/species-registry.v28.json"
       ],
       "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "grove",
+      "alignments": [
+        "Pristine"
+      ],
+      "classification": "Voltricity Lion Sprite",
+      "legacySource": {
         "path": "/assets/js/dd-canon-roster.js",
         "authority": "playable-roster"
       },
-      "schemaVersion": "0.3.0"
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "leothor",
@@ -126,8 +140,8 @@
       "familyId": "leo-family",
       "zodiac": "Leo",
       "rarity": "Rare",
-      "lore": "Adolescent lion with blue electric fur, circuit lines, and a lightning bolt tail.",
-      "description": "Adolescent lion with blue electric fur, circuit lines, and a lightning bolt tail.",
+      "lore": "An adolescent Lion with blue electic fur, with circuit line patterns. with a tail with a lightning bolt end",
+      "description": "An adolescent Lion with blue electic fur, with circuit line patterns. with a tail with a lightning bolt end",
       "runtime": {
         "icon": "🦁",
         "color": "#FFD700",
@@ -149,13 +163,26 @@
       "assetRefs": [],
       "dexRefs": [],
       "dependencies": [
-        "/assets/js/dd-canon-roster.js"
+        "/studio/databytesprites/species-registry.v28.json"
       ],
       "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "grove",
+      "alignments": [
+        "Pristine"
+      ],
+      "classification": "Voltricity Lion Sprite",
+      "legacySource": {
         "path": "/assets/js/dd-canon-roster.js",
         "authority": "playable-roster"
       },
-      "schemaVersion": "0.3.0"
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "leozues",
@@ -174,8 +201,8 @@
       "familyId": "leo-family",
       "zodiac": "Leo",
       "rarity": "Epic",
-      "lore": "Full-grown lion with blue electric fur, an energy-charged mane, and a larger lightning-bolt tail.",
-      "description": "Full-grown lion with blue electric fur, an energy-charged mane, and a larger lightning-bolt tail.",
+      "lore": "A full grown lion with blue electric fur and energy charged main. Circuit patterns cover it's fur, with a larger lightning bolt on the end of its tail.",
+      "description": "A full grown lion with blue electric fur and energy charged main. Circuit patterns cover it's fur, with a larger lightning bolt on the end of its tail.",
       "runtime": {
         "icon": "🦁",
         "color": "#FFD700",
@@ -197,13 +224,26 @@
       "assetRefs": [],
       "dexRefs": [],
       "dependencies": [
-        "/assets/js/dd-canon-roster.js"
+        "/studio/databytesprites/species-registry.v28.json"
       ],
       "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "grove",
+      "alignments": [
+        "Pristine"
+      ],
+      "classification": "Voltricity Lion Sprite",
+      "legacySource": {
         "path": "/assets/js/dd-canon-roster.js",
         "authority": "playable-roster"
       },
-      "schemaVersion": "0.3.0"
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "crabician",
@@ -222,8 +262,8 @@
       "familyId": "crabician-family",
       "zodiac": "Cancer",
       "rarity": "Rare",
-      "lore": "Apprentice mage crab.",
-      "description": "Apprentice mage crab.",
+      "lore": "An apprentice mage crab",
+      "description": "An apprentice mage crab",
       "runtime": {
         "icon": "🦀",
         "color": "#A78BFA",
@@ -245,13 +285,26 @@
       "assetRefs": [],
       "dexRefs": [],
       "dependencies": [
-        "/assets/js/dd-canon-roster.js"
+        "/studio/databytesprites/species-registry.v28.json"
       ],
       "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "cavern",
+      "alignments": [
+        "Null"
+      ],
+      "classification": "Magician Crustation Sprite",
+      "legacySource": {
         "path": "/assets/js/dd-canon-roster.js",
         "authority": "playable-roster"
       },
-      "schemaVersion": "0.3.0"
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "crabizard",
@@ -270,8 +323,8 @@
       "familyId": "crabician-family",
       "zodiac": "Cancer",
       "rarity": "Rare",
-      "lore": "Full-fledged wizard crab.",
-      "description": "Full-fledged wizard crab.",
+      "lore": "A full fledged wizard crab",
+      "description": "A full fledged wizard crab",
       "runtime": {
         "icon": "🦀",
         "color": "#A78BFA",
@@ -293,13 +346,26 @@
       "assetRefs": [],
       "dexRefs": [],
       "dependencies": [
-        "/assets/js/dd-canon-roster.js"
+        "/studio/databytesprites/species-registry.v28.json"
       ],
       "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "cavern",
+      "alignments": [
+        "Null"
+      ],
+      "classification": "Magician Crustation Sprite",
+      "legacySource": {
         "path": "/assets/js/dd-canon-roster.js",
         "authority": "playable-roster"
       },
-      "schemaVersion": "0.3.0"
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "crabzaster",
@@ -318,8 +384,8 @@
       "familyId": "crabician-family",
       "zodiac": "Cancer",
       "rarity": "Epic",
-      "lore": "Sorcerer Supreme master crab.",
-      "description": "Sorcerer Supreme master crab.",
+      "lore": "A Sorcerer Supreme master crab",
+      "description": "A Sorcerer Supreme master crab",
       "runtime": {
         "icon": "🦀",
         "color": "#A78BFA",
@@ -341,13 +407,26 @@
       "assetRefs": [],
       "dexRefs": [],
       "dependencies": [
-        "/assets/js/dd-canon-roster.js"
+        "/studio/databytesprites/species-registry.v28.json"
       ],
       "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "cavern",
+      "alignments": [
+        "Null"
+      ],
+      "classification": "Magician Crustation Sprite",
+      "legacySource": {
         "path": "/assets/js/dd-canon-roster.js",
         "authority": "playable-roster"
       },
-      "schemaVersion": "0.3.0"
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "scorpyone",
@@ -366,8 +445,8 @@
       "familyId": "scorpy-family",
       "zodiac": "Scorpio",
       "rarity": "Uncommon",
-      "lore": "One-eyed orange robotic Stained scorpion.",
-      "description": "One-eyed orange robotic Stained scorpion.",
+      "lore": "A one eyed orange robotic stained configuration scorpion.",
+      "description": "A one eyed orange robotic stained configuration scorpion.",
       "runtime": {
         "icon": "🦂",
         "color": "#CBD5E1",
@@ -389,13 +468,26 @@
       "assetRefs": [],
       "dexRefs": [],
       "dependencies": [
-        "/assets/js/dd-canon-roster.js"
+        "/studio/databytesprites/species-registry.v28.json"
       ],
       "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "rift",
+      "alignments": [
+        "Stained"
+      ],
+      "classification": "Symbiotic Arachnid Sprite",
+      "legacySource": {
         "path": "/assets/js/dd-canon-roster.js",
         "authority": "playable-roster"
       },
-      "schemaVersion": "0.3.0"
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "scorpytwo",
@@ -414,8 +506,8 @@
       "familyId": "scorpy-family",
       "zodiac": "Scorpio",
       "rarity": "Rare",
-      "lore": "Robotic scorpion-and-spider duo representing Stained and Pristine data.",
-      "description": "Robotic scorpion-and-spider duo representing Stained and Pristine data.",
+      "lore": "A robotic stained scorpion & Pristine spider duo.",
+      "description": "A robotic stained scorpion & Pristine spider duo.",
       "runtime": {
         "icon": "🦂",
         "color": "#CBD5E1",
@@ -437,13 +529,27 @@
       "assetRefs": [],
       "dexRefs": [],
       "dependencies": [
-        "/assets/js/dd-canon-roster.js"
+        "/studio/databytesprites/species-registry.v28.json"
       ],
       "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "rift",
+      "alignments": [
+        "Stained",
+        "Pristine"
+      ],
+      "classification": "Symbiotic Arachnid Sprite",
+      "legacySource": {
         "path": "/assets/js/dd-canon-roster.js",
         "authority": "playable-roster"
       },
-      "schemaVersion": "0.3.0"
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "scorpyus",
@@ -462,8 +568,8 @@
       "familyId": "scorpy-family",
       "zodiac": "Scorpio",
       "rarity": "Epic",
-      "lore": "Combined robotic form of the Stained and Pristine scorpion-and-spider duo.",
-      "description": "Combined robotic form of the Stained and Pristine scorpion-and-spider duo.",
+      "lore": "A robotic combined form of the Pristine Spider and Stained scorpion duo",
+      "description": "A robotic combined form of the Pristine Spider and Stained scorpion duo",
       "runtime": {
         "icon": "🦂",
         "color": "#CBD5E1",
@@ -485,21 +591,35 @@
       "assetRefs": [],
       "dexRefs": [],
       "dependencies": [
-        "/assets/js/dd-canon-roster.js"
+        "/studio/databytesprites/species-registry.v28.json"
       ],
       "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "rift",
+      "alignments": [
+        "Stained",
+        "Pristine"
+      ],
+      "classification": "Symbiotic Arachnid Sprite",
+      "legacySource": {
         "path": "/assets/js/dd-canon-roster.js",
         "authority": "playable-roster"
       },
-      "schemaVersion": "0.3.0"
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "kindlekid",
       "sprite": "kindlekid.png",
       "dex": "010",
-      "name": "KindleKid",
+      "name": "Kindlekid",
       "status": "canon-roster",
-      "alignment": "Unassigned",
+      "alignment": "Pristine",
       "configurations": [
         "Thermal"
       ],
@@ -510,8 +630,8 @@
       "familyId": "aries-family",
       "zodiac": "Aries",
       "rarity": "Common",
-      "lore": "Thermal zodiac-family base form.",
-      "description": "Thermal zodiac-family base form.",
+      "lore": "A fiery goat kid with random access to memories of fire and energy.",
+      "description": "A fiery goat kid with random access to memories of fire and energy.",
       "runtime": {
         "icon": "🔥",
         "color": "#F97316",
@@ -519,7 +639,7 @@
         "stability": 3
       },
       "metadataStatus": {
-        "alignment": "pending",
+        "alignment": "assigned",
         "configurations": "assigned",
         "battleStats": "pending",
         "discovery": "pending",
@@ -533,13 +653,26 @@
       "assetRefs": [],
       "dexRefs": [],
       "dependencies": [
-        "/assets/js/dd-canon-roster.js"
+        "/studio/databytesprites/species-registry.v28.json"
       ],
       "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "grove",
+      "alignments": [
+        "Pristine"
+      ],
+      "classification": "Reactive Ignition RAM Sprite",
+      "legacySource": {
         "path": "/assets/js/dd-canon-roster.js",
         "authority": "playable-roster"
       },
-      "schemaVersion": "0.3.0"
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "gaseousgoat",
@@ -547,7 +680,7 @@
       "dex": "011",
       "name": "GaseousGoat",
       "status": "canon-roster",
-      "alignment": "Unassigned",
+      "alignment": "Pristine",
       "configurations": [
         "Thermal",
         "Seismic"
@@ -559,8 +692,8 @@
       "familyId": "aries-family",
       "zodiac": "Aries",
       "rarity": "Rare",
-      "lore": "Thermal and Seismic goat Version Upgrade.",
-      "description": "Thermal and Seismic goat Version Upgrade.",
+      "lore": "A gaseous goat made from flame and earth.",
+      "description": "A gaseous goat made from flame and earth.",
       "runtime": {
         "icon": "🐐",
         "color": "#F97316",
@@ -568,7 +701,7 @@
         "stability": 4
       },
       "metadataStatus": {
-        "alignment": "pending",
+        "alignment": "assigned",
         "configurations": "assigned",
         "battleStats": "pending",
         "discovery": "pending",
@@ -582,13 +715,26 @@
       "assetRefs": [],
       "dexRefs": [],
       "dependencies": [
-        "/assets/js/dd-canon-roster.js"
+        "/studio/databytesprites/species-registry.v28.json"
       ],
       "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "rift",
+      "alignments": [
+        "Pristine"
+      ],
+      "classification": "Reactive Ignition RAM Sprite",
+      "legacySource": {
         "path": "/assets/js/dd-canon-roster.js",
         "authority": "playable-roster"
       },
-      "schemaVersion": "0.3.0"
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "reactorram",
@@ -596,7 +742,7 @@
       "dex": "012",
       "name": "ReactorRam",
       "status": "canon-roster",
-      "alignment": "Unassigned",
+      "alignment": "Pristine",
       "configurations": [
         "Thermal",
         "Seismic"
@@ -608,8 +754,8 @@
       "familyId": "aries-family",
       "zodiac": "Aries",
       "rarity": "Epic",
-      "lore": "Reactor-powered ram and final known Aries-family upgrade.",
-      "description": "Reactor-powered ram and final known Aries-family upgrade.",
+      "lore": "The gas and fire has reached fusion reaction The Ram is now an active reactor.",
+      "description": "The gas and fire has reached fusion reaction The Ram is now an active reactor.",
       "runtime": {
         "icon": "🐐",
         "color": "#F97316",
@@ -617,7 +763,7 @@
         "stability": 5
       },
       "metadataStatus": {
-        "alignment": "pending",
+        "alignment": "assigned",
         "configurations": "assigned",
         "battleStats": "pending",
         "discovery": "pending",
@@ -631,13 +777,26 @@
       "assetRefs": [],
       "dexRefs": [],
       "dependencies": [
-        "/assets/js/dd-canon-roster.js"
+        "/studio/databytesprites/species-registry.v28.json"
       ],
       "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "rift",
+      "alignments": [
+        "Pristine"
+      ],
+      "classification": "Reactive Ignition RAM Sprite",
+      "legacySource": {
         "path": "/assets/js/dd-canon-roster.js",
         "authority": "playable-roster"
       },
-      "schemaVersion": "0.3.0"
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "swimpig",
@@ -645,7 +804,7 @@
       "dex": "013",
       "name": "SwimPig",
       "status": "canon-roster",
-      "alignment": "Unassigned",
+      "alignment": "Stained",
       "configurations": [
         "Torrent"
       ],
@@ -656,8 +815,8 @@
       "familyId": "swimpig-family",
       "zodiac": null,
       "rarity": "Common",
-      "lore": "Torrent pig line base form.",
-      "description": "Torrent pig line base form.",
+      "lore": "Swimmer pig in swim trunks and goggles.",
+      "description": "Swimmer pig in swim trunks and goggles.",
       "runtime": {
         "icon": "🐷",
         "color": "#38BDF8",
@@ -665,7 +824,7 @@
         "stability": 3
       },
       "metadataStatus": {
-        "alignment": "pending",
+        "alignment": "assigned",
         "configurations": "assigned",
         "battleStats": "pending",
         "discovery": "pending",
@@ -679,13 +838,26 @@
       "assetRefs": [],
       "dexRefs": [],
       "dependencies": [
-        "/assets/js/dd-canon-roster.js"
+        "/studio/databytesprites/species-registry.v28.json"
       ],
       "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "bay",
+      "alignments": [
+        "Stained"
+      ],
+      "classification": "Water Sports Sprite",
+      "legacySource": {
         "path": "/assets/js/dd-canon-roster.js",
         "authority": "playable-roster"
       },
-      "schemaVersion": "0.3.0"
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "diveswine",
@@ -693,7 +865,7 @@
       "dex": "014",
       "name": "DiveSwine",
       "status": "canon-roster",
-      "alignment": "Unassigned",
+      "alignment": "Stained",
       "configurations": [
         "Torrent"
       ],
@@ -704,8 +876,8 @@
       "familyId": "swimpig-family",
       "zodiac": null,
       "rarity": "Rare",
-      "lore": "Torrent swine Version Upgrade.",
-      "description": "Torrent swine Version Upgrade.",
+      "lore": "Professional Swine diver in one piece dive suit cap and goggles.",
+      "description": "Professional Swine diver in one piece dive suit cap and goggles.",
       "runtime": {
         "icon": "🐷",
         "color": "#38BDF8",
@@ -713,7 +885,7 @@
         "stability": 4
       },
       "metadataStatus": {
-        "alignment": "pending",
+        "alignment": "assigned",
         "configurations": "assigned",
         "battleStats": "pending",
         "discovery": "pending",
@@ -727,21 +899,34 @@
       "assetRefs": [],
       "dexRefs": [],
       "dependencies": [
-        "/assets/js/dd-canon-roster.js"
+        "/studio/databytesprites/species-registry.v28.json"
       ],
       "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "bay",
+      "alignments": [
+        "Stained"
+      ],
+      "classification": "Water Sports Sprite",
+      "legacySource": {
         "path": "/assets/js/dd-canon-roster.js",
         "authority": "playable-roster"
       },
-      "schemaVersion": "0.3.0"
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "porkfloat",
       "sprite": "porkfloat.png",
       "dex": "015",
-      "name": "PorkFloat",
+      "name": "PorkFlop",
       "status": "canon-roster",
-      "alignment": "Unassigned",
+      "alignment": "Stained",
       "configurations": [
         "Torrent"
       ],
@@ -752,8 +937,8 @@
       "familyId": "swimpig-family",
       "zodiac": null,
       "rarity": "Epic",
-      "lore": "Floating Torrent pig final form.",
-      "description": "Floating Torrent pig final form.",
+      "lore": "A large boar in a kiddy pool with a cap with goggles on his head with a tube around his waist.",
+      "description": "A large boar in a kiddy pool with a cap with goggles on his head with a tube around his waist.",
       "runtime": {
         "icon": "🐷",
         "color": "#38BDF8",
@@ -761,7 +946,7 @@
         "stability": 5
       },
       "metadataStatus": {
-        "alignment": "pending",
+        "alignment": "assigned",
         "configurations": "assigned",
         "battleStats": "pending",
         "discovery": "pending",
@@ -775,13 +960,26 @@
       "assetRefs": [],
       "dexRefs": [],
       "dependencies": [
-        "/assets/js/dd-canon-roster.js"
+        "/studio/databytesprites/species-registry.v28.json"
       ],
       "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "bay",
+      "alignments": [
+        "Stained"
+      ],
+      "classification": "Water Sports Sprite",
+      "legacySource": {
         "path": "/assets/js/dd-canon-roster.js",
         "authority": "playable-roster"
       },
-      "schemaVersion": "0.3.0"
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "coincalf",
@@ -789,7 +987,7 @@
       "dex": "016",
       "name": "CoinCalf",
       "status": "canon-roster",
-      "alignment": "Unassigned",
+      "alignment": "Null",
       "configurations": [
         "Financial"
       ],
@@ -800,8 +998,8 @@
       "familyId": "taurus-family",
       "zodiac": "Taurus",
       "rarity": "Common",
-      "lore": "Financial calf and Taurus-family base form.",
-      "description": "Financial calf and Taurus-family base form.",
+      "lore": "a golden calf coin. born as a coin to form into a cash cow when enough money is collected.",
+      "description": "a golden calf coin. born as a coin to form into a cash cow when enough money is collected.",
       "runtime": {
         "icon": "🐂",
         "color": "#34D399",
@@ -809,7 +1007,7 @@
         "stability": 3
       },
       "metadataStatus": {
-        "alignment": "pending",
+        "alignment": "assigned",
         "configurations": "assigned",
         "battleStats": "pending",
         "discovery": "pending",
@@ -823,13 +1021,26 @@
       "assetRefs": [],
       "dexRefs": [],
       "dependencies": [
-        "/assets/js/dd-canon-roster.js"
+        "/studio/databytesprites/species-registry.v28.json"
       ],
       "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "grove",
+      "alignments": [
+        "Null"
+      ],
+      "classification": "Golden Bovine Sprite",
+      "legacySource": {
         "path": "/assets/js/dd-canon-roster.js",
         "authority": "playable-roster"
       },
-      "schemaVersion": "0.3.0"
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "cash-cow",
@@ -837,7 +1048,7 @@
       "dex": "017",
       "name": "Cash Cow",
       "status": "canon-roster",
-      "alignment": "Unassigned",
+      "alignment": "Null",
       "configurations": [
         "Financial",
         "Seismic"
@@ -849,8 +1060,8 @@
       "familyId": "taurus-family",
       "zodiac": "Taurus",
       "rarity": "Rare",
-      "lore": "Financial and Seismic cow Version Upgrade.",
-      "description": "Financial and Seismic cow Version Upgrade.",
+      "lore": "The Golden Cash Cow. Known to give the Coin Calfs from its pockets to those in need.",
+      "description": "The Golden Cash Cow. Known to give the Coin Calfs from its pockets to those in need.",
       "runtime": {
         "icon": "🐂",
         "color": "#34D399",
@@ -858,7 +1069,7 @@
         "stability": 4
       },
       "metadataStatus": {
-        "alignment": "pending",
+        "alignment": "assigned",
         "configurations": "assigned",
         "battleStats": "pending",
         "discovery": "pending",
@@ -872,13 +1083,26 @@
       "assetRefs": [],
       "dexRefs": [],
       "dependencies": [
-        "/assets/js/dd-canon-roster.js"
+        "/studio/databytesprites/species-registry.v28.json"
       ],
       "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "bay",
+      "alignments": [
+        "Null"
+      ],
+      "classification": "Golden Bovine Sprite",
+      "legacySource": {
         "path": "/assets/js/dd-canon-roster.js",
         "authority": "playable-roster"
       },
-      "schemaVersion": "0.3.0"
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "bankerbull",
@@ -886,7 +1110,7 @@
       "dex": "018",
       "name": "BankerBull",
       "status": "canon-roster",
-      "alignment": "Unassigned",
+      "alignment": "Null",
       "configurations": [
         "Financial",
         "Seismic"
@@ -898,8 +1122,8 @@
       "familyId": "taurus-family",
       "zodiac": "Taurus",
       "rarity": "Epic",
-      "lore": "Financial and Seismic bull final form.",
-      "description": "Financial and Seismic bull final form.",
+      "lore": "After so much gold is aquired BankerBull is born.*",
+      "description": "After so much gold is aquired BankerBull is born.*",
       "runtime": {
         "icon": "🐂",
         "color": "#34D399",
@@ -907,7 +1131,7 @@
         "stability": 5
       },
       "metadataStatus": {
-        "alignment": "pending",
+        "alignment": "assigned",
         "configurations": "assigned",
         "battleStats": "pending",
         "discovery": "pending",
@@ -921,13 +1145,26 @@
       "assetRefs": [],
       "dexRefs": [],
       "dependencies": [
-        "/assets/js/dd-canon-roster.js"
+        "/studio/databytesprites/species-registry.v28.json"
       ],
       "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "bay",
+      "alignments": [
+        "Null"
+      ],
+      "classification": "Golden Bovine Sprite",
+      "legacySource": {
         "path": "/assets/js/dd-canon-roster.js",
         "authority": "playable-roster"
       },
-      "schemaVersion": "0.3.0"
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "crowupt",
@@ -935,17 +1172,19 @@
       "dex": "019",
       "name": "Crowupt",
       "status": "canon-roster",
-      "alignment": "Unassigned",
-      "configurations": [],
-      "primaryConfiguration": null,
+      "alignment": "Stained",
+      "configurations": [
+        "Acoustic"
+      ],
+      "primaryConfiguration": "Acoustic",
       "secondaryConfiguration": null,
-      "configurationStatus": "pending",
+      "configurationStatus": "assigned",
       "version": "Kilobyte",
       "familyId": "crowupt-family",
       "zodiac": null,
       "rarity": "Common",
-      "lore": "Crow corruption line base form; alignment and configurations pending.",
-      "description": "Crow corruption line base form; alignment and configurations pending.",
+      "lore": "this crow like sprite says many things some you wouldn't want to hear, it fueds with pixel pigeon",
+      "description": "this crow like sprite says many things some you wouldn't want to hear, it fueds with pixel pigeon",
       "runtime": {
         "icon": "🐦‍⬛",
         "color": "#38BDF8",
@@ -953,8 +1192,8 @@
         "stability": 3
       },
       "metadataStatus": {
-        "alignment": "pending",
-        "configurations": "pending",
+        "alignment": "assigned",
+        "configurations": "assigned",
         "battleStats": "pending",
         "discovery": "pending",
         "download": "pending",
@@ -967,13 +1206,26 @@
       "assetRefs": [],
       "dexRefs": [],
       "dependencies": [
-        "/assets/js/dd-canon-roster.js"
+        "/studio/databytesprites/species-registry.v28.json"
       ],
       "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "bay",
+      "alignments": [
+        "Stained"
+      ],
+      "classification": "Corrupt Audio Sprite",
+      "legacySource": {
         "path": "/assets/js/dd-canon-roster.js",
         "authority": "playable-roster"
       },
-      "schemaVersion": "0.3.0"
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "crowuption",
@@ -981,17 +1233,20 @@
       "dex": "020",
       "name": "Crowuption",
       "status": "canon-roster",
-      "alignment": "Unassigned",
-      "configurations": [],
-      "primaryConfiguration": null,
-      "secondaryConfiguration": null,
-      "configurationStatus": "pending",
+      "alignment": "Stained",
+      "configurations": [
+        "Acoustic",
+        "Spam"
+      ],
+      "primaryConfiguration": "Acoustic",
+      "secondaryConfiguration": "Spam",
+      "configurationStatus": "assigned",
       "version": "Megabyte",
       "familyId": "crowupt-family",
       "zodiac": null,
       "rarity": "Rare",
-      "lore": "Crow corruption line Version Upgrade; alignment and configurations pending.",
-      "description": "Crow corruption line Version Upgrade; alignment and configurations pending.",
+      "lore": "corrupted further its data expanded to a larger bird with the ability to corrupt sound waves and files",
+      "description": "corrupted further its data expanded to a larger bird with the ability to corrupt sound waves and files",
       "runtime": {
         "icon": "🐦‍⬛",
         "color": "#38BDF8",
@@ -999,8 +1254,8 @@
         "stability": 4
       },
       "metadataStatus": {
-        "alignment": "pending",
-        "configurations": "pending",
+        "alignment": "assigned",
+        "configurations": "assigned",
         "battleStats": "pending",
         "discovery": "pending",
         "download": "pending",
@@ -1013,13 +1268,26 @@
       "assetRefs": [],
       "dexRefs": [],
       "dependencies": [
-        "/assets/js/dd-canon-roster.js"
+        "/studio/databytesprites/species-registry.v28.json"
       ],
       "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "bay",
+      "alignments": [
+        "Stained"
+      ],
+      "classification": "Corrupt Audio Sprite",
+      "legacySource": {
         "path": "/assets/js/dd-canon-roster.js",
         "authority": "playable-roster"
       },
-      "schemaVersion": "0.3.0"
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "crowtastrophe",
@@ -1027,17 +1295,20 @@
       "dex": "021",
       "name": "Crowtastrophe",
       "status": "canon-roster",
-      "alignment": "Unassigned",
-      "configurations": [],
-      "primaryConfiguration": null,
-      "secondaryConfiguration": null,
-      "configurationStatus": "pending",
+      "alignment": "Stained",
+      "configurations": [
+        "Acoustic",
+        "Spam"
+      ],
+      "primaryConfiguration": "Acoustic",
+      "secondaryConfiguration": "Spam",
+      "configurationStatus": "assigned",
       "version": "Gigabyte",
       "familyId": "crowupt-family",
       "zodiac": null,
       "rarity": "Epic",
-      "lore": "Crow corruption catastrophe form; alignment and configurations pending.",
-      "description": "Crow corruption catastrophe form; alignment and configurations pending.",
+      "lore": "This massive crow/Raven/Thunderbird like sprite can mute an entire village with its acoustic abilities ",
+      "description": "This massive crow/Raven/Thunderbird like sprite can mute an entire village with its acoustic abilities ",
       "runtime": {
         "icon": "🐦‍⬛",
         "color": "#38BDF8",
@@ -1045,55 +1316,7 @@
         "stability": 5
       },
       "metadataStatus": {
-        "alignment": "pending",
-        "configurations": "pending",
-        "battleStats": "pending",
-        "discovery": "pending",
-        "download": "pending",
-        "assetRefs": "pending",
-        "dexRefs": "pending"
-      },
-      "battleStats": null,
-      "discovery": null,
-      "capture": null,
-      "assetRefs": [],
-      "dexRefs": [],
-      "dependencies": [
-        "/assets/js/dd-canon-roster.js"
-      ],
-      "source": {
-        "path": "/assets/js/dd-canon-roster.js",
-        "authority": "playable-roster"
-      },
-      "schemaVersion": "0.3.0"
-    },
-    {
-      "id": "doughdawg",
-      "sprite": "doughdawg.png",
-      "dex": "022",
-      "name": "DoughDawg",
-      "status": "canon-roster",
-      "alignment": "Unassigned",
-      "configurations": [
-        "Financial"
-      ],
-      "primaryConfiguration": "Financial",
-      "secondaryConfiguration": null,
-      "configurationStatus": "assigned",
-      "version": "Kilobyte",
-      "familyId": "money-hound-family",
-      "zodiac": null,
-      "rarity": "Common",
-      "lore": "Financial hound line base form.",
-      "description": "Financial hound line base form.",
-      "runtime": {
-        "icon": "🐶",
-        "color": "#34D399",
-        "captureChance": 88,
-        "stability": 3
-      },
-      "metadataStatus": {
-        "alignment": "pending",
+        "alignment": "assigned",
         "configurations": "assigned",
         "battleStats": "pending",
         "discovery": "pending",
@@ -1107,13 +1330,87 @@
       "assetRefs": [],
       "dexRefs": [],
       "dependencies": [
-        "/assets/js/dd-canon-roster.js"
+        "/studio/databytesprites/species-registry.v28.json"
       ],
       "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "bay",
+      "alignments": [
+        "Stained"
+      ],
+      "classification": "Corrupt Audio Sprite",
+      "legacySource": {
         "path": "/assets/js/dd-canon-roster.js",
         "authority": "playable-roster"
       },
-      "schemaVersion": "0.3.0"
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
+    },
+    {
+      "id": "doughdawg",
+      "sprite": "doughdawg.png",
+      "dex": "022",
+      "name": "PrizePuppy",
+      "status": "canon-roster",
+      "alignment": "Stained",
+      "configurations": [
+        "Financial"
+      ],
+      "primaryConfiguration": "Financial",
+      "secondaryConfiguration": null,
+      "configurationStatus": "assigned",
+      "version": "Kilobyte",
+      "familyId": "money-hound-family",
+      "zodiac": null,
+      "rarity": "Common",
+      "lore": "Popular as many peoples first pet, prize puppy brings good luck to you wealth.",
+      "description": "Popular as many peoples first pet, prize puppy brings good luck to you wealth.",
+      "runtime": {
+        "icon": "🐶",
+        "color": "#34D399",
+        "captureChance": 88,
+        "stability": 3
+      },
+      "metadataStatus": {
+        "alignment": "assigned",
+        "configurations": "assigned",
+        "battleStats": "pending",
+        "discovery": "pending",
+        "download": "pending",
+        "assetRefs": "pending",
+        "dexRefs": "pending"
+      },
+      "battleStats": null,
+      "discovery": null,
+      "capture": null,
+      "assetRefs": [],
+      "dexRefs": [],
+      "dependencies": [
+        "/studio/databytesprites/species-registry.v28.json"
+      ],
+      "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "bay",
+      "alignments": [
+        "Stained"
+      ],
+      "classification": "Currency Canine Sprite",
+      "legacySource": {
+        "path": "/assets/js/dd-canon-roster.js",
+        "authority": "playable-roster"
+      },
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "moneymutt",
@@ -1121,7 +1418,7 @@
       "dex": "023",
       "name": "MoneyMutt",
       "status": "canon-roster",
-      "alignment": "Unassigned",
+      "alignment": "Stained",
       "configurations": [
         "Financial"
       ],
@@ -1132,8 +1429,8 @@
       "familyId": "money-hound-family",
       "zodiac": null,
       "rarity": "Rare",
-      "lore": "Financial hound Version Upgrade.",
-      "description": "Financial hound Version Upgrade.",
+      "lore": "The adolescent mutt scraped up enough cash to become MoneyMutt, a scrappy street dog that know how to get that cash.",
+      "description": "The adolescent mutt scraped up enough cash to become MoneyMutt, a scrappy street dog that know how to get that cash.",
       "runtime": {
         "icon": "🐶",
         "color": "#34D399",
@@ -1141,7 +1438,7 @@
         "stability": 4
       },
       "metadataStatus": {
-        "alignment": "pending",
+        "alignment": "assigned",
         "configurations": "assigned",
         "battleStats": "pending",
         "discovery": "pending",
@@ -1155,21 +1452,34 @@
       "assetRefs": [],
       "dexRefs": [],
       "dependencies": [
-        "/assets/js/dd-canon-roster.js"
+        "/studio/databytesprites/species-registry.v28.json"
       ],
       "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "bay",
+      "alignments": [
+        "Stained"
+      ],
+      "classification": "Currency Canine Sprite",
+      "legacySource": {
         "path": "/assets/js/dd-canon-roster.js",
         "authority": "playable-roster"
       },
-      "schemaVersion": "0.3.0"
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "hundredhound",
       "sprite": "hundredhound.png",
       "dex": "024",
-      "name": "HundredHound",
+      "name": "DoughDawg",
       "status": "canon-roster",
-      "alignment": "Unassigned",
+      "alignment": "Stained",
       "configurations": [
         "Financial"
       ],
@@ -1180,8 +1490,8 @@
       "familyId": "money-hound-family",
       "zodiac": null,
       "rarity": "Epic",
-      "lore": "High-value Financial hound final form.",
-      "description": "High-value Financial hound final form.",
+      "lore": "\"Now comfortable with its accumulated weale DoughDawg makes his life comfortable with its owners and self while being a fantastic guard dog.",
+      "description": "\"Now comfortable with its accumulated weale DoughDawg makes his life comfortable with its owners and self while being a fantastic guard dog.",
       "runtime": {
         "icon": "🐶",
         "color": "#34D399",
@@ -1189,7 +1499,7 @@
         "stability": 5
       },
       "metadataStatus": {
-        "alignment": "pending",
+        "alignment": "assigned",
         "configurations": "assigned",
         "battleStats": "pending",
         "discovery": "pending",
@@ -1203,31 +1513,46 @@
       "assetRefs": [],
       "dexRefs": [],
       "dependencies": [
-        "/assets/js/dd-canon-roster.js"
+        "/studio/databytesprites/species-registry.v28.json"
       ],
       "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "bay",
+      "alignments": [
+        "Stained"
+      ],
+      "classification": "Currency Canine Sprite",
+      "legacySource": {
         "path": "/assets/js/dd-canon-roster.js",
         "authority": "playable-roster"
       },
-      "schemaVersion": "0.3.0"
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "primateicore",
       "sprite": "primateicore.png",
       "dex": "025",
-      "name": "Primateicore",
+      "name": "Primatichord",
       "status": "canon-roster",
-      "alignment": "Unassigned",
-      "configurations": [],
-      "primaryConfiguration": null,
+      "alignment": "Null",
+      "configurations": [
+        "Acoustic"
+      ],
+      "primaryConfiguration": "Acoustic",
       "secondaryConfiguration": null,
-      "configurationStatus": "pending",
+      "configurationStatus": "assigned",
       "version": "Kilobyte",
       "familyId": "primate-family",
       "zodiac": null,
       "rarity": "Common",
-      "lore": "Primate line base form; configurations pending.",
-      "description": "Primate line base form; configurations pending.",
+      "lore": "A Musical Jack in the box Ai monkey that winds it's own box with its tail to play its song and pop up",
+      "description": "A Musical Jack in the box Ai monkey that winds it's own box with its tail to play its song and pop up",
       "runtime": {
         "icon": "◇",
         "color": "#38BDF8",
@@ -1235,8 +1560,8 @@
         "stability": 3
       },
       "metadataStatus": {
-        "alignment": "pending",
-        "configurations": "pending",
+        "alignment": "assigned",
+        "configurations": "assigned",
         "battleStats": "pending",
         "discovery": "pending",
         "download": "pending",
@@ -1249,31 +1574,47 @@
       "assetRefs": [],
       "dexRefs": [],
       "dependencies": [
-        "/assets/js/dd-canon-roster.js"
+        "/studio/databytesprites/species-registry.v28.json"
       ],
       "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "bay",
+      "alignments": [
+        "Null"
+      ],
+      "classification": "Musical Monkey Sprite",
+      "legacySource": {
         "path": "/assets/js/dd-canon-roster.js",
         "authority": "playable-roster"
       },
-      "schemaVersion": "0.3.0"
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "primateican",
       "sprite": "primateican.png",
       "dex": "026",
-      "name": "Primateican",
+      "name": "Chimphony",
       "status": "canon-roster",
-      "alignment": "Unassigned",
-      "configurations": [],
-      "primaryConfiguration": null,
-      "secondaryConfiguration": null,
-      "configurationStatus": "pending",
+      "alignment": "Null",
+      "configurations": [
+        "Neural",
+        "Acoustic"
+      ],
+      "primaryConfiguration": "Neural",
+      "secondaryConfiguration": "Acoustic",
+      "configurationStatus": "assigned",
       "version": "Megabyte",
       "familyId": "primate-family",
       "zodiac": null,
       "rarity": "Rare",
-      "lore": "Primate line Version Upgrade; configurations pending.",
-      "description": "Primate line Version Upgrade; configurations pending.",
+      "lore": "The monkey is out of the box now! he holds the music box winding it playing it's song with his tail, while he smashes symbols together.",
+      "description": "The monkey is out of the box now! he holds the music box winding it playing it's song with his tail, while he smashes symbols together.",
       "runtime": {
         "icon": "◇",
         "color": "#38BDF8",
@@ -1281,8 +1622,8 @@
         "stability": 4
       },
       "metadataStatus": {
-        "alignment": "pending",
-        "configurations": "pending",
+        "alignment": "assigned",
+        "configurations": "assigned",
         "battleStats": "pending",
         "discovery": "pending",
         "download": "pending",
@@ -1295,31 +1636,47 @@
       "assetRefs": [],
       "dexRefs": [],
       "dependencies": [
-        "/assets/js/dd-canon-roster.js"
+        "/studio/databytesprites/species-registry.v28.json"
       ],
       "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "bay",
+      "alignments": [
+        "Null"
+      ],
+      "classification": "Musical Monkey Sprite",
+      "legacySource": {
         "path": "/assets/js/dd-canon-roster.js",
         "authority": "playable-roster"
       },
-      "schemaVersion": "0.3.0"
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "primateicon",
       "sprite": "primateicon.png",
       "dex": "027",
-      "name": "Primateicon",
+      "name": "Orchestrutan",
       "status": "canon-roster",
-      "alignment": "Unassigned",
-      "configurations": [],
-      "primaryConfiguration": null,
-      "secondaryConfiguration": null,
-      "configurationStatus": "pending",
+      "alignment": "Null",
+      "configurations": [
+        "Neural",
+        "Acoustic"
+      ],
+      "primaryConfiguration": "Neural",
+      "secondaryConfiguration": "Acoustic",
+      "configurationStatus": "assigned",
       "version": "Gigabyte",
       "familyId": "primate-family",
       "zodiac": null,
       "rarity": "Epic",
-      "lore": "Primate line final form; configurations pending.",
-      "description": "Primate line final form; configurations pending.",
+      "lore": "This orangutan sprite is an entire one man band with acoustic and digital instruments.",
+      "description": "This orangutan sprite is an entire one man band with acoustic and digital instruments.",
       "runtime": {
         "icon": "◇",
         "color": "#38BDF8",
@@ -1327,8 +1684,8 @@
         "stability": 5
       },
       "metadataStatus": {
-        "alignment": "pending",
-        "configurations": "pending",
+        "alignment": "assigned",
+        "configurations": "assigned",
         "battleStats": "pending",
         "discovery": "pending",
         "download": "pending",
@@ -1341,13 +1698,26 @@
       "assetRefs": [],
       "dexRefs": [],
       "dependencies": [
-        "/assets/js/dd-canon-roster.js"
+        "/studio/databytesprites/species-registry.v28.json"
       ],
       "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "bay",
+      "alignments": [
+        "Null"
+      ],
+      "classification": "Musical Monkey Sprite",
+      "legacySource": {
         "path": "/assets/js/dd-canon-roster.js",
         "authority": "playable-roster"
       },
-      "schemaVersion": "0.3.0"
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "clockadile",
@@ -1355,17 +1725,19 @@
       "dex": "028",
       "name": "Clockadile",
       "status": "canon-roster",
-      "alignment": "Unassigned",
-      "configurations": [],
-      "primaryConfiguration": null,
+      "alignment": "Null",
+      "configurations": [
+        "Analog"
+      ],
+      "primaryConfiguration": "Analog",
       "secondaryConfiguration": null,
-      "configurationStatus": "pending",
+      "configurationStatus": "assigned",
       "version": "Kilobyte",
       "familyId": "capricorn-family",
       "zodiac": "Capricorn",
       "rarity": "Common",
-      "lore": "Clock crocodile and Capricorn-family base form.",
-      "description": "Clock crocodile and Capricorn-family base form.",
+      "lore": "This crock was born from a coocoo clock",
+      "description": "This crock was born from a coocoo clock",
       "runtime": {
         "icon": "🐊",
         "color": "#38BDF8",
@@ -1373,8 +1745,8 @@
         "stability": 3
       },
       "metadataStatus": {
-        "alignment": "pending",
-        "configurations": "pending",
+        "alignment": "assigned",
+        "configurations": "assigned",
         "battleStats": "pending",
         "discovery": "pending",
         "download": "pending",
@@ -1387,13 +1759,26 @@
       "assetRefs": [],
       "dexRefs": [],
       "dependencies": [
-        "/assets/js/dd-canon-roster.js"
+        "/studio/databytesprites/species-registry.v28.json"
       ],
       "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "grove",
+      "alignments": [
+        "Null"
+      ],
+      "classification": "Time Flow Sprite",
+      "legacySource": {
         "path": "/assets/js/dd-canon-roster.js",
         "authority": "playable-roster"
       },
-      "schemaVersion": "0.3.0"
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "aligatorithm",
@@ -1401,17 +1786,20 @@
       "dex": "029",
       "name": "Aligatorithm",
       "status": "canon-roster",
-      "alignment": "Unassigned",
-      "configurations": [],
-      "primaryConfiguration": null,
-      "secondaryConfiguration": null,
-      "configurationStatus": "pending",
+      "alignment": "Null",
+      "configurations": [
+        "Analog",
+        "Temporal"
+      ],
+      "primaryConfiguration": "Analog",
+      "secondaryConfiguration": "Temporal",
+      "configurationStatus": "assigned",
       "version": "Megabyte",
       "familyId": "capricorn-family",
       "zodiac": "Capricorn",
       "rarity": "Rare",
-      "lore": "Algorithm alligator Version Upgrade.",
-      "description": "Algorithm alligator Version Upgrade.",
+      "lore": "\"The digital age came and an algorithm was uploaded into the crock becoming algatorithm",
+      "description": "\"The digital age came and an algorithm was uploaded into the crock becoming algatorithm",
       "runtime": {
         "icon": "🐊",
         "color": "#38BDF8",
@@ -1419,8 +1807,8 @@
         "stability": 4
       },
       "metadataStatus": {
-        "alignment": "pending",
-        "configurations": "pending",
+        "alignment": "assigned",
+        "configurations": "assigned",
         "battleStats": "pending",
         "discovery": "pending",
         "download": "pending",
@@ -1433,13 +1821,26 @@
       "assetRefs": [],
       "dexRefs": [],
       "dependencies": [
-        "/assets/js/dd-canon-roster.js"
+        "/studio/databytesprites/species-registry.v28.json"
       ],
       "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "bay",
+      "alignments": [
+        "Null"
+      ],
+      "classification": "Time Flow Sprite",
+      "legacySource": {
         "path": "/assets/js/dd-canon-roster.js",
         "authority": "playable-roster"
       },
-      "schemaVersion": "0.3.0"
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "technogatorus",
@@ -1447,17 +1848,20 @@
       "dex": "030",
       "name": "Technogatorus",
       "status": "canon-roster",
-      "alignment": "Unassigned",
-      "configurations": [],
-      "primaryConfiguration": null,
-      "secondaryConfiguration": null,
-      "configurationStatus": "pending",
+      "alignment": "Null",
+      "configurations": [
+        "Analog",
+        "Temporal"
+      ],
+      "primaryConfiguration": "Analog",
+      "secondaryConfiguration": "Temporal",
+      "configurationStatus": "assigned",
       "version": "Gigabyte",
       "familyId": "capricorn-family",
       "zodiac": "Capricorn",
       "rarity": "Epic",
-      "lore": "Advanced gator final form.",
-      "description": "Advanced gator final form.",
+      "lore": "As the digital world expanded so did this gators mind it gained abilities to influence time and space",
+      "description": "As the digital world expanded so did this gators mind it gained abilities to influence time and space",
       "runtime": {
         "icon": "🐊",
         "color": "#38BDF8",
@@ -1465,8 +1869,8 @@
         "stability": 5
       },
       "metadataStatus": {
-        "alignment": "pending",
-        "configurations": "pending",
+        "alignment": "assigned",
+        "configurations": "assigned",
         "battleStats": "pending",
         "discovery": "pending",
         "download": "pending",
@@ -1479,21 +1883,34 @@
       "assetRefs": [],
       "dexRefs": [],
       "dependencies": [
-        "/assets/js/dd-canon-roster.js"
+        "/studio/databytesprites/species-registry.v28.json"
       ],
       "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "bay",
+      "alignments": [
+        "Null"
+      ],
+      "classification": "Time Flow Sprite",
+      "legacySource": {
         "path": "/assets/js/dd-canon-roster.js",
         "authority": "playable-roster"
       },
-      "schemaVersion": "0.3.0"
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "fiscalfish",
       "sprite": "fiscalfish.png",
       "dex": "031",
-      "name": "FiscalFish",
+      "name": "Fiscalfish",
       "status": "canon-roster",
-      "alignment": "Unassigned",
+      "alignment": "Pristine",
       "configurations": [
         "Torrent"
       ],
@@ -1504,8 +1921,8 @@
       "familyId": "pisces-family",
       "zodiac": "Pisces",
       "rarity": "Common",
-      "lore": "Torrent and financial fish-family base form.",
-      "description": "Torrent and financial fish-family base form.",
+      "lore": "\"Green with patterns, reminisce of the paper money of the past. A group of these fish is known as a bank.\" *",
+      "description": "\"Green with patterns, reminisce of the paper money of the past. A group of these fish is known as a bank.\" *",
       "runtime": {
         "icon": "🐟",
         "color": "#38BDF8",
@@ -1513,7 +1930,7 @@
         "stability": 3
       },
       "metadataStatus": {
-        "alignment": "pending",
+        "alignment": "assigned",
         "configurations": "assigned",
         "battleStats": "pending",
         "discovery": "pending",
@@ -1527,13 +1944,26 @@
       "assetRefs": [],
       "dexRefs": [],
       "dependencies": [
-        "/assets/js/dd-canon-roster.js"
+        "/studio/databytesprites/species-registry.v28.json"
       ],
       "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "grove",
+      "alignments": [
+        "Pristine"
+      ],
+      "classification": "Financial Flow Sprite",
+      "legacySource": {
         "path": "/assets/js/dd-canon-roster.js",
         "authority": "playable-roster"
       },
-      "schemaVersion": "0.3.0"
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "loanshark",
@@ -1541,7 +1971,7 @@
       "dex": "032",
       "name": "LoanShark",
       "status": "canon-roster",
-      "alignment": "Unassigned",
+      "alignment": "Pristine",
       "configurations": [
         "Torrent",
         "Financial"
@@ -1553,8 +1983,8 @@
       "familyId": "pisces-family",
       "zodiac": "Pisces",
       "rarity": "Rare",
-      "lore": "Torrent and Financial shark Version Upgrade.",
-      "description": "Torrent and Financial shark Version Upgrade.",
+      "lore": "Green money print shark.",
+      "description": "Green money print shark.",
       "runtime": {
         "icon": "🐟",
         "color": "#38BDF8",
@@ -1562,7 +1992,7 @@
         "stability": 4
       },
       "metadataStatus": {
-        "alignment": "pending",
+        "alignment": "assigned",
         "configurations": "assigned",
         "battleStats": "pending",
         "discovery": "pending",
@@ -1576,13 +2006,26 @@
       "assetRefs": [],
       "dexRefs": [],
       "dependencies": [
-        "/assets/js/dd-canon-roster.js"
+        "/studio/databytesprites/species-registry.v28.json"
       ],
       "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "bay",
+      "alignments": [
+        "Pristine"
+      ],
+      "classification": "Financial Flow Sprite",
+      "legacySource": {
         "path": "/assets/js/dd-canon-roster.js",
         "authority": "playable-roster"
       },
-      "schemaVersion": "0.3.0"
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "afkwhale",
@@ -1590,7 +2033,7 @@
       "dex": "033",
       "name": "AFKWHALE",
       "status": "canon-roster",
-      "alignment": "Unassigned",
+      "alignment": "Pristine",
       "configurations": [
         "Torrent",
         "Financial"
@@ -1602,8 +2045,8 @@
       "familyId": "pisces-family",
       "zodiac": "Pisces",
       "rarity": "Epic",
-      "lore": "Massive Torrent and Financial whale final form.",
-      "description": "Massive Torrent and Financial whale final form.",
+      "lore": "Green financial AFK whale makes money while away ",
+      "description": "Green financial AFK whale makes money while away ",
       "runtime": {
         "icon": "🐟",
         "color": "#38BDF8",
@@ -1611,7 +2054,7 @@
         "stability": 5
       },
       "metadataStatus": {
-        "alignment": "pending",
+        "alignment": "assigned",
         "configurations": "assigned",
         "battleStats": "pending",
         "discovery": "pending",
@@ -1625,13 +2068,26 @@
       "assetRefs": [],
       "dexRefs": [],
       "dependencies": [
-        "/assets/js/dd-canon-roster.js"
+        "/studio/databytesprites/species-registry.v28.json"
       ],
       "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "bay",
+      "alignments": [
+        "Pristine"
+      ],
+      "classification": "Financial Flow Sprite",
+      "legacySource": {
         "path": "/assets/js/dd-canon-roster.js",
         "authority": "playable-roster"
       },
-      "schemaVersion": "0.3.0"
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "prankcaller",
@@ -1639,17 +2095,19 @@
       "dex": "034",
       "name": "PrankCaller",
       "status": "canon-roster",
-      "alignment": "Unassigned",
-      "configurations": [],
-      "primaryConfiguration": null,
+      "alignment": "Stained",
+      "configurations": [
+        "Spam"
+      ],
+      "primaryConfiguration": "Spam",
       "secondaryConfiguration": null,
-      "configurationStatus": "pending",
-      "version": "Kilobyte",
+      "configurationStatus": "assigned",
+      "version": "Megabyte",
       "familyId": "prankcaller-family",
       "zodiac": null,
       "rarity": "Common",
-      "lore": "Prank communication sprite; configurations pending.",
-      "description": "Prank communication sprite; configurations pending.",
+      "lore": "Humanoid telephone prank caller",
+      "description": "Humanoid telephone prank caller",
       "runtime": {
         "icon": "◇",
         "color": "#38BDF8",
@@ -1657,8 +2115,8 @@
         "stability": 3
       },
       "metadataStatus": {
-        "alignment": "pending",
-        "configurations": "pending",
+        "alignment": "assigned",
+        "configurations": "assigned",
         "battleStats": "pending",
         "discovery": "pending",
         "download": "pending",
@@ -1671,78 +2129,162 @@
       "assetRefs": [],
       "dexRefs": [],
       "dependencies": [
-        "/assets/js/dd-canon-roster.js"
+        "/studio/databytesprites/species-registry.v28.json"
       ],
       "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "bay",
+      "alignments": [
+        "Stained"
+      ],
+      "classification": "Audio Studio Sprite",
+      "legacySource": {
         "path": "/assets/js/dd-canon-roster.js",
         "authority": "playable-roster"
       },
-      "schemaVersion": "0.3.0"
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "nullbot",
       "sprite": "nullbot.png",
-      "dex": "073",
+      "dex": "066",
       "name": "Nullbot",
       "status": "sheet-addition",
-      "alignment": "Unassigned",
-      "configurations": [],
-      "primaryConfiguration": null,
+      "alignment": "Null",
+      "configurations": [
+        "Alloy"
+      ],
+      "primaryConfiguration": "Alloy",
       "secondaryConfiguration": null,
-      "configurationStatus": "pending",
+      "configurationStatus": "assigned",
       "version": "Kilobyte",
       "familyId": "nullbot-family",
       "zodiac": null,
       "rarity": "Uncommon",
-      "lore": "One of the millions of endless nullified bots created by the NullKing.",
-      "description": "One of the millions of endless nullified bots created by the NullKing.",
-      "runtime": {"icon": "◇", "color": "#B58CFF", "captureChance": 80, "stability": 3},
-      "metadataStatus": {"alignment": "pending", "configurations": "pending", "battleStats": "pending", "discovery": "assigned", "download": "pending", "assetRefs": "assigned", "dexRefs": "pending"},
+      "lore": "One of the millions of endless nullified bots created by the NullKing",
+      "description": "One of the millions of endless nullified bots created by the NullKing",
+      "runtime": {
+        "icon": "◇",
+        "color": "#B58CFF",
+        "captureChance": 80,
+        "stability": 3
+      },
+      "metadataStatus": {
+        "alignment": "assigned",
+        "configurations": "assigned",
+        "battleStats": "pending",
+        "discovery": "assigned",
+        "download": "pending",
+        "assetRefs": "assigned",
+        "dexRefs": "pending"
+      },
       "battleStats": null,
       "discovery": null,
       "capture": null,
-      "assetRefs": ["/three-battle/data/sprites/nullbot.png"],
+      "assetRefs": [
+        "/three-battle/data/sprites/nullbot.png"
+      ],
       "dexRefs": [],
-      "dependencies": ["/assets/js/dd-canon-roster.js"],
-      "source": {"path": "DATABYTESPRITESDATA-Current8.10.26v3", "authority": "sprite-data-sheet"},
-      "schemaVersion": "0.3.0"
+      "dependencies": [
+        "/studio/databytesprites/species-registry.v28.json"
+      ],
+      "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "cavern",
+      "alignments": [
+        "Null"
+      ],
+      "classification": "Nullified Robot Sprite",
+      "legacySource": {
+        "path": "DATABYTESPRITESDATA-Current8.10.26v3",
+        "authority": "sprite-data-sheet"
+      },
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "wikiwitch",
       "sprite": "placeholder.png",
-      "dex": "074",
+      "dex": "068",
       "name": "WikiWitch",
       "status": "sheet-addition",
-      "alignment": "Unassigned",
-      "configurations": [],
-      "primaryConfiguration": null,
-      "secondaryConfiguration": null,
-      "configurationStatus": "pending",
-      "version": "Kilobyte",
+      "alignment": "Stained",
+      "configurations": [
+        "Mystic",
+        "Cipher"
+      ],
+      "primaryConfiguration": "Mystic",
+      "secondaryConfiguration": "Cipher",
+      "configurationStatus": "assigned",
+      "version": "Gigabyte",
       "familyId": "wikiwitch-family",
       "zodiac": null,
       "rarity": "Uncommon",
-      "lore": "Information Storage Sprite: If information is what you need the WikiWitch has it. She isn't cheap and sometimes asks for unfair trades.",
+      "lore": "If information is what you need the WikiWitch has it. She isn't cheap and sometimes asks for unfair trades.",
       "description": "If information is what you need the WikiWitch has it. She isn't cheap and sometimes asks for unfair trades.",
-      "runtime": {"icon": "◇", "color": "#C084FC", "captureChance": 80, "stability": 3},
-      "metadataStatus": {"alignment": "pending", "configurations": "pending", "battleStats": "pending", "discovery": "assigned", "download": "pending", "assetRefs": "pending", "dexRefs": "pending"},
+      "runtime": {
+        "icon": "◇",
+        "color": "#C084FC",
+        "captureChance": 80,
+        "stability": 3
+      },
+      "metadataStatus": {
+        "alignment": "assigned",
+        "configurations": "assigned",
+        "battleStats": "pending",
+        "discovery": "assigned",
+        "download": "pending",
+        "assetRefs": "pending",
+        "dexRefs": "pending"
+      },
       "battleStats": null,
       "discovery": null,
       "capture": null,
       "assetRefs": [],
       "dexRefs": [],
-      "dependencies": ["/assets/js/dd-canon-roster.js"],
-      "source": {"path": "DATABYTESPRITESDATA-Current8.10.26v3", "authority": "sprite-data-sheet"},
-      "schemaVersion": "0.3.0"
+      "dependencies": [
+        "/studio/databytesprites/species-registry.v28.json"
+      ],
+      "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "bay",
+      "alignments": [
+        "Stained"
+      ],
+      "classification": "Information Marketing Sprite",
+      "legacySource": {
+        "path": "DATABYTESPRITESDATA-Current8.10.26v3",
+        "authority": "sprite-data-sheet"
+      },
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "cranurse",
       "sprite": "placeholder.png",
-      "dex": "075",
+      "dex": "117",
       "name": "CraNurse",
       "status": "sheet-addition",
       "alignment": "Pristine",
-      "configurations": ["Mystic"],
+      "configurations": [
+        "Mystic"
+      ],
       "primaryConfiguration": "Mystic",
       "secondaryConfiguration": null,
       "configurationStatus": "assigned",
@@ -1750,188 +2292,543 @@
       "familyId": "crabician-family",
       "zodiac": "Cancer",
       "rarity": "Uncommon",
-      "lore": "Physician Crustation Sprite.",
-      "description": "A Pristine physician crab trained to stabilize damaged signals.",
-      "runtime": {"icon": "🦀", "color": "#7DD3FC", "captureChance": 80, "stability": 3},
-      "metadataStatus": {"alignment": "assigned", "configurations": "assigned", "battleStats": "pending", "discovery": "assigned", "download": "pending", "assetRefs": "pending", "dexRefs": "pending"},
-      "battleStats": null, "discovery": null, "capture": null, "assetRefs": [], "dexRefs": [],
-      "dependencies": ["/assets/js/dd-canon-roster.js"], "source": {"path": "DATABYTESPRITESDATA-Current8.10.26v3", "authority": "sprite-data-sheet"}, "schemaVersion": "0.3.0"
+      "lore": "This crab was born to care for others, devoted to help sprites become their healthiest selves. Carrying a Clipboard and a Sword sized Pencil(The same weapon as keyboard warrior, when he is hurt he comes to the nurse to get patched up and he asks to borrow a pencil if his is broke.)",
+      "description": "This crab was born to care for others, devoted to help sprites become their healthiest selves. Carrying a Clipboard and a Sword sized Pencil(The same weapon as keyboard warrior, when he is hurt he comes to the nurse to get patched up and he asks to borrow a pencil if his is broke.)",
+      "runtime": {
+        "icon": "🦀",
+        "color": "#7DD3FC",
+        "captureChance": 80,
+        "stability": 3
+      },
+      "metadataStatus": {
+        "alignment": "assigned",
+        "configurations": "assigned",
+        "battleStats": "pending",
+        "discovery": "assigned",
+        "download": "pending",
+        "assetRefs": "pending",
+        "dexRefs": "pending"
+      },
+      "battleStats": null,
+      "discovery": null,
+      "capture": null,
+      "assetRefs": [],
+      "dexRefs": [],
+      "dependencies": [
+        "/studio/databytesprites/species-registry.v28.json"
+      ],
+      "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "grove",
+      "alignments": [
+        "Pristine"
+      ],
+      "classification": "Physician Crustation Sprite",
+      "legacySource": {
+        "path": "DATABYTESPRITESDATA-Current8.10.26v3",
+        "authority": "sprite-data-sheet"
+      },
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "cradocter",
       "sprite": "placeholder.png",
-      "dex": "076",
+      "dex": "118",
       "name": "CraDocter",
       "status": "sheet-addition",
       "alignment": "Pristine",
-      "configurations": ["Mystic"],
+      "configurations": [
+        "Mystic",
+        "Celestial"
+      ],
       "primaryConfiguration": "Mystic",
-      "secondaryConfiguration": null,
+      "secondaryConfiguration": "Celestial",
       "configurationStatus": "assigned",
       "version": "Megabyte",
       "familyId": "crabician-family",
       "zodiac": "Cancer",
       "rarity": "Rare",
-      "lore": "Physician Crustation Sprite.",
-      "description": "A full-fledged Pristine doctor crab carrying advanced healing code.",
-      "runtime": {"icon": "🦀", "color": "#7DD3FC", "captureChance": 72, "stability": 4},
-      "metadataStatus": {"alignment": "assigned", "configurations": "assigned", "battleStats": "pending", "discovery": "assigned", "download": "pending", "assetRefs": "pending", "dexRefs": "pending"},
-      "battleStats": null, "discovery": null, "capture": null, "assetRefs": [], "dexRefs": [],
-      "dependencies": ["/assets/js/dd-canon-roster.js"], "source": {"path": "DATABYTESPRITESDATA-Current8.10.26v3", "authority": "sprite-data-sheet"}, "schemaVersion": "0.3.0"
+      "lore": "More experienced in the health trade this crab is a certified doctor. His stethescope and doctors coat part of his attire, he holds an ax sized rubber mallet for checking reflexes.",
+      "description": "More experienced in the health trade this crab is a certified doctor. His stethescope and doctors coat part of his attire, he holds an ax sized rubber mallet for checking reflexes.",
+      "runtime": {
+        "icon": "🦀",
+        "color": "#7DD3FC",
+        "captureChance": 72,
+        "stability": 4
+      },
+      "metadataStatus": {
+        "alignment": "assigned",
+        "configurations": "assigned",
+        "battleStats": "pending",
+        "discovery": "assigned",
+        "download": "pending",
+        "assetRefs": "pending",
+        "dexRefs": "pending"
+      },
+      "battleStats": null,
+      "discovery": null,
+      "capture": null,
+      "assetRefs": [],
+      "dexRefs": [],
+      "dependencies": [
+        "/studio/databytesprites/species-registry.v28.json"
+      ],
+      "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "grove",
+      "alignments": [
+        "Pristine"
+      ],
+      "classification": "Physician Crustation Sprite",
+      "legacySource": {
+        "path": "DATABYTESPRITESDATA-Current8.10.26v3",
+        "authority": "sprite-data-sheet"
+      },
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "crasurgen",
       "sprite": "placeholder.png",
-      "dex": "077",
+      "dex": "119",
       "name": "CraSurgen",
       "status": "sheet-addition",
       "alignment": "Pristine",
-      "configurations": ["Mystic"],
+      "configurations": [
+        "Mystic",
+        "Celestial"
+      ],
       "primaryConfiguration": "Mystic",
-      "secondaryConfiguration": null,
+      "secondaryConfiguration": "Celestial",
       "configurationStatus": "assigned",
       "version": "Gigabyte",
       "familyId": "crabician-family",
       "zodiac": "Cancer",
       "rarity": "Epic",
-      "lore": "Physician Crustation Sprite.",
-      "description": "A master Pristine surgeon crab capable of rebuilding fractured data.",
-      "runtime": {"icon": "🦀", "color": "#7DD3FC", "captureChance": 62, "stability": 5},
-      "metadataStatus": {"alignment": "assigned", "configurations": "assigned", "battleStats": "pending", "discovery": "assigned", "download": "pending", "assetRefs": "pending", "dexRefs": "pending"},
-      "battleStats": null, "discovery": null, "capture": null, "assetRefs": [], "dexRefs": [],
-      "dependencies": ["/assets/js/dd-canon-roster.js"], "source": {"path": "DATABYTESPRITESDATA-Current8.10.26v3", "authority": "sprite-data-sheet"}, "schemaVersion": "0.3.0"
+      "lore": "Years of experience have made this crustation the go to Surgeon and medical advisor around. His scrubs have scatters of all kinds of colored data blood on them and he holds his spear sized scalpel",
+      "description": "Years of experience have made this crustation the go to Surgeon and medical advisor around. His scrubs have scatters of all kinds of colored data blood on them and he holds his spear sized scalpel",
+      "runtime": {
+        "icon": "🦀",
+        "color": "#7DD3FC",
+        "captureChance": 62,
+        "stability": 5
+      },
+      "metadataStatus": {
+        "alignment": "assigned",
+        "configurations": "assigned",
+        "battleStats": "pending",
+        "discovery": "assigned",
+        "download": "pending",
+        "assetRefs": "pending",
+        "dexRefs": "pending"
+      },
+      "battleStats": null,
+      "discovery": null,
+      "capture": null,
+      "assetRefs": [],
+      "dexRefs": [],
+      "dependencies": [
+        "/studio/databytesprites/species-registry.v28.json"
+      ],
+      "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "grove",
+      "alignments": [
+        "Pristine"
+      ],
+      "classification": "Physician Crustation Sprite",
+      "legacySource": {
+        "path": "DATABYTESPRITESDATA-Current8.10.26v3",
+        "authority": "sprite-data-sheet"
+      },
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "cralyric",
       "sprite": "placeholder.png",
-      "dex": "078",
+      "dex": "120",
       "name": "CraLyric",
       "status": "sheet-addition",
       "alignment": "Stained",
-      "configurations": ["Acoustic"],
-      "primaryConfiguration": "Acoustic",
+      "configurations": [
+        "Spectral"
+      ],
+      "primaryConfiguration": "Spectral",
       "secondaryConfiguration": null,
       "configurationStatus": "assigned",
       "version": "Kilobyte",
       "familyId": "crabician-family",
       "zodiac": "Cancer",
       "rarity": "Uncommon",
-      "lore": "Musician Crustation Sprite.",
-      "description": "A Stained musician crab that turns corrupted rhythms into signal noise.",
-      "runtime": {"icon": "🦀", "color": "#FB7185", "captureChance": 80, "stability": 3},
-      "metadataStatus": {"alignment": "assigned", "configurations": "assigned", "battleStats": "pending", "discovery": "assigned", "download": "pending", "assetRefs": "pending", "dexRefs": "pending"},
-      "battleStats": null, "discovery": null, "capture": null, "assetRefs": [], "dexRefs": [],
-      "dependencies": ["/assets/js/dd-canon-roster.js"], "source": {"path": "DATABYTESPRITESDATA-Current8.10.26v3", "authority": "sprite-data-sheet"}, "schemaVersion": "0.3.0"
+      "lore": "This ghost like crab plays the bow of his violin making it sing.",
+      "description": "This ghost like crab plays the bow of his violin making it sing.",
+      "runtime": {
+        "icon": "🦀",
+        "color": "#FB7185",
+        "captureChance": 80,
+        "stability": 3
+      },
+      "metadataStatus": {
+        "alignment": "assigned",
+        "configurations": "assigned",
+        "battleStats": "pending",
+        "discovery": "assigned",
+        "download": "pending",
+        "assetRefs": "pending",
+        "dexRefs": "pending"
+      },
+      "battleStats": null,
+      "discovery": null,
+      "capture": null,
+      "assetRefs": [],
+      "dexRefs": [],
+      "dependencies": [
+        "/studio/databytesprites/species-registry.v28.json"
+      ],
+      "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "rift",
+      "alignments": [
+        "Stained"
+      ],
+      "classification": "Musician Crustation Sprite",
+      "legacySource": {
+        "path": "DATABYTESPRITESDATA-Current8.10.26v3",
+        "authority": "sprite-data-sheet"
+      },
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "crachorus",
       "sprite": "placeholder.png",
-      "dex": "079",
+      "dex": "121",
       "name": "CraChorus",
       "status": "sheet-addition",
       "alignment": "Stained",
-      "configurations": ["Acoustic"],
+      "configurations": [
+        "Acoustic",
+        "Spectral"
+      ],
       "primaryConfiguration": "Acoustic",
-      "secondaryConfiguration": null,
+      "secondaryConfiguration": "Spectral",
       "configurationStatus": "assigned",
       "version": "Megabyte",
       "familyId": "crabician-family",
       "zodiac": "Cancer",
       "rarity": "Rare",
-      "lore": "Musician Crustation Sprite.",
-      "description": "A Stained chorus crab whose layered harmonics distort nearby signals.",
-      "runtime": {"icon": "🦀", "color": "#FB7185", "captureChance": 72, "stability": 4},
-      "metadataStatus": {"alignment": "assigned", "configurations": "assigned", "battleStats": "pending", "discovery": "assigned", "download": "pending", "assetRefs": "pending", "dexRefs": "pending"},
-      "battleStats": null, "discovery": null, "capture": null, "assetRefs": [], "dexRefs": [],
-      "dependencies": ["/assets/js/dd-canon-roster.js"], "source": {"path": "DATABYTESPRITESDATA-Current8.10.26v3", "authority": "sprite-data-sheet"}, "schemaVersion": "0.3.0"
+      "lore": "Equiped with a tuba and violin, this sevaunt crustation makes those instruments speak.",
+      "description": "Equiped with a tuba and violin, this sevaunt crustation makes those instruments speak.",
+      "runtime": {
+        "icon": "🦀",
+        "color": "#FB7185",
+        "captureChance": 72,
+        "stability": 4
+      },
+      "metadataStatus": {
+        "alignment": "assigned",
+        "configurations": "assigned",
+        "battleStats": "pending",
+        "discovery": "assigned",
+        "download": "pending",
+        "assetRefs": "pending",
+        "dexRefs": "pending"
+      },
+      "battleStats": null,
+      "discovery": null,
+      "capture": null,
+      "assetRefs": [],
+      "dexRefs": [],
+      "dependencies": [
+        "/studio/databytesprites/species-registry.v28.json"
+      ],
+      "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "rift",
+      "alignments": [
+        "Stained"
+      ],
+      "classification": "Musician Crustation Sprite",
+      "legacySource": {
+        "path": "DATABYTESPRITESDATA-Current8.10.26v3",
+        "authority": "sprite-data-sheet"
+      },
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "crasymphony",
       "sprite": "placeholder.png",
-      "dex": "080",
+      "dex": "122",
       "name": "CraSymphony",
       "status": "sheet-addition",
       "alignment": "Stained",
-      "configurations": ["Acoustic"],
+      "configurations": [
+        "Acoustic",
+        "Spectral"
+      ],
       "primaryConfiguration": "Acoustic",
-      "secondaryConfiguration": null,
+      "secondaryConfiguration": "Spectral",
       "configurationStatus": "assigned",
       "version": "Gigabyte",
       "familyId": "crabician-family",
       "zodiac": "Cancer",
       "rarity": "Epic",
-      "lore": "Musician Crustation Sprite.",
-      "description": "A Stained symphony crab conducting a full orchestra of corrupted data.",
-      "runtime": {"icon": "🦀", "color": "#FB7185", "captureChance": 62, "stability": 5},
-      "metadataStatus": {"alignment": "assigned", "configurations": "assigned", "battleStats": "pending", "discovery": "assigned", "download": "pending", "assetRefs": "pending", "dexRefs": "pending"},
-      "battleStats": null, "discovery": null, "capture": null, "assetRefs": [], "dexRefs": [],
-      "dependencies": ["/assets/js/dd-canon-roster.js"], "source": {"path": "DATABYTESPRITESDATA-Current8.10.26v3", "authority": "sprite-data-sheet"}, "schemaVersion": "0.3.0"
+      "lore": "A pipe organ became his new shell and CraSymphony was born from the trinity of instruments",
+      "description": "A pipe organ became his new shell and CraSymphony was born from the trinity of instruments",
+      "runtime": {
+        "icon": "🦀",
+        "color": "#FB7185",
+        "captureChance": 62,
+        "stability": 5
+      },
+      "metadataStatus": {
+        "alignment": "assigned",
+        "configurations": "assigned",
+        "battleStats": "pending",
+        "discovery": "assigned",
+        "download": "pending",
+        "assetRefs": "pending",
+        "dexRefs": "pending"
+      },
+      "battleStats": null,
+      "discovery": null,
+      "capture": null,
+      "assetRefs": [],
+      "dexRefs": [],
+      "dependencies": [
+        "/studio/databytesprites/species-registry.v28.json"
+      ],
+      "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "rift",
+      "alignments": [
+        "Stained"
+      ],
+      "classification": "Musician Crustation Sprite",
+      "legacySource": {
+        "path": "DATABYTESPRITESDATA-Current8.10.26v3",
+        "authority": "sprite-data-sheet"
+      },
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "scorpbegin",
       "sprite": "placeholder.png",
-      "dex": "081",
+      "dex": "114",
       "name": "ScorpBegin",
       "status": "sheet-addition",
       "alignment": "Null",
-      "configurations": [],
-      "primaryConfiguration": null,
+      "configurations": [
+        "Malware"
+      ],
+      "primaryConfiguration": "Malware",
       "secondaryConfiguration": null,
-      "configurationStatus": "pending",
+      "configurationStatus": "assigned",
       "version": "Kilobyte",
       "familyId": "scorpy-family",
       "zodiac": "Scorpio",
       "rarity": "Uncommon",
-      "lore": "Null-aligned Scorpy line form.",
-      "description": "A Null scorpion signal at the beginning of its corrupted process.",
-      "runtime": {"icon": "🦂", "color": "#A78BFA", "captureChance": 80, "stability": 3},
-      "metadataStatus": {"alignment": "assigned", "configurations": "pending", "battleStats": "pending", "discovery": "assigned", "download": "pending", "assetRefs": "pending", "dexRefs": "pending"},
-      "battleStats": null, "discovery": null, "capture": null, "assetRefs": [], "dexRefs": [],
-      "dependencies": ["/assets/js/dd-canon-roster.js"], "source": {"path": "DATABYTESPRITESDATA-Current8.10.26v3", "authority": "sprite-data-sheet"}, "schemaVersion": "0.3.0"
+      "lore": "Dug deep into the code this scorpion is the start of some bad malware.",
+      "description": "Dug deep into the code this scorpion is the start of some bad malware.",
+      "runtime": {
+        "icon": "🦂",
+        "color": "#A78BFA",
+        "captureChance": 80,
+        "stability": 3
+      },
+      "metadataStatus": {
+        "alignment": "assigned",
+        "configurations": "assigned",
+        "battleStats": "pending",
+        "discovery": "assigned",
+        "download": "pending",
+        "assetRefs": "pending",
+        "dexRefs": "pending"
+      },
+      "battleStats": null,
+      "discovery": null,
+      "capture": null,
+      "assetRefs": [],
+      "dexRefs": [],
+      "dependencies": [
+        "/studio/databytesprites/species-registry.v28.json"
+      ],
+      "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "cavern",
+      "alignments": [
+        "Null"
+      ],
+      "classification": "Background Process Sprite",
+      "legacySource": {
+        "path": "DATABYTESPRITESDATA-Current8.10.26v3",
+        "authority": "sprite-data-sheet"
+      },
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "scorprocess",
       "sprite": "placeholder.png",
-      "dex": "082",
+      "dex": "115",
       "name": "ScorProcess",
       "status": "sheet-addition",
       "alignment": "Null",
-      "configurations": [],
-      "primaryConfiguration": null,
-      "secondaryConfiguration": null,
-      "configurationStatus": "pending",
+      "configurations": [
+        "Malware",
+        "Cipher"
+      ],
+      "primaryConfiguration": "Malware",
+      "secondaryConfiguration": "Cipher",
+      "configurationStatus": "assigned",
       "version": "Megabyte",
       "familyId": "scorpy-family",
       "zodiac": "Scorpio",
       "rarity": "Rare",
-      "lore": "Null-aligned Scorpy line form.",
-      "description": "A Null scorpion signal processing corrupted code into a stronger form.",
-      "runtime": {"icon": "🦂", "color": "#A78BFA", "captureChance": 72, "stability": 4},
-      "metadataStatus": {"alignment": "assigned", "configurations": "pending", "battleStats": "pending", "discovery": "assigned", "download": "pending", "assetRefs": "pending", "dexRefs": "pending"},
-      "battleStats": null, "discovery": null, "capture": null, "assetRefs": [], "dexRefs": [],
-      "dependencies": ["/assets/js/dd-canon-roster.js"], "source": {"path": "DATABYTESPRITESDATA-Current8.10.26v3", "authority": "sprite-data-sheet"}, "schemaVersion": "0.3.0"
+      "lore": "Undetected, data aquired this new version of the scorpion sprite begins the process of logging, stealing, editing and deleting whatever it likes.",
+      "description": "Undetected, data aquired this new version of the scorpion sprite begins the process of logging, stealing, editing and deleting whatever it likes.",
+      "runtime": {
+        "icon": "🦂",
+        "color": "#A78BFA",
+        "captureChance": 72,
+        "stability": 4
+      },
+      "metadataStatus": {
+        "alignment": "assigned",
+        "configurations": "assigned",
+        "battleStats": "pending",
+        "discovery": "assigned",
+        "download": "pending",
+        "assetRefs": "pending",
+        "dexRefs": "pending"
+      },
+      "battleStats": null,
+      "discovery": null,
+      "capture": null,
+      "assetRefs": [],
+      "dexRefs": [],
+      "dependencies": [
+        "/studio/databytesprites/species-registry.v28.json"
+      ],
+      "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "cavern",
+      "alignments": [
+        "Null"
+      ],
+      "classification": "Background Process Sprite",
+      "legacySource": {
+        "path": "DATABYTESPRITESDATA-Current8.10.26v3",
+        "authority": "sprite-data-sheet"
+      },
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "scorpyend",
       "sprite": "placeholder.png",
-      "dex": "083",
+      "dex": "116",
       "name": "ScorpyEnd",
       "status": "sheet-addition",
       "alignment": "Null",
-      "configurations": [],
-      "primaryConfiguration": null,
-      "secondaryConfiguration": null,
-      "configurationStatus": "pending",
+      "configurations": [
+        "Malware",
+        "Cipher"
+      ],
+      "primaryConfiguration": "Malware",
+      "secondaryConfiguration": "Cipher",
+      "configurationStatus": "assigned",
       "version": "Gigabyte",
       "familyId": "scorpy-family",
       "zodiac": "Scorpio",
       "rarity": "Epic",
-      "lore": "Null-aligned Scorpy line form.",
-      "description": "The terminal Null scorpion signal, where the corrupted process reaches its end state.",
-      "runtime": {"icon": "🦂", "color": "#A78BFA", "captureChance": 62, "stability": 5},
-      "metadataStatus": {"alignment": "assigned", "configurations": "pending", "battleStats": "pending", "discovery": "assigned", "download": "pending", "assetRefs": "pending", "dexRefs": "pending"},
-      "battleStats": null, "discovery": null, "capture": null, "assetRefs": [], "dexRefs": [],
-      "dependencies": ["/assets/js/dd-canon-roster.js"], "source": {"path": "DATABYTESPRITESDATA-Current8.10.26v3", "authority": "sprite-data-sheet"}, "schemaVersion": "0.3.0"
+      "lore": "New programming and data aquired stolen tech and code create a vicious deadly apex predator.",
+      "description": "New programming and data aquired stolen tech and code create a vicious deadly apex predator.",
+      "runtime": {
+        "icon": "🦂",
+        "color": "#A78BFA",
+        "captureChance": 62,
+        "stability": 5
+      },
+      "metadataStatus": {
+        "alignment": "assigned",
+        "configurations": "assigned",
+        "battleStats": "pending",
+        "discovery": "assigned",
+        "download": "pending",
+        "assetRefs": "pending",
+        "dexRefs": "pending"
+      },
+      "battleStats": null,
+      "discovery": null,
+      "capture": null,
+      "assetRefs": [],
+      "dexRefs": [],
+      "dependencies": [
+        "/studio/databytesprites/species-registry.v28.json"
+      ],
+      "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "cavern",
+      "alignments": [
+        "Null"
+      ],
+      "classification": "Background Process Sprite",
+      "legacySource": {
+        "path": "DATABYTESPRITESDATA-Current8.10.26v3",
+        "authority": "sprite-data-sheet"
+      },
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "keyboardwarrior",
@@ -1939,19 +2836,19 @@
       "dex": "035",
       "name": "KeyboardWarrior",
       "status": "canon-roster",
-      "alignment": "Unassigned",
+      "alignment": "Null",
       "configurations": [
         "Spam"
       ],
-      "primaryConfiguration": null,
+      "primaryConfiguration": "Spam",
       "secondaryConfiguration": null,
       "configurationStatus": "assigned",
-      "version": "Kilobyte",
+      "version": "Megabyte",
       "familyId": "keyboardwarrior-family",
       "zodiac": null,
       "rarity": "Common",
-      "lore": "Spam configuration internet argument sprite.",
-      "description": "A Spam configuration sprite born from endless online arguments.",
+      "lore": "Born to fight for what he thinks is right in the moment, this humanoid keyboard weilds a business suit of armor, a pencil sword, and computer mouse shield.",
+      "description": "Born to fight for what he thinks is right in the moment, this humanoid keyboard weilds a business suit of armor, a pencil sword, and computer mouse shield.",
       "runtime": {
         "icon": "◇",
         "color": "#38BDF8",
@@ -1959,7 +2856,7 @@
         "stability": 3
       },
       "metadataStatus": {
-        "alignment": "pending",
+        "alignment": "assigned",
         "configurations": "assigned",
         "battleStats": "pending",
         "discovery": "pending",
@@ -1973,13 +2870,26 @@
       "assetRefs": [],
       "dexRefs": [],
       "dependencies": [
-        "/assets/js/dd-canon-roster.js"
+        "/studio/databytesprites/species-registry.v28.json"
       ],
       "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "rift",
+      "alignments": [
+        "Null"
+      ],
+      "classification": "Message Creation Sprite",
+      "legacySource": {
         "path": "/assets/js/dd-canon-roster.js",
         "authority": "playable-roster"
       },
-      "schemaVersion": "0.3.0"
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "troll",
@@ -1987,17 +2897,20 @@
       "dex": "036",
       "name": "Troll",
       "status": "canon-roster",
-      "alignment": "Unassigned",
-      "configurations": [],
-      "primaryConfiguration": null,
-      "secondaryConfiguration": null,
-      "configurationStatus": "pending",
-      "version": "Kilobyte",
+      "alignment": "Stained",
+      "configurations": [
+        "Spam",
+        "Malware"
+      ],
+      "primaryConfiguration": "Spam",
+      "secondaryConfiguration": "Malware",
+      "configurationStatus": "assigned",
+      "version": "Megabyte",
       "familyId": "troll-family",
       "zodiac": null,
       "rarity": "Common",
-      "lore": "Hostile internet sprite; configurations pending.",
-      "description": "Hostile internet sprite; configurations pending.",
+      "lore": "a beastly slobbish troll like sprite that has a bad attitude a loud mouth and bad hygiene.",
+      "description": "a beastly slobbish troll like sprite that has a bad attitude a loud mouth and bad hygiene.",
       "runtime": {
         "icon": "👹",
         "color": "#38BDF8",
@@ -2005,8 +2918,8 @@
         "stability": 3
       },
       "metadataStatus": {
-        "alignment": "pending",
-        "configurations": "pending",
+        "alignment": "assigned",
+        "configurations": "assigned",
         "battleStats": "pending",
         "discovery": "pending",
         "download": "pending",
@@ -2019,13 +2932,26 @@
       "assetRefs": [],
       "dexRefs": [],
       "dependencies": [
-        "/assets/js/dd-canon-roster.js"
+        "/studio/databytesprites/species-registry.v28.json"
       ],
       "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "bay",
+      "alignments": [
+        "Stained"
+      ],
+      "classification": "Abuse Bot Sprite",
+      "legacySource": {
         "path": "/assets/js/dd-canon-roster.js",
         "authority": "playable-roster"
       },
-      "schemaVersion": "0.3.0"
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "landline",
@@ -2033,19 +2959,19 @@
       "dex": "037",
       "name": "Landline",
       "status": "canon-roster",
-      "alignment": "Unassigned",
+      "alignment": "Pristine",
       "configurations": [
         "Analog"
       ],
-      "primaryConfiguration": null,
+      "primaryConfiguration": "Analog",
       "secondaryConfiguration": null,
       "configurationStatus": "assigned",
       "version": "Kilobyte",
       "familyId": "cable-family",
       "zodiac": null,
       "rarity": "Common",
-      "lore": "Analog cable communication line base form.",
-      "description": "An Analog communication line sprite from the earliest connected signals.",
+      "lore": "A single data transfer cord creature that groups together with others",
+      "description": "A single data transfer cord creature that groups together with others",
       "runtime": {
         "icon": "◇",
         "color": "#38BDF8",
@@ -2053,7 +2979,7 @@
         "stability": 3
       },
       "metadataStatus": {
-        "alignment": "pending",
+        "alignment": "assigned",
         "configurations": "assigned",
         "battleStats": "pending",
         "discovery": "pending",
@@ -2067,13 +2993,26 @@
       "assetRefs": [],
       "dexRefs": [],
       "dependencies": [
-        "/assets/js/dd-canon-roster.js"
+        "/studio/databytesprites/species-registry.v28.json"
       ],
       "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "bay",
+      "alignments": [
+        "Pristine"
+      ],
+      "classification": "Data Transfer Sprite",
+      "legacySource": {
         "path": "/assets/js/dd-canon-roster.js",
         "authority": "playable-roster"
       },
-      "schemaVersion": "0.3.0"
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "octocable",
@@ -2081,19 +3020,19 @@
       "dex": "038",
       "name": "Octocable",
       "status": "canon-roster",
-      "alignment": "Unassigned",
+      "alignment": "Pristine",
       "configurations": [
         "Analog"
       ],
-      "primaryConfiguration": null,
+      "primaryConfiguration": "Analog",
       "secondaryConfiguration": null,
       "configurationStatus": "assigned",
       "version": "Megabyte",
       "familyId": "cable-family",
       "zodiac": null,
       "rarity": "Rare",
-      "lore": "Analog cable cephalopod Version Upgrade.",
-      "description": "An Analog cable cephalopod Version Upgrade with eight signal limbs.",
+      "lore": "When 8 landline group together they entangle and form octocable. With more processing power his transfer speeds and capabilities have increased.",
+      "description": "When 8 landline group together they entangle and form octocable. With more processing power his transfer speeds and capabilities have increased.",
       "runtime": {
         "icon": "◇",
         "color": "#38BDF8",
@@ -2101,7 +3040,7 @@
         "stability": 4
       },
       "metadataStatus": {
-        "alignment": "pending",
+        "alignment": "assigned",
         "configurations": "assigned",
         "battleStats": "pending",
         "discovery": "pending",
@@ -2115,13 +3054,26 @@
       "assetRefs": [],
       "dexRefs": [],
       "dependencies": [
-        "/assets/js/dd-canon-roster.js"
+        "/studio/databytesprites/species-registry.v28.json"
       ],
       "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "bay",
+      "alignments": [
+        "Pristine"
+      ],
+      "classification": "Data Transfer Sprite",
+      "legacySource": {
         "path": "/assets/js/dd-canon-roster.js",
         "authority": "playable-roster"
       },
-      "schemaVersion": "0.3.0"
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "fiberoptopus",
@@ -2129,19 +3081,19 @@
       "dex": "039",
       "name": "Fiberoptopus",
       "status": "canon-roster",
-      "alignment": "Unassigned",
+      "alignment": "Pristine",
       "configurations": [
         "Analog"
       ],
-      "primaryConfiguration": null,
+      "primaryConfiguration": "Analog",
       "secondaryConfiguration": null,
       "configurationStatus": "assigned",
       "version": "Gigabyte",
       "familyId": "cable-family",
       "zodiac": null,
       "rarity": "Epic",
-      "lore": "Analog fiber-optic octopus final form.",
-      "description": "The final Analog cable form, carrying light-speed signals through every tentacle.",
+      "lore": "This octopus sprite loves transferring data underwater by connecting with other fiberoptopuses",
+      "description": "This octopus sprite loves transferring data underwater by connecting with other fiberoptopuses",
       "runtime": {
         "icon": "🐙",
         "color": "#38BDF8",
@@ -2149,7 +3101,7 @@
         "stability": 5
       },
       "metadataStatus": {
-        "alignment": "pending",
+        "alignment": "assigned",
         "configurations": "assigned",
         "battleStats": "pending",
         "discovery": "pending",
@@ -2163,13 +3115,26 @@
       "assetRefs": [],
       "dexRefs": [],
       "dependencies": [
-        "/assets/js/dd-canon-roster.js"
+        "/studio/databytesprites/species-registry.v28.json"
       ],
       "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "bay",
+      "alignments": [
+        "Pristine"
+      ],
+      "classification": "Data Transfer Sprite",
+      "legacySource": {
         "path": "/assets/js/dd-canon-roster.js",
         "authority": "playable-roster"
       },
-      "schemaVersion": "0.3.0"
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "cassettekid",
@@ -2177,19 +3142,20 @@
       "dex": "040",
       "name": "CassetteKid",
       "status": "canon-roster",
-      "alignment": "Unassigned",
+      "alignment": "Pristine",
       "configurations": [
-        "Analog"
+        "Analog",
+        "Acoustic"
       ],
-      "primaryConfiguration": null,
-      "secondaryConfiguration": null,
+      "primaryConfiguration": "Analog",
+      "secondaryConfiguration": "Acoustic",
       "configurationStatus": "assigned",
-      "version": "Kilobyte",
+      "version": "Megabyte",
       "familyId": "retro-family",
       "zodiac": null,
       "rarity": "Common",
-      "lore": "Analog cassette sprite.",
-      "description": "A warm Analog cassette sprite carrying loops of recorded signal memory.",
+      "lore": "This humanoid cassette sprite loves recording what he hears and remixing it.",
+      "description": "This humanoid cassette sprite loves recording what he hears and remixing it.",
       "runtime": {
         "icon": "📼",
         "color": "#38BDF8",
@@ -2197,7 +3163,7 @@
         "stability": 3
       },
       "metadataStatus": {
-        "alignment": "pending",
+        "alignment": "assigned",
         "configurations": "assigned",
         "battleStats": "pending",
         "discovery": "pending",
@@ -2211,13 +3177,26 @@
       "assetRefs": [],
       "dexRefs": [],
       "dependencies": [
-        "/assets/js/dd-canon-roster.js"
+        "/studio/databytesprites/species-registry.v28.json"
       ],
       "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "bay",
+      "alignments": [
+        "Pristine"
+      ],
+      "classification": "Data Recording Sprite",
+      "legacySource": {
         "path": "/assets/js/dd-canon-roster.js",
         "authority": "playable-roster"
       },
-      "schemaVersion": "0.3.0"
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "diskdaddy",
@@ -2225,19 +3204,20 @@
       "dex": "041",
       "name": "DiskDaddy",
       "status": "canon-roster",
-      "alignment": "Unassigned",
+      "alignment": "Pristine",
       "configurations": [
-        "Analog"
+        "Analog",
+        "Acoustic"
       ],
-      "primaryConfiguration": null,
-      "secondaryConfiguration": null,
+      "primaryConfiguration": "Analog",
+      "secondaryConfiguration": "Acoustic",
       "configurationStatus": "assigned",
-      "version": "Megabyte",
+      "version": "Gigabyte",
       "familyId": "retro-family",
       "zodiac": null,
       "rarity": "Rare",
-      "lore": "Analog disk-based Version Upgrade.",
-      "description": "An Analog disk-based Version Upgrade with dense archival storage.",
+      "lore": "this disk based upgraded sprite can record data of all types and replay them when needed.",
+      "description": "this disk based upgraded sprite can record data of all types and replay them when needed.",
       "runtime": {
         "icon": "💾",
         "color": "#38BDF8",
@@ -2245,7 +3225,7 @@
         "stability": 4
       },
       "metadataStatus": {
-        "alignment": "pending",
+        "alignment": "assigned",
         "configurations": "assigned",
         "battleStats": "pending",
         "discovery": "pending",
@@ -2259,31 +3239,46 @@
       "assetRefs": [],
       "dexRefs": [],
       "dependencies": [
-        "/assets/js/dd-canon-roster.js"
+        "/studio/databytesprites/species-registry.v28.json"
       ],
       "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "bay",
+      "alignments": [
+        "Pristine"
+      ],
+      "classification": "Data Recording Sprite",
+      "legacySource": {
         "path": "/assets/js/dd-canon-roster.js",
         "authority": "playable-roster"
       },
-      "schemaVersion": "0.3.0"
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "technoblin",
       "sprite": "technoblin.png",
       "dex": "042",
-      "name": "Technoblin",
+      "name": "TechNoblin",
       "status": "canon-roster",
-      "alignment": "Unassigned",
-      "configurations": [],
-      "primaryConfiguration": null,
+      "alignment": "Null",
+      "configurations": [
+        "Malware"
+      ],
+      "primaryConfiguration": "Malware",
       "secondaryConfiguration": null,
-      "configurationStatus": "pending",
+      "configurationStatus": "assigned",
       "version": "Kilobyte",
       "familyId": "technoblin-family",
       "zodiac": null,
       "rarity": "Common",
-      "lore": "Technology goblin line base form; configurations pending.",
-      "description": "Technology goblin line base form; configurations pending.",
+      "lore": "This goblin like malware has become invasive and mutagenic with rapid multiplication making them sought after by prize hunters.",
+      "description": "This goblin like malware has become invasive and mutagenic with rapid multiplication making them sought after by prize hunters.",
       "runtime": {
         "icon": "👹",
         "color": "#38BDF8",
@@ -2291,8 +3286,8 @@
         "stability": 3
       },
       "metadataStatus": {
-        "alignment": "pending",
-        "configurations": "pending",
+        "alignment": "assigned",
+        "configurations": "assigned",
         "battleStats": "pending",
         "discovery": "pending",
         "download": "pending",
@@ -2305,31 +3300,47 @@
       "assetRefs": [],
       "dexRefs": [],
       "dependencies": [
-        "/assets/js/dd-canon-roster.js"
+        "/studio/databytesprites/species-registry.v28.json"
       ],
       "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "bay",
+      "alignments": [
+        "Null"
+      ],
+      "classification": "Invasive Mutagenic Sprite",
+      "legacySource": {
         "path": "/assets/js/dd-canon-roster.js",
         "authority": "playable-roster"
       },
-      "schemaVersion": "0.3.0"
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "technomoly",
       "sprite": "technomoly.png",
       "dex": "043",
-      "name": "Technomoly",
+      "name": "TechNomoly",
       "status": "canon-roster",
-      "alignment": "Unassigned",
-      "configurations": [],
-      "primaryConfiguration": null,
-      "secondaryConfiguration": null,
-      "configurationStatus": "pending",
+      "alignment": "Null",
+      "configurations": [
+        "Malware",
+        "Quantum"
+      ],
+      "primaryConfiguration": "Malware",
+      "secondaryConfiguration": "Quantum",
+      "configurationStatus": "assigned",
       "version": "Megabyte",
       "familyId": "technoblin-family",
       "zodiac": null,
       "rarity": "Rare",
-      "lore": "Technology goblin Version Upgrade; configurations pending.",
-      "description": "Technology goblin Version Upgrade; configurations pending.",
+      "lore": "A mutated anomalous goblin sprite that has increased its body, mind, and skills substantially.",
+      "description": "A mutated anomalous goblin sprite that has increased its body, mind, and skills substantially.",
       "runtime": {
         "icon": "◇",
         "color": "#38BDF8",
@@ -2337,8 +3348,8 @@
         "stability": 4
       },
       "metadataStatus": {
-        "alignment": "pending",
-        "configurations": "pending",
+        "alignment": "assigned",
+        "configurations": "assigned",
         "battleStats": "pending",
         "discovery": "pending",
         "download": "pending",
@@ -2351,31 +3362,47 @@
       "assetRefs": [],
       "dexRefs": [],
       "dependencies": [
-        "/assets/js/dd-canon-roster.js"
+        "/studio/databytesprites/species-registry.v28.json"
       ],
       "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "bay",
+      "alignments": [
+        "Null"
+      ],
+      "classification": "Invasive Mutagenic Sprite",
+      "legacySource": {
         "path": "/assets/js/dd-canon-roster.js",
         "authority": "playable-roster"
       },
-      "schemaVersion": "0.3.0"
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "technareality",
       "sprite": "technareality.png",
       "dex": "044",
-      "name": "Technareality",
+      "name": "TechNogre",
       "status": "canon-roster",
-      "alignment": "Unassigned",
-      "configurations": [],
-      "primaryConfiguration": null,
-      "secondaryConfiguration": null,
-      "configurationStatus": "pending",
+      "alignment": "Null",
+      "configurations": [
+        "Malware",
+        "Quantum"
+      ],
+      "primaryConfiguration": "Malware",
+      "secondaryConfiguration": "Quantum",
+      "configurationStatus": "assigned",
       "version": "Gigabyte",
       "familyId": "technoblin-family",
       "zodiac": null,
       "rarity": "Epic",
-      "lore": "Reality-bending technology final form; configurations pending.",
-      "description": "Reality-bending technology final form; configurations pending.",
+      "lore": "The real form of the goblin sprite, a technological warrior of strength and power.",
+      "description": "The real form of the goblin sprite, a technological warrior of strength and power.",
       "runtime": {
         "icon": "◇",
         "color": "#38BDF8",
@@ -2383,8 +3410,8 @@
         "stability": 5
       },
       "metadataStatus": {
-        "alignment": "pending",
-        "configurations": "pending",
+        "alignment": "assigned",
+        "configurations": "assigned",
         "battleStats": "pending",
         "discovery": "pending",
         "download": "pending",
@@ -2397,31 +3424,47 @@
       "assetRefs": [],
       "dexRefs": [],
       "dependencies": [
-        "/assets/js/dd-canon-roster.js"
+        "/studio/databytesprites/species-registry.v28.json"
       ],
       "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "bay",
+      "alignments": [
+        "Null"
+      ],
+      "classification": "Invasive Mutagenic Sprite",
+      "legacySource": {
         "path": "/assets/js/dd-canon-roster.js",
         "authority": "playable-roster"
       },
-      "schemaVersion": "0.3.0"
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "glitchwyrm",
       "sprite": "glitchwyrm.png",
       "dex": "045",
-      "name": "Glitchwyrm",
+      "name": "GlitchWyrm",
       "status": "canon-roster",
-      "alignment": "Unassigned",
-      "configurations": [],
-      "primaryConfiguration": null,
-      "secondaryConfiguration": null,
-      "configurationStatus": "pending",
-      "version": "Kilobyte",
+      "alignment": "Stained",
+      "configurations": [
+        "Malware",
+        "Spectral"
+      ],
+      "primaryConfiguration": "Malware",
+      "secondaryConfiguration": "Spectral",
+      "configurationStatus": "assigned",
+      "version": "Gigabyte",
       "familyId": "glitchwyrm-family",
       "zodiac": null,
       "rarity": "Common",
-      "lore": "Glitch wyrm sprite; canonical configuration pending.",
-      "description": "Glitch wyrm sprite; canonical configuration pending.",
+      "lore": "Legends say it is a dragon that is hundreds of feet long and glitches as it slips through dimensions. Interdimensional travel possibilities have been considered possible with its cooperation.",
+      "description": "Legends say it is a dragon that is hundreds of feet long and glitches as it slips through dimensions. Interdimensional travel possibilities have been considered possible with its cooperation.",
       "runtime": {
         "icon": "🐉",
         "color": "#38BDF8",
@@ -2429,8 +3472,8 @@
         "stability": 3
       },
       "metadataStatus": {
-        "alignment": "pending",
-        "configurations": "pending",
+        "alignment": "assigned",
+        "configurations": "assigned",
         "battleStats": "pending",
         "discovery": "pending",
         "download": "pending",
@@ -2443,31 +3486,47 @@
       "assetRefs": [],
       "dexRefs": [],
       "dependencies": [
-        "/assets/js/dd-canon-roster.js"
+        "/studio/databytesprites/species-registry.v28.json"
       ],
       "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "bay",
+      "alignments": [
+        "Stained"
+      ],
+      "classification": "Interdimensional Glitch Sprite",
+      "legacySource": {
         "path": "/assets/js/dd-canon-roster.js",
         "authority": "playable-roster"
       },
-      "schemaVersion": "0.3.0"
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "screensavior",
       "sprite": "screensavior.png",
       "dex": "046",
-      "name": "Screensavior",
+      "name": "ScreenSavior",
       "status": "canon-roster",
-      "alignment": "Unassigned",
-      "configurations": [],
-      "primaryConfiguration": null,
-      "secondaryConfiguration": null,
-      "configurationStatus": "pending",
-      "version": "Kilobyte",
+      "alignment": "Pristine",
+      "configurations": [
+        "Alloy",
+        "Neural"
+      ],
+      "primaryConfiguration": "Alloy",
+      "secondaryConfiguration": "Neural",
+      "configurationStatus": "assigned",
+      "version": "Megabyte",
       "familyId": "display-family",
       "zodiac": null,
       "rarity": "Common",
-      "lore": "Screen guardian sprite; canonical configurations pending.",
-      "description": "Screen guardian sprite; canonical configurations pending.",
+      "lore": "This Tv headed monk does his best to influence with only good. ",
+      "description": "This Tv headed monk does his best to influence with only good. ",
       "runtime": {
         "icon": "🖥️",
         "color": "#38BDF8",
@@ -2475,8 +3534,8 @@
         "stability": 3
       },
       "metadataStatus": {
-        "alignment": "pending",
-        "configurations": "pending",
+        "alignment": "assigned",
+        "configurations": "assigned",
         "battleStats": "pending",
         "discovery": "pending",
         "download": "pending",
@@ -2489,31 +3548,47 @@
       "assetRefs": [],
       "dexRefs": [],
       "dependencies": [
-        "/assets/js/dd-canon-roster.js"
+        "/studio/databytesprites/species-registry.v28.json"
       ],
       "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "bay",
+      "alignments": [
+        "Pristine"
+      ],
+      "classification": "Heroic Display Sprite",
+      "legacySource": {
         "path": "/assets/js/dd-canon-roster.js",
         "authority": "playable-roster"
       },
-      "schemaVersion": "0.3.0"
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "monitorman",
       "sprite": "monitorman.png",
       "dex": "047",
-      "name": "Monitorman",
+      "name": "MonitorMan",
       "status": "canon-roster",
-      "alignment": "Unassigned",
-      "configurations": [],
-      "primaryConfiguration": null,
-      "secondaryConfiguration": null,
-      "configurationStatus": "pending",
-      "version": "Megabyte",
+      "alignment": "Pristine",
+      "configurations": [
+        "Alloy",
+        "Neural"
+      ],
+      "primaryConfiguration": "Alloy",
+      "secondaryConfiguration": "Neural",
+      "configurationStatus": "assigned",
+      "version": "Gigabyte",
       "familyId": "display-family",
       "zodiac": null,
       "rarity": "Rare",
-      "lore": "Monitor humanoid Version Upgrade; canonical configurations pending.",
-      "description": "Monitor humanoid Version Upgrade; canonical configurations pending.",
+      "lore": "This computer monitor headed super hero uses his vision and influence to fight evil.",
+      "description": "This computer monitor headed super hero uses his vision and influence to fight evil.",
       "runtime": {
         "icon": "🖥️",
         "color": "#38BDF8",
@@ -2521,8 +3596,8 @@
         "stability": 4
       },
       "metadataStatus": {
-        "alignment": "pending",
-        "configurations": "pending",
+        "alignment": "assigned",
+        "configurations": "assigned",
         "battleStats": "pending",
         "discovery": "pending",
         "download": "pending",
@@ -2535,31 +3610,47 @@
       "assetRefs": [],
       "dexRefs": [],
       "dependencies": [
-        "/assets/js/dd-canon-roster.js"
+        "/studio/databytesprites/species-registry.v28.json"
       ],
       "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "bay",
+      "alignments": [
+        "Pristine"
+      ],
+      "classification": "Heroic Display Sprite",
+      "legacySource": {
         "path": "/assets/js/dd-canon-roster.js",
         "authority": "playable-roster"
       },
-      "schemaVersion": "0.3.0"
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "displaydevil",
       "sprite": "displaydevil.png",
       "dex": "048",
-      "name": "Displaydevil",
+      "name": "DisplayDevil",
       "status": "canon-roster",
-      "alignment": "Unassigned",
-      "configurations": [],
-      "primaryConfiguration": null,
-      "secondaryConfiguration": null,
-      "configurationStatus": "pending",
-      "version": "Gigabyte",
+      "alignment": "Null",
+      "configurations": [
+        "Spectral",
+        "Cipher"
+      ],
+      "primaryConfiguration": "Spectral",
+      "secondaryConfiguration": "Cipher",
+      "configurationStatus": "assigned",
+      "version": "Megabyte",
       "familyId": "display-family",
       "zodiac": null,
       "rarity": "Epic",
-      "lore": "Display demon sprite; family relationship and configurations pending.",
-      "description": "Display demon sprite; family relationship and configurations pending.",
+      "lore": "This mirror faced demon came from the mirror realm to twist our dimension.",
+      "description": "This mirror faced demon came from the mirror realm to twist our dimension.",
       "runtime": {
         "icon": "◇",
         "color": "#38BDF8",
@@ -2567,8 +3658,8 @@
         "stability": 5
       },
       "metadataStatus": {
-        "alignment": "pending",
-        "configurations": "pending",
+        "alignment": "assigned",
+        "configurations": "assigned",
         "battleStats": "pending",
         "discovery": "pending",
         "download": "pending",
@@ -2581,31 +3672,47 @@
       "assetRefs": [],
       "dexRefs": [],
       "dependencies": [
-        "/assets/js/dd-canon-roster.js"
+        "/studio/databytesprites/species-registry.v28.json"
       ],
       "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "bay",
+      "alignments": [
+        "Null"
+      ],
+      "classification": "Demonic Display Sprite",
+      "legacySource": {
         "path": "/assets/js/dd-canon-roster.js",
         "authority": "playable-roster"
       },
-      "schemaVersion": "0.3.0"
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "mirrormaster",
       "sprite": "mirrormaster.png",
       "dex": "049",
-      "name": "Mirrormaster",
+      "name": "MirrorMaster",
       "status": "canon-roster",
-      "alignment": "Unassigned",
-      "configurations": [],
-      "primaryConfiguration": null,
-      "secondaryConfiguration": null,
-      "configurationStatus": "pending",
-      "version": "Terabyte",
+      "alignment": "Null",
+      "configurations": [
+        "Spectral",
+        "Cipher"
+      ],
+      "primaryConfiguration": "Spectral",
+      "secondaryConfiguration": "Cipher",
+      "configurationStatus": "assigned",
+      "version": "Gigabyte",
       "familyId": "display-family",
       "zodiac": null,
       "rarity": "Mythic",
-      "lore": "Mirror master sprite; Terabyte role and configurations pending.",
-      "description": "Mirror master sprite; Terabyte role and configurations pending.",
+      "lore": "With the face of an ever changing mirror, mirror master casts his reflextion on the world.",
+      "description": "With the face of an ever changing mirror, mirror master casts his reflextion on the world.",
       "runtime": {
         "icon": "🪞",
         "color": "#38BDF8",
@@ -2613,8 +3720,8 @@
         "stability": 7
       },
       "metadataStatus": {
-        "alignment": "pending",
-        "configurations": "pending",
+        "alignment": "assigned",
+        "configurations": "assigned",
         "battleStats": "pending",
         "discovery": "pending",
         "download": "pending",
@@ -2627,13 +3734,26 @@
       "assetRefs": [],
       "dexRefs": [],
       "dependencies": [
-        "/assets/js/dd-canon-roster.js"
+        "/studio/databytesprites/species-registry.v28.json"
       ],
       "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "bay",
+      "alignments": [
+        "Null"
+      ],
+      "classification": "Demonic Display Sprite",
+      "legacySource": {
         "path": "/assets/js/dd-canon-roster.js",
         "authority": "playable-roster"
       },
-      "schemaVersion": "0.3.0"
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "compressaur",
@@ -2641,17 +3761,20 @@
       "dex": "050",
       "name": "Compressaur",
       "status": "canon-roster",
-      "alignment": "Unassigned",
-      "configurations": [],
-      "primaryConfiguration": null,
-      "secondaryConfiguration": null,
-      "configurationStatus": "pending",
-      "version": "Kilobyte",
+      "alignment": "Pristine",
+      "configurations": [
+        "Cipher",
+        "Quantum"
+      ],
+      "primaryConfiguration": "Cipher",
+      "secondaryConfiguration": "Quantum",
+      "configurationStatus": "assigned",
+      "version": "Gigabyte",
       "familyId": "compressaur-family",
       "zodiac": null,
       "rarity": "Common",
-      "lore": "Compression dinosaur sprite; configurations pending.",
-      "description": "Compression dinosaur sprite; configurations pending.",
+      "lore": "This sprite looks like a long necked digital dinosaur that compresses anything with its size, it also shrinks or enlarges.",
+      "description": "This sprite looks like a long necked digital dinosaur that compresses anything with its size, it also shrinks or enlarges.",
       "runtime": {
         "icon": "◇",
         "color": "#38BDF8",
@@ -2659,8 +3782,8 @@
         "stability": 3
       },
       "metadataStatus": {
-        "alignment": "pending",
-        "configurations": "pending",
+        "alignment": "assigned",
+        "configurations": "assigned",
         "battleStats": "pending",
         "discovery": "pending",
         "download": "pending",
@@ -2673,31 +3796,47 @@
       "assetRefs": [],
       "dexRefs": [],
       "dependencies": [
-        "/assets/js/dd-canon-roster.js"
+        "/studio/databytesprites/species-registry.v28.json"
       ],
       "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "bay",
+      "alignments": [
+        "Pristine"
+      ],
+      "classification": "Data Compression Sprite",
+      "legacySource": {
         "path": "/assets/js/dd-canon-roster.js",
         "authority": "playable-roster"
       },
-      "schemaVersion": "0.3.0"
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "pixelpigeon",
       "sprite": "pixelpigeon.png",
       "dex": "051",
-      "name": "Pixelpigeon",
+      "name": "PixelPigeon",
       "status": "canon-roster",
-      "alignment": "Unassigned",
-      "configurations": [],
-      "primaryConfiguration": null,
-      "secondaryConfiguration": null,
-      "configurationStatus": "pending",
+      "alignment": "Pristine",
+      "configurations": [
+        "Aether",
+        "Acoustic"
+      ],
+      "primaryConfiguration": "Aether",
+      "secondaryConfiguration": "Acoustic",
+      "configurationStatus": "assigned",
       "version": "Kilobyte",
       "familyId": "pixelpigeon-family",
       "zodiac": null,
       "rarity": "Common",
-      "lore": "Pixel bird sprite; configurations pending.",
-      "description": "Pixel bird sprite; configurations pending.",
+      "lore": "This bird delivers it all! zip files, images, messages you name it!",
+      "description": "This bird delivers it all! zip files, images, messages you name it!",
       "runtime": {
         "icon": "◇",
         "color": "#38BDF8",
@@ -2705,8 +3844,8 @@
         "stability": 3
       },
       "metadataStatus": {
-        "alignment": "pending",
-        "configurations": "pending",
+        "alignment": "assigned",
+        "configurations": "assigned",
         "battleStats": "pending",
         "discovery": "pending",
         "download": "pending",
@@ -2719,31 +3858,46 @@
       "assetRefs": [],
       "dexRefs": [],
       "dependencies": [
-        "/assets/js/dd-canon-roster.js"
+        "/studio/databytesprites/species-registry.v28.json"
       ],
       "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "bay",
+      "alignments": [
+        "Pristine"
+      ],
+      "classification": "Data Delivery Sprite",
+      "legacySource": {
         "path": "/assets/js/dd-canon-roster.js",
         "authority": "playable-roster"
       },
-      "schemaVersion": "0.3.0"
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "binarybear",
       "sprite": "binarybear.png",
       "dex": "052",
-      "name": "Binarybear",
+      "name": "BinaryBear",
       "status": "canon-roster",
-      "alignment": "Unassigned",
-      "configurations": [],
-      "primaryConfiguration": null,
+      "alignment": "Stained",
+      "configurations": [
+        "Neural"
+      ],
+      "primaryConfiguration": "Neural",
       "secondaryConfiguration": null,
-      "configurationStatus": "pending",
-      "version": "Kilobyte",
+      "configurationStatus": "assigned",
+      "version": "Megabyte",
       "familyId": "binarybear-family",
       "zodiac": null,
       "rarity": "Common",
-      "lore": "Binary bear sprite; configurations pending.",
-      "description": "Binary bear sprite; configurations pending.",
+      "lore": "Your child hood mechanical bear is now alive and ready for action.",
+      "description": "Your child hood mechanical bear is now alive and ready for action.",
       "runtime": {
         "icon": "◇",
         "color": "#38BDF8",
@@ -2751,8 +3905,8 @@
         "stability": 3
       },
       "metadataStatus": {
-        "alignment": "pending",
-        "configurations": "pending",
+        "alignment": "assigned",
+        "configurations": "assigned",
         "battleStats": "pending",
         "discovery": "pending",
         "download": "pending",
@@ -2765,13 +3919,26 @@
       "assetRefs": [],
       "dexRefs": [],
       "dependencies": [
-        "/assets/js/dd-canon-roster.js"
+        "/studio/databytesprites/species-registry.v28.json"
       ],
       "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "bay",
+      "alignments": [
+        "Stained"
+      ],
+      "classification": "Intelligent Toy Sprite",
+      "legacySource": {
         "path": "/assets/js/dd-canon-roster.js",
         "authority": "playable-roster"
       },
-      "schemaVersion": "0.3.0"
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "proxentity",
@@ -2779,17 +3946,19 @@
       "dex": "053",
       "name": "Proxentity",
       "status": "canon-roster",
-      "alignment": "Unassigned",
-      "configurations": [],
-      "primaryConfiguration": null,
+      "alignment": "Null",
+      "configurations": [
+        "Quantum"
+      ],
+      "primaryConfiguration": "Quantum",
       "secondaryConfiguration": null,
-      "configurationStatus": "pending",
-      "version": "Megabyte",
+      "configurationStatus": "assigned",
+      "version": "Kilobyte",
       "familyId": "proxy-family",
       "zodiac": null,
       "rarity": "Rare",
-      "lore": "Proxy entity; canonical configurations pending.",
-      "description": "Proxy entity; canonical configurations pending.",
+      "lore": "Ghostly data forms the image of a humans figure.",
+      "description": "Ghostly data forms the image of a humans figure.",
       "runtime": {
         "icon": "◇",
         "color": "#38BDF8",
@@ -2797,8 +3966,8 @@
         "stability": 4
       },
       "metadataStatus": {
-        "alignment": "pending",
-        "configurations": "pending",
+        "alignment": "assigned",
+        "configurations": "assigned",
         "battleStats": "pending",
         "discovery": "pending",
         "download": "pending",
@@ -2811,13 +3980,26 @@
       "assetRefs": [],
       "dexRefs": [],
       "dependencies": [
-        "/assets/js/dd-canon-roster.js"
+        "/studio/databytesprites/species-registry.v28.json"
       ],
       "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "bay",
+      "alignments": [
+        "Null"
+      ],
+      "classification": "Humanoid Aparition Sprite",
+      "legacySource": {
         "path": "/assets/js/dd-canon-roster.js",
         "authority": "playable-roster"
       },
-      "schemaVersion": "0.3.0"
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "proxsentience",
@@ -2825,17 +4007,20 @@
       "dex": "054",
       "name": "Proxsentience",
       "status": "canon-roster",
-      "alignment": "Unassigned",
-      "configurations": [],
-      "primaryConfiguration": null,
-      "secondaryConfiguration": null,
-      "configurationStatus": "pending",
+      "alignment": "Null",
+      "configurations": [
+        "Quantum",
+        "Spectral"
+      ],
+      "primaryConfiguration": "Quantum",
+      "secondaryConfiguration": "Spectral",
+      "configurationStatus": "assigned",
       "version": "Gigabyte",
       "familyId": "proxy-family",
       "zodiac": null,
       "rarity": "Epic",
-      "lore": "Sentient proxy Version Upgrade; canonical configurations pending.",
-      "description": "Sentient proxy Version Upgrade; canonical configurations pending.",
+      "lore": "Ghostly data hardened to be a gentlemanly data figure.",
+      "description": "Ghostly data hardened to be a gentlemanly data figure.",
       "runtime": {
         "icon": "◇",
         "color": "#38BDF8",
@@ -2843,8 +4028,8 @@
         "stability": 5
       },
       "metadataStatus": {
-        "alignment": "pending",
-        "configurations": "pending",
+        "alignment": "assigned",
+        "configurations": "assigned",
         "battleStats": "pending",
         "discovery": "pending",
         "download": "pending",
@@ -2857,13 +4042,26 @@
       "assetRefs": [],
       "dexRefs": [],
       "dependencies": [
-        "/assets/js/dd-canon-roster.js"
+        "/studio/databytesprites/species-registry.v28.json"
       ],
       "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "bay",
+      "alignments": [
+        "Null"
+      ],
+      "classification": "Humanoid Aparition Sprite",
+      "legacySource": {
         "path": "/assets/js/dd-canon-roster.js",
         "authority": "playable-roster"
       },
-      "schemaVersion": "0.3.0"
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "gem-n-eye",
@@ -2872,16 +4070,18 @@
       "name": "Gem-N-Eye",
       "status": "canon-roster",
       "alignment": "Unassigned",
-      "configurations": [],
-      "primaryConfiguration": null,
+      "configurations": [
+        "Celestial"
+      ],
+      "primaryConfiguration": "Celestial",
       "secondaryConfiguration": null,
-      "configurationStatus": "pending",
-      "version": "Kilobyte",
+      "configurationStatus": "assigned",
+      "version": "Gigabyte",
       "familyId": "gemini-family",
       "zodiac": "Gemini",
       "rarity": "Common",
-      "lore": "Reality Duality Sprite: An all seeing eye holding a sentient Gem, together they are wisdom and love.",
-      "description": "An all seeing eye holding a sentient Gem, together they are wisdom and love.",
+      "lore": "An all seeing eye holding A sentient Gem, together they are wisdom and love.",
+      "description": "An all seeing eye holding A sentient Gem, together they are wisdom and love.",
       "runtime": {
         "icon": "💎",
         "color": "#38BDF8",
@@ -2890,7 +4090,7 @@
       },
       "metadataStatus": {
         "alignment": "pending",
-        "configurations": "pending",
+        "configurations": "assigned",
         "battleStats": "pending",
         "discovery": "pending",
         "download": "pending",
@@ -2903,31 +4103,47 @@
       "assetRefs": [],
       "dexRefs": [],
       "dependencies": [
-        "/assets/js/dd-canon-roster.js"
+        "/studio/databytesprites/species-registry.v28.json"
       ],
       "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "grove",
+      "alignments": [
+        "Pristine",
+        "Null"
+      ],
+      "classification": "Reality Duality Sprite",
+      "legacySource": {
         "path": "/assets/js/dd-canon-roster.js",
         "authority": "playable-roster"
       },
-      "schemaVersion": "0.3.0"
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "6-ela",
       "sprite": "6-ela.png",
       "dex": "056",
-      "name": "6.ela",
+      "name": "6.ela (Earth Logic Algorithm)",
       "status": "canon-roster",
-      "alignment": "Unassigned",
-      "configurations": [],
-      "primaryConfiguration": null,
+      "alignment": "Pristine",
+      "configurations": [
+        "Organic"
+      ],
+      "primaryConfiguration": "Organic",
       "secondaryConfiguration": null,
-      "configurationStatus": "pending",
-      "version": "Kilobyte",
+      "configurationStatus": "assigned",
+      "version": "Gigabyte",
       "familyId": "virgo-family",
       "zodiac": "Virgo",
       "rarity": "Common",
-      "lore": "Earth Logic Algorithm sprite.",
-      "description": "Earth Logic Algorithm sprite.",
+      "lore": "made of organic data this humanoid female sprite was born from the earths electromagnetic fields",
+      "description": "made of organic data this humanoid female sprite was born from the earths electromagnetic fields",
       "runtime": {
         "icon": "◇",
         "color": "#38BDF8",
@@ -2935,8 +4151,8 @@
         "stability": 3
       },
       "metadataStatus": {
-        "alignment": "pending",
-        "configurations": "pending",
+        "alignment": "assigned",
+        "configurations": "assigned",
         "battleStats": "pending",
         "discovery": "pending",
         "download": "pending",
@@ -2949,13 +4165,26 @@
       "assetRefs": [],
       "dexRefs": [],
       "dependencies": [
-        "/assets/js/dd-canon-roster.js"
+        "/studio/databytesprites/species-registry.v28.json"
       ],
       "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "bay",
+      "alignments": [
+        "Pristine"
+      ],
+      "classification": "Earth Logic Algorithm Sprite",
+      "legacySource": {
         "path": "/assets/js/dd-canon-roster.js",
         "authority": "playable-roster"
       },
-      "schemaVersion": "0.3.0"
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "pixelpup",
@@ -2963,17 +4192,19 @@
       "dex": "057",
       "name": "PixelPup",
       "status": "canon-roster",
-      "alignment": "Unassigned",
-      "configurations": [],
-      "primaryConfiguration": null,
+      "alignment": "Null",
+      "configurations": [
+        "Organic"
+      ],
+      "primaryConfiguration": "Organic",
       "secondaryConfiguration": null,
-      "configurationStatus": "pending",
+      "configurationStatus": "assigned",
       "version": "Kilobyte",
       "familyId": "libra-family",
       "zodiac": "Libra",
       "rarity": "Common",
-      "lore": "Social Pack Sprite.",
-      "description": "A social pack sprite built for connection and companionship.",
+      "lore": "Pixelated wolf pup who shines like the moon.",
+      "description": "Pixelated wolf pup who shines like the moon.",
       "runtime": {
         "icon": "🐶",
         "color": "#38BDF8",
@@ -2981,8 +4212,8 @@
         "stability": 3
       },
       "metadataStatus": {
-        "alignment": "pending",
-        "configurations": "pending",
+        "alignment": "assigned",
+        "configurations": "assigned",
         "battleStats": "pending",
         "discovery": "pending",
         "download": "pending",
@@ -2995,13 +4226,26 @@
       "assetRefs": [],
       "dexRefs": [],
       "dependencies": [
-        "/assets/js/dd-canon-roster.js"
+        "/studio/databytesprites/species-registry.v28.json"
       ],
       "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "grove",
+      "alignments": [
+        "Null"
+      ],
+      "classification": "Social Pack Sprite",
+      "legacySource": {
         "path": "/assets/js/dd-canon-roster.js",
         "authority": "playable-roster"
       },
-      "schemaVersion": "0.3.0"
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "wireframewolf",
@@ -3009,17 +4253,20 @@
       "dex": "058",
       "name": "WireframeWolf",
       "status": "canon-roster",
-      "alignment": "Unassigned",
-      "configurations": [],
-      "primaryConfiguration": null,
-      "secondaryConfiguration": null,
-      "configurationStatus": "pending",
+      "alignment": "Null",
+      "configurations": [
+        "Organic",
+        "Neural"
+      ],
+      "primaryConfiguration": "Organic",
+      "secondaryConfiguration": "Neural",
+      "configurationStatus": "assigned",
       "version": "Megabyte",
       "familyId": "libra-family",
       "zodiac": "Libra",
       "rarity": "Rare",
-      "lore": "Social Pack Sprite.",
-      "description": "A social pack sprite shaped by wireframe instincts and shared signals.",
+      "lore": "Full grown wireframe wolf.",
+      "description": "Full grown wireframe wolf.",
       "runtime": {
         "icon": "🐶",
         "color": "#38BDF8",
@@ -3027,8 +4274,8 @@
         "stability": 4
       },
       "metadataStatus": {
-        "alignment": "pending",
-        "configurations": "pending",
+        "alignment": "assigned",
+        "configurations": "assigned",
         "battleStats": "pending",
         "discovery": "pending",
         "download": "pending",
@@ -3041,13 +4288,26 @@
       "assetRefs": [],
       "dexRefs": [],
       "dependencies": [
-        "/assets/js/dd-canon-roster.js"
+        "/studio/databytesprites/species-registry.v28.json"
       ],
       "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "bay",
+      "alignments": [
+        "Null"
+      ],
+      "classification": "Social Pack Sprite",
+      "legacySource": {
         "path": "/assets/js/dd-canon-roster.js",
         "authority": "playable-roster"
       },
-      "schemaVersion": "0.3.0"
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "lupinfinity",
@@ -3055,17 +4315,20 @@
       "dex": "059",
       "name": "Lupinfinity",
       "status": "canon-roster",
-      "alignment": "Unassigned",
-      "configurations": [],
-      "primaryConfiguration": null,
-      "secondaryConfiguration": null,
-      "configurationStatus": "pending",
+      "alignment": "Null",
+      "configurations": [
+        "Organic",
+        "Neural"
+      ],
+      "primaryConfiguration": "Organic",
+      "secondaryConfiguration": "Neural",
+      "configurationStatus": "assigned",
       "version": "Gigabyte",
       "familyId": "libra-family",
       "zodiac": "Libra",
       "rarity": "Epic",
-      "lore": "Social Pack Sprite.",
-      "description": "A final social pack form that carries an infinite network of pack bonds.",
+      "lore": "Pack Leader Cybernetic Forever Wolf.",
+      "description": "Pack Leader Cybernetic Forever Wolf.",
       "runtime": {
         "icon": "🐶",
         "color": "#38BDF8",
@@ -3073,8 +4336,8 @@
         "stability": 5
       },
       "metadataStatus": {
-        "alignment": "pending",
-        "configurations": "pending",
+        "alignment": "assigned",
+        "configurations": "assigned",
         "battleStats": "pending",
         "discovery": "pending",
         "download": "pending",
@@ -3087,13 +4350,26 @@
       "assetRefs": [],
       "dexRefs": [],
       "dependencies": [
-        "/assets/js/dd-canon-roster.js"
+        "/studio/databytesprites/species-registry.v28.json"
       ],
       "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "bay",
+      "alignments": [
+        "Null"
+      ],
+      "classification": "Social Pack Sprite",
+      "legacySource": {
         "path": "/assets/js/dd-canon-roster.js",
         "authority": "playable-roster"
       },
-      "schemaVersion": "0.3.0"
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "centaurcher",
@@ -3101,8 +4377,10 @@
       "dex": "060",
       "name": "Centaurcher",
       "status": "canon-roster",
-      "alignment": "Unassigned",
-      "configurations": ["Organic"],
+      "alignment": "Pristine",
+      "configurations": [
+        "Organic"
+      ],
       "primaryConfiguration": "Organic",
       "secondaryConfiguration": null,
       "configurationStatus": "assigned",
@@ -3110,8 +4388,8 @@
       "familyId": "sagittarius-family",
       "zodiac": "Sagittarius",
       "rarity": "Common",
-      "lore": "Travel Security Sprite: a small childlike centaur half human half horse carrying a small crossbow.",
-      "description": "A small childlike centaur, half human and half horse, carrying a small crossbow.",
+      "lore": "A small childlike centaur half human half horse carrying a small crossbow.",
+      "description": "A small childlike centaur half human half horse carrying a small crossbow.",
       "runtime": {
         "icon": "🏹",
         "color": "#38BDF8",
@@ -3119,7 +4397,7 @@
         "stability": 3
       },
       "metadataStatus": {
-        "alignment": "pending",
+        "alignment": "assigned",
         "configurations": "assigned",
         "battleStats": "pending",
         "discovery": "pending",
@@ -3133,13 +4411,26 @@
       "assetRefs": [],
       "dexRefs": [],
       "dependencies": [
-        "/assets/js/dd-canon-roster.js"
+        "/studio/databytesprites/species-registry.v28.json"
       ],
       "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "grove",
+      "alignments": [
+        "Pristine"
+      ],
+      "classification": "Travel Security Sprite",
+      "legacySource": {
         "path": "/assets/js/dd-canon-roster.js",
         "authority": "playable-roster"
       },
-      "schemaVersion": "0.3.0"
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "quiverandcolt",
@@ -3147,8 +4438,11 @@
       "dex": "061",
       "name": "Quiver&Colt",
       "status": "canon-roster",
-      "alignment": "Unassigned",
-      "configurations": ["Organic", "Cipher"],
+      "alignment": "Pristine",
+      "configurations": [
+        "Organic",
+        "Cipher"
+      ],
       "primaryConfiguration": "Organic",
       "secondaryConfiguration": "Cipher",
       "configurationStatus": "assigned",
@@ -3156,8 +4450,8 @@
       "familyId": "sagittarius-family",
       "zodiac": "Sagittarius",
       "rarity": "Rare",
-      "lore": "Travel Security Sprite: The centaur split into a small boy, his gun, and his trusty steed.",
-      "description": "The centaur split into a small boy, his gun, and his trusty steed.",
+      "lore": "The centaur split into a small boy his gun and his trusty stead.",
+      "description": "The centaur split into a small boy his gun and his trusty stead.",
       "runtime": {
         "icon": "🏹",
         "color": "#38BDF8",
@@ -3165,7 +4459,7 @@
         "stability": 4
       },
       "metadataStatus": {
-        "alignment": "pending",
+        "alignment": "assigned",
         "configurations": "assigned",
         "battleStats": "pending",
         "discovery": "pending",
@@ -3179,22 +4473,38 @@
       "assetRefs": [],
       "dexRefs": [],
       "dependencies": [
-        "/assets/js/dd-canon-roster.js"
+        "/studio/databytesprites/species-registry.v28.json"
       ],
       "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "grove",
+      "alignments": [
+        "Pristine"
+      ],
+      "classification": "Travel Security Sprite",
+      "legacySource": {
         "path": "/assets/js/dd-canon-roster.js",
         "authority": "playable-roster"
       },
-      "schemaVersion": "0.3.0"
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "kernel-coltquiver",
       "sprite": "kernel-coltquiver.png",
       "dex": "062",
-      "name": "Kernel:ColtQuiver",
+      "name": "KernelColtQuiver",
       "status": "canon-roster",
-      "alignment": "Unassigned",
-      "configurations": ["Organic", "Cipher"],
+      "alignment": "Pristine",
+      "configurations": [
+        "Organic",
+        "Cipher"
+      ],
       "primaryConfiguration": "Organic",
       "secondaryConfiguration": "Cipher",
       "configurationStatus": "assigned",
@@ -3202,8 +4512,8 @@
       "familyId": "sagittarius-family",
       "zodiac": "Sagittarius",
       "rarity": "Epic",
-      "lore": "Travel Security Sprite: Grown to be a great Kernel of protection, Colt and his horse Quiver protect the datalines.",
-      "description": "A great Kernel of protection; Colt and his horse Quiver protect the datalines.",
+      "lore": "Grown to be a great Kernel of protection, Colt and his horse Quiver protect the datalines.",
+      "description": "Grown to be a great Kernel of protection, Colt and his horse Quiver protect the datalines.",
       "runtime": {
         "icon": "🏹",
         "color": "#38BDF8",
@@ -3211,7 +4521,7 @@
         "stability": 5
       },
       "metadataStatus": {
-        "alignment": "pending",
+        "alignment": "assigned",
         "configurations": "assigned",
         "battleStats": "pending",
         "discovery": "pending",
@@ -3225,13 +4535,26 @@
       "assetRefs": [],
       "dexRefs": [],
       "dependencies": [
-        "/assets/js/dd-canon-roster.js"
+        "/studio/databytesprites/species-registry.v28.json"
       ],
       "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "grove",
+      "alignments": [
+        "Pristine"
+      ],
+      "classification": "Travel Security Sprite",
+      "legacySource": {
         "path": "/assets/js/dd-canon-roster.js",
         "authority": "playable-roster"
       },
-      "schemaVersion": "0.3.0"
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "aquobit",
@@ -3239,7 +4562,7 @@
       "dex": "063",
       "name": "AquoBit",
       "status": "canon-roster",
-      "alignment": "Unassigned",
+      "alignment": "Stained",
       "configurations": [
         "Aether"
       ],
@@ -3250,8 +4573,8 @@
       "familyId": "aquarius-family",
       "zodiac": "Aquarius",
       "rarity": "Common",
-      "lore": "Aether-based Aquarius-family base form.",
-      "description": "Aether-based Aquarius-family base form.",
+      "lore": "A small tardigrade sprite who loves splashing in puddles.",
+      "description": "A small tardigrade sprite who loves splashing in puddles.",
       "runtime": {
         "icon": "🐟",
         "color": "#93C5FD",
@@ -3259,7 +4582,7 @@
         "stability": 3
       },
       "metadataStatus": {
-        "alignment": "pending",
+        "alignment": "assigned",
         "configurations": "assigned",
         "battleStats": "pending",
         "discovery": "pending",
@@ -3273,13 +4596,26 @@
       "assetRefs": [],
       "dexRefs": [],
       "dependencies": [
-        "/assets/js/dd-canon-roster.js"
+        "/studio/databytesprites/species-registry.v28.json"
       ],
       "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "grove",
+      "alignments": [
+        "Stained"
+      ],
+      "classification": "Water Bearer Sprite",
+      "legacySource": {
         "path": "/assets/js/dd-canon-roster.js",
         "authority": "playable-roster"
       },
-      "schemaVersion": "0.3.0"
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "aquomid",
@@ -3287,7 +4623,7 @@
       "dex": "064",
       "name": "AquoMid",
       "status": "canon-roster",
-      "alignment": "Unassigned",
+      "alignment": "Stained",
       "configurations": [
         "Aether",
         "Torrent"
@@ -3299,8 +4635,8 @@
       "familyId": "aquarius-family",
       "zodiac": "Aquarius",
       "rarity": "Rare",
-      "lore": "Aether and Torrent Aquarius Version Upgrade.",
-      "description": "Aether and Torrent Aquarius Version Upgrade.",
+      "lore": "Now an adolescent the tardigrade has grown, carrying his jug of water with him.",
+      "description": "Now an adolescent the tardigrade has grown, carrying his jug of water with him.",
       "runtime": {
         "icon": "🐟",
         "color": "#93C5FD",
@@ -3308,7 +4644,7 @@
         "stability": 4
       },
       "metadataStatus": {
-        "alignment": "pending",
+        "alignment": "assigned",
         "configurations": "assigned",
         "battleStats": "pending",
         "discovery": "pending",
@@ -3322,21 +4658,34 @@
       "assetRefs": [],
       "dexRefs": [],
       "dependencies": [
-        "/assets/js/dd-canon-roster.js"
+        "/studio/databytesprites/species-registry.v28.json"
       ],
       "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "bay",
+      "alignments": [
+        "Stained"
+      ],
+      "classification": "Water Bearer Sprite",
+      "legacySource": {
         "path": "/assets/js/dd-canon-roster.js",
         "authority": "playable-roster"
       },
-      "schemaVersion": "0.3.0"
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "aquomead",
       "sprite": "aquomead.png",
       "dex": "065",
-      "name": "AquoMead",
+      "name": "AquoMeade",
       "status": "canon-roster",
-      "alignment": "Unassigned",
+      "alignment": "Stained",
       "configurations": [
         "Aether",
         "Torrent"
@@ -3348,8 +4697,8 @@
       "familyId": "aquarius-family",
       "zodiac": "Aquarius",
       "rarity": "Epic",
-      "lore": "Aether and Torrent Aquarius final form.",
-      "description": "Aether and Torrent Aquarius final form.",
+      "lore": "An adult tardigrade, now enlightened by the water has turned his water to meade.",
+      "description": "An adult tardigrade, now enlightened by the water has turned his water to meade.",
       "runtime": {
         "icon": "🐟",
         "color": "#93C5FD",
@@ -3357,7 +4706,7 @@
         "stability": 5
       },
       "metadataStatus": {
-        "alignment": "pending",
+        "alignment": "assigned",
         "configurations": "assigned",
         "battleStats": "pending",
         "discovery": "pending",
@@ -3371,18 +4720,31 @@
       "assetRefs": [],
       "dexRefs": [],
       "dependencies": [
-        "/assets/js/dd-canon-roster.js"
+        "/studio/databytesprites/species-registry.v28.json"
       ],
       "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "bay",
+      "alignments": [
+        "Stained"
+      ],
+      "classification": "Water Bearer Sprite",
+      "legacySource": {
         "path": "/assets/js/dd-canon-roster.js",
         "authority": "playable-roster"
       },
-      "schemaVersion": "0.3.0"
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "leorust",
       "sprite": "leorust.png",
-      "dex": "066",
+      "dex": "123",
       "name": "LeoRust",
       "status": "canon-roster",
       "alignment": "Stained",
@@ -3396,8 +4758,8 @@
       "familyId": "leo-family",
       "zodiac": "Leo",
       "rarity": "Uncommon",
-      "lore": "Stained Alloy lion-family base species.",
-      "description": "Stained Alloy lion-family base species.",
+      "lore": "Rusting metal lion cub, they are known to scrap relentlessly. Quite a few become broken into pieces ceasing to work.",
+      "description": "Rusting metal lion cub, they are known to scrap relentlessly. Quite a few become broken into pieces ceasing to work.",
       "runtime": {
         "icon": "🦁",
         "color": "#CBD5E1",
@@ -3419,18 +4781,31 @@
       "assetRefs": [],
       "dexRefs": [],
       "dependencies": [
-        "/assets/js/dd-canon-roster.js"
+        "/studio/databytesprites/species-registry.v28.json"
       ],
       "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "rift",
+      "alignments": [
+        "Stained"
+      ],
+      "classification": "Metal Leo Sprite",
+      "legacySource": {
         "path": "/assets/js/dd-canon-roster.js",
         "authority": "playable-roster"
       },
-      "schemaVersion": "0.3.0"
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "leowreck",
       "sprite": "leowreck.png",
-      "dex": "067",
+      "dex": "124",
       "name": "LeoWreck",
       "status": "canon-roster",
       "alignment": "Stained",
@@ -3444,8 +4819,8 @@
       "familyId": "leo-family",
       "zodiac": "Leo",
       "rarity": "Rare",
-      "lore": "Stained Alloy lion-family Version Upgrade.",
-      "description": "Stained Alloy lion-family Version Upgrade.",
+      "lore": "Rusted metal adolescent lion cub pieced together from the discarded scraps of battle torn leorust.",
+      "description": "Rusted metal adolescent lion cub pieced together from the discarded scraps of battle torn leorust.",
       "runtime": {
         "icon": "🦁",
         "color": "#CBD5E1",
@@ -3467,18 +4842,31 @@
       "assetRefs": [],
       "dexRefs": [],
       "dependencies": [
-        "/assets/js/dd-canon-roster.js"
+        "/studio/databytesprites/species-registry.v28.json"
       ],
       "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "rift",
+      "alignments": [
+        "Stained"
+      ],
+      "classification": "Metal Leo Sprite",
+      "legacySource": {
         "path": "/assets/js/dd-canon-roster.js",
         "authority": "playable-roster"
       },
-      "schemaVersion": "0.3.0"
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "leoruin",
       "sprite": "leoruin.png",
-      "dex": "068",
+      "dex": "125",
       "name": "LeoRuin",
       "status": "canon-roster",
       "alignment": "Stained",
@@ -3492,8 +4880,8 @@
       "familyId": "leo-family",
       "zodiac": "Leo",
       "rarity": "Epic",
-      "lore": "Stained Alloy lion-family final species.",
-      "description": "Stained Alloy lion-family final species.",
+      "lore": "Master weapon of metal and feline, full grown battle lion made of the best found scrap pieces and upgraded along the battle path.",
+      "description": "Master weapon of metal and feline, full grown battle lion made of the best found scrap pieces and upgraded along the battle path.",
       "runtime": {
         "icon": "🦁",
         "color": "#CBD5E1",
@@ -3515,18 +4903,31 @@
       "assetRefs": [],
       "dexRefs": [],
       "dependencies": [
-        "/assets/js/dd-canon-roster.js"
+        "/studio/databytesprites/species-registry.v28.json"
       ],
       "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "rift",
+      "alignments": [
+        "Stained"
+      ],
+      "classification": "Metal Leo Sprite",
+      "legacySource": {
         "path": "/assets/js/dd-canon-roster.js",
         "authority": "playable-roster"
       },
-      "schemaVersion": "0.3.0"
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "leonot",
       "sprite": "leonot.png",
-      "dex": "069",
+      "dex": "126",
       "name": "LeoNot",
       "status": "canon-roster",
       "alignment": "Null",
@@ -3540,8 +4941,8 @@
       "familyId": "leo-family",
       "zodiac": "Leo",
       "rarity": "Rare",
-      "lore": "Null Spectral lion-family base species; undead-data Leo cub.",
-      "description": "A spooky nullified-data lion cub formed from dead signal code.",
+      "lore": "Nullified leovolt became dead data, this null lion cub is spooky without his Voltricity.",
+      "description": "Nullified leovolt became dead data, this null lion cub is spooky without his Voltricity.",
       "runtime": {
         "icon": "🦁",
         "color": "#C084FC",
@@ -3563,18 +4964,31 @@
       "assetRefs": [],
       "dexRefs": [],
       "dependencies": [
-        "/assets/js/dd-canon-roster.js"
+        "/studio/databytesprites/species-registry.v28.json"
       ],
       "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "cavern",
+      "alignments": [
+        "Null"
+      ],
+      "classification": "UndeadData Leo Sprite",
+      "legacySource": {
         "path": "/assets/js/dd-canon-roster.js",
         "authority": "playable-roster"
       },
-      "schemaVersion": "0.3.0"
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "leonill",
       "sprite": "leonill.png",
-      "dex": "070",
+      "dex": "127",
       "name": "LeoNill",
       "status": "canon-roster",
       "alignment": "Null",
@@ -3588,8 +5002,8 @@
       "familyId": "leo-family",
       "zodiac": "Leo",
       "rarity": "Rare",
-      "lore": "Null Spectral lion-family Version Upgrade.",
-      "description": "Null Spectral lion-family Version Upgrade.",
+      "lore": "Even as a null teenage lion he looks scarier.",
+      "description": "Even as a null teenage lion he looks scarier.",
       "runtime": {
         "icon": "🦁",
         "color": "#C084FC",
@@ -3611,18 +5025,31 @@
       "assetRefs": [],
       "dexRefs": [],
       "dependencies": [
-        "/assets/js/dd-canon-roster.js"
+        "/studio/databytesprites/species-registry.v28.json"
       ],
       "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "cavern",
+      "alignments": [
+        "Null"
+      ],
+      "classification": "UndeadData Leo Sprite",
+      "legacySource": {
         "path": "/assets/js/dd-canon-roster.js",
         "authority": "playable-roster"
       },
-      "schemaVersion": "0.3.0"
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "leonone",
       "sprite": "leonone.png",
-      "dex": "071",
+      "dex": "128",
       "name": "LeoNone",
       "status": "canon-roster",
       "alignment": "Null",
@@ -3636,8 +5063,8 @@
       "familyId": "leo-family",
       "zodiac": "Leo",
       "rarity": "Epic",
-      "lore": "Null Spectral lion-family final species.",
-      "description": "Null Spectral lion-family final species.",
+      "lore": "A fully grown nullified spectral apparition lion, even in death he's a loyal friend.",
+      "description": "A fully grown nullified spectral apparition lion, even in death he's a loyal friend.",
       "runtime": {
         "icon": "🦁",
         "color": "#C084FC",
@@ -3659,31 +5086,47 @@
       "assetRefs": [],
       "dexRefs": [],
       "dependencies": [
-        "/assets/js/dd-canon-roster.js"
+        "/studio/databytesprites/species-registry.v28.json"
       ],
       "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "cavern",
+      "alignments": [
+        "Null"
+      ],
+      "classification": "UndeadData Leo Sprite",
+      "legacySource": {
         "path": "/assets/js/dd-canon-roster.js",
         "authority": "playable-roster"
       },
-      "schemaVersion": "0.3.0"
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     },
     {
       "id": "wifly",
       "sprite": "wifly.png",
-      "dex": "072",
+      "dex": "067",
       "name": "WiFly",
       "status": "canon-roster",
-      "alignment": "Unassigned",
-      "configurations": [],
-      "primaryConfiguration": null,
-      "secondaryConfiguration": null,
-      "configurationStatus": "pending",
-      "version": "Kilobyte",
+      "alignment": "Stained",
+      "configurations": [
+        "Voltricity",
+        "Aether"
+      ],
+      "primaryConfiguration": "Voltricity",
+      "secondaryConfiguration": "Aether",
+      "configurationStatus": "assigned",
+      "version": "Megabyte",
       "familyId": "wifly-family",
       "zodiac": null,
       "rarity": "Common",
-      "lore": "Newly documented wireless signal sprite; configuration pending.",
-      "description": "A wireless signal sprite that rides invisible connections through the air.",
+      "lore": "WiFly creates signal from the beating of its wings that boosts reception and data transfer speed.",
+      "description": "WiFly creates signal from the beating of its wings that boosts reception and data transfer speed.",
       "runtime": {
         "icon": "◇",
         "color": "#38BDF8",
@@ -3691,7 +5134,7 @@
         "stability": 3
       },
       "metadataStatus": {
-        "alignment": "pending",
+        "alignment": "assigned",
         "configurations": "assigned",
         "battleStats": "pending",
         "discovery": "assigned",
@@ -3705,13 +5148,26 @@
       "assetRefs": [],
       "dexRefs": [],
       "dependencies": [
-        "/assets/js/dd-canon-roster.js"
+        "/studio/databytesprites/species-registry.v28.json"
       ],
       "source": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      },
+      "schemaVersion": "0.3.0",
+      "encounterRegion": "bay",
+      "alignments": [
+        "Stained"
+      ],
+      "classification": "Signal Connection Sprite",
+      "legacySource": {
         "path": "/assets/js/dd-canon-roster.js",
         "authority": "playable-roster"
       },
-      "schemaVersion": "0.3.0"
+      "metadataSource": {
+        "path": "/studio/databytesprites/species-registry.v28.json",
+        "authority": "V28 authored species metadata"
+      }
     }
   ],
   "searchFields": [

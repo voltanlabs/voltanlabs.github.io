@@ -161,3 +161,59 @@ test('scanner redeems only at completed handoff, and cancellation preserves the 
  assert.match(elements.scannerStatus.textContent,/unknown permanent/i);
  assert.equal(interval,null);assert.equal(codes.pending(),'VL-OLD123');
 });
+
+test('V28 metadata agrees across playable and Studio projections without adding draft species',()=>{
+ const live=JSON.parse(read(resolve(root,'data/species.json'))),studio=JSON.parse(read(resolve('studio/databytesprites/species.json')));
+ const v28=JSON.parse(read(resolve('studio/databytesprites/species-registry.v28.json')));
+ const canonical=new Map(v28.species.map(s=>[s.id,s])), projected=new Map(studio.species.map(s=>[s.id,s]));
+ assert.equal(live.species.length,83);assert.equal(studio.species.length,83);
+ assert.equal(new Set(live.species.map(s=>s.dex)).size,83);
+ assert.equal(live.counts.assignedAlignments,82);assert.equal(live.counts.pendingAlignments,1);
+ assert.equal(live.counts.assignedConfigurations,83);assert.equal(live.counts.pendingConfigurations,0);
+ for(const species of live.species){
+  const source=canonical.get(species.id),index=projected.get(species.id);
+  for(const key of ['dex','name','version','classification','alignments','configurations'])assert.deepEqual(species[key],source[key],species.id+' '+key);
+  for(const key of ['dex','name','version','lore','alignment','alignments','configurations','encounterRegion','runtime'])assert.deepEqual(species[key],index[key],species.id+' '+key);
+  assert.equal(species.primaryConfiguration,species.configurations[0]);assert.equal(species.secondaryConfiguration,species.configurations[1]||null);
+  assert.ok(species.alignments.includes(species.alignment)||(species.id==='gem-n-eye'&&species.alignment==='Unassigned'));
+  assert.equal(species.lore,species.description);
+ }
+});
+test('catalog metadata wins bundled fallback; prior encounter regions and four move slots are preserved',()=>{
+ const live=JSON.parse(read(resolve(root,'data/species.json'))),moves=JSON.parse(read(resolve(root,'data/moves.json')));
+ const window={addEventListener(){},DataByteRegions:{}};
+ class Request{open(method,path){this.path=path}send(){this.status=200;this.responseText=JSON.stringify(this.path.includes('species.json')?live:moves)}}
+ const context=vm.createContext({window,XMLHttpRequest:Request});
+ for(const file of ['data/runtime-data.js','authored-moves.js','move-catalog.js','roster-loader.js'])vm.runInContext(read(resolve(root,file)),context);
+ const roster=window.THREE_BATTLE_DATA.species.filter(s=>s.id!=='placeholder');
+ assert.equal(roster.length,83);
+ for(const species of roster){
+  const source=live.species.find(s=>s.id===species.id);
+  assert.equal(species.dex,source.dex);assert.equal(species.alignment,source.alignment);
+  assert.equal(species.name,source.name);assert.equal(species.primaryConfiguration,source.primaryConfiguration);
+  const moves=window.THREE_BATTLE_MOVE_FOR_SPECIES(species.id,species);
+  assert.equal(moves.length,4,species.id+' lost moves');
+  assert.equal(new Set(moves.map(m=>m.id)).size,4);
+ }
+ window.DataByteSession={roster:()=>roster,createEncounter:()=>({})};
+ vm.runInContext(read(resolve(root,'region-encounters.js')),context);
+ const pools=window.DataByteRegions.speciesByRegion;
+ assert.deepEqual(Object.fromEntries(Object.entries(pools).map(([region,species])=>[region,species.length])),{grove:16,rift:12,cavern:10,bay:45});
+ for(const [region,species] of Object.entries(pools))for(const s of species)assert.equal(s.encounterRegion,region);
+});
+test('legacy owned metadata refreshes by stable ID without changing instance identity or progression',()=>{
+ const live=JSON.parse(read(resolve(root,'data/species.json'))).species;
+ const {window,context,localStorage}=codeRuntime(live),session=window.DataByteSession;
+ vm.runInContext(read(resolve(root,'instance-storage.js')),context);
+ const item={id:'doughdawg',uid:'saved-dog',name:'DoughDawg',alignment:'Unassigned',configurations:['Financial'],version:1,upgrade:1,captureHp:80,maxHp:80,hp:36,xp:0,level:1,statRolls:{attack:60,defense:61,speed:62},stats:{attack:60,defense:61,speed:62,crit:13},statsVersion:3,sprite:'./data/sprites/doughdawg.png',rarity:'Common'};
+ localStorage.setItem('vl_three_battle_party',JSON.stringify([item]));
+ localStorage.setItem('vl_three_battle_slots',JSON.stringify([item,null,null,null,null]));
+ localStorage.setItem('vl_three_battle_repository',JSON.stringify([{...item,uid:'saved-dog-2'}]));
+ localStorage.setItem('vl_three_battle_starter','saved-dog');
+ for(const owned of [session.party()[0],session.slots()[0],session.repository()[0],session.party()[0]]){
+  assert.equal(owned.id,'doughdawg');assert.equal(owned.name,'PrizePuppy');assert.equal(owned.dex,'022');assert.equal(owned.canonicalVersion,'Kilobyte');
+  assert.equal(owned.version,1);assert.equal(owned.upgrade,1);assert.equal(owned.xp,0);assert.equal(owned.hp,36);assert.equal(owned.maxHp,80);
+  assert.equal(owned.stats.crit,13);assert.equal(JSON.stringify(owned.statRolls),JSON.stringify(item.statRolls));assert.equal(owned.sprite,item.sprite);
+ }
+ assert.equal(session.party()[0].uid,'saved-dog');assert.equal(session.repository()[0].uid,'saved-dog-2');assert.equal(session.starter(),'saved-dog');
+});

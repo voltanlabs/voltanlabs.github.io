@@ -16,7 +16,18 @@
   const statsFor = item => { const rolls = statRollsFor(item), stageBonus = (stageFor(item) - 1) * 18, growth = (levelFor(item) - 1) * 0.85, wildCap = item?.wildInstance === true ? value => Math.min(WILD_STAT_CEILING, value) : value => value; return { attack: Math.max(1, wildCap(Math.round(rolls.attack + stageBonus + growth))), defense: Math.max(1, wildCap(Math.round(rolls.defense + stageBonus + growth))), speed: Math.max(1, wildCap(Math.round(rolls.speed + stageBonus + growth))), crit: Math.max(0, Math.min(50, Number(item?.stats?.crit ?? item?.crit ?? Math.floor(Math.random() * 51)))) }; };
   const progressionFor = item => { const current = Math.max(1, Number(item?.captureHp) || Math.min(100, Number(item?.maxHp) || 100)), maxHp = hpFor({ ...item, captureHp: current }); return { maxHp, hp: Math.min(maxHp, Math.max(0, Number(item?.hp ?? maxHp))) }; };
   const createWildInstance = source => { const level = Math.max(1, Math.min(100, Number(source?.level) || 1)), [minimumHp, maximumHp] = captureHpRange(source), captureHp = minimumHp + Math.floor(Math.random() * (maximumHp - minimumHp + 1)), xp = Math.max(Number(source?.xp) || 0, 50 * (level - 1) * level), wild = normalizeInstance({ ...source, uid: `wild-${source?.id || 'signal'}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`, captureHp, maxHp: captureHp, hp: captureHp, level, xp, wildInstance: true }); wild.hp = wild.maxHp; return wild; };
-  const normalizeInstance = item => { const next = { ...item }; next.xp = Math.max(0, Number(next.xp) || 0); next.level = session.spriteProgress?.(next)?.level || 1; next.captureHp = Math.max(1, Number(next.captureHp) || Math.min(100, Number(next.maxHp) || 100)); next.maxHp = progressionFor(next).maxHp; next.hp = Math.min(next.maxHp, Math.max(0, Number(next.hp ?? next.maxHp))); next.statRolls = statRollsFor(next); next.stats = statsFor(next); next.statsVersion = 3; return next; };
+  const syncSpeciesMetadata = item => {
+    const source = session.roster?.().find(entry => entry.id === item.id);
+    if (!source?.metadataSource) return item;
+    const next = { ...item };
+    for (const key of ['dex','name','alignments','configurations','primaryConfiguration','secondaryConfiguration','configurationStatus','classification','lore','description','encounterRegion','metadataSource']) next[key] = source[key];
+    if (source.alignments.length === 1 || !source.alignments.includes(next.alignment)) next.alignment = source.alignment;
+    // Numeric versions are saved progression state, not the authored label.
+    if (!(Number(next.version) >= 1)) next.version = source.version;
+    next.canonicalVersion = source.version;
+    return next;
+  };
+  const normalizeInstance = item => { const next = { ...item }; next.xp = Math.max(0, Number(next.xp) || 0); next.level = session.spriteProgress?.(next)?.level || 1; next.captureHp = Math.max(1, Number(next.captureHp) || Math.min(100, Number(next.maxHp) || 100)); next.maxHp = progressionFor(next).maxHp; next.hp = Math.min(next.maxHp, Math.max(0, Number(next.hp ?? next.maxHp))); next.statRolls = statRollsFor(next); next.stats = statsFor(next); next.statsVersion = 3; return syncSpeciesMetadata(next); };
   const read = (key, prefix) => {
     let list; try { list = JSON.parse(localStorage.getItem(key) || '[]'); } catch { list = []; }
     if (!Array.isArray(list)) list = [];
@@ -48,7 +59,7 @@
       }
     }
     list = Array.from({ length: 5 }, (_, index) => list[index] || null);
-    const normalized = list.map((item, index) => item ? { ...item, uid: item.uid || `${item.id || 'databyte'}-slot-${index + 1}`, stats: item.stats || statsFor(item), statsVersion: item.statsVersion || 2 } : null);
+    const normalized = list.map((item, index) => item ? syncSpeciesMetadata({ ...item, uid: item.uid || `${item.id || 'databyte'}-slot-${index + 1}`, statRolls: item.statRolls || statRollsFor(item), stats: item.stats || statsFor(item), statsVersion: item.statsVersion || 2 }) : null);
     localStorage.setItem(SLOTS_KEY, JSON.stringify(normalized));
     localStorage.setItem(PARTY_KEY, JSON.stringify(normalized.filter(Boolean)));
     return normalized;

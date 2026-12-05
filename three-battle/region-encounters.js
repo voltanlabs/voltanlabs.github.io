@@ -36,6 +36,8 @@
     return minimum + Math.floor(Math.random() * (maximum - minimum + 1));
   }
   function assignRegion(sprite) {
+    // Explicit audited production assignments keep regional access stable during metadata reconciliation.
+    if (regionOrder.includes(sprite.encounterRegion)) return sprite.encounterRegion;
     if (pristineSpecies.has(sprite.id)) return 'grove';
     if (sprite.alignment === 'Pristine') return 'grove';
     if (sprite.alignment === 'Stained') return 'rift';

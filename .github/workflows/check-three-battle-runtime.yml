@@ -8,6 +8,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: node scripts/reconcile-species-v28.mjs --check
+      - run: node studio/tools/reconstruct-species-index.mjs --check
       - run: node --test tests/three-battle-runtime.test.mjs
       - run: node studio/tools/generate-production-game-data.mjs --check
       - run: node studio/tools/generate-runtime-type-chart.mjs --check

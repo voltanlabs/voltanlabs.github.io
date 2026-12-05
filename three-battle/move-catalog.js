@@ -44,7 +44,9 @@
     const existing = (window.THREE_BATTLE_DATA?.moves || []).filter(move => move.id !== 'signal-strike' && move.learnedBy?.includes?.(id));
     const authored = (window.THREE_BATTLE_AUTHORED_MOVES || []).filter(move => move.learnedBy?.includes?.(id) || (move.learnedBy?.includes?.('*') && move.configuration === config));
     const selected = [], seen = new Set(), seenNames = new Set();
-    [...existing, ...authored, ...pool].forEach(move => { const name = String(move?.name || '').trim().toLowerCase(); if (move && !seen.has(move.id) && !seenNames.has(name) && selected.length < 3) { seen.add(move.id); seenNames.add(name); selected.push(move); } });
+    // Preserve the existing generic signal moves if a canonical configuration lacks authored moves.
+    const generic = extras.filter(move => move.configuration === 'Unassigned');
+    [...existing, ...authored, ...pool, ...generic].forEach(move => { const name = String(move?.name || '').trim().toLowerCase(); if (move && !seen.has(move.id) && !seenNames.has(name) && selected.length < 3) { seen.add(move.id); seenNames.add(name); selected.push(move); } });
     return [basic, ...selected];
   }
   window.THREE_BATTLE_MOVE_CATALOG = catalog;

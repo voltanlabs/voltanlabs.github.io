@@ -16,7 +16,7 @@ Production entry: `three-battle/index.html`. The original v4 runtime is a separa
 | Battle status | battle-status.js; status-effects.js | boundary requires audit |
 | Battle rendering | battle-render.js / renderBattleView | imported by main |
 | Profile boundary | session.js / DataByteSession | documented owner; overrides below |
-| Instance persistence and stats | instance-storage.js / session overrides | active implementation |
+| Instance persistence and stats | instance-storage.js / session overrides | active implementation; refresh species metadata by stable ID without changing UID or numeric progression |
 | Evolution timing | species-progression.js / DataByteProgressionData | confirmed API |
 | Evolution transaction | evolution-gate.js / evolutionPreview, evolve | overrides session; direct writes |
 | Party handoff | party-handoff.js / setStarter | compatibility override; direct writes |
@@ -27,7 +27,7 @@ Production entry: `three-battle/index.html`. The original v4 runtime is a separa
 | Reward settlement | battle-rewards.js / DataByteBattleRewards | confirmed API |
 | Reward presentation | reward-flow.js | polling compatibility layer; conflict |
 | Coin spending | capture-coins.js / spendCoin wrapper | compatibility guard plus modal observer |
-| Species data | data/runtime-data.js + roster-loader.js + data/species.json | merged; existing sprite wins |
+| Species data | data/runtime-data.js + roster-loader.js + data/species.json | catalog metadata wins; bundled sprite/color retained; V28 reconciliation script owns authored metadata projection |
 | Move data | data/moves.json, authored-moves.js, move-catalog.js | precedence audit pending |
 | Configuration chart | studio/databytesprites/type-chart.json; data/type-chart.generated.js | documented source and offline fallback |
 | Public Dex | ../assets/public-dex.js | separate read-only consumer of species.json; compare effective game sprites |
@@ -48,14 +48,14 @@ Production entry: `three-battle/index.html`. The original v4 runtime is a separa
 1. `data/runtime-data.js` (classic)
 2. `status-effects.js?v=status-runtime-2` (classic)
 3. `authored-moves.js?v=authored-family-moves-1` (classic)
-4. `move-catalog.js?v=move-catalog-62` (classic)
+4. `move-catalog.js?v=v28-move-fallback-1` (classic)
 5. `move-effects.js?v=battle-flow-2` (classic)
 6. `battle-guards.js?v=fainted-capture-1` (classic)
 7. `reward-flow.js?v=reward-flow-1` (classic)
-8. `roster-loader.js?v=roster-v3` (classic)
+8. `roster-loader.js?v=v28-metadata-1` (classic)
 9. `session.js?v=profile-session-2` (classic)
 10. `species-progression.js?v=wild-form-gates-1` (classic)
-11. `instance-storage.js?v=save-normalization-1` (classic)
+11. `instance-storage.js?v=v28-metadata-1` (classic)
 12. `evolution-gate.js?v=upgrade-result-1` (classic)
 13. `party-handoff.js?v=preserve-hp-handoff-1` (classic)
 14. `storage-sync.js?v=party-xp-merge-2` (classic)
@@ -79,15 +79,15 @@ Production entry: `three-battle/index.html`. The original v4 runtime is a separa
 32. `recovery.js?v=signal-reboot-3` (classic)
 33. `encounter.js?v=permanent-species-codes-1` (classic)
 34. `dex-ui.js?v=dex-instance-count-1` (classic)
-35. `dex-details.js?v=permanent-species-codes-1` (classic)
+35. `dex-details.js?v=v28-metadata-1` (classic)
 36. `regions.js?v=region-level-gates-1` (classic)
-37. `region-encounters.js?v=permanent-species-codes-1` (classic)
+37. `region-encounters.js?v=v28-regions-1` (classic)
 38. `events.js?v=profile-events-1` (classic)
 39. `reward-history.js?v=reward-xp-stages-1` (classic)
 40. `world-map.js?v=region-level-gates-1` (classic)
 41. `discovery-codes.js?v=permanent-species-codes-1` (classic)
 42. `starter.js?v=starter-preview-1` (classic)
-43. `slots-ui.js?v=instance-deploy-3` (classic)
+43. `slots-ui.js?v=v28-metadata-1` (classic)
 44. `switch-ui.js?v=switch-instance-4` (classic)
 45. `os-nav.js?v=items-popup` (classic)
 46. `save-tools.js?v=save-safety-1` (classic)

@@ -61,7 +61,7 @@
       <p>${detail.description}</p>
       <div class="party-info-stats">
         <span>HP <b>${detail.hp} / ${detail.maxHp}</b></span>
-        <span>TYPE <b>${detail.type || detail.configuration || 'Unassigned'}</b></span>
+        <span>TYPE <b>${detail.configurations?.join(' / ') || detail.primaryConfiguration || detail.type || detail.configuration || 'Unassigned'}</b></span>
         <span>ALIGNMENT <b>${detail.alignment || 'Unassigned'}</b></span>
         <span>UPGRADE <b>${detail.upgrade}</b></span>
         <span>LEVEL <b>${detail.level}</b></span>

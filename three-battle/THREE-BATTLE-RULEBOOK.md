@@ -13,6 +13,9 @@ This is the working rulebook for the standalone `three-battle` game. It is the s
 ## 2. Identity and storage
 
 - `species ID` identifies the species definition: moves, lore, sprite, alignment, rarity, family, and configuration.
+- V28 authored metadata is projected onto the existing 83 playable species by `scripts/reconcile-species-v28.mjs`; Dex numbers, display names, lore, classification, configurations and Version labels follow the registry. Stable IDs, instance UID, numeric upgrade state, rarity, authored capture parameters and sprite paths are unchanged. The 45 unactivated records remain draft.
+- Multi-alignment definitions retain all authored alignments. Scorpytwo and Scorpyus retain their existing Stained active alignment; Gem-N-Eye remains Unassigned in combat until its dual-alignment rule is defined. Dex views display the authored set.
+- Existing regional membership is preserved in each catalog record's encounterRegion (audited from the pre-V28 active loader), not inferred again from corrected alignment. New regional design and Version Upgrade mechanics remain separate audits. Where no specialized move pool exists, the existing generic Signal moves fill the available slots; no authored move is replaced.
 - `uid` identifies one owned instance and is the preferred key for HP, XP, stats, crit, switching, deleting, upgrading, and storage operations.
 - A species may be caught multiple times. Each catch receives a new UID and independent rolls.
 - The party has five active slots. Extra catches go to the repository.

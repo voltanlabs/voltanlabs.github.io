@@ -614,7 +614,10 @@ function buildSpeciesDocument({
         "/three-battle/data/species.json",
 
       moveReferences:
-        "/studio/databytesprites/moves.json"
+        "/studio/databytesprites/moves.json",
+
+      authoredMetadata:
+        "/studio/databytesprites/species-registry.v28.json"
     },
 
     model: {
