@@ -439,12 +439,12 @@
       {
         "name": "Version Upgrade timing and eligibility",
         "implementation": "species-progression.js / DataByteProgressionData.ownedUpgradeFor",
-        "status": "41 retained XP paths; Landline combination pending"
+        "status": "41 retained XP paths; Landline combination active; conflicting XP path blocked"
       },
       {
         "name": "Version Upgrade transaction",
         "implementation": "evolution-gate.js / evolutionPreview, evolve; instance-storage.js / commitVersionUpgrade",
-        "status": "exact UID gate; one persistence owner for party, slots and repository"
+        "status": "exact UID and combination confirmation gate; journaled seven-instance consumption by storage owner"
       },
       {
         "name": "Party handoff",

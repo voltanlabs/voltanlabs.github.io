@@ -2,6 +2,20 @@
   const session = window.DataByteSession;
   if (!session || session.__instanceStorage) return;
   const PARTY_KEY = 'vl_three_battle_party', SLOTS_KEY = 'vl_three_battle_slots', REPO_KEY = 'vl_three_battle_repository';
+  const UPGRADE_JOURNAL = 'vl_three_battle_upgrade_journal';
+  // Replay a confirmed destructive combination after an interrupted mirror write.
+  function recoverUpgrade() {
+    const raw = localStorage.getItem(UPGRADE_JOURNAL);
+    if (raw === null) return;
+    const journal = JSON.parse(raw);
+    if (journal.version !== 1 || !Array.isArray(journal.slots) || journal.slots.length !== 5 || !Array.isArray(journal.repository)
+        || (journal.starter !== null && typeof journal.starter !== 'string')) throw Error('Invalid upgrade journal');
+    localStorage.setItem(SLOTS_KEY, JSON.stringify(journal.slots));
+    localStorage.setItem(PARTY_KEY, JSON.stringify(journal.slots.filter(Boolean)));
+    localStorage.setItem(REPO_KEY, JSON.stringify(journal.repository));
+    if (journal.starter !== null) localStorage.setItem('vl_three_battle_starter', journal.starter);
+    localStorage.removeItem(UPGRADE_JOURNAL);
+  }
   // Temporary ceiling for wild stat generation only. Owned instances may grow beyond it.
   const WILD_STAT_CEILING = 160;
   const uid = item => item?.uid || item?.id || '';
@@ -54,12 +68,15 @@
   };
   const normalizeInstance = item => { const next = { ...item }; next.xp = totalBytes(next.xp); next.byteOrigins = byteOriginsFor(next); next.level = session.spriteProgress?.(next)?.level || 1; next.captureHp = Math.max(1, Number(next.captureHp) || Math.min(100, Number(next.maxHp) || 100)); next.maxHp = progressionFor(next).maxHp; next.hp = Math.min(next.maxHp, Math.max(0, Number(next.hp ?? next.maxHp))); next.statRolls = statRollsFor(next); next.stats = statsFor(next); next.statsVersion = 3; return syncSpeciesMetadata(next); };
   const read = (key, prefix) => {
+    recoverUpgrade();
     let list; try { list = JSON.parse(localStorage.getItem(key) || '[]'); } catch { list = []; }
     if (!Array.isArray(list)) list = [];
     let changed = false; const used = new Set();
+    // A repeated explicit Landline UID is ambiguous, not another captured Landline.
+    const landlineUids = new Set(list.filter(item => item?.id === 'landline' && item.uid).map(item => item.uid));
     list = list.filter(Boolean).map((item, index) => {
       const next = { ...item };
-      if (!next.uid || used.has(next.uid)) { next.uid = `${next.id || 'databyte'}-${prefix}-${index + 1}`; changed = true; }
+      if (!next.uid || (used.has(next.uid) && !landlineUids.has(next.uid))) { next.uid = `${next.id || 'databyte'}-${prefix}-${index + 1}`; changed = true; }
       const normalized = normalizeInstance(next); if (JSON.stringify(normalized) !== JSON.stringify(next)) changed = true;
       Object.assign(next, normalized);
       used.add(next.uid); return next;
@@ -70,6 +87,7 @@
   const party = () => read(PARTY_KEY, 'party');
   const repository = () => read(REPO_KEY, 'repo');
   const slots = () => {
+    recoverUpgrade();
     let list; try { list = JSON.parse(localStorage.getItem(SLOTS_KEY) || 'null'); } catch { list = null; }
     const legacy = party();
     if (!Array.isArray(list)) list = legacy;
@@ -99,6 +117,7 @@
     return normalized;
   };
   const save = (active, stored) => {
+    recoverUpgrade();
     const normalized = Array.from({ length: 5 }, (_, index) => active[index] || null);
     localStorage.setItem(SLOTS_KEY, JSON.stringify(normalized));
     localStorage.setItem(PARTY_KEY, JSON.stringify(normalized.filter(Boolean)));
@@ -158,11 +177,38 @@
   function swapSlots(a, b) { const active = slots(); if (a === b || (a === 0 && active[b] && Number(active[b].hp ?? 100) <= 0) || (b === 0 && active[a] && Number(active[a].hp ?? 100) <= 0)) return false; [active[a], active[b]] = [active[b], active[a]]; save(active, repository()); setStarter(active[0]?.uid || ''); return true; }
   function assignSlot(index, id) { const active = slots(), stored = repository(), repoIndex = stored.findIndex(item => uid(item) === id || item.id === id); if (repoIndex < 0 || (index === 0 && Number(stored[repoIndex].hp ?? 100) <= 0)) return false; const old = active[index]; active[index] = stored.splice(repoIndex, 1)[0]; if (old) stored.push(old); save(active, stored); if (index === 0) setStarter(active[0].uid); return true; }
   function deleteInstance(id) { const active = slots(), stored = repository(), key = id, exists = [...active, ...stored].some(item => item && (uid(item) === key || item.id === id)); if (!exists) return false; const wasLead = starter() === key, nextActive = active.map(item => item && (uid(item) === key || item.id === id) ? null : item), nextStored = stored.filter(item => !(uid(item) === key || item.id === id)); save(nextActive, nextStored); if (wasLead) { const replacement = nextActive.find(item => item && Number(item.hp ?? 100) > 0); if (replacement) setStarter(uid(replacement)); else localStorage.removeItem('vl_three_battle_starter'); } window.dispatchEvent(new CustomEvent('databyte:party-updated')); return true; }
-  // Persistence owner: update the exact stored instance and all slot mirrors together.
-  function commitVersionUpgrade(instanceId, expectedSpeciesId, source, stage) {
+  // Only distinct, additional repository instances qualify; lowest Bytes first, then UID.
+  function combinationPlan(instanceId, active, stored, rule) {
+    const all = [...active, ...stored].filter(Boolean), counts = new Map();
+    for (const item of all) counts.set(uid(item), (counts.get(uid(item)) || 0) + 1);
+    const selected = all.find(item => uid(item) === instanceId);
+    if (!selected || counts.get(instanceId) !== 1) return { ok: false, reason: 'ambiguous-instance' };
+    const eligible = stored.filter(item => uid(item) !== instanceId && item.id === rule.storedSpeciesId && counts.get(uid(item)) === 1)
+      .sort((a, b) => a.xp - b.xp || (uid(a) < uid(b) ? -1 : uid(a) > uid(b) ? 1 : 0));
+    const consumed = eligible.slice(0, rule.storedQuantity).map(item => ({ uid: uid(item), xp: item.xp, level: item.level }));
+    const ready = consumed.length === rule.storedQuantity;
+    const confirmation = ready ? JSON.stringify([rule.ruleId, instanceId, active.some(item => uid(item) === instanceId), consumed]) : null;
+    return { ok: ready, reason: ready ? null : 'requires-stored-landlines', available: eligible.length, consumed, confirmation };
+  }
+  function previewCombination(instanceId) {
+    const active = session.slots(), stored = repository();
+    const item = [...active, ...stored].find(entry => uid(entry) === instanceId);
+    const rule = window.DataByteProgressionData?.ownedUpgradeFor?.(item?.id)?.combination;
+    return rule ? combinationPlan(instanceId, active, stored, rule) : { ok: false, reason: 'no-combination' };
+  }
+  // Persistence owner: revalidate the live rule and confirmation before any destructive write.
+  function commitVersionUpgrade(instanceId, expectedSpeciesId, source, stage, confirmation) {
     const active = session.slots(), stored = repository();
     const matches = [...active, ...stored].filter(item => item && uid(item) === instanceId);
     if (matches.length !== 1 || matches[0].id !== expectedSpeciesId || !source?.id || !source.sprite) return { ok: false, reason: 'stale-upgrade' };
+    const rule = window.DataByteProgressionData?.ownedUpgradeFor?.(expectedSpeciesId);
+    const canonicalSource = session.roster?.().find(entry => entry.id === rule?.nextId);
+    if (!canonicalSource?.sprite || source.id !== rule.nextId || stage !== rule.from + 2 || rule.reason) return { ok: false, reason: 'stale-upgrade' };
+    source = canonicalSource;
+    const combination = rule.combination ? combinationPlan(instanceId, active, stored, rule.combination) : null;
+    if (combination && (!combination.ok || !confirmation || confirmation !== combination.confirmation)) return { ok: false, reason: combination.ok ? 'stale-confirmation' : combination.reason };
+    if (!combination && confirmation != null) return { ok: false, reason: 'stale-confirmation' };
+    if (!combination && session.spriteProgress(matches[0]).xp < rule.required) return { ok: false, reason: 'requires-xp' };
     const item = matches[0], wasLead = starter() === instanceId || (starter() === expectedSpeciesId && uid(active[0]) === instanceId);
     const hpRatio = Number(item.maxHp) > 0 ? Math.max(0, Math.min(1, Number(item.hp || 0) / Number(item.maxHp))) : 1;
     const upgraded = normalizeInstance({ ...item, ...source, uid: item.uid, sprite: source.sprite.startsWith('./') ? source.sprite : './data/sprites/' + source.sprite,
@@ -170,13 +216,23 @@
       wildInstance: false, upgrade: stage, version: stage });
     upgraded.hp = Math.round(upgraded.maxHp * hpRatio);
     Object.assign(item, upgraded);
-    save(active, stored);
-    if (wasLead) localStorage.setItem('vl_three_battle_starter', instanceId);
+    if (combination) {
+      const consumedIds = new Set(combination.consumed.map(entry => entry.uid));
+      const journal = { version: 1, slots: active, repository: stored.filter(entry => !consumedIds.has(uid(entry))), starter: wasLead ? instanceId : null };
+      try { localStorage.setItem(UPGRADE_JOURNAL, JSON.stringify(journal)); }
+      catch { return { ok: false, reason: 'storage-unavailable' }; }
+      try { recoverUpgrade(); }
+      catch { return { ok: false, reason: 'upgrade-recovery-pending' }; }
+    } else {
+      save(active, stored);
+      if (wasLead) localStorage.setItem('vl_three_battle_starter', instanceId);
+    }
     if (wasLead) window.dispatchEvent(new CustomEvent('databyte:starter-updated', { detail: { id: upgraded.id, uid: instanceId } }));
     window.dispatchEvent(new CustomEvent('databyte:evolved', { detail: { from: instanceId, to: upgraded.id } }));
     window.dispatchEvent(new CustomEvent('databyte:party-updated'));
-    return { ok: true, from: expectedSpeciesId, to: instanceId, speciesTo: upgraded.id, xp: upgraded.xp, upgrade: stage };
+    return { ok: true, from: expectedSpeciesId, to: instanceId, speciesTo: upgraded.id, xp: upgraded.xp, upgrade: stage, consumed: combination?.consumed.map(entry => entry.uid) || [] };
   }
   function importSave(payload) { let data = payload; try { if (typeof payload === 'string') data = JSON.parse(payload); } catch { return { ok: false, reason: 'invalid-json' }; } if (!data || !Array.isArray(data.party) || !Array.isArray(data.repository)) return { ok: false, reason: 'invalid-save' }; const normalize = (list, prefix) => { const used = new Set(); return list.filter(Boolean).map((item, index) => { const next = { ...item, uid: item.uid || `${item.id || 'databyte'}-${prefix}-${index + 1}` }; while (used.has(next.uid)) next.uid = makeUid(next.id); used.add(next.uid); return normalizeInstance(next); }); }; const active = normalize(data.party, 'import-party').slice(0, 5), stored = normalize(data.repository, 'import-repo').filter(item => !active.some(entry => uid(entry) === uid(item))); const placement = Array(5).fill(null), placed = new Set(); if (Array.isArray(data.slots)) for (let i = 0; i < 5; i++) { const match = active.find(item => item.uid === data.slots[i]?.uid && !placed.has(item.uid)); if (match) { placement[i] = match; placed.add(match.uid); } } for (const item of active) if (!placed.has(item.uid)) placement[placement.indexOf(null)] = item; save(placement, stored); const requested = data.starter || ''; const lead = active.find(item => uid(item) === requested || item.id === requested); if (lead && Number(lead.hp ?? 100) > 0) localStorage.setItem('vl_three_battle_starter', uid(lead)); else localStorage.removeItem('vl_three_battle_starter'); window.dispatchEvent(new CustomEvent('databyte:party-updated')); window.dispatchEvent(new CustomEvent('databyte:dex-updated')); return { ok: true }; }
-    session.party = party; session.repository = repository; session.slots = slots; session.starter = starter; session.setStarter = setStarter; session.setLead = setLead; session.updateHp = updateHp; session.addSpriteBytes = addSpriteBytes; session.addSpriteXp = addSpriteBytes; session.byteProgress = byteProgress; session.capture = capture; session.store = store; session.storeSlot = storeSlot; session.deploy = deploy; session.swapSlots = swapSlots; session.assignSlot = assignSlot; session.deleteInstance = deleteInstance; session.importSave = importSave; session.identity = uid; session.createInstanceStats = statsFor; session.createWildInstance = createWildInstance; session.refreshInstance = normalizeInstance; session.commitVersionUpgrade = commitVersionUpgrade; session.__instanceStorage = true;
+    session.party = party; session.repository = repository; session.slots = slots; session.starter = starter; session.setStarter = setStarter; session.setLead = setLead; session.updateHp = updateHp; session.addSpriteBytes = addSpriteBytes; session.addSpriteXp = addSpriteBytes; session.byteProgress = byteProgress; session.capture = capture; session.store = store; session.storeSlot = storeSlot; session.deploy = deploy; session.swapSlots = swapSlots; session.assignSlot = assignSlot; session.deleteInstance = deleteInstance; session.importSave = importSave; session.identity = uid; session.createInstanceStats = statsFor; session.createWildInstance = createWildInstance; session.refreshInstance = normalizeInstance; session.previewCombination = previewCombination; session.commitVersionUpgrade = commitVersionUpgrade; session.__instanceStorage = true;
+  recoverUpgrade();
 })();

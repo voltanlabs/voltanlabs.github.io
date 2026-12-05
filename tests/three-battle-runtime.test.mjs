@@ -245,7 +245,7 @@ test('Version Upgrade preserves exact UID, stats, HP ratio, slot holes and perma
  localStorage.setItem('vl_three_battle_starter','lead');
  assert.equal(s.evolutionPreview('leovolt').reason,'ambiguous-instance');
  assert.equal(s.evolutionPreview('lead').ok,true);
- assert.equal(s.evolutionPreview('lan').reason,'pending-combination');
+ assert.equal(s.evolutionPreview('lan').reason,'requires-stored-landlines');
  assert.equal(s.evolve('lan','landline').ok,false);
  assert.equal(s.evolve('lead','leovolt').ok,true);
  const upgraded=s.slots()[0];
@@ -270,28 +270,29 @@ test('Version Upgrade fails closed for missing owner or target and preserves all
  let enabled=0,blocked=0;
  for(const chain of p.chains)for(let i=0;i<2;i++){
   const rule=p.ownedUpgradeFor(chain[i]);assert.equal(rule.nextId,chain[i+1]);
-  if(rule.reason){assert.equal(chain[i],'landline');assert.equal(rule.reason,'pending-combination');blocked++;}
+  if(rule.combination){assert.equal(chain[i],'landline');assert.equal(rule.combination.storedQuantity,7);assert.equal(rule.required,undefined);blocked++;}
   else {assert.equal(rule.required,p.evolutionXpFor(chain[0],i));assert.equal(rule.requiredLevel,p.evolutionLevelFor(chain[0],i));enabled++;}
  }
  assert.equal(enabled,41);assert.equal(blocked,1);
  assert.equal(p.wildMinAdminLevel({id:'octocable'}),30);assert.equal(p.wildMinAdminLevel({id:'fiberoptopus'}),65);
 });
 
-test('V31 canon validates confirmed requirements without enabling new runtime behavior',()=>{
+test('V31 canon enables only the implemented Landline combination',()=>{
  const registry=JSON.parse(read(resolve('studio/databytesprites/species-registry.v28.json')));
  const audit=JSON.parse(read(resolve('studio/databytesprites/version-upgrade-audit.json')));
  const live=JSON.parse(read(resolve(root,'data/species.json'))).species;
  assert.equal(registry.sourceVersion,'V31-Numbered');assert.equal(registry.species.length,128);
  assert.equal(live.length,83);assert.equal(validateRoster(registry,live.map(s=>s.id)).errors.length,0);
  assert.deepEqual(audit.progression,registry.progression);assert.equal(audit.summary.confirmedCanonRequirements,4);
- assert.equal(audit.summary.fullyConfirmedRules,1);assert.equal(audit.summary.activatedProposedRules,0);
- assert.equal(registry.upgrades.filter(x=>x.executionEnabled).length,0);
+ assert.equal(audit.summary.fullyConfirmedRules,1);assert.equal(audit.summary.activatedProposedRules,1);
+ assert.equal(registry.upgrades.filter(x=>x.executionEnabled).length,1);
  for(const change of [
   r=>r.progression.byteOrigin.dualConfigurationShare=[1,1],
   r=>r.upgrades.find(x=>x.id==='landline-octocable').conditions.storedQuantity=6,
   r=>r.upgrades.find(x=>x.id==='chickandidate-hen').conditions.configurationBytes.configuration='Acoustic',
   r=>r.upgrades.find(x=>x.id==='chickandidate-rooster').conditions.configurationBytes.minimumBytes=500,
-  r=>r.upgrades.find(x=>x.id==='landline-octocable').executionEnabled=true
+  r=>r.upgrades.find(x=>x.id==='landline-octocable').executionEnabled=false,
+  r=>r.upgrades.find(x=>x.id==='chickandidate-hen').executionEnabled=true
  ]){const invalid=structuredClone(registry);change(invalid);assert.ok(validateRoster(invalid).errors.length);}
 });
 
@@ -412,4 +413,85 @@ test('reward history retains actual Byte source and recipient without reattribut
  assert.equal(stored.length,2);assert.equal(stored[0].name,'Crowuption');assert.equal(stored[0].sourceSpeciesId,'crowuption');
  assert.equal(stored[0].lead,'uid-1');assert.equal(stored[0].byteOrigins.Acoustic,4.5);assert.equal(stored[0].xp,9);
  assert.equal(stored[1],existing);assert.equal(stored[1].spriteBytes,undefined);
+});
+
+function combinationFixture({storedSelected=false,count=8}={}){
+ const live=JSON.parse(read(resolve(root,'data/species.json'))).species;
+ const runtime=upgradeRuntime(live),{window,localStorage}=runtime,s=window.DataByteSession;
+ const make=(id,uid,xp)=>s.refreshInstance({...live.find(x=>x.id===id),uid,xp,byteOrigins:xp?{Analog:xp}:{},captureHp:80,hp:40,statRolls:{attack:60,defense:61,speed:62},stats:{crit:13}});
+ const selected=make('landline','selected',321),spare=make('leovolt','other',17);
+ const copies=Array.from({length:count},(_,i)=>make('landline','copy-'+i,i*10)).reverse();
+ const slots=[storedSelected?spare:selected,null,make('landline','party-copy',0),null,null];
+ const repo=[...copies,...(storedSelected?[selected]:[spare])];
+ localStorage.setItem('vl_three_battle_party',JSON.stringify(slots.filter(Boolean)));
+ localStorage.setItem('vl_three_battle_slots',JSON.stringify(slots));
+ localStorage.setItem('vl_three_battle_repository',JSON.stringify(repo));
+ localStorage.setItem('vl_three_battle_starter',slots[0].uid);
+ return {...runtime,s,selected,live};
+}
+test('Landline combination protects advanced copies, preserves selected instance and consumes exactly seven on confirmation',()=>{
+ for(const storedSelected of [false,true]){
+  const {s,selected}=combinationFixture({storedSelected});
+  const plan=s.evolutionPreview('selected');
+  assert.equal(plan.ok,true);assert.equal(plan.available,8);assert.equal(plan.required,undefined);
+  assert.equal(plan.consumed.map(x=>x.uid).join(','),'copy-0,copy-1,copy-2,copy-3,copy-4,copy-5,copy-6');
+  assert.equal(s.evolve('selected','landline').reason,'stale-confirmation');
+  assert.equal(s.commitVersionUpgrade('selected','landline',plan.next,2).ok,false);
+  assert.equal(s.repository().length,9);
+  const result=s.evolve('selected','landline',plan.confirmation);
+  assert.equal(result.ok,true);assert.equal(result.consumed.length,7);
+  const upgraded=(storedSelected?s.repository():s.slots()).find(x=>x?.uid==='selected');
+  assert.equal(upgraded.id,'octocable');assert.equal(upgraded.scanCode,'VL-DB038');assert.equal(upgraded.version,2);
+  assert.equal(upgraded.xp,321);assert.equal(upgraded.byteOrigins.Analog,321);assert.equal(upgraded.stats.crit,13);
+  assert.equal(JSON.stringify(upgraded.statRolls),JSON.stringify(selected.statRolls));
+  assert.equal(upgraded.hp,Math.round(upgraded.maxHp*selected.hp/selected.maxHp));
+  assert.equal(s.repository().length,2);assert.ok(s.repository().some(x=>x.uid==='copy-7'));
+  assert.equal(s.slots()[1],null);assert.equal(s.slots()[2].uid,'party-copy');
+  assert.equal(s.starter(),storedSelected?'other':'selected');
+  assert.equal(s.evolve('selected','landline',plan.confirmation).ok,false);
+  assert.equal(s.repository().length,2);
+ }
+});
+test('Landline combination rejects insufficient storage, repeated UIDs, and stale confirmation',()=>{
+ const {s,localStorage}=combinationFixture({storedSelected:true,count:6});
+ assert.equal(s.evolutionPreview('selected').reason,'requires-stored-landlines');
+ assert.equal(s.evolutionPreview('selected').available,6);
+ const {s:t,localStorage:storage}=combinationFixture();
+ const plan=t.evolutionPreview('selected');
+ // A selected copy that earns Bytes must not silently be replaced or destroyed.
+ assert.equal(t.addSpriteBytes('copy-0',100,'landline').ok,true);
+ assert.equal(t.evolve('selected','landline',plan.confirmation).reason,'stale-confirmation');
+ assert.equal(t.repository().length,9);
+ const repo=t.repository().filter(x=>x.uid!=='copy-7');
+ repo.push({...t.slots()[2]}); // same UID in party and repository isn't an additional instance
+ storage.setItem('vl_three_battle_repository',JSON.stringify(repo));
+ assert.equal(t.evolutionPreview('selected').available,7);
+ storage.setItem('vl_three_battle_repository',JSON.stringify(repo.filter(x=>x.uid!=='copy-6')));
+ assert.equal(t.evolutionPreview('selected').ok,false);
+ assert.equal(t.evolve('selected','landline',plan.confirmation).ok,false);
+ assert.equal(s.repository().length,7);
+ const duplicates=s.repository(); duplicates.push({...duplicates.find(x=>x.uid==='copy-0')});
+ localStorage.setItem('vl_three_battle_repository',JSON.stringify(duplicates));
+ assert.equal(s.evolutionPreview('selected').available,5);
+ assert.equal(s.evolutionPreview('selected').ok,false);
+});
+test('Landline confirmation is recoverable after interrupted persistence and reset clears journal',()=>{
+ const key='vl_three_battle_upgrade_journal';
+ const {s,localStorage,context}=combinationFixture();
+ const plan=s.evolutionPreview('selected'),write=localStorage.setItem;
+ localStorage.setItem=(k,v)=>{if(k===key)throw Error('quota');write(k,v)};
+ assert.equal(s.evolve('selected','landline',plan.confirmation).reason,'storage-unavailable');
+ localStorage.setItem=write;
+ assert.equal(s.repository().length,9);assert.equal(s.slots()[0].id,'landline');
+ let journalWritten=false;
+ localStorage.setItem=(k,v)=>{if(k===key)journalWritten=true;if(journalWritten&&k==='vl_three_battle_repository')throw Error('interrupted');write(k,v)};
+ assert.equal(s.evolve('selected','landline',plan.confirmation).reason,'upgrade-recovery-pending');
+ assert.ok(localStorage.getItem(key));
+ localStorage.setItem=write;
+ // Recover in a new storage owner, as on reload.
+ vm.runInContext('window.DataByteSession.__instanceStorage = false',context);
+ vm.runInContext(read(resolve(root,'instance-storage.js')),context);
+ assert.equal(localStorage.getItem(key),null);assert.equal(s.slots()[0].id,'octocable');assert.equal(s.repository().length,2);
+ assert.equal(s.evolve('selected','landline',plan.confirmation).ok,false);
+ localStorage.setItem(key,'{}');s.resetSave();assert.equal(localStorage.getItem(key),null);assert.equal(s.repository().length,0);
 });

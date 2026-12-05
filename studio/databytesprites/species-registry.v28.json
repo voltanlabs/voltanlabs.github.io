@@ -3550,7 +3550,7 @@
         "retainSelectedUid": true,
         "showOnlyWhenEligible": true
       },
-      "executionEnabled": false,
+      "executionEnabled": true,
       "canonStatus": "confirmed-combination"
     }
   ],
@@ -7709,7 +7709,7 @@
     }
   },
   "progression": {
-    "status": "confirmed-canon-not-runtime",
+    "status": "confirmed-canon-partially-implemented",
     "terminology": {
       "currency": "Bytecoins",
       "spriteContainer": "DataByteCoins",

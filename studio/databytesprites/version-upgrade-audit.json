@@ -3,7 +3,7 @@
   "scope": "production-static-upgrade-audit",
   "sourceVersion": "V31-Numbered",
   "progression": {
-    "status": "confirmed-canon-not-runtime",
+    "status": "confirmed-canon-partially-implemented",
     "terminology": {
       "currency": "Bytecoins",
       "spriteContainer": "DataByteCoins",
@@ -47,11 +47,12 @@
     "runtimeEdges": 42,
     "retainedXpEdges": 41,
     "blockedXpEdges": 1,
+    "activeCombinationEdges": 1,
     "proposedRules": 6,
     "confirmedCanonRequirements": 4,
     "fullyConfirmedRules": 1,
     "proposedRulesWithDraftEndpoints": 5,
-    "activatedProposedRules": 0,
+    "activatedProposedRules": 1,
     "productionSpecies": 83,
     "canonicalSpecies": 128
   },
@@ -280,11 +281,11 @@
       "input": "landline",
       "output": "octocable",
       "kind": "combination",
-      "status": "blocked-pending-combination-implementation",
+      "status": "implemented-combination-xp-path-blocked",
       "requiredLevel": null,
       "requiredXp": null,
       "canonicalRuleId": "landline-octocable",
-      "executionEnabled": false
+      "executionEnabled": true
     },
     {
       "input": "octocable",
@@ -650,10 +651,10 @@
         "retainSelectedUid": true,
         "showOnlyWhenEligible": true
       },
-      "executionEnabled": false,
+      "executionEnabled": true,
       "canonStatus": "confirmed-combination",
       "missingProductionIds": [],
-      "implementationStatus": "conflicting-xp-path-blocked"
+      "implementationStatus": "implemented-combination"
     }
   ],
   "reviewNotes": [
@@ -661,11 +662,11 @@
     "Retained runtime edges are observed production rules, not newly confirmed canon requirements.",
     "Canonical Version labels and runtime stage are distinct; no new linear routes inferred from shared family IDs, collections, lore, or Version labels.",
     "Pair separation, alternate alignment and material-source relationships are not executable upgrade rules without explicit transaction requirements.",
-    "V31 confirms seven stored Landlines consumed on confirmation; selected UID survives. No combination execution is enabled yet.",
+    "V31 confirms seven stored Landlines consumed on confirmation; selected UID survives. The Landline combination is implemented; the conflicting single-instance XP path remains blocked.",
     "Chickandidate outcomes require Acoustic or Spam Bytes respectively; thresholds remain pending.",
-    "V31 terminology and equal Configuration Byte distribution are authored canon, not runtime implementation.",
+    "Byte origin accumulation and battle reward attribution are implemented; final balancing decisions remain pending.",
     "FrigiDjinn coolant quantity and rare defeat source are preserved; drop probability, consumption and other requirements remain pending.",
-    "No draft species, combination, branching, conditional or special-form upgrades are activated. Existing owned forms remain valid."
+    "No draft species, branching, conditional or special-form upgrades are activated. Existing owned forms remain valid."
   ],
   "executionVerified": false,
   "gameplayReadinessVerified": false

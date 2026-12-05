@@ -41,14 +41,14 @@
     const id = typeof itemOrId === 'string' ? itemOrId : itemOrId?.id;
     return chains.find(chain => chain.includes(id)) || null;
   }
-  // V28 combination rules supersede the old single-instance XP transition.
+  // V31 combination supersedes the old single-instance XP transition.
   // Keep the historical chain for wild ADMIN gating and existing stage bonuses.
-  const pendingUpgradeEdges = { 'landline:octocable': 'landline-octocable' };
+  const combination = Object.freeze({ ruleId: 'landline-octocable', storedSpeciesId: 'landline', storedQuantity: 7 });
   function ownedUpgradeFor(id) {
     const chain = chainFor(id), from = chain?.indexOf(id) ?? -1;
     if (!chain || from < 0 || from >= chain.length - 1) return { reason: chain ? 'max-version' : 'no-evolution-data' };
-    const nextId = chain[from + 1], pendingRuleId = pendingUpgradeEdges[id + ':' + nextId];
-    if (pendingRuleId) return { from, nextId, pendingRuleId, reason: 'pending-combination' };
+    const nextId = chain[from + 1];
+    if (id === 'landline' && nextId === 'octocable') return { from, nextId, combination };
     return { from, nextId, required: evolutionXpFor(chain[0], from), requiredLevel: evolutionLevelFor(chain[0], from) };
   }
   function stageFor(item) {

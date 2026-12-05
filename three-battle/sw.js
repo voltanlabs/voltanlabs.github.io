@@ -1,4 +1,4 @@
-const CACHE = 'databyte-three-release-90';
+const CACHE = 'databyte-three-release-91';
 const CORE = [
   './party-handoff.js?v=preserve-hp-handoff-1',
   './starter.js?v=starter-preview-1',
@@ -6,10 +6,10 @@ const CORE = [
   './data/runtime-data.js', './data/species.json', './data/species.json?v=v28-metadata-1', './data/moves.json', './data/type-chart.generated.js',
   './vendor/three.module.js', './vendor/three.core.js', './battle-rules.js?v=battle-balance-5', '../studio/databytesprites/type-chart.json', './battle-state.js?v=battle-flow-2', './battle-status.js', './battle-render.js',
   './status-effects.js?v=status-runtime-2', './authored-moves.js?v=authored-family-moves-1', './move-catalog.js?v=v28-move-fallback-1', './move-effects.js?v=battle-flow-2', './battle-ai.js?v=battle-balance-2', './battle-guards.js?v=fainted-capture-1',
-  './reward-flow.js?v=reward-flow-1', './roster-loader.js?v=v28-metadata-1', './session.js?v=byte-progression-1', './species-progression.js?v=version-upgrade-1', './instance-storage.js?v=byte-progression-1', './evolution-gate.js?v=version-upgrade-1', './storage-sync.js?v=party-xp-merge-2', './profile-normalizer.js?v=profile-normalizer-1',
+  './reward-flow.js?v=reward-flow-1', './roster-loader.js?v=v28-metadata-1', './session.js?v=landline-combination-1', './species-progression.js?v=landline-combination-1', './instance-storage.js?v=landline-combination-1', './evolution-gate.js?v=landline-combination-1', './storage-sync.js?v=party-xp-merge-2', './profile-normalizer.js?v=profile-normalizer-1',
   './progression.js?v=progression-balance-1', './inventory.js?v=battle-item-turns-1', './capture-pressure.js?v=pressure-loop-3', './environment.js?v=signal-environments', './combat-effects.js?v=combat-motion-3', './move-info.js?v=long-press-info-3',
   './feedback.js?v=feedback-1', './capture-control.js?v=live-capture-2', './capture-coins.js?v=capture-balance-1', './encounter-code.js?v=code-identity-1', './stability-normalizer.js?v=stability-floor-1', './encounter-levels.js?v=admin-signal-level-1', './battle-levels.js?v=admin-signal-level-2', './battle-rewards.js?v=byte-rewards-1',
-  './missions.js?v=profile-missions-1', './recovery.js?v=signal-reboot-3', './encounter.js?v=permanent-species-codes-1', './dex-ui.js?v=collection-count-1', './dex-details.js?v=v28-metadata-1', './regions.js?v=region-level-gates-1', './region-encounters.js?v=v28-regions-1', './events.js?v=profile-events-1', './reward-history.js?v=byte-rewards-1', './world-map.js?v=region-level-gates-1', './discovery-codes.js?v=permanent-species-codes-1', './starter.js?v=paint-gate', './slots-ui.js?v=version-upgrade-1', './switch-ui.js?v=switch-instance-4', './os-nav.js?v=items-popup', './save-tools.js?v=save-safety-1', './pwa.js?v=release-0.1.13', './main.js?v=byte-rewards-1'
+  './missions.js?v=profile-missions-1', './recovery.js?v=signal-reboot-3', './encounter.js?v=permanent-species-codes-1', './dex-ui.js?v=collection-count-1', './dex-details.js?v=v28-metadata-1', './regions.js?v=region-level-gates-1', './region-encounters.js?v=v28-regions-1', './events.js?v=profile-events-1', './reward-history.js?v=byte-rewards-1', './world-map.js?v=region-level-gates-1', './discovery-codes.js?v=permanent-species-codes-1', './starter.js?v=paint-gate', './slots-ui.js?v=landline-combination-1', './switch-ui.js?v=switch-instance-4', './os-nav.js?v=items-popup', './save-tools.js?v=save-safety-1', './pwa.js?v=release-0.1.13', './main.js?v=byte-rewards-1'
 ];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting()));

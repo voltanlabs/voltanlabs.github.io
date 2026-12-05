@@ -38,7 +38,7 @@ export function validateRoster(doc, previousIds=[]){
  // V31 confirmed canon: validate the authored rule contract independently of runtime activation.
  if(doc.sourceVersion==="V31-Numbered"){
   const p=doc.progression, origin=p?.byteOrigin, terms=p?.terminology;
-  if(p?.status!=="confirmed-canon-not-runtime"||p.executionEnabled!==false||doc.runtimeActivation!==false)fail("V31 progression must not activate runtime");
+  if(p?.status!=="confirmed-canon-partially-implemented"||p.executionEnabled!==false||doc.runtimeActivation!==false)fail("V31 blanket activation must remain disabled");
   if(terms?.currency!=="Bytecoins"||terms?.spriteContainer!=="DataByteCoins"||terms?.experience!=="Bytes"||terms?.upgrade!=="VersionUpgrade")fail("Invalid V31 terminology");
   if(origin?.scope!=="individual-sprite"||origin.singleConfigurationShare!==1||JSON.stringify(origin.dualConfigurationShare)!=="[0.5,0.5]"||origin.conserveTotal!==true||origin.legacyXpOrigin!=="unknown")fail("Invalid V31 Byte origin conservation");
   if(!["fractionalHandling","rewardEvents","rewardAmounts","versionExperienceRates"].every(k=>origin?.[k]===null)||p?.simultaneousPathEligibility!==null)fail("Pending V31 progression decisions must remain unset");
@@ -48,8 +48,8 @@ export function validateRoster(doc, previousIds=[]){
    if(u?.inputs?.length!==1||u.inputs[0].speciesId!=="chickandidate"||u.inputs[0].quantity!==1||u?.outputs?.length!==1||u.outputs[0].speciesId!==target||u.outputs[0].quantity!==1||c?.configuration!==configuration||c.minimumBytes!==null||u.executionEnabled!==false)fail("Invalid V31 configuration requirement: "+id);
   }
   const u=byId.get("landline-octocable"),c=u?.conditions;
-  if(u?.kind!=="combination"||u.status!=="confirmed"||u.executionEnabled!==false||u.inputs?.length!==1||u.inputs[0].speciesId!=="landline"||u.inputs[0].quantity!==8||u.outputs?.length!==1||u.outputs[0].speciesId!=="octocable"||u.outputs[0].quantity!==1||c?.selectedSpeciesId!=="landline"||c.storedSpeciesId!=="landline"||c.storedQuantity!==7||c.location!=="repository"||c.consumeStoredOnConfirmation!==true||c.retainSelectedUid!==true||c.showOnlyWhenEligible!==true)fail("Invalid V31 Landline combination");
-  if(doc.upgrades.some(u=>u.executionEnabled!==false))fail("V31 special upgrades must remain inactive until implementation");
+  if(u?.kind!=="combination"||u.status!=="confirmed"||u.executionEnabled!==true||u.inputs?.length!==1||u.inputs[0].speciesId!=="landline"||u.inputs[0].quantity!==8||u.outputs?.length!==1||u.outputs[0].speciesId!=="octocable"||u.outputs[0].quantity!==1||c?.selectedSpeciesId!=="landline"||c.storedSpeciesId!=="landline"||c.storedQuantity!==7||c.location!=="repository"||c.consumeStoredOnConfirmation!==true||c.retainSelectedUid!==true||c.showOnlyWhenEligible!==true)fail("Invalid V31 Landline combination");
+  if(doc.upgrades.some(u=>u.executionEnabled!==(u.id==="landline-octocable")))fail("Only the implemented V31 Landline combination may be active");
  }
  for(const rel of doc.relationships){key(rel);if(!["rivalry","creator-of","material-source","breeding-pair","paired-counterpart","alternate-alignment","lore-association"].includes(rel.kind)||!refs([rel.from,rel.to]))fail("Invalid relationship: "+rel.id);}
  for(const c of doc.collections){key(c);if(!["western-zodiac","chinese-zodiac","legendary","thematic"].includes(c.kind)||!refs(c.members))fail("Invalid collection: "+c.id);}

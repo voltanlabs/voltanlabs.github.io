@@ -17,7 +17,7 @@ if(errors.length)throw new Error(errors.join('\n'));
 const canon=new Map(registry.species.map(s=>[s.id,s])), live=new Set(catalog.species.map(s=>s.id));
 const window={};vm.runInNewContext(await read(progressionPath),{window});
 const rules=window.DataByteProgressionData;
-const runtimeEdges=[], blockedIds=new Set();
+const runtimeEdges=[], combinationIds=new Set();
 for(const chain of rules.chains){
  for(let from=0;from<chain.length-1;from++){
   const input=chain[from],output=chain[from+1],plan=rules.ownedUpgradeFor(input);
@@ -25,29 +25,29 @@ for(const chain of rules.chains){
   const tiers=['Kilobyte','Megabyte','Gigabyte'];
   if(canon.get(input).version!==tiers[from]||canon.get(output).version!==tiers[from+1])throw Error('Version mismatch '+input+' -> '+output);
   const explicit=registry.upgrades.filter(u=>u.inputs.some(e=>e.speciesId===input)&&u.outputs.some(e=>e.speciesId===output));
-  if(explicit.some(u=>u.kind!=='linear')&&!plan.reason)throw Error('Special upgrade has an unexpected executable XP route: '+input+' -> '+output);
-  if(plan.reason){
-   if(!explicit.some(u=>u.id===plan.pendingRuleId))throw Error('Blocked edge lacks canonical rule '+input);
-   blockedIds.add(plan.pendingRuleId);
-  }else if(!Number.isFinite(plan.required)||plan.required<1)throw Error('Missing XP gate '+input);
-  runtimeEdges.push({input,output,kind:plan.reason?'combination':'linear',status:plan.reason?'blocked-pending-combination-implementation':'retained-production-rule',requiredLevel:plan.requiredLevel??null,requiredXp:plan.required??null,canonicalRuleId:plan.pendingRuleId??null,executionEnabled:!plan.reason});
+  if(plan.combination){
+   const u=explicit.find(u=>u.id===plan.combination.ruleId);
+   if(!u?.executionEnabled||u.kind!=='combination'||plan.combination.storedQuantity!==u.conditions.storedQuantity||plan.combination.storedSpeciesId!==u.conditions.storedSpeciesId||plan.required!==undefined)throw Error('Combination does not match canon '+input);
+   combinationIds.add(u.id);
+  }else if(explicit.some(u=>u.kind!=='linear')||plan.reason||!Number.isFinite(plan.required)||plan.required<1)throw Error('Invalid XP path '+input);
+  runtimeEdges.push({input,output,kind:plan.combination?'combination':'linear',status:plan.combination?'implemented-combination-xp-path-blocked':'retained-production-rule',requiredLevel:plan.requiredLevel??null,requiredXp:plan.required??null,canonicalRuleId:plan.combination?.ruleId??null,executionEnabled:true});
  }
 }
 const proposedRules=registry.upgrades.map(u=>{
  const endpoints=[...u.inputs,...u.outputs], missingProductionIds=[...new Set(endpoints.map(e=>e.speciesId).filter(id=>!live.has(id)))];
- if(u.executionEnabled!==false)throw Error('Authored upgrade execution flag needs implementation '+u.id);
- return {...u,missingProductionIds,implementationStatus:blockedIds.has(u.id)?'conflicting-xp-path-blocked':missingProductionIds.length?'draft-endpoints':'pending-implementation'};
+ if(u.executionEnabled!==combinationIds.has(u.id))throw Error('Authored upgrade execution flag needs implementation '+u.id);
+ return {...u,missingProductionIds,implementationStatus:combinationIds.has(u.id)?'implemented-combination':missingProductionIds.length?'draft-endpoints':'pending-implementation'};
 });
-const audit={schemaVersion:'1.0.0',scope:'production-static-upgrade-audit',sourceVersion:registry.sourceVersion,progression:registry.progression,sources:{registry:registryPath,catalog:catalogPath,progression:progressionPath,transaction:'/three-battle/evolution-gate.js',persistence:'/three-battle/instance-storage.js'},summary:{runtimeChains:rules.chains.length,runtimeEdges:runtimeEdges.length,retainedXpEdges:runtimeEdges.filter(e=>e.executionEnabled).length,blockedXpEdges:runtimeEdges.filter(e=>!e.executionEnabled).length,proposedRules:proposedRules.length,confirmedCanonRequirements:proposedRules.filter(e=>e.canonStatus?.startsWith('confirmed-')).length,fullyConfirmedRules:proposedRules.filter(e=>e.status==='confirmed').length,proposedRulesWithDraftEndpoints:proposedRules.filter(e=>e.missingProductionIds.length).length,activatedProposedRules:0,productionSpecies:live.size,canonicalSpecies:canon.size},runtimeEdges,proposedRules,reviewNotes:[
+const audit={schemaVersion:'1.0.0',scope:'production-static-upgrade-audit',sourceVersion:registry.sourceVersion,progression:registry.progression,sources:{registry:registryPath,catalog:catalogPath,progression:progressionPath,transaction:'/three-battle/evolution-gate.js',persistence:'/three-battle/instance-storage.js'},summary:{runtimeChains:rules.chains.length,runtimeEdges:runtimeEdges.length,retainedXpEdges:runtimeEdges.filter(e=>e.kind==="linear"&&e.executionEnabled).length,blockedXpEdges:combinationIds.size,activeCombinationEdges:combinationIds.size,proposedRules:proposedRules.length,confirmedCanonRequirements:proposedRules.filter(e=>e.canonStatus?.startsWith('confirmed-')).length,fullyConfirmedRules:proposedRules.filter(e=>e.status==='confirmed').length,proposedRulesWithDraftEndpoints:proposedRules.filter(e=>e.missingProductionIds.length).length,activatedProposedRules:combinationIds.size,productionSpecies:live.size,canonicalSpecies:canon.size},runtimeEdges,proposedRules,reviewNotes:[
  'Existing XP thresholds and wild ADMIN gates are retained except the conflicting single-Landline XP transition.',
  'Retained runtime edges are observed production rules, not newly confirmed canon requirements.',
  'Canonical Version labels and runtime stage are distinct; no new linear routes inferred from shared family IDs, collections, lore, or Version labels.',
  'Pair separation, alternate alignment and material-source relationships are not executable upgrade rules without explicit transaction requirements.',
- 'V31 confirms seven stored Landlines consumed on confirmation; selected UID survives. No combination execution is enabled yet.',
+ 'V31 confirms seven stored Landlines consumed on confirmation; selected UID survives. The Landline combination is implemented; the conflicting single-instance XP path remains blocked.',
  'Chickandidate outcomes require Acoustic or Spam Bytes respectively; thresholds remain pending.',
- 'V31 terminology and equal Configuration Byte distribution are authored canon, not runtime implementation.',
+ 'Byte origin accumulation and battle reward attribution are implemented; final balancing decisions remain pending.',
  'FrigiDjinn coolant quantity and rare defeat source are preserved; drop probability, consumption and other requirements remain pending.',
- 'No draft species, combination, branching, conditional or special-form upgrades are activated. Existing owned forms remain valid.'
+ 'No draft species, branching, conditional or special-form upgrades are activated. Existing owned forms remain valid.'
 ],executionVerified:false,gameplayReadinessVerified:false};
 const content=JSON.stringify(audit,null,2)+'\n', args=process.argv.slice(2);
 if(args.length!==1||!['--check','--write'].includes(args[0]))throw Error('Usage: audit-version-upgrades.mjs --check|--write');

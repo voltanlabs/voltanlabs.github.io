@@ -275,7 +275,7 @@
       "sourceVersionMatches",
       "progressionMatchesStaticAudit",
       "specialRulesMatchStaticAudit",
-      "executionDisabled"
+      "onlyImplementedLandlineRuleEnabled"
     ],
     "scope": "authored-canon-static-only"
   }
