@@ -20,11 +20,22 @@
       "stabilityEffect": -1,
       "downloadEffect": 4,
       "statusEffect": null,
-      "alignmentInteractions": {"Pristine": 0, "Stained": 0, "Null": 0},
+      "alignmentInteractions": {
+        "Pristine": 0,
+        "Stained": 0,
+        "Null": 0
+      },
       "learnVersion": "Kilobyte",
-      "tags": ["basic", "signal", "attack", "starter-safe"],
+      "tags": [
+        "basic",
+        "signal",
+        "attack",
+        "starter-safe"
+      ],
       "description": "A basic pulse through the surrounding signal field that every captured sprite can use until custom move sets are active.",
-      "learnedBy": ["*"],
+      "learnedBy": [
+        "*"
+      ],
       "version": "0.2.0"
     },
     {
@@ -37,12 +48,30 @@
       "accuracy": 95,
       "stabilityEffect": -1,
       "downloadEffect": 6,
-      "statusEffect": {"id": "charged", "chance": 20, "durationTurns": 2, "target": "self"},
-      "alignmentInteractions": {"Pristine": 2, "Stained": 0, "Null": -1},
+      "statusEffect": {
+        "id": "charged",
+        "chance": 20,
+        "durationTurns": 2,
+        "target": "self"
+      },
+      "alignmentInteractions": {
+        "Pristine": 2,
+        "Stained": 0,
+        "Null": -1
+      },
       "learnVersion": "Kilobyte",
-      "tags": ["leovolt", "voltricity", "physical", "charged"],
+      "tags": [
+        "leovolt",
+        "voltricity",
+        "physical",
+        "charged"
+      ],
       "description": "The user lunges through the signal field with a concentrated Voltricity charge.",
-      "learnedBy": ["leovolt", "leothor", "leozues"],
+      "learnedBy": [
+        "leovolt",
+        "leothor",
+        "leozues"
+      ],
       "version": "0.2.0"
     },
     {
@@ -55,12 +84,29 @@
       "accuracy": 100,
       "stabilityEffect": 0,
       "downloadEffect": 2,
-      "statusEffect": {"id": "guarded", "chance": 100, "durationTurns": 2, "target": "self"},
-      "alignmentInteractions": {"Pristine": 2, "Stained": 0, "Null": -1},
+      "statusEffect": {
+        "id": "guarded",
+        "chance": 100,
+        "durationTurns": 2,
+        "target": "self"
+      },
+      "alignmentInteractions": {
+        "Pristine": 2,
+        "Stained": 0,
+        "Null": -1
+      },
       "learnVersion": "Kilobyte",
-      "tags": ["screen", "guard", "defense", "display"],
+      "tags": [
+        "screen",
+        "guard",
+        "defense",
+        "display"
+      ],
       "description": "A hardened display barrier that improves defense and steadies scanner lock.",
-      "learnedBy": ["screensavior", "monitorman"],
+      "learnedBy": [
+        "screensavior",
+        "monitorman"
+      ],
       "version": "0.2.0"
     },
     {
@@ -73,12 +119,28 @@
       "accuracy": 92,
       "stabilityEffect": -1,
       "downloadEffect": 5,
-      "statusEffect": {"id": "misdirected", "chance": 25, "durationTurns": 2},
-      "alignmentInteractions": {"Pristine": 0, "Stained": 1, "Null": 1},
+      "statusEffect": {
+        "id": "misdirected",
+        "chance": 25,
+        "durationTurns": 2
+      },
+      "alignmentInteractions": {
+        "Pristine": 0,
+        "Stained": 1,
+        "Null": 1
+      },
       "learnVersion": "Kilobyte",
-      "tags": ["mirror", "reflection", "feint", "trick"],
+      "tags": [
+        "mirror",
+        "reflection",
+        "feint",
+        "trick"
+      ],
       "description": "A reflection-based strike that bends the target signal before impact.",
-      "learnedBy": ["displaydevil", "mirrormaster"],
+      "learnedBy": [
+        "displaydevil",
+        "mirrormaster"
+      ],
       "version": "0.2.0"
     },
     {
@@ -91,12 +153,29 @@
       "accuracy": 94,
       "stabilityEffect": -1,
       "downloadEffect": 5,
-      "statusEffect": {"id": "bound", "chance": 20, "durationTurns": 2},
-      "alignmentInteractions": {"Pristine": 0, "Stained": 0, "Null": 2},
+      "statusEffect": {
+        "id": "bound",
+        "chance": 20,
+        "durationTurns": 2
+      },
+      "alignmentInteractions": {
+        "Pristine": 0,
+        "Stained": 0,
+        "Null": 2
+      },
       "learnVersion": "Kilobyte",
-      "tags": ["crabician", "shell", "clamp", "mystic"],
+      "tags": [
+        "crabician",
+        "shell",
+        "clamp",
+        "mystic"
+      ],
       "description": "Crabician binds unstable code fragments with a mystic shell clamp.",
-      "learnedBy": ["crabician", "crabizard", "crabzaster"],
+      "learnedBy": [
+        "crabician",
+        "crabizard",
+        "crabzaster"
+      ],
       "version": "0.2.0"
     },
     {
@@ -109,31 +188,821 @@
       "accuracy": 90,
       "stabilityEffect": -2,
       "downloadEffect": 3,
-      "statusEffect": {"id": "infected", "chance": 30, "durationTurns": 3},
-      "alignmentInteractions": {"Pristine": 2, "Stained": 1, "Null": 0},
+      "statusEffect": {
+        "id": "infected",
+        "chance": 30,
+        "durationTurns": 3
+      },
+      "alignmentInteractions": {
+        "Pristine": 2,
+        "Stained": 1,
+        "Null": 0
+      },
       "learnVersion": "Kilobyte",
-      "tags": ["scorpyone", "sting", "malware", "infection"],
+      "tags": [
+        "scorpyone",
+        "sting",
+        "malware",
+        "infection"
+      ],
       "description": "A corrupted sting that inflicts heavy pressure but destabilizes the encounter signal.",
-      "learnedBy": ["scorpyone", "scorpytwo", "scorpyus"],
+      "learnedBy": [
+        "scorpyone",
+        "scorpytwo",
+        "scorpyus"
+      ],
       "version": "0.2.0"
     }
   ],
   "speciesMoveSets": [
-    {"speciesId":"leovolt","moves":["signal-strike","volt-pounce"]},
-    {"speciesId":"leothor","moves":["signal-strike","volt-pounce"]},
-    {"speciesId":"leozues","moves":["signal-strike","volt-pounce"]},
-    {"speciesId":"screensavior","moves":["signal-strike","screen-guard"]},
-    {"speciesId":"monitorman","moves":["signal-strike","screen-guard"]},
-    {"speciesId":"displaydevil","moves":["signal-strike","mirror-feint"]},
-    {"speciesId":"mirrormaster","moves":["signal-strike","mirror-feint"]},
-    {"speciesId":"crabician","moves":["signal-strike","shell-clamp"]},
-    {"speciesId":"crabizard","moves":["signal-strike","shell-clamp"]},
-    {"speciesId":"crabzaster","moves":["signal-strike","shell-clamp"]},
-    {"speciesId":"scorpyone","moves":["signal-strike","glitch-sting"]},
-    {"speciesId":"scorpytwo","moves":["signal-strike","glitch-sting"]},
-    {"speciesId":"scorpyus","moves":["signal-strike","glitch-sting"]}
+    {
+      "speciesId": "leovolt",
+      "moves": [
+        "signal-strike",
+        "volt-pounce",
+        "voltricity-arc-lash",
+        "voltricity-thunder-pounce"
+      ]
+    },
+    {
+      "speciesId": "leothor",
+      "moves": [
+        "signal-strike",
+        "volt-pounce",
+        "voltricity-circuit-roar",
+        "voltricity-static-rush"
+      ]
+    },
+    {
+      "speciesId": "leozues",
+      "moves": [
+        "signal-strike",
+        "volt-pounce",
+        "voltricity-neon-bolt",
+        "voltricity-storm-relay"
+      ]
+    },
+    {
+      "speciesId": "crabician",
+      "moves": [
+        "signal-strike",
+        "shell-clamp",
+        "mystic-shell-sigil",
+        "mystic-tide-rune"
+      ]
+    },
+    {
+      "speciesId": "crabizard",
+      "moves": [
+        "signal-strike",
+        "shell-clamp",
+        "mystic-moon-current",
+        "mystic-oracle-surge"
+      ]
+    },
+    {
+      "speciesId": "crabzaster",
+      "moves": [
+        "signal-strike",
+        "shell-clamp",
+        "mystic-mystic-undertow",
+        "mystic-depth-spiral"
+      ]
+    },
+    {
+      "speciesId": "scorpyone",
+      "moves": [
+        "signal-strike",
+        "alloy-chrome-sting",
+        "alloy-iron-lock",
+        "alloy-rivet-crash"
+      ]
+    },
+    {
+      "speciesId": "scorpytwo",
+      "moves": [
+        "signal-strike",
+        "glitch-sting-authored",
+        "alloy-magnetic-snare",
+        "alloy-steel-veil"
+      ]
+    },
+    {
+      "speciesId": "scorpyus",
+      "moves": [
+        "signal-strike",
+        "glitch-sting-authored",
+        "alloy-titan-pin",
+        "alloy-foundry-pulse"
+      ]
+    },
+    {
+      "speciesId": "kindlekid",
+      "moves": [
+        "signal-strike",
+        "thermal-ember-ram",
+        "thermal-heat-bloom",
+        "thermal-solar-flare"
+      ]
+    },
+    {
+      "speciesId": "gaseousgoat",
+      "moves": [
+        "signal-strike",
+        "solar-flare",
+        "thermal-cinder-charge",
+        "thermal-magma-circuit"
+      ]
+    },
+    {
+      "speciesId": "reactorram",
+      "moves": [
+        "signal-strike",
+        "solar-flare",
+        "thermal-radiant-horn",
+        "thermal-core-ignition"
+      ]
+    },
+    {
+      "speciesId": "swimpig",
+      "moves": [
+        "signal-strike",
+        "torrent-wave-crash",
+        "torrent-foam-frenzy",
+        "torrent-undertow-rush"
+      ]
+    },
+    {
+      "speciesId": "diveswine",
+      "moves": [
+        "signal-strike",
+        "undertow-rush",
+        "torrent-rain-relay",
+        "torrent-brine-burst"
+      ]
+    },
+    {
+      "speciesId": "porkfloat",
+      "moves": [
+        "signal-strike",
+        "undertow-rush",
+        "torrent-flood-gate",
+        "torrent-current-coil"
+      ]
+    },
+    {
+      "speciesId": "coincalf",
+      "moves": [
+        "signal-strike",
+        "financial-coin-toss",
+        "financial-market-crash",
+        "financial-bull-run"
+      ]
+    },
+    {
+      "speciesId": "cash-cow",
+      "moves": [
+        "signal-strike",
+        "market-crash",
+        "financial-compound-strike",
+        "financial-dividend-drain"
+      ]
+    },
+    {
+      "speciesId": "bankerbull",
+      "moves": [
+        "signal-strike",
+        "market-crash",
+        "financial-asset-shield",
+        "financial-vault-break"
+      ]
+    },
+    {
+      "speciesId": "crowupt",
+      "moves": [
+        "signal-strike",
+        "acoustic-echo-burst",
+        "acoustic-chorus-crash",
+        "acoustic-resonance-wave"
+      ]
+    },
+    {
+      "speciesId": "crowuption",
+      "moves": [
+        "signal-strike",
+        "acoustic-feedback-roar",
+        "acoustic-harmonic-link",
+        "acoustic-sonic-ward"
+      ]
+    },
+    {
+      "speciesId": "crowtastrophe",
+      "moves": [
+        "signal-strike",
+        "acoustic-overtone-break",
+        "acoustic-final-cadence",
+        "spam-viral-loop"
+      ]
+    },
+    {
+      "speciesId": "doughdawg",
+      "moves": [
+        "signal-strike",
+        "financial-coin-toss",
+        "financial-market-crash",
+        "financial-bull-run"
+      ]
+    },
+    {
+      "speciesId": "moneymutt",
+      "moves": [
+        "signal-strike",
+        "market-crash",
+        "financial-compound-strike",
+        "financial-dividend-drain"
+      ]
+    },
+    {
+      "speciesId": "hundredhound",
+      "moves": [
+        "signal-strike",
+        "market-crash",
+        "financial-asset-shield",
+        "financial-vault-break"
+      ]
+    },
+    {
+      "speciesId": "primateicore",
+      "moves": [
+        "signal-strike",
+        "acoustic-echo-burst",
+        "acoustic-chorus-crash",
+        "acoustic-resonance-wave"
+      ]
+    },
+    {
+      "speciesId": "primateican",
+      "moves": [
+        "signal-strike",
+        "acoustic-feedback-roar",
+        "acoustic-harmonic-link",
+        "acoustic-sonic-ward"
+      ]
+    },
+    {
+      "speciesId": "primateicon",
+      "moves": [
+        "signal-strike",
+        "acoustic-overtone-break",
+        "acoustic-final-cadence",
+        "neural-mind-overload"
+      ]
+    },
+    {
+      "speciesId": "clockadile",
+      "moves": [
+        "signal-strike",
+        "analog-dial-strike",
+        "analog-rotary-rush",
+        "analog-needle-drop"
+      ]
+    },
+    {
+      "speciesId": "aligatorithm",
+      "moves": [
+        "signal-strike",
+        "signal-scramble",
+        "analog-tape-loop",
+        "analog-phase-knob"
+      ]
+    },
+    {
+      "speciesId": "technogatorus",
+      "moves": [
+        "signal-strike",
+        "signal-scramble",
+        "analog-signal-drift",
+        "analog-master-clock"
+      ]
+    },
+    {
+      "speciesId": "fiscalfish",
+      "moves": [
+        "signal-strike",
+        "torrent-wave-crash",
+        "torrent-foam-frenzy",
+        "torrent-undertow-rush"
+      ]
+    },
+    {
+      "speciesId": "loanshark",
+      "moves": [
+        "signal-strike",
+        "undertow-rush",
+        "market-crash",
+        "torrent-rain-relay"
+      ]
+    },
+    {
+      "speciesId": "afkwhale",
+      "moves": [
+        "signal-strike",
+        "undertow-rush",
+        "market-crash",
+        "torrent-flood-gate"
+      ]
+    },
+    {
+      "speciesId": "prankcaller",
+      "moves": [
+        "signal-strike",
+        "spam-thread-swarm",
+        "spam-overflow",
+        "spam-cache-guard"
+      ]
+    },
+    {
+      "speciesId": "keyboardwarrior",
+      "moves": [
+        "signal-strike",
+        "spam-thread-swarm",
+        "spam-overflow",
+        "spam-cache-guard"
+      ]
+    },
+    {
+      "speciesId": "troll",
+      "moves": [
+        "signal-strike",
+        "spam-thread-swarm",
+        "spam-overflow",
+        "spam-cache-guard"
+      ]
+    },
+    {
+      "speciesId": "landline",
+      "moves": [
+        "signal-strike",
+        "analog-dial-strike",
+        "analog-rotary-rush",
+        "analog-needle-drop"
+      ]
+    },
+    {
+      "speciesId": "octocable",
+      "moves": [
+        "signal-strike",
+        "signal-scramble",
+        "analog-tape-loop",
+        "analog-phase-knob"
+      ]
+    },
+    {
+      "speciesId": "fiberoptopus",
+      "moves": [
+        "signal-strike",
+        "signal-scramble",
+        "analog-signal-drift",
+        "analog-master-clock"
+      ]
+    },
+    {
+      "speciesId": "cassettekid",
+      "moves": [
+        "signal-strike",
+        "signal-scramble",
+        "acoustic-feedback-roar",
+        "acoustic-harmonic-link"
+      ]
+    },
+    {
+      "speciesId": "diskdaddy",
+      "moves": [
+        "signal-strike",
+        "signal-scramble",
+        "acoustic-overtone-break",
+        "acoustic-final-cadence"
+      ]
+    },
+    {
+      "speciesId": "technoblin",
+      "moves": [
+        "signal-strike",
+        "malware-bug-bite",
+        "malware-corrupt-packet",
+        "malware-virus-rush"
+      ]
+    },
+    {
+      "speciesId": "technomoly",
+      "moves": [
+        "signal-strike",
+        "malware-trojan-strike",
+        "malware-data-drain",
+        "malware-quarantine-ward"
+      ]
+    },
+    {
+      "speciesId": "technareality",
+      "moves": [
+        "signal-strike",
+        "malware-kernel-crash",
+        "malware-system-corruption",
+        "quantum-probability-break"
+      ]
+    },
+    {
+      "speciesId": "glitchwyrm",
+      "moves": [
+        "signal-strike",
+        "spectral-wisp-lance",
+        "spectral-veil-break",
+        "malware-kernel-crash"
+      ]
+    },
+    {
+      "speciesId": "screensavior",
+      "moves": [
+        "signal-strike",
+        "screen-guard",
+        "alloy-magnetic-snare",
+        "alloy-steel-veil"
+      ]
+    },
+    {
+      "speciesId": "monitorman",
+      "moves": [
+        "signal-strike",
+        "screen-guard",
+        "alloy-titan-pin",
+        "alloy-foundry-pulse"
+      ]
+    },
+    {
+      "speciesId": "displaydevil",
+      "moves": [
+        "signal-strike",
+        "mirror-feint",
+        "spectral-prism-shift",
+        "spectral-haunt-loop"
+      ]
+    },
+    {
+      "speciesId": "mirrormaster",
+      "moves": [
+        "signal-strike",
+        "mirror-feint",
+        "spectral-wisp-lance",
+        "spectral-veil-break"
+      ]
+    },
+    {
+      "speciesId": "compressaur",
+      "moves": [
+        "signal-strike",
+        "cipher-root-access",
+        "cipher-master-key",
+        "quantum-probability-break"
+      ]
+    },
+    {
+      "speciesId": "pixelpigeon",
+      "moves": [
+        "signal-strike",
+        "signal-bloom",
+        "aether-cloud-thread",
+        "aether-skyline-pulse"
+      ]
+    },
+    {
+      "speciesId": "binarybear",
+      "moves": [
+        "signal-strike",
+        "neural-cortex-crash",
+        "neural-thought-drain",
+        "neural-neural-ward"
+      ]
+    },
+    {
+      "speciesId": "proxentity",
+      "moves": [
+        "signal-strike",
+        "quantum-qubit-pulse",
+        "quantum-phase-strike",
+        "quantum-entangle-rush"
+      ]
+    },
+    {
+      "speciesId": "proxsentience",
+      "moves": [
+        "signal-strike",
+        "spectral-wisp-lance",
+        "spectral-veil-break",
+        "quantum-probability-break"
+      ]
+    },
+    {
+      "speciesId": "gem-n-eye",
+      "moves": [
+        "signal-strike",
+        "celestial-galaxy-break",
+        "celestial-zenith-nova",
+        "celestial-nova-burst"
+      ]
+    },
+    {
+      "speciesId": "6-ela",
+      "moves": [
+        "signal-strike",
+        "organic-canopy-crash",
+        "organic-wild-kernel",
+        "organic-pack-rally"
+      ]
+    },
+    {
+      "speciesId": "pixelpup",
+      "moves": [
+        "signal-strike",
+        "organic-vine-lash",
+        "organic-verdant-rush",
+        "organic-thorn-volley"
+      ]
+    },
+    {
+      "speciesId": "wireframewolf",
+      "moves": [
+        "signal-strike",
+        "organic-pack-rally",
+        "organic-root-lock",
+        "organic-bark-guard"
+      ]
+    },
+    {
+      "speciesId": "lupinfinity",
+      "moves": [
+        "signal-strike",
+        "organic-canopy-crash",
+        "organic-wild-kernel",
+        "neural-mind-overload"
+      ]
+    },
+    {
+      "speciesId": "centaurcher",
+      "moves": [
+        "signal-strike",
+        "organic-vine-lash",
+        "organic-verdant-rush",
+        "organic-thorn-volley"
+      ]
+    },
+    {
+      "speciesId": "quiverandcolt",
+      "moves": [
+        "signal-strike",
+        "organic-pack-rally",
+        "organic-root-lock",
+        "organic-bark-guard"
+      ]
+    },
+    {
+      "speciesId": "kernel-coltquiver",
+      "moves": [
+        "signal-strike",
+        "organic-canopy-crash",
+        "organic-wild-kernel",
+        "cipher-root-access"
+      ]
+    },
+    {
+      "speciesId": "aquobit",
+      "moves": [
+        "signal-strike",
+        "signal-bloom",
+        "aether-cloud-thread",
+        "aether-skyline-pulse"
+      ]
+    },
+    {
+      "speciesId": "aquomid",
+      "moves": [
+        "signal-strike",
+        "undertow-rush",
+        "signal-bloom",
+        "torrent-rain-relay"
+      ]
+    },
+    {
+      "speciesId": "aquomead",
+      "moves": [
+        "signal-strike",
+        "undertow-rush",
+        "signal-bloom",
+        "torrent-flood-gate"
+      ]
+    },
+    {
+      "speciesId": "nullbot",
+      "moves": [
+        "signal-strike",
+        "alloy-chrome-sting",
+        "alloy-iron-lock",
+        "alloy-rivet-crash"
+      ]
+    },
+    {
+      "speciesId": "wifly",
+      "moves": [
+        "signal-strike",
+        "signal-bloom",
+        "voltricity-circuit-roar",
+        "voltricity-static-rush"
+      ]
+    },
+    {
+      "speciesId": "wikiwitch",
+      "moves": [
+        "signal-strike",
+        "shell-clamp",
+        "mystic-mystic-undertow",
+        "mystic-depth-spiral"
+      ]
+    },
+    {
+      "speciesId": "scorpbegin",
+      "moves": [
+        "signal-strike",
+        "malware-bug-bite",
+        "malware-corrupt-packet",
+        "malware-virus-rush"
+      ]
+    },
+    {
+      "speciesId": "scorprocess",
+      "moves": [
+        "signal-strike",
+        "cipher-lock-thread",
+        "cipher-decode-drain",
+        "cipher-cipher-guard"
+      ]
+    },
+    {
+      "speciesId": "scorpyend",
+      "moves": [
+        "signal-strike",
+        "cipher-root-access",
+        "cipher-master-key",
+        "malware-kernel-crash"
+      ]
+    },
+    {
+      "speciesId": "cranurse",
+      "moves": [
+        "signal-strike",
+        "mystic-shell-sigil",
+        "mystic-tide-rune",
+        "mystic-abyssal-clamp"
+      ]
+    },
+    {
+      "speciesId": "cradocter",
+      "moves": [
+        "signal-strike",
+        "shell-clamp",
+        "mystic-moon-current",
+        "mystic-oracle-surge"
+      ]
+    },
+    {
+      "speciesId": "crasurgen",
+      "moves": [
+        "signal-strike",
+        "shell-clamp",
+        "mystic-mystic-undertow",
+        "mystic-depth-spiral"
+      ]
+    },
+    {
+      "speciesId": "cralyric",
+      "moves": [
+        "signal-strike",
+        "spectral-phantom-feint",
+        "spectral-ghost-packet",
+        "spectral-echo-slice"
+      ]
+    },
+    {
+      "speciesId": "crachorus",
+      "moves": [
+        "signal-strike",
+        "spectral-prism-shift",
+        "spectral-haunt-loop",
+        "spectral-mirror-maze"
+      ]
+    },
+    {
+      "speciesId": "crasymphony",
+      "moves": [
+        "signal-strike",
+        "spectral-wisp-lance",
+        "spectral-veil-break",
+        "acoustic-overtone-break"
+      ]
+    },
+    {
+      "speciesId": "leorust",
+      "moves": [
+        "signal-strike",
+        "alloy-chrome-sting",
+        "alloy-iron-lock",
+        "alloy-rivet-crash"
+      ]
+    },
+    {
+      "speciesId": "leowreck",
+      "moves": [
+        "signal-strike",
+        "alloy-magnetic-snare",
+        "alloy-steel-veil",
+        "alloy-scrap-barrage"
+      ]
+    },
+    {
+      "speciesId": "leoruin",
+      "moves": [
+        "signal-strike",
+        "alloy-titan-pin",
+        "alloy-foundry-pulse",
+        "alloy-magnetic-snare"
+      ]
+    },
+    {
+      "speciesId": "leonot",
+      "moves": [
+        "signal-strike",
+        "spectral-phantom-feint",
+        "spectral-ghost-packet",
+        "spectral-echo-slice"
+      ]
+    },
+    {
+      "speciesId": "leonill",
+      "moves": [
+        "signal-strike",
+        "spectral-prism-shift",
+        "spectral-haunt-loop",
+        "spectral-mirror-maze"
+      ]
+    },
+    {
+      "speciesId": "leonone",
+      "moves": [
+        "signal-strike",
+        "spectral-wisp-lance",
+        "spectral-veil-break",
+        "spectral-prism-shift"
+      ]
+    }
   ],
-  "searchFields": ["id","name","moveType","configuration","powerClass","power","accuracy","stabilityEffect","downloadEffect","statusEffect","alignmentInteractions","learnVersion","tags","description","learnedBy","version"],
-  "commonIndexModel": {"recordType":"move","idField":"id","titleField":"name","typeField":"moveType","keywordFields":["configuration","powerClass","statusEffect","alignmentInteractions","learnVersion","tags","description","learnedBy"],"versionField":"version"},
-  "nextSystems": ["moveRuntimeMigration","statusEffectRuntime","versionMoveUnlocks","studioMoveEditor","battleConfigurationResolver"]
+  "searchFields": [
+    "id",
+    "name",
+    "moveType",
+    "configuration",
+    "powerClass",
+    "power",
+    "accuracy",
+    "stabilityEffect",
+    "downloadEffect",
+    "statusEffect",
+    "alignmentInteractions",
+    "learnVersion",
+    "tags",
+    "description",
+    "learnedBy",
+    "version"
+  ],
+  "commonIndexModel": {
+    "recordType": "move",
+    "idField": "id",
+    "titleField": "name",
+    "typeField": "moveType",
+    "keywordFields": [
+      "configuration",
+      "powerClass",
+      "statusEffect",
+      "alignmentInteractions",
+      "learnVersion",
+      "tags",
+      "description",
+      "learnedBy"
+    ],
+    "versionField": "version"
+  },
+  "nextSystems": [
+    "moveRuntimeMigration",
+    "statusEffectRuntime",
+    "versionMoveUnlocks",
+    "studioMoveEditor",
+    "battleConfigurationResolver"
+  ]
 }
