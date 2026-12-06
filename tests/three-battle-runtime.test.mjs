@@ -224,11 +224,18 @@ test('legacy owned metadata refreshes by stable ID without changing instance ide
  for(const owned of [session.party()[0],session.slots()[0],session.repository()[0],session.party()[0]]){
   assert.equal(owned.id,'doughdawg');assert.equal(owned.name,'PrizePuppy');assert.equal(owned.dex,'022');assert.equal(owned.canonicalVersion,'Kilobyte');
   assert.equal(owned.version,1);assert.equal(owned.upgrade,1);assert.equal(owned.xp,0);assert.equal(owned.hp,36);assert.equal(owned.maxHp,80);
-  assert.equal(owned.stats.crit,13);assert.equal(JSON.stringify(owned.statRolls),JSON.stringify(item.statRolls));assert.equal(owned.sprite,item.sprite);
+  assert.equal(owned.stats.crit,13);assertProfile(owned,{attack:0,defense:1,speed:2},live.find(x=>x.id===owned.id));assert.equal(owned.sprite,item.sprite);
  }
  assert.equal(session.party()[0].uid,'saved-dog');assert.equal(session.repository()[0].uid,'saved-dog-2');assert.equal(session.starter(),'saved-dog');
 });
 
+function assertProfile(instance, offsets, source){
+ assert.equal(JSON.stringify(instance.statOffsets),JSON.stringify(offsets));
+ for(const key of ['attack','defense','speed']){
+  assert.ok(Number.isInteger(instance.statOffsets[key])&&Math.abs(instance.statOffsets[key])<=6);
+  assert.equal(instance.statRolls[key],(source.battleStats?.[key]??60)+offsets[key]);
+ }
+}
 function upgradeRuntime(live){
  const result=codeRuntime(live);
  for(const file of ['instance-storage.js','evolution-gate.js','storage-sync.js'])vm.runInContext(read(resolve(root,file)),result.context);
@@ -252,7 +259,7 @@ test('Version Upgrade preserves exact UID, stats, HP ratio, slot holes and perma
  assert.equal(upgraded.id,'leothor');assert.equal(upgraded.uid,'lead');assert.equal(upgraded.scanCode,'VL-DB002');
  assert.equal(upgraded.version,2);assert.equal(upgraded.upgrade,2);assert.equal(upgraded.xp,lead.xp);assert.equal(upgraded.captureHp,lead.captureHp);
  assert.equal(upgraded.hp,Math.round(upgraded.maxHp*lead.hp/lead.maxHp));assert.equal(upgraded.stats.crit,13);
- assert.equal(JSON.stringify(upgraded.statRolls),JSON.stringify(lead.statRolls));
+ assertProfile(upgraded,lead.statOffsets,live.find(x=>x.id===upgraded.id));
  assert.equal(s.starter(),'lead');assert.equal(s.slots()[1],null);assert.equal(s.slots()[2].id,'leovolt');assert.equal(s.slots()[3].id,'landline');
  assert.equal(s.party()[0].id,'leothor');assert.equal(s.repository()[0].id,'leovolt');
  assert.equal(s.evolve('lead','leovolt').reason,'stale-upgrade');
@@ -433,7 +440,7 @@ function combinationFixture({storedSelected=false,count=8}={}){
 }
 test('Landline combination protects advanced copies, preserves selected instance and consumes exactly seven on confirmation',()=>{
  for(const storedSelected of [false,true]){
-  const {s,selected}=combinationFixture({storedSelected});
+  const {s,selected,live}=combinationFixture({storedSelected});
   const plan=s.evolutionPreview('selected');
   assert.equal(plan.ok,true);assert.equal(plan.available,8);assert.equal(plan.required,undefined);
   assert.equal(plan.consumed.map(x=>x.uid).join(','),'copy-0,copy-1,copy-2,copy-3,copy-4,copy-5,copy-6');
@@ -445,7 +452,7 @@ test('Landline combination protects advanced copies, preserves selected instance
   const upgraded=(storedSelected?s.repository():s.slots()).find(x=>x?.uid==='selected');
   assert.equal(upgraded.id,'octocable');assert.equal(upgraded.scanCode,'VL-DB038');assert.equal(upgraded.version,2);
   assert.equal(upgraded.xp,321);assert.equal(upgraded.byteOrigins.Analog,321);assert.equal(upgraded.stats.crit,13);
-  assert.equal(JSON.stringify(upgraded.statRolls),JSON.stringify(selected.statRolls));
+  assertProfile(upgraded,selected.statOffsets,live.find(x=>x.id===upgraded.id));
   assert.equal(upgraded.hp,Math.round(upgraded.maxHp*selected.hp/selected.maxHp));
   assert.equal(s.repository().length,2);assert.ok(s.repository().some(x=>x.uid==='copy-7'));
   assert.equal(s.slots()[1],null);assert.equal(s.slots()[2].uid,'party-copy');
@@ -554,7 +561,7 @@ test('Configuration branching requires an explicit target and bound confirmation
   const upgraded=(stored?s.repository():s.slots()).find(x=>x?.uid==='chick');
   assert.equal(upgraded.id,target);assert.equal(upgraded.scanCode,code);assert.equal(upgraded.xp,selected.xp);
   assert.equal(upgraded.byteOrigins.Acoustic,5000);assert.equal(upgraded.byteOrigins.Spam,5000);
-  assert.equal(JSON.stringify(upgraded.statRolls),JSON.stringify(selected.statRolls));
+  assertProfile(upgraded,selected.statOffsets,fixture.find(x=>x.id===upgraded.id));
   assert.equal(upgraded.hp,Math.round(upgraded.maxHp*selected.hp/selected.maxHp));
   assert.equal(s.starter(),stored?'other':'chick');assert.equal(s.repository().length,1);
   assert.equal(s.evolve('chick','chickandidate',plan.confirmation,target).ok,false);
@@ -702,9 +709,9 @@ test('Phase 6.2 old stored stages migrate once with identity, Bytes, rolls and H
   for(const [x,old,stage] of [[a,mb,2],[b,gb,3]]){
    assert.equal(x.uid,old.uid);assert.equal(x.id,old.id);assert.equal(x.version,1);assert.equal(x.upgrade,1);
    assert.equal(x.xp,100);assert.equal(x.level,2);assert.equal(x.captureHp,80);
-   assert.equal(JSON.stringify(x.byteOrigins),JSON.stringify(old.byteOrigins));assert.equal(JSON.stringify(x.statRolls),JSON.stringify(old.statRolls));
+   assert.equal(JSON.stringify(x.byteOrigins),JSON.stringify(old.byteOrigins));assertProfile(x,{attack:0,defense:1,speed:2},live.find(e=>e.id===x.id));
    assert.equal(x.stats.crit,13);assert.equal(x.appliedVersionStage,stage);assert.equal(x.maxHp,81+(stage-1)*50);
-   assert.equal(x.hp,Math.round(x.maxHp*old.hp/old.maxHp));assert.equal(x.stats.attack,61+(stage-1)*18);
+   assert.equal(x.hp,Math.round(x.maxHp*old.hp/old.maxHp));assert.equal(x.stats.attack,x.statRolls.attack+1+(stage-1)*18);
    assert.equal(s.evolutionPreview(x.uid).reason,'no-evolution-data');
   }
   assert.equal(s.starter(),mb.uid);
@@ -717,7 +724,14 @@ test('Phase 6.2 Gigabyte zodiac starter selection is exempt from wild ADMIN gati
   const {window}=upgradeRuntime(live),s=window.DataByteSession,p=window.DataByteProgressionData;
   const source=live.find(e=>e.id===id);assert.ok(source,id);
   assert.equal(p.wildEligible(source,0),false);assert.equal(s.setStarter(id),true);
-  const selected=s.slots()[0];assert.equal(selected.id,id);assert.equal(selected.appliedVersionStage,3);
-  assert.equal(selected.level,1);assert.equal(selected.xp,0);assert.equal(selected.hp,selected.maxHp);assert.equal(selected.maxHp,selected.captureHp+100);
+  const selected=s.slots()[0];assert.equal(selected.id,id);assert.equal(selected.appliedVersionStage,1);assert.equal(selected.starterOrigin,true);assert.equal(p.stageFor(source),3);
+  assert.equal(selected.level,1);assert.equal(selected.xp,0);assert.equal(selected.hp,selected.maxHp);assert.equal(selected.maxHp,selected.captureHp);
+  for(const [level,stage] of [[29,1],[30,2],[64,2],[65,3]]){
+   const next=s.refreshInstance({...selected,xp:50*(level-1)*level});
+   assert.equal(next.level,level);assert.equal(next.appliedVersionStage,stage);
+   assert.equal(next.maxHp,selected.captureHp+Math.round((level-1)*0.85)+(stage-1)*50);
+   assert.equal(next.stats.attack,Math.round(selected.statRolls.attack+(level-1)*0.85+(stage-1)*18));
+   assertProfile(next,selected.statOffsets,source);
+  }
  }
 });
