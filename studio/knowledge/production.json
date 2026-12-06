@@ -432,11 +432,11 @@
       {
         "name": "Profile boundary",
         "implementation": "session.js / DataByteSession",
-        "status": "documented owner; overrides below"
+        "status": "profile services and save export; instance APIs installed by instance-storage.js"
       },
       {
         "name": "Instance persistence and stats",
-        "implementation": "instance-storage.js / session overrides",
+        "implementation": "instance-storage.js / instance API installation",
         "status": "active; authored species bases, persistent offsets and starter-origin combat stages; stage/HP fraction migration preserves UID, numeric progression and Bytes"
       },
       {
@@ -461,18 +461,18 @@
       },
       {
         "name": "Party handoff",
-        "implementation": "party-handoff.js / setStarter",
-        "status": "compatibility override; direct writes"
+        "implementation": "instance-storage.js / setStarter, setLead",
+        "status": "canonical instance owner; verifies UID, HP and capacity"
       },
       {
         "name": "Slot reconciliation",
-        "implementation": "storage-sync.js / slots",
-        "status": "compatibility override; read writes storage"
+        "implementation": "instance-storage.js / slots",
+        "status": "canonical slot reconciliation; persists changed mirrors only"
       },
       {
         "name": "Profile cleanup",
-        "implementation": "profile-normalizer.js",
-        "status": "startup direct repository write"
+        "implementation": "instance-storage.js / startup reconciliation",
+        "status": "canonical instance owner; startup mirror deduplication"
       },
       {
         "name": "Encounter selection",
@@ -517,7 +517,7 @@
       {
         "name": "Offline deployment",
         "implementation": "pwa.js, sw.js, manifest.json",
-        "status": "release 95 / PWA 0.1.15; exact HTML and roster request cache URL coverage; live offline upgrade not certified"
+        "status": "release 96 / PWA 0.1.16; exact HTML and roster request cache URL coverage; live offline upgrade not certified"
       }
     ]
   }

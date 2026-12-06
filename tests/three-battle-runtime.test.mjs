@@ -102,7 +102,7 @@ function codeRuntime(species){
  const local=new Map(),listeners={};
  const localStorage={getItem:k=>local.get(k)??null,setItem:(k,v)=>local.set(k,String(v)),removeItem:k=>local.delete(k)};
  const window={THREE_BATTLE_DATA:{species},DataByteProgression:{xp:()=>Number(localStorage.getItem('test-xp'))||0},addEventListener:(name,fn)=>(listeners[name]??=[]).push(fn),dispatchEvent(){}};
- const context=vm.createContext({window,localStorage,document:{getElementById:()=>null},CustomEvent:class{}});
+ const context=vm.createContext({window,localStorage,document:{getElementById:()=>null,addEventListener(){}},CustomEvent:class{}});
  for(const file of ['session.js','species-progression.js','encounter-code.js','stability-normalizer.js','encounter-levels.js','regions.js','region-encounters.js','discovery-codes.js'])vm.runInContext(read(resolve(root,file)),context);
  for(const fn of listeners.DOMContentLoaded||[])fn();
  return {window,localStorage,context};
@@ -251,7 +251,7 @@ function assertProfile(instance, offsets, source){
 }
 function upgradeRuntime(live){
  const result=codeRuntime(live);
- for(const file of ['instance-storage.js','evolution-gate.js','storage-sync.js'])vm.runInContext(read(resolve(root,file)),result.context);
+ for(const file of ['instance-storage.js','evolution-gate.js'])vm.runInContext(read(resolve(root,file)),result.context);
  return result;
 }
 test('Version Upgrade preserves exact UID, stats, HP ratio, slot holes and permanent species code',()=>{
@@ -747,4 +747,73 @@ test('Phase 6.2 Gigabyte zodiac starter selection is exempt from wild ADMIN gati
    assertProfile(next,selected.statOffsets,source);
   }
  }
+});
+
+test('storage has one active owner and retained wrappers are not loaded or cached',()=>{
+ const sw=read(resolve(root,'sw.js'));
+ for(const name of ['party-handoff.js','storage-sync.js','profile-normalizer.js']){
+  assert.equal(entries.some(entry=>entry.includes(name)),false);
+  assert.equal(sw.includes(name),false);
+ }
+ const facade=read(resolve(root,'session.js'));
+ assert.doesNotMatch(facade,/vl_three_battle_(party|slots|repository|starter|upgrade_journal)/);
+ assert.doesNotMatch(facade,/function (attemptCapture|advanceRecovery|recoverForScan|swap)\b/);
+});
+test('storage mutations resolve exact UID globally, reject ambiguity and preserve slot holes',()=>{
+ const live=JSON.parse(read(resolve(root,'data/species.json'))).species;
+ const {window,localStorage}=upgradeRuntime(live),s=window.DataByteSession;
+ const make=(id,uid,hp=10)=>s.refreshInstance({...live.find(x=>x.id===id),uid,xp:0,captureHp:80,hp});
+ const a=make('leovolt','first'),b=make('leovolt','second'),r=make('landline','leovolt');
+ localStorage.setItem('vl_three_battle_party',JSON.stringify([a,b]));
+ localStorage.setItem('vl_three_battle_slots',JSON.stringify([a,null,b,null,null]));
+ localStorage.setItem('vl_three_battle_repository',JSON.stringify([r]));
+ localStorage.setItem('vl_three_battle_starter','first');
+ assert.equal(s.updateHp('leovolt',20),true);
+ assert.equal(s.repository()[0].hp,20);
+ assert.equal(s.slots()[0].hp,10);assert.equal(s.slots()[2].hp,10);
+ assert.equal(s.deleteInstance('leovolt'),true);
+ assert.equal(s.deleteInstance('leovolt'),false);
+ assert.equal(s.updateHp('leovolt',1),false);
+ assert.equal(s.setStarter('leovolt'),false);
+ assert.equal(s.updateHp('second',0),true);
+ assert.equal(s.slots()[1],null);assert.equal(s.slots()[2].hp,0);
+ assert.equal(s.recoverAll(),true);
+ assert.equal(s.slots()[1],null);assert.equal(s.slots()[2].hp,s.slots()[2].maxHp);
+ assert.equal(s.deleteInstance('second'),true);
+ assert.equal(s.slots()[2],null);
+});
+test('repository lead handoff rejects fainted and full-party targets before mutating placement',()=>{
+ const live=JSON.parse(read(resolve(root,'data/species.json'))).species;
+ const {window,localStorage}=upgradeRuntime(live),s=window.DataByteSession;
+ const make=(uid,hp)=>s.refreshInstance({...live[0],uid,xp:0,captureHp:80,hp});
+ const a=make('a',10),b=make('b',0),c=make('c',15);
+ localStorage.setItem('vl_three_battle_party',JSON.stringify([a]));
+ localStorage.setItem('vl_three_battle_slots',JSON.stringify([a,null,null,null,null]));
+ localStorage.setItem('vl_three_battle_repository',JSON.stringify([b,c]));
+ localStorage.setItem('vl_three_battle_starter','a');
+ assert.equal(s.setLead('b'),false);assert.equal(s.repository().length,2);
+ assert.equal(s.setLead('c'),true);assert.equal(s.starter(),'c');assert.equal(s.slots()[0].hp,15);
+ assert.equal(s.slots()[1].uid,'a');assert.equal(s.repository()[0].uid,'b');
+ const full=[c,a,make('d',1),make('e',1),make('f',1)];
+ localStorage.setItem('vl_three_battle_party',JSON.stringify(full));
+ localStorage.setItem('vl_three_battle_slots',JSON.stringify(full));
+ s.updateHp('b',10);
+ assert.equal(s.setLead('b'),false);assert.equal(s.starter(),'c');assert.equal(s.repository()[0].uid,'b');
+});
+test('version-one save round trip restores profile, inventory, instance identity and slot gaps; invalid saves do not write',()=>{
+ const live=JSON.parse(read(resolve(root,'data/species.json'))).species;
+ const first=upgradeRuntime(live),s=first.window.DataByteSession;
+ vm.runInContext(read(resolve(root,'inventory.js')),first.context); 
+ const source=live[0],a=s.refreshInstance({...source,uid:'save-a',xp:100,captureHp:80,hp:15}),b=s.refreshInstance({...source,uid:'save-b',xp:50,captureHp:80,hp:0});
+ const payload={version:1,party:[a,b],slots:[a,null,b,null,null],repository:[],starter:a.uid,seen:[source.id],dex:[{id:source.id,captured:true}],coins:7,mission:{survey:3,rewarded:true},xp:123,itemsUsed:8,inventory:{patch:9}};
+ assert.equal(s.importSave(payload).ok,true);
+ const save=s.exportSave();
+ const second=upgradeRuntime(live),t=second.window.DataByteSession;
+ vm.runInContext(read(resolve(root,'inventory.js')),second.context);
+ assert.equal(t.importSave(JSON.stringify(save)).ok,true);
+ const restored=t.exportSave();
+ for(const key of ['party','slots','repository','starter','seen','dex','coins','mission','xp','itemsUsed','inventory'])assert.equal(JSON.stringify(restored[key]),JSON.stringify(save[key]),key);
+ assert.equal(restored.slots[1],null);assert.equal(restored.slots[2].hp,0);
+ for(const bad of [{...save,version:99},{...save,coins:-1},{...save,repository:[a]},{...save,party:[{id:'unknown'}]}])assert.equal(t.importSave(bad).ok,false);
+ assert.equal(JSON.stringify(t.exportSave().party),JSON.stringify(restored.party));assert.equal(t.coins(),7);
 });

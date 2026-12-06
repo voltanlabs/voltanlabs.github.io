@@ -3,7 +3,7 @@
   "scope": "production-observed-source",
   "entry": "/three-battle/index.html",
   "baseline": "3ca4653fbf82272c1e9f5017741a4ee23fecbde4",
-  "description": "Direct HTML scripts and statically observed imports. Dynamic requests and global references are outside this graph. Not execution or exclusive ownership certification.",
+  "description": "Direct HTML scripts and statically observed imports. Dynamic requests and global references are outside this graph. Not execution or exclusive ownership certification. Storage ownership pass reconciles three removed HTML entries against the prior observed graph; fresh deployed static report pending.",
   "ownershipAuthority": "/three-battle/OWNERSHIP-MAP.md",
   "sourceFiles": [
     {
@@ -139,45 +139,12 @@
       "dependencies": []
     },
     {
-      "id": "production-three-battle-party-handoff-js",
-      "name": "party-handoff.js",
-      "path": "/three-battle/party-handoff.js",
-      "fileType": "entry-script",
-      "status": "observed-loaded",
-      "documentOrder": 13,
-      "mode": "classic",
-      "sourceClass": "first-party",
-      "dependencies": []
-    },
-    {
-      "id": "production-three-battle-storage-sync-js",
-      "name": "storage-sync.js",
-      "path": "/three-battle/storage-sync.js",
-      "fileType": "entry-script",
-      "status": "observed-loaded",
-      "documentOrder": 14,
-      "mode": "classic",
-      "sourceClass": "first-party",
-      "dependencies": []
-    },
-    {
-      "id": "production-three-battle-profile-normalizer-js",
-      "name": "profile-normalizer.js",
-      "path": "/three-battle/profile-normalizer.js",
-      "fileType": "entry-script",
-      "status": "observed-loaded",
-      "documentOrder": 15,
-      "mode": "classic",
-      "sourceClass": "first-party",
-      "dependencies": []
-    },
-    {
       "id": "production-three-battle-progression-js",
       "name": "progression.js",
       "path": "/three-battle/progression.js",
       "fileType": "entry-script",
       "status": "observed-loaded",
-      "documentOrder": 16,
+      "documentOrder": 13,
       "mode": "classic",
       "sourceClass": "first-party",
       "dependencies": []
@@ -188,7 +155,7 @@
       "path": "/three-battle/inventory.js",
       "fileType": "entry-script",
       "status": "observed-loaded",
-      "documentOrder": 17,
+      "documentOrder": 14,
       "mode": "classic",
       "sourceClass": "first-party",
       "dependencies": []
@@ -199,7 +166,7 @@
       "path": "/three-battle/capture-pressure.js",
       "fileType": "entry-script",
       "status": "observed-loaded",
-      "documentOrder": 18,
+      "documentOrder": 15,
       "mode": "classic",
       "sourceClass": "first-party",
       "dependencies": []
@@ -210,7 +177,7 @@
       "path": "/three-battle/environment.js",
       "fileType": "entry-script",
       "status": "observed-loaded",
-      "documentOrder": 19,
+      "documentOrder": 16,
       "mode": "classic",
       "sourceClass": "first-party",
       "dependencies": []
@@ -221,7 +188,7 @@
       "path": "/three-battle/combat-effects.js",
       "fileType": "entry-script",
       "status": "observed-loaded",
-      "documentOrder": 20,
+      "documentOrder": 17,
       "mode": "classic",
       "sourceClass": "first-party",
       "dependencies": []
@@ -232,7 +199,7 @@
       "path": "/three-battle/feedback.js",
       "fileType": "entry-script",
       "status": "observed-loaded",
-      "documentOrder": 21,
+      "documentOrder": 18,
       "mode": "classic",
       "sourceClass": "first-party",
       "dependencies": []
@@ -243,7 +210,7 @@
       "path": "/three-battle/capture-control.js",
       "fileType": "entry-script",
       "status": "observed-loaded",
-      "documentOrder": 22,
+      "documentOrder": 19,
       "mode": "classic",
       "sourceClass": "first-party",
       "dependencies": []
@@ -254,7 +221,7 @@
       "path": "/three-battle/capture-coins.js",
       "fileType": "entry-script",
       "status": "observed-loaded",
-      "documentOrder": 23,
+      "documentOrder": 20,
       "mode": "classic",
       "sourceClass": "first-party",
       "dependencies": []
@@ -265,7 +232,7 @@
       "path": "/three-battle/encounter-code.js",
       "fileType": "entry-script",
       "status": "observed-loaded",
-      "documentOrder": 24,
+      "documentOrder": 21,
       "mode": "classic",
       "sourceClass": "first-party",
       "dependencies": []
@@ -276,7 +243,7 @@
       "path": "/three-battle/stability-normalizer.js",
       "fileType": "entry-script",
       "status": "observed-loaded",
-      "documentOrder": 25,
+      "documentOrder": 22,
       "mode": "classic",
       "sourceClass": "first-party",
       "dependencies": []
@@ -287,7 +254,7 @@
       "path": "/three-battle/encounter-levels.js",
       "fileType": "entry-script",
       "status": "observed-loaded",
-      "documentOrder": 26,
+      "documentOrder": 23,
       "mode": "classic",
       "sourceClass": "first-party",
       "dependencies": []
@@ -298,7 +265,7 @@
       "path": "/three-battle/battle-levels.js",
       "fileType": "entry-script",
       "status": "observed-loaded",
-      "documentOrder": 27,
+      "documentOrder": 24,
       "mode": "classic",
       "sourceClass": "first-party",
       "dependencies": []
@@ -309,7 +276,7 @@
       "path": "/three-battle/battle-rewards.js",
       "fileType": "entry-script",
       "status": "observed-loaded",
-      "documentOrder": 28,
+      "documentOrder": 25,
       "mode": "classic",
       "sourceClass": "first-party",
       "dependencies": []
@@ -320,7 +287,7 @@
       "path": "/three-battle/missions.js",
       "fileType": "entry-script",
       "status": "observed-loaded",
-      "documentOrder": 29,
+      "documentOrder": 26,
       "mode": "classic",
       "sourceClass": "first-party",
       "dependencies": []
@@ -331,7 +298,7 @@
       "path": "/three-battle/main.js",
       "fileType": "entry-script",
       "status": "observed-loaded",
-      "documentOrder": 30,
+      "documentOrder": 27,
       "mode": "module",
       "sourceClass": "first-party",
       "dependencies": [
@@ -349,7 +316,7 @@
       "path": "/three-battle/move-info.js",
       "fileType": "entry-script",
       "status": "observed-loaded",
-      "documentOrder": 31,
+      "documentOrder": 28,
       "mode": "classic",
       "sourceClass": "first-party",
       "dependencies": []
@@ -360,7 +327,7 @@
       "path": "/three-battle/recovery.js",
       "fileType": "entry-script",
       "status": "observed-loaded",
-      "documentOrder": 32,
+      "documentOrder": 29,
       "mode": "classic",
       "sourceClass": "first-party",
       "dependencies": []
@@ -371,7 +338,7 @@
       "path": "/three-battle/encounter.js",
       "fileType": "entry-script",
       "status": "observed-loaded",
-      "documentOrder": 33,
+      "documentOrder": 30,
       "mode": "classic",
       "sourceClass": "first-party",
       "dependencies": []
@@ -382,7 +349,7 @@
       "path": "/three-battle/dex-ui.js",
       "fileType": "entry-script",
       "status": "observed-loaded",
-      "documentOrder": 34,
+      "documentOrder": 31,
       "mode": "classic",
       "sourceClass": "first-party",
       "dependencies": []
@@ -393,7 +360,7 @@
       "path": "/three-battle/dex-details.js",
       "fileType": "entry-script",
       "status": "observed-loaded",
-      "documentOrder": 35,
+      "documentOrder": 32,
       "mode": "classic",
       "sourceClass": "first-party",
       "dependencies": []
@@ -404,7 +371,7 @@
       "path": "/three-battle/regions.js",
       "fileType": "entry-script",
       "status": "observed-loaded",
-      "documentOrder": 36,
+      "documentOrder": 33,
       "mode": "classic",
       "sourceClass": "first-party",
       "dependencies": []
@@ -415,7 +382,7 @@
       "path": "/three-battle/region-encounters.js",
       "fileType": "entry-script",
       "status": "observed-loaded",
-      "documentOrder": 37,
+      "documentOrder": 34,
       "mode": "classic",
       "sourceClass": "first-party",
       "dependencies": []
@@ -426,7 +393,7 @@
       "path": "/three-battle/events.js",
       "fileType": "entry-script",
       "status": "observed-loaded",
-      "documentOrder": 38,
+      "documentOrder": 35,
       "mode": "classic",
       "sourceClass": "first-party",
       "dependencies": []
@@ -437,7 +404,7 @@
       "path": "/three-battle/reward-history.js",
       "fileType": "entry-script",
       "status": "observed-loaded",
-      "documentOrder": 39,
+      "documentOrder": 36,
       "mode": "classic",
       "sourceClass": "first-party",
       "dependencies": []
@@ -448,7 +415,7 @@
       "path": "/three-battle/world-map.js",
       "fileType": "entry-script",
       "status": "observed-loaded",
-      "documentOrder": 40,
+      "documentOrder": 37,
       "mode": "classic",
       "sourceClass": "first-party",
       "dependencies": []
@@ -459,7 +426,7 @@
       "path": "/three-battle/discovery-codes.js",
       "fileType": "entry-script",
       "status": "observed-loaded",
-      "documentOrder": 41,
+      "documentOrder": 38,
       "mode": "classic",
       "sourceClass": "first-party",
       "dependencies": []
@@ -470,7 +437,7 @@
       "path": "/three-battle/starter.js",
       "fileType": "entry-script",
       "status": "observed-loaded",
-      "documentOrder": 42,
+      "documentOrder": 39,
       "mode": "classic",
       "sourceClass": "first-party",
       "dependencies": []
@@ -481,7 +448,7 @@
       "path": "/three-battle/slots-ui.js",
       "fileType": "entry-script",
       "status": "observed-loaded",
-      "documentOrder": 43,
+      "documentOrder": 40,
       "mode": "classic",
       "sourceClass": "first-party",
       "dependencies": []
@@ -492,7 +459,7 @@
       "path": "/three-battle/switch-ui.js",
       "fileType": "entry-script",
       "status": "observed-loaded",
-      "documentOrder": 44,
+      "documentOrder": 41,
       "mode": "classic",
       "sourceClass": "first-party",
       "dependencies": []
@@ -503,7 +470,7 @@
       "path": "/three-battle/os-nav.js",
       "fileType": "entry-script",
       "status": "observed-loaded",
-      "documentOrder": 45,
+      "documentOrder": 42,
       "mode": "classic",
       "sourceClass": "first-party",
       "dependencies": []
@@ -514,7 +481,7 @@
       "path": "/three-battle/save-tools.js",
       "fileType": "entry-script",
       "status": "observed-loaded",
-      "documentOrder": 46,
+      "documentOrder": 43,
       "mode": "classic",
       "sourceClass": "first-party",
       "dependencies": []
@@ -525,7 +492,7 @@
       "path": "/three-battle/pwa.js",
       "fileType": "entry-script",
       "status": "observed-loaded",
-      "documentOrder": 47,
+      "documentOrder": 44,
       "mode": "classic",
       "sourceClass": "first-party",
       "dependencies": []
@@ -536,7 +503,7 @@
       "path": "/three-battle/scanner-effect.js",
       "fileType": "entry-script",
       "status": "observed-loaded",
-      "documentOrder": 48,
+      "documentOrder": 45,
       "mode": "module",
       "sourceClass": "first-party",
       "dependencies": [

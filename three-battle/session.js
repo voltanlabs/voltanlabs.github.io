@@ -1,5 +1,5 @@
 (function(){
-  const PARTY_KEY='vl_three_battle_party',SLOTS_KEY='vl_three_battle_slots',REPO_KEY='vl_three_battle_repository',SEEN_KEY='vl_three_battle_seen',DEX_KEY='vl_three_battle_dex',COIN_KEY='vl_three_battle_coins',MISSION_KEY='vl_three_battle_missions';
+  const SEEN_KEY='vl_three_battle_seen',DEX_KEY='vl_three_battle_dex',COIN_KEY='vl_three_battle_coins',MISSION_KEY='vl_three_battle_missions';
   function profileKey(name){return name.startsWith('vl_three_battle_')?name:`vl_three_battle_${name}`}
   function profileGet(name,fallback=null){try{const raw=localStorage.getItem(profileKey(name));return raw===null?fallback:JSON.parse(raw)}catch{return fallback}}
   function profileSet(name,value){localStorage.setItem(profileKey(name),JSON.stringify(value));return value}
@@ -23,52 +23,34 @@
     const list=pool.length?pool:roster().filter(s=>s.id!==playerId);
     let base=list[Math.floor(Math.random()*Math.max(1,list.length))];base=base||{id:'scorpyone',name:'Scorpyone',sprite:'scorpyone.png',color:0xff6689};const runtime=base.runtime||{};return {...base,rarity:base.rarity||rarity(),captureChance:Number(runtime.captureChance)||undefined,maxStability:Number(runtime.stability)||undefined,stability:Number(runtime.stability)||undefined,scanCode:scanCode(base.id)};
   }
-  function party(){if(window.DataByteSession?.__instanceStorage)return window.DataByteSession.party();try{return JSON.parse(localStorage.getItem(PARTY_KEY)||'[]')}catch{return[]}}
-  function slots(){try{const raw=localStorage.getItem(SLOTS_KEY);let s=raw?JSON.parse(raw):null;const legacy=party();if(!Array.isArray(s))s=Array(5).fill(null);const present=new Set(s.filter(Boolean).map(item=>item.id));for(const item of legacy){if(!item||present.has(item.id))continue;const open=s.findIndex(entry=>!entry);if(open<0)break;s[open]=item;present.add(item.id)}let normalized=Array.from({length:5},(_,i)=>s[i]||null);const activeId=localStorage.getItem('vl_three_battle_starter');const activeIndex=activeId?normalized.findIndex(item=>item?.id===activeId):-1;if(activeIndex>0)[normalized[0],normalized[activeIndex]]=[normalized[activeIndex],normalized[0]];if(normalized[0])localStorage.setItem('vl_three_battle_starter',normalized[0].id);else localStorage.removeItem('vl_three_battle_starter');localStorage.setItem(SLOTS_KEY,JSON.stringify(normalized));localStorage.setItem(PARTY_KEY,JSON.stringify(normalized.filter(Boolean)));return normalized}catch{return Array(5).fill(null)}}
-  function assignSlot(index,id){const s=slots(),r=repository(),ri=r.findIndex(x=>x.id===id);if(ri<0)return false;const old=s[index];s[index]=r.splice(ri,1)[0];if(old)r.push(old);localStorage.setItem(SLOTS_KEY,JSON.stringify(s));localStorage.setItem(PARTY_KEY,JSON.stringify(s.filter(Boolean)));localStorage.setItem(REPO_KEY,JSON.stringify(r));setStarter(s[0]?.id||'');window.dispatchEvent(new CustomEvent('databyte:party-updated'));return true}
-  function storeSlot(index){const s=slots(),item=s[index];if(!item||index===0)return false;s[index]=null;const r=repository();r.push(item);localStorage.setItem(SLOTS_KEY,JSON.stringify(s));localStorage.setItem(PARTY_KEY,JSON.stringify(s.filter(Boolean)));localStorage.setItem(REPO_KEY,JSON.stringify(r));window.dispatchEvent(new CustomEvent('databyte:party-updated'));return true}
-  function swapSlots(a,b){if(a===b)return false;const s=slots();if(a===0&&s[b]&&Number(s[b].hp??100)<=0||b===0&&s[a]&&Number(s[a].hp??100)<=0)return false;[s[a],s[b]]=[s[b],s[a]];localStorage.setItem(SLOTS_KEY,JSON.stringify(s));localStorage.setItem(PARTY_KEY,JSON.stringify(s.filter(Boolean)));setStarter(s[0]?.id||'');window.dispatchEvent(new CustomEvent('databyte:party-updated'));return true}
-  function repository(){if(window.DataByteSession?.__instanceStorage)return window.DataByteSession.repository();try{return JSON.parse(localStorage.getItem(REPO_KEY)||'[]')}catch{return[]}}
-  function recoverAll(){const lists=[party(),repository()];for(const list of lists)for(const item of list){item.hp=Number(item.maxHp??100);item.recoveryRounds=0}localStorage.setItem(PARTY_KEY,JSON.stringify(lists[0]));localStorage.setItem(REPO_KEY,JSON.stringify(lists[1]));window.dispatchEvent(new CustomEvent('databyte:party-updated'));return true}
-  function recoverForScan(amount=10){const lists=[party(),repository()],team=lists[0],tick=Math.max(0,Number(amount)||0);let recovered=0;const allFainted=team.length>0&&team.every(item=>Number(item.hp??100)<=0);if(allFainted){const lead=team.find(item=>item.id===starter())||team[0];lead.hp=Math.min(Number(lead.maxHp??100),25);lead.recoveryRounds=0;recovered+=lead.hp}for(const list of lists)for(const item of list){if(allFainted&&list===team&&item===team.find(entry=>entry.id===starter()||entry===team[0]))continue;const before=Math.max(0,Number(item.hp??100));const after=Math.min(Number(item.maxHp??100),before+tick);if(after>before){item.hp=after;recovered+=after-before}if(after>0)item.recoveryRounds=0}if(recovered){localStorage.setItem(PARTY_KEY,JSON.stringify(lists[0]));localStorage.setItem(REPO_KEY,JSON.stringify(lists[1]));window.dispatchEvent(new CustomEvent('databyte:party-updated'))}return recovered}
-  function advanceRecovery(){const lists=[party(),repository()];let recovered=0;for(const list of lists)for(const item of list){if(Number(item.hp??100)>0)continue;item.recoveryRounds=Number(item.recoveryRounds||0)+1;if(item.recoveryRounds>=2){item.hp=25;item.recoveryRounds=0;recovered++}}if(recovered){localStorage.setItem(PARTY_KEY,JSON.stringify(lists[0]));localStorage.setItem(REPO_KEY,JSON.stringify(lists[1]));window.dispatchEvent(new CustomEvent('databyte:party-updated'))}return recovered}
-  function updateHp(id,hp){const collections=[party(),repository()];let changed=false;for(const list of collections){const item=list.find(x=>x.id===id);if(item){item.hp=Math.max(0,Number(hp)||0);if(item.hp>0)item.recoveryRounds=0;changed=true}}if(changed){localStorage.setItem(PARTY_KEY,JSON.stringify(collections[0]));localStorage.setItem(REPO_KEY,JSON.stringify(collections[1]));window.dispatchEvent(new CustomEvent('databyte:party-updated'))}return changed}
-  function attemptCapture(sprite,hp=100,maxHp=100){const chance=Math.round(45+(1-Math.max(0,hp/maxHp))*45);if(Math.random()*100>=chance)return {ok:false,chance};if(!spendCoin())return {ok:false,reason:'no-coins',chance,coins:coins()};return {...capture(sprite),chance}}
-  function starter(){return localStorage.getItem('vl_three_battle_starter')||''}
-  function setStarter(id){const items=party(),existing=items.concat(repository()).find(item=>item?.id===id),source=roster().find(item=>item.id===id);if(existing&&Number(existing.hp??100)<=0)return false;localStorage.setItem('vl_three_battle_starter',id);if(id&&!items.some(item=>item.id===id)){const entry=source||{id,name:id,sprite:'placeholder.png'};if(items.length<5){items.unshift({id:entry.id,name:entry.name,sprite:'./data/sprites/'+(entry.sprite||'placeholder.png'),xp:0,level:1});localStorage.setItem(PARTY_KEY,JSON.stringify(items))}}if(source)markSeen(source);window.dispatchEvent(new CustomEvent('databyte:starter-updated',{detail:{id}}));window.dispatchEvent(new CustomEvent('databyte:party-updated'));return true}
-  function setLead(id){const item=party().concat(repository()).find(entry=>entry?.id===id);if(item&&Number(item.hp??100)>0)setStarter(id);else return false;return true}
-  function deploy(id){const slotsState=slots(),repo=repository(),repoIndex=repo.findIndex(item=>item.id===id);if(repoIndex<0)return false;const next=repo.splice(repoIndex,1)[0],empty=slotsState.findIndex(item=>!item);if(empty>=0){slotsState[empty]=next}else{const activeIndex=Math.max(0,slotsState.findIndex(item=>item?.id===starter())),old=slotsState[activeIndex];slotsState[activeIndex]=next;if(old)repo.push(old)}localStorage.setItem(SLOTS_KEY,JSON.stringify(slotsState));localStorage.setItem(PARTY_KEY,JSON.stringify(slotsState.filter(Boolean)));localStorage.setItem(REPO_KEY,JSON.stringify(repo));setStarter(slotsState[0]?.id||'');window.dispatchEvent(new CustomEvent('databyte:party-updated'));return true}
-  function store(id){const items=party(),index=items.findIndex(item=>item.id===id);if(index<0)return false;const [item]=items.splice(index,1),repo=repository();repo.push(item);localStorage.setItem(PARTY_KEY,JSON.stringify(items));localStorage.setItem(REPO_KEY,JSON.stringify(repo));if(starter()===id)setStarter(items[0]?.id||'');window.dispatchEvent(new CustomEvent('databyte:party-updated'));return true}
-  function swap(a,b){const items=party(),repo=repository(),ai=items.findIndex(x=>x.id===a),bi=items.findIndex(x=>x.id===b),ar=repo.findIndex(x=>x.id===a),br=repo.findIndex(x=>x.id===b);if(ai>=0&&bi>=0)[items[ai],items[bi]]=[items[bi],items[ai]];else if(ai>=0&&br>=0)[items[ai],repo[br]]=[repo[br],items[ai]];else if(ar>=0&&bi>=0)[repo[ar],items[bi]]=[items[bi],repo[ar]];else return false;localStorage.setItem(PARTY_KEY,JSON.stringify(items));localStorage.setItem(REPO_KEY,JSON.stringify(repo));setStarter(items[0]?.id||'');window.dispatchEvent(new CustomEvent('databyte:party-updated'));return true}
-  function capture(sprite){const items=party(),stored={...sprite,id:sprite.id,name:sprite.name,sprite:sprite.sprite,hp:Math.max(0,Number(sprite.hp??100)),maxHp:Number(sprite.maxHp??100),xp:0,level:1};if(items.some(item=>item.id===sprite.id)||repository().some(item=>item.id===sprite.id))return {ok:false,reason:'already-captured',items};if(items.length>=5){const repo=repository();repo.push(stored);localStorage.setItem(REPO_KEY,JSON.stringify(repo));window.dispatchEvent(new CustomEvent('databyte:party-updated'));return {ok:true,location:'repository',items,repository:repo}}items.push(stored);localStorage.setItem(PARTY_KEY,JSON.stringify(items));window.dispatchEvent(new CustomEvent('databyte:party-updated'));return {ok:true,location:'party',items}}
   function exportSave(){const session=window.DataByteSession,active=session.slots();return {version:1,exportedAt:new Date().toISOString(),starter:session.starter(),party:active.filter(Boolean),slots:active,repository:session.repository(),seen:seen(),dex:dex(),coins:coins(),mission:mission(),inventory:window.DataByteInventory?.read?.()||JSON.parse(localStorage.getItem('vl_three_battle_inventory')||'{}'),xp:Number(localStorage.getItem('vl_three_battle_xp')||0),itemsUsed:Number(localStorage.getItem('vl_three_battle_items_used')||0)}}
-  function importSave(payload){let save=payload;try{if(typeof payload==='string')save=JSON.parse(payload)}catch{return {ok:false,reason:'invalid-json'}}if(save&&save.version===undefined)save={...save,version:1};const valid=new Set(roster().map(item=>item.id)),clean=list=>list.filter(item=>item&&typeof item==='object'&&valid.has(item.id));if(!save||save.version!==1||!Array.isArray(save.party)||!Array.isArray(save.repository)||!Array.isArray(save.seen))return {ok:false,reason:'invalid-save'};const safeParty=clean(save.party).slice(0,5),safeRepo=clean(save.repository).filter(item=>!safeParty.some(entry=>entry.id===item.id));localStorage.setItem(PARTY_KEY,JSON.stringify(safeParty));localStorage.setItem(SLOTS_KEY,JSON.stringify(Array.from({length:5},(_,i)=>save.slots?.[i]&&valid.has(save.slots[i].id)?save.slots[i]:safeParty[i]||null)));localStorage.setItem(REPO_KEY,JSON.stringify(safeRepo));localStorage.setItem(SEEN_KEY,JSON.stringify(save.seen.filter(id=>valid.has(id))));localStorage.setItem(DEX_KEY,JSON.stringify(Array.isArray(save.dex)?save.dex.filter(item=>valid.has(item.id)):[]));localStorage.setItem(COIN_KEY,String(Math.max(0,Number(save.coins)||0)));localStorage.setItem(MISSION_KEY,JSON.stringify(save.mission||{survey:save.seen.length,rewarded:false}));localStorage.setItem('vl_three_battle_inventory',JSON.stringify(save.inventory||{}));localStorage.setItem('vl_three_battle_xp',String(Math.max(0,Number(save.xp)||0)));localStorage.setItem('vl_three_battle_items_used',String(Math.max(0,Number(save.itemsUsed)||0)));if(save.starter&&valid.has(save.starter))localStorage.setItem('vl_three_battle_starter',save.starter);window.dispatchEvent(new CustomEvent('databyte:party-updated'));window.dispatchEvent(new CustomEvent('databyte:dex-updated'));window.dispatchEvent(new CustomEvent('databyte:coins-updated'));return {ok:true}}
-  function resetSave(){['vl_three_battle_upgrade_journal',PARTY_KEY,SLOTS_KEY,REPO_KEY,SEEN_KEY,DEX_KEY,COIN_KEY,MISSION_KEY,'vl_three_battle_starter','vl_three_battle_inventory','vl_three_battle_xp','vl_three_battle_items_used','vl_three_battle_region','vl_three_battle_event_reward','vl_three_battle_discovery_codes','vl_three_battle_pending_code','vl_three_battle_reward_history'].forEach(key=>localStorage.removeItem(key));return true}
-  window.DataByteSession={roster,createEncounter,party,slots,repository,assignSlot,storeSlot,swapSlots,capture,attemptCapture,starter,setStarter,setLead,deploy,store,swap,seen,dex,markSeen,markCaptured,coins,addCoins,spendCoin,updateHp,recoverAll,recoverForScan,advanceRecovery,scanCode,mission,profileGet,profileSet,profileRemove,spriteProgress,addSpriteXp,exportSave,importSave,resetSave,evolve:()=>({ok:false,reason:"upgrade-owner-unavailable"})};
-})();
-(function(){
-  const s=window.DataByteSession;
-  if(!s||s.capture.__slotAware)return;
-  const original=s.capture;
-  const captureWithSlots=function(sprite){
-    const slots=s.slots(),repo=s.repository();
-    if(slots.some(item=>item?.id===sprite.id)||repo.some(item=>item?.id===sprite.id))return {ok:false,reason:'already-captured',items:s.party()};
-    const stored={...sprite,id:sprite.id,name:sprite.name,sprite:sprite.sprite,hp:Math.max(0,Number(sprite.hp??100)),maxHp:Number(sprite.maxHp??100),xp:0,level:1};
-    const empty=slots.findIndex(item=>!item);
-    if(empty<0){
-      const nextRepo=[...repo,stored];
-      localStorage.setItem('vl_three_battle_slots',JSON.stringify(slots));
-      localStorage.setItem('vl_three_battle_party',JSON.stringify(slots.filter(Boolean)));
-      localStorage.setItem('vl_three_battle_repository',JSON.stringify(nextRepo));
-      window.dispatchEvent(new CustomEvent('databyte:party-updated'));
-      return {ok:true,location:'repository',items:slots.filter(Boolean),repository:nextRepo};
+  // Profile fields are validated before the instance owner commits any imported data.
+  function prepareProfileImport(save){
+    const valid=new Set(roster().map(item=>item.id)),next={};
+    for(const [key,value] of [['seen',save.seen],['dex',save.dex]]){
+      if(value===undefined)continue;
+      if(!Array.isArray(value))return null;
+      next[key]=value.filter(item=>valid.has(key==='seen'?item:item?.id));
     }
-    slots[empty]=stored;
-    localStorage.setItem('vl_three_battle_slots',JSON.stringify(slots));
-    localStorage.setItem('vl_three_battle_party',JSON.stringify(slots.filter(Boolean)));
-    window.dispatchEvent(new CustomEvent('databyte:party-updated'));
-    return {ok:true,location:'party',items:slots.filter(Boolean)};
-  };
-  captureWithSlots.__slotAware=true;
-  s.capture=captureWithSlots;
+    for(const [key,value] of [['coins',save.coins],['xp',save.xp],['items_used',save.itemsUsed]]){
+      if(value===undefined)continue;
+      if(typeof value!=='number'||!Number.isFinite(value)||value<0)return null;
+      next[key]=value;
+    }
+    if(save.mission!==undefined){
+      if(!save.mission||typeof save.mission!=='object'||Array.isArray(save.mission))return null;
+      next.missions=save.mission;
+    }
+    return next;
+  }
+  function commitProfileImport(next){for(const [key,value] of Object.entries(next))profileSet(key,value)}
+  function resetSave(){
+    const session=window.DataByteSession;
+    if(!session.__instanceStorage)return false;
+    session.resetInstances();
+    ['seen','dex','coins','missions','inventory','xp','items_used','region','event_reward','discovery_codes','pending_code','reward_history'].forEach(profileRemove);
+    return true;
+  }
+  // The facade owns profile/roster services. Instance APIs are installed once by instance-storage.js.
+  window.DataByteSession={roster,createEncounter,seen,dex,markSeen,markCaptured,coins,addCoins,spendCoin,scanCode,mission,profileGet,profileSet,profileRemove,spriteProgress,addSpriteXp,exportSave,prepareProfileImport,commitProfileImport,resetSave,evolve:()=>({ok:false,reason:"upgrade-owner-unavailable"})};
 })();
