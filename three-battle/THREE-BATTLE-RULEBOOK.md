@@ -10,6 +10,15 @@ This is the working rulebook for the standalone `three-battle` game. It is the s
 - `resetSave()` may clear that namespace only; it must not clear or modify the original game.
 - The browser must load the page through a static server so ES modules and textures resolve correctly.
 
+## Phase 6 gameplay data audit
+
+- The deterministic [species gameplay audit](../studio/databytesprites/species-gameplay-audit.json) evaluates the 83 active catalog species in isolated production data-owner fixtures (no real profile or battle turns).
+- All 83 have procedural stats and effective move sets, but none has declared species-specific battle stats or abilities. 53 use the default stat profile; 13 have an explicitly species-assigned move; all 83 use at least one generated fallback move.
+- 17 canonical Megabyte/Gigabyte forms are treated as runtime stage 1 because they are outside active chains; 15 species have at least one selected move labeled for a later Version. These remain separate progression and move-unlock decisions; no inferred upgrade routes or stage changes were applied.
+- 16 have a non-Signal-Strike move outside their authored Configurations (including generic fallback). All selected move status IDs are defined; this does not prove their effects execute correctly. Three have multi-alignment metadata; one lacks an active combined-alignment policy (Gem-N-Eye).
+- All 83 retain catalog rarity and legacy capture parameters, but only Leovolt has a canon rarity declaration. All legacy stability values normalize to 100. At full HP, zero pressure and full stability, code encounter samples at regional level bounds range from 34% to 88%; 82 species reach the 95% cap at both bounds in the 1 HP / 35 pressure sample. Regional selection uses stage weights, not rarity weights.
+- Exact permanent code encounter composition passed for every playable species with an unlocked fixture profile. This does not certify fresh-profile accessibility, live battle behavior or balance. No draft species was activated, and no new gameplay values were invented.
+
 ## 2. Identity and storage
 
 - `species ID` identifies the species definition: moves, lore, sprite, alignment, rarity, family, and configuration.

@@ -266,6 +266,11 @@
     "executionVerified": false,
     "exclusiveOwnershipVerified": false
   },
+  "speciesGameplayAudit": {
+    "path": "/studio/databytesprites/species-gameplay-audit.json",
+    "scope": "production-static-species-gameplay-audit",
+    "validator": "studio/tools/audit-species-gameplay.mjs"
+  },
   "canonicalProgression": {
     "registry": "/studio/databytesprites/species-registry.v28.json",
     "sourceVersion": "V31-Numbered",

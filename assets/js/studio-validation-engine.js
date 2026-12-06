@@ -4,7 +4,7 @@
 (function () {
   const SOURCE_REGISTRY = "/studio/diagnostics/sources.json";
   const RULES_MANIFEST = "/studio/validation/rules.json";
-  const ENGINE_VERSION = "1.13.0";
+  const ENGINE_VERSION = "1.14.0";
   let latestReport = null;
 
   function asArray(value) { return Array.isArray(value) ? value : []; }
@@ -452,9 +452,11 @@
     const u=report.versionUpgradeAudit;
     const upgradeSummary=u?.status==="measured" ? '<p class="mt-2">Version Upgrade audit: '+u.summary.retainedXpEdges+' retained XP paths • '+u.summary.blockedXpEdges+' conflicting path blocked • '+u.summary.proposedRules+' explicit rules • '+u.summary.confirmedCanonRequirements+' with confirmed requirements • '+u.summary.activatedProposedRules+' active special rule(s) • '+u.summary.implementedDisabledBranchRules+' implemented draft branch rules • '+u.summary.implementedDisabledMaterialRules+' implemented draft material rule (all disabled).</p>' : '<p class="mt-2">Version Upgrade audit unavailable.</p>';
     const p=report.canonicalProgression;
-    const progressionSummary=p?.status==="measured" ? '<p class="mt-2">V31 canon: Bytecoins = currency • DataByteCoins = containers • Bytes = experience. Single source 100%; dual sources 50/50. Byte attribution and Landline combination implemented; Chickandidate trial branches implemented but disabled pending production endpoints and balance.</p>' : '<p class="mt-2">Canonical progression verification unavailable or invalid.</p>';
+    const progressionSummary=p?.status==="measured" ? '<p class="mt-2">V31 canon: Bytecoins = currency • DataByteCoins = containers • Bytes = experience. Single source 100%; dual sources 50/50. Byte attribution and Landline combination implemented; Chickandidate trial branches and FrigiDjinn material trial implemented but disabled pending production endpoints and balance.</p>' : '<p class="mt-2">Canonical progression verification unavailable or invalid.</p>';
+    const g=report.speciesGameplayAudit;
+    const gameplaySummary=g?.status==="measured" ? '<p class="mt-2">Species gameplay data audit: '+g.summary.declaredBattleStats+'/'+g.summary.productionSpecies+' declared stats • '+g.summary.explicitSpeciesMoveCoverage+' with species-assigned moves • '+g.summary.defaultStatProfile+' default stat profiles • '+g.summary.runtimeStageMismatches+' Version-stage mismatches • '+g.summary.moveAboveCanonicalVersion+' with above-Version moves • '+g.summary.normalizedStability+' normalized stability values • '+g.summary.exactCodeEncounterVerified+' exact code encounter checks (isolated unlocked fixture). <a class="underline" href="/studio/databytesprites/species-gameplay-audit.json">Full per-species audit</a>.</p>' : '<p class="mt-2">Species gameplay data audit unavailable.</p>';
     const rows=Object.entries(s.fieldCoverage).map(([k,v])=>'<li>'+escapeHtml(k)+': '+v+'/'+s.total+'</li>').join("");
-    return '<article class="rounded-2xl border border-white/10 bg-black/25 p-5"><h2 class="text-2xl font-bold text-[#FFD700]">Generation I Coverage</h2><p>Source: '+escapeHtml(s.sourceVersion||'unknown')+'</p><p>Creative metadata: '+s.creativeComplete+'/'+s.target+'; production catalog matches: '+s.matchedProduction+'/'+s.total+'.</p><ul class="mt-3 text-sm">'+rows+'</ul><p class="mt-3">Collections: '+s.collectionCount+' • Relationships: '+s.relationshipCount+' • Explicit upgrades: '+s.upgradeCount+' • Invalid references: '+s.invalidReferences.length+'</p>'+upgradeSummary+progressionSummary+'<p class="mt-2">Linked species: '+s.linkedSpecies+'/'+s.total+' • Sprite declarations: '+s.productionMetadata.spriteDeclared+' • Battle stats declarations: '+s.productionMetadata.battleStatsDeclared+'</p><p class="text-gray-400 text-sm mt-2">Catalog presence and metadata are not proof of gameplay readiness or asset validity.</p></article>';
+    return '<article class="rounded-2xl border border-white/10 bg-black/25 p-5"><h2 class="text-2xl font-bold text-[#FFD700]">Generation I Coverage</h2><p>Source: '+escapeHtml(s.sourceVersion||'unknown')+'</p><p>Creative metadata: '+s.creativeComplete+'/'+s.target+'; production catalog matches: '+s.matchedProduction+'/'+s.total+'.</p><ul class="mt-3 text-sm">'+rows+'</ul><p class="mt-3">Collections: '+s.collectionCount+' • Relationships: '+s.relationshipCount+' • Explicit upgrades: '+s.upgradeCount+' • Invalid references: '+s.invalidReferences.length+'</p>'+upgradeSummary+progressionSummary+gameplaySummary+'<p class="mt-2">Linked species: '+s.linkedSpecies+'/'+s.total+' • Sprite declarations: '+s.productionMetadata.spriteDeclared+' • Battle stats declarations: '+s.productionMetadata.battleStatsDeclared+'</p><p class="text-gray-400 text-sm mt-2">Catalog presence and metadata are not proof of gameplay readiness or asset validity.</p></article>';
   }
   async function initValidationEngine() {
     const [sourceRegistry, rules] = await Promise.all([fetchJson(SOURCE_REGISTRY), fetchJson(RULES_MANIFEST)]);
@@ -495,6 +497,11 @@
     const matched=canonicalAudit?.status==="measured" && canonicalRegistry?.sourceVersion===rules.canonicalProgression?.sourceVersion && canonicalAudit.sourceVersion===canonicalRegistry.sourceVersion && progression?.executionEnabled===false && JSON.stringify(progression)===JSON.stringify(canonicalAudit.progression) && Array.isArray(authoredRules) && authoredRules.length===canonicalAudit.proposedRules.length && authoredRules.every((rule,i)=>rule.executionEnabled===(rule.id==="landline-octocable")&&Object.keys(rule).every(k=>JSON.stringify(rule[k])===JSON.stringify(canonicalAudit.proposedRules[i][k])));
     latestReport.canonicalProgression={status:matched?"measured":"unavailable-or-mismatch",sourceVersion:canonicalRegistry?.sourceVersion??null,progression:progression??null,staticAuditMatches:Boolean(matched),executionVerified:false};
     if(latestReport.speciesCoverage?.status==="measured")latestReport.speciesCoverage.canonicalProgression=latestReport.canonicalProgression;
+    try {
+      const g=await fetchJson(rules.speciesGameplayAudit.path), rows=g.records, summary=g.summary;
+      if(g.scope!==rules.speciesGameplayAudit.scope || g.executionVerified!==false || g.gameplayReadinessVerified!==false || g.sourceVersion!==canonicalRegistry?.sourceVersion || !Array.isArray(rows) || rows.length!==summary?.productionSpecies || new Set(rows.map(r=>r.id)).size!==rows.length || summary.productionSpecies!==latestReport.speciesCoverage?.matchedProduction || !rows.every(r=>canonicalRegistry.species.some(s=>s.id===r.id&&s.dex===r.dex)))throw Error("Invalid or stale species gameplay audit");
+      latestReport.speciesGameplayAudit={status:"measured",...g};
+    }catch(error){latestReport.speciesGameplayAudit={status:"unavailable",error:String(error),executionVerified:false};}
     latestReport.productionSource = {status:"pending",executionVerified:false};
     latestReport.milestones = buildMilestoneStatus(latestReport);
     window.VOLTAN_VALIDATION_REPORT = latestReport;

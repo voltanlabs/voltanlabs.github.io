@@ -180,6 +180,13 @@
       "collection": "file"
     },
     {
+      "id": "species-gameplay-audit-source",
+      "label": "Species gameplay data audit",
+      "path": "/studio/databytesprites/species-gameplay-audit.json",
+      "kind": "documentation",
+      "collection": "file"
+    },
+    {
       "id": "version-upgrade-audit-source",
       "label": "Version Upgrade static audit",
       "path": "/studio/databytesprites/version-upgrade-audit.json",

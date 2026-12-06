@@ -31,7 +31,8 @@ Production entry: `three-battle/index.html`. The original v4 runtime is a separa
 | Reward presentation | reward-flow.js | polling compatibility layer; conflict |
 | Coin spending | capture-coins.js / spendCoin wrapper | compatibility guard plus modal observer |
 | Species data | data/runtime-data.js + roster-loader.js + data/species.json | catalog metadata wins; bundled sprite/color retained; V28 reconciliation script owns authored metadata projection |
-| Move data | data/moves.json, authored-moves.js, move-catalog.js | precedence audit pending |
+| Move data | data/moves.json, authored-moves.js, move-catalog.js | measured precedence: Signal Strike, specific catalog assignments, authored runtime assignments, primary Configuration pool, generic fallback, first four unique names; learnVersion not enforced |
+| Species gameplay coverage | ../studio/tools/audit-species-gameplay.mjs → ../studio/databytesprites/species-gameplay-audit.json | deterministic read-only measurement of selected production data owners; not a second gameplay catalog or live battle certification |
 | Configuration chart | studio/databytesprites/type-chart.json; data/type-chart.generated.js | documented source and offline fallback |
 | Public Dex | ../assets/public-dex.js | separate read-only consumer of species.json; compare effective game sprites |
 | Offline deployment | pwa.js, sw.js, manifest.json | version alignment pending |

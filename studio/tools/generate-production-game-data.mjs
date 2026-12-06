@@ -106,6 +106,13 @@ const manifest = {
       "relatedRuntime": "/three-battle/instance-storage.js"
     },
     {
+      "id": "species-gameplay-audit",
+      "name": "species-gameplay-audit",
+      "path": "/studio/databytesprites/species-gameplay-audit.json",
+      "role": "static-audit",
+      "relatedRuntime": "/three-battle/move-catalog.js"
+    },
+    {
       "id": "version-upgrade-audit",
       "name": "version-upgrade-audit",
       "path": "/studio/databytesprites/version-upgrade-audit.json",
