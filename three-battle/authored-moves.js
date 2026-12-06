@@ -1,5 +1,5 @@
 (function () {
-  const move = (id, name, configuration, power, statusEffect, description, accuracy = 94, learnedBy = ['*']) => ({ id, name, configuration, moveType: power ? 'attack' : 'defense', power, accuracy, downloadEffect: 4, stabilityEffect: power ? -1 : 3, statusEffect, description, learnedBy, version: '0.4.0' });
+  const move = (id, name, configuration, power, statusEffect, description, accuracy = 94, learnedBy = ['*']) => ({ id, name, configuration, moveType: power ? 'attack' : 'defense', power, accuracy, downloadEffect: 4, stabilityEffect: power ? -1 : 3, statusEffect, description, learnedBy, learnVersion: power >= 40 ? 'Megabyte' : 'Kilobyte', version: '0.4.0' });
   window.THREE_BATTLE_AUTHORED_MOVES = [
     move('solar-flare', 'Solar Flare', 'Thermal', 46, { id: 'burn', chance: 55, durationTurns: 3 }, 'A thermal burst that scorches the target signal.'),
     move('undertow-rush', 'Undertow Rush', 'Torrent', 44, { id: 'shock', chance: 35, durationTurns: 2 }, 'A crushing current that disrupts target timing.'),
