@@ -51,8 +51,11 @@
     const existing = (window.THREE_BATTLE_DATA?.moves || []).filter(move => move.learnedBy?.includes(id));
     const authored = (window.THREE_BATTLE_AUTHORED_MOVES || []).filter(move => move.learnedBy?.includes(id) || move.learnedBy?.includes('*'));
     const pool = extras.filter(eligible).sort((a, b) => tiers[b.learnVersion] - tiers[a.learnVersion]);
+    const declared = window.THREE_BATTLE_DATA?.speciesMoveSets?.find(set => set.speciesId === id);
+    const available = [...(window.THREE_BATTLE_DATA?.moves || []), ...(window.THREE_BATTLE_AUTHORED_MOVES || []), ...extras];
+    const assigned = (declared?.moves || []).map(moveId => available.find(move => move.id === moveId)).filter(Boolean);
     const selected = basic ? [basic] : [], seen = new Set(selected.map(m => m.id)), seenNames = new Set(selected.map(m => m.name.toLowerCase()));
-    for (const move of [...existing, ...authored, ...pool]) {
+    for (const move of [...assigned, ...existing, ...authored, ...pool]) {
       const name = String(move.name || '').trim().toLowerCase();
       if (selected.length >= 4) break;
       if (!eligible(move) || seen.has(move.id) || seenNames.has(name)) continue;
