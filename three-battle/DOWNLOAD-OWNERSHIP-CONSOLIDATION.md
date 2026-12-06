@@ -22,3 +22,5 @@ The capture formula and pressure limits remain unchanged; raw rejected clicks no
 Run Three.js runtime regression, static species gameplay audit and production data descriptor generation checks, and public shared loader/header workflows. The static audit executes the actual Download chance API; all 83 species samples should remain unchanged. Verify deployed 0.1.17, cache 97, and a fresh live master report. Browser playtest direct Download, mid-battle failure, victory Download, no coins, stale reset and offline upgrade independently; VM/CI tests do not certify rendering or device-specific offline behavior.
 
 Remaining sequence: status effects, broader battle turn transactions, encounter composition, remaining presentation layers, and final Studio/ownership gates. Currency naming/balance, encounter stability during battle and status effects are separate gameplay decisions.
+
+Next completed source transfer: [status lifecycle consolidation](STATUS-OWNERSHIP-CONSOLIDATION.md). The historical move-effects pressure adapter referenced above is now retired; the battle coordinator delegates authored pressure directly to the Download owner.

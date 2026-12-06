@@ -899,3 +899,84 @@ test('Download prompt never spends before its animation, blocks stale callbacks,
  elements.captureWinBtn.onclick();g.owner.cancel(gstate);
  context.state={encounterReady:true};timers.shift()();assert.equal(g.calls.spend,0);
 });
+
+function statusFixture(){
+ const window={},context=vm.createContext({window,Math:Object.assign(Object.create(Math),{random:()=>0})});
+ vm.runInContext(read(resolve(root,'status-effects.js')),context);
+ return {api:window.DataByteStatusRuntime,context,state:{playerStatus:[],enemyStatus:[],guarding:false,enemyGuarding:false,status:null,stability:100,over:false}};
+}
+test('status owner refreshes and caps stacks, skips self application boundary, ticks opposing status at target turn',()=>{
+ const {api,state}=statusFixture(),player={hp:100},enemy={hp:100};
+ const burn={id:'burn',target:'self',chance:100,durationTurns:3};
+ assert.equal(api.applyMove(state,'player',burn,()=>0).applied,true);
+ assert.equal(api.advanceTurn(state,'playerStatus',player).damage,0);
+ assert.equal(state.playerStatus[0].duration,3);
+ assert.equal(api.advanceTurn(state,'playerStatus',player).damage,2);
+ for(let i=0;i<4;i++)api.applyMove(state,'enemy',{id:'burn',chance:100},()=>0);
+ assert.equal(state.playerStatus[0].stacks,3);
+ assert.equal(state.playerStatus[0].duration,3);
+ assert.equal(api.advanceTurn(state,'enemyStatus',enemy).damage,0);
+ for(let i=0;i<3;i++)assert.equal(api.advanceTurn(state,'playerStatus',player).damage,6);
+ assert.equal(player.hp,80);assert.equal(state.playerStatus.length,0);
+ assert.equal(api.applyMove(state,'player',{id:'constructor'},()=>0).applied,false);
+ assert.equal(api.applyMove(state,'player',{id:'burn',chance:0},()=>0).applied,false);
+ api.applyMove(state,'player',{id:'burn'},()=>0);
+ enemy.hp=1;const lethal=api.advanceTurn(state,'enemyStatus',enemy);
+ assert.equal(lethal.damage,1);assert.equal(lethal.defeated,true);assert.equal(enemy.hp,0);
+});
+test('status owner preserves modifiers, guard, independent glitch mirrors and read-only snapshots',()=>{
+ const {api,state}=statusFixture(),player={hp:100},enemy={hp:100};
+ const self=id=>api.applyMove(state,'player',{id,target:'self'},()=>0);
+ const against=id=>api.applyMove(state,'enemy',{id},()=>0);
+ self('charged');self('charged');self('boost');against('drained');against('glitched');against('shock');
+ assert.equal(state.stability,95);assert.equal(state.status,'Glitched');
+ assert.equal(api.attackMultiplier(state,'playerStatus'),.9*1.25**2*1.18);
+ assert.equal(api.has(state,'playerStatus','charged'),false);
+ assert.equal(api.attackMultiplier(state,'playerStatus'),.9*1.18);
+ assert.equal(api.accuracy(state,'playerStatus',{accuracy:100}),82);
+ assert.equal(api.speed(state,'playerStatus',100),Math.round(100*.8*1.12));
+ self('guarded');assert.equal(api.consumePlayerGuard(state),true);assert.equal(api.consumePlayerGuard(state),false);
+ assert.equal(api.incomingMultiplier(state,'playerStatus'),1.2*.55);
+ api.advanceTurn(state,'enemyStatus',enemy);assert.equal(state.status,'Glitched');assert.equal(api.playerLeak(state),4);
+ const before=JSON.stringify(state);api.badges(state,'playerStatus');api.has(state,'playerStatus','guarded');api.speed(state,'playerStatus',100);assert.equal(JSON.stringify(state),before);
+ api.advanceTurn(state,'playerStatus',player);assert.equal(state.stability,95);
+ api.clear(state,'playerStatus');assert.equal(state.status,null);assert.equal(state.guarding,false);assert.equal(api.playerLeak(state),0);
+});
+test('canonical enemy freeze advances duration even when the attack is blocked',()=>{
+ const {api,context,state}=statusFixture(),creatures={player:{name:'Player',hp:100},enemy:{name:'Enemy',hp:100}};
+ Object.assign(state,{encounterReady:true});
+ api.applyMove(state,'player',{id:'freeze'},()=>0);
+ Object.assign(context,{Status:api,state,creatures,render(){},setTimeout:fn=>fn(),battleTurnDelay:()=>1,enemyProfile:()=>({move:'Hit',min:1,max:1,status:'glitched',glitch:0}),mapMove:x=>x,chooseEnemyMove:()=>null,resolveMoves:()=>[],tickTurnEnd:key=>api.advanceTurn(state,key,creatures.enemy)});
+ const main=read(resolve(root,'main.js'));vm.runInContext(main.slice(main.indexOf('function canonicalEnemyTurn()'),main.indexOf('function canonicalBattleAct(')),context);
+ vm.runInContext('canonicalEnemyTurn()',context);assert.equal(state.enemyStatus[0].duration,1);assert.equal(state.busy,false);
+ vm.runInContext('canonicalEnemyTurn()',context);assert.equal(state.enemyStatus.length,0);assert.equal(creatures.player.hp,100);
+});
+test('canonical status damage persists the selected duplicate-species UID and reports fainting once',()=>{
+ const {api,context,state}=statusFixture(),calls=[],creatures={player:{name:'Player',hp:2},enemy:{name:'Enemy',hp:100}};
+ Object.assign(state,{message:'Move resolved.'});
+ api.applyMove(state,'enemy',{id:'burn'},()=>0);
+ Object.assign(context,{Status:api,state,creatures,session:{starter:()=> 'second',findInstance:key=>({uid:key,id:'shared-species'}),updateHp:(...args)=>calls.push(args)},battlePlayerFainted:()=>{calls.push('fainted');state.over=true},battleEnemyFainted:()=>assert.fail('wrong side')});
+ const main=read(resolve(root,'main.js'));
+ vm.runInContext(main.slice(main.indexOf('function currentPlayerRecord()'),main.indexOf('function consumeItemTurn()'))+main.slice(main.indexOf('function tickTurnEnd('),main.indexOf('function battleTurnDelay()')),context);
+ vm.runInContext("tickTurnEnd('playerStatus');tickTurnEnd('playerStatus')",context);
+ assert.deepEqual(calls,[['second',0],'fainted']);assert.match(state.message,/Move resolved.*suffered 2 burn damage/);
+});
+test('status HUD is a read-only snapshot and does not replace unchanged badges',async()=>{
+ const {api,state}=statusFixture(),creatures={player:{hp:100,maxHp:100},enemy:{hp:100,maxHp:100}};
+ api.applyMove(state,'player',{id:'shock'},()=>0);
+ const before=JSON.stringify(state),hosts={},replacements=[];
+ for(const key of ['playerStatus','enemyStatus'])hosts[key]={dataset:{},replaceChildren(...nodes){replacements.push([key,nodes]);}};
+ const documentRef={createElement:()=>({dataset:{},setAttribute(){}}),querySelectorAll:()=>[]};
+ const {renderBattleView}=await import('data:text/javascript;base64,'+Buffer.from(read(resolve(root,'battle-render.js'))).toString('base64'));
+ const args={state,creatures,getElement:id=>hosts[id],documentRef,statusBadges:key=>api.badges(state,key)};
+ renderBattleView(args);renderBattleView(args);
+ assert.equal(replacements.length,2);assert.equal(replacements[1][1][0].textContent,'shock - 2');assert.equal(JSON.stringify(state),before);
+});
+test('status wrappers are retired from the active graph and precache; gameplay state mutations stay with owner',()=>{
+ const main=read(resolve(root,'main.js')),sw=read(resolve(root,'sw.js')),owner=read(resolve(root,'status-effects.js'));
+ for(const name of ['move-effects.js','battle-status.js']){
+  assert.equal(entries.some(e=>e.includes(name)),false);assert.equal(main.includes(name),false);assert.equal(sw.includes(name),false);
+ }
+ assert.doesNotMatch(main,/state\.(playerStatus|enemyStatus|guarding|enemyGuarding|status)\s*=(?!=)/);
+ assert.doesNotMatch(owner,/document\.|setInterval\(|setTimeout\(/);
+});

@@ -157,3 +157,7 @@ The production ownership registry and direct-entry inventory reflect removal of 
 ## Three.js Download ownership consolidation
 
 Production ownership and source descriptors now identify capture-control.js / DataByteDownload as the transaction and chance owner. The static species gameplay audit invokes that API directly instead of extracting main.js source. The direct entry inventory removes four compatibility scripts; historical source remains retained and fresh live master report verification remains pending. See /three-battle/DOWNLOAD-OWNERSHIP-CONSOLIDATION.md.
+
+### Phase 6.3 status ownership
+
+The production source inventory reconciles one removed HTML entry (`move-effects.js`) and one removed import (`battle-status.js`) against the existing observed graph. The production knowledge and generated game-data descriptor point to `status-effects.js / DataByteStatusRuntime` and its coordinating caller in `main.js`; no authored species, move or status values were rebalanced. The inventory is reconciled source evidence, not a fresh deployed execution report. The historical Studio/v4 registry remains unchanged.
