@@ -3,7 +3,7 @@
   "scope": "production-observed-source",
   "entry": "/three-battle/index.html",
   "baseline": "3ca4653fbf82272c1e9f5017741a4ee23fecbde4",
-  "description": "Direct HTML scripts and statically observed imports. Dynamic requests and global references are outside this graph. Not execution or exclusive ownership certification. Storage ownership pass reconciles three removed HTML entries against the prior observed graph; fresh deployed static report pending. Download ownership pass reconciles four additional removed entries; previous observed graph baseline retained until fresh live report. Status ownership removes one direct entry and one imported module; fresh live report pending. Battle lifecycle transfer changes no static graph edges or entry count. Encounter ownership removes three direct entries; previous observed deployment baseline retained.",
+  "description": "Direct HTML scripts and statically observed imports. Dynamic requests and global references are outside this graph. Not execution or exclusive ownership certification. Storage ownership pass reconciles three removed HTML entries against the prior observed graph; fresh deployed static report pending. Download ownership pass reconciles four additional removed entries; previous observed graph baseline retained until fresh live report. Status ownership removes one direct entry and one imported module; fresh live report pending. Battle lifecycle transfer changes no static graph edges or entry count. Encounter ownership removes three direct entries; previous observed deployment baseline retained. Screen ownership moves OS navigation before starter; no change to direct count or static edges.",
   "ownershipAuthority": "/three-battle/OWNERSHIP-MAP.md",
   "sourceFiles": [
     {
@@ -343,12 +343,23 @@
       "dependencies": []
     },
     {
+      "id": "production-three-battle-os-nav-js",
+      "name": "os-nav.js",
+      "path": "/three-battle/os-nav.js",
+      "fileType": "entry-script",
+      "status": "observed-loaded",
+      "documentOrder": 31,
+      "mode": "classic",
+      "sourceClass": "first-party",
+      "dependencies": []
+    },
+    {
       "id": "production-three-battle-starter-js",
       "name": "starter.js",
       "path": "/three-battle/starter.js",
       "fileType": "entry-script",
       "status": "observed-loaded",
-      "documentOrder": 31,
+      "documentOrder": 32,
       "mode": "classic",
       "sourceClass": "first-party",
       "dependencies": []
@@ -359,7 +370,7 @@
       "path": "/three-battle/slots-ui.js",
       "fileType": "entry-script",
       "status": "observed-loaded",
-      "documentOrder": 32,
+      "documentOrder": 33,
       "mode": "classic",
       "sourceClass": "first-party",
       "dependencies": []
@@ -368,17 +379,6 @@
       "id": "production-three-battle-switch-ui-js",
       "name": "switch-ui.js",
       "path": "/three-battle/switch-ui.js",
-      "fileType": "entry-script",
-      "status": "observed-loaded",
-      "documentOrder": 33,
-      "mode": "classic",
-      "sourceClass": "first-party",
-      "dependencies": []
-    },
-    {
-      "id": "production-three-battle-os-nav-js",
-      "name": "os-nav.js",
-      "path": "/three-battle/os-nav.js",
       "fileType": "entry-script",
       "status": "observed-loaded",
       "documentOrder": 34,

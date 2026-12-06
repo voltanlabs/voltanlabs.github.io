@@ -29,3 +29,7 @@ The existing imported `battle-state.js` now owns one-use action reservations, li
 ### Encounter ownership transfer (Phase 6.3)
 
 `region-encounters.js / DataByteEncounters.prepare` composes both scan paths; `regions.js / select` validates and persists region choice, and instance-storage retains HP/stat creation. Three former patch scripts are retained but removed from production HTML and precache. Release 100 / PWA 0.1.20 has 37 direct entries, three fewer than release 99; prior observed deployment baseline remains historical. See [encounter ownership record](ENCOUNTER-OWNERSHIP-CONSOLIDATION.md).
+
+## Phase 6.3 — primary screen ownership
+
+Release 101 / PWA 0.1.21 transfers primary routing to `os-nav.js / DataByteScreen`. The 37 direct entries remain; OS navigation loads before starter. No retired script is reactivated. See [screen ownership record](SCREEN-OWNERSHIP-CONSOLIDATION.md).

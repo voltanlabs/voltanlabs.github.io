@@ -169,3 +169,7 @@ The production knowledge registry identifies `battle-state.js / createBattleStat
 ### Phase 6.3 encounter composition consolidation
 
 Production knowledge identifies `region-encounters.js / DataByteEncounters.prepare` as sole scan composition owner and `regions.js / select` as region selection owner. The three retired wrappers remain historical files, unloaded and uncached; source inventory reconciles 37 direct entries against the prior observed baseline. Release 100 / PWA 0.1.20 preserves the gameplay audit snapshot and all permanent code mappings; fresh deployment and offline verification are separate. See [encounter ownership record](../../three-battle/ENCOUNTER-OWNERSHIP-CONSOLIDATION.md).
+
+## Phase 6.3 primary screen ownership
+
+Release 101 / PWA 0.1.21 retains the 37 direct scripts and static imports; source inventory moves `os-nav.js` before `starter.js` in document order. Production knowledge records `DataByteScreen` as the sole primary routing owner. See [screen ownership record](../../three-battle/SCREEN-OWNERSHIP-CONSOLIDATION.md). Live offline upgrade remains a separate validation gate.

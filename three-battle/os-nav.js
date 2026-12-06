@@ -13,28 +13,51 @@
   document.body.appendChild(modal);
 
   const body = modal.querySelector('.os-modal-body');
-  let moved = null;
+  const screens = {starter:["starterView"],scanner:["scannerView"],discovery:["encounterView"],battle:["arenaView","controlView"]};
+  let current = null;
   const footer = () => app.querySelector('footer');
   const restorePanels = () => [...body.children].forEach(panel => app.insertBefore(panel, footer()));
 
   function close() {
     restorePanels();
-    moved = null;
     modal.classList.add('hidden');
     body.replaceChildren();
   }
 
-  function showScanner() {
+  function closeAuxiliary() {
     close();
+    window.DataByteSwitchUI?.close();
+    window.DataByteWorldMap?.close();
+  }
+
+  // Only this owner writes primary view visibility. Gameplay requests a route
+  // after its transaction succeeds; this module never mutates battle state.
+  function show(screen) {
+    if (!Object.hasOwn(screens, screen)) return false;
+    if (screen !== 'starter' && !window.DataByteSession?.starter?.()) return false;
+    closeAuxiliary();
+    document.body.classList.toggle('starter-active', screen === 'starter');
+    for (const id of Object.values(screens).flat()) {
+      document.getElementById(id).classList.toggle('hidden', !screens[screen].includes(id));
+    }
+    document.getElementById('scannerView').style.display = screen === 'scanner' ? 'block' : '';
+    current = screen;
+    return true;
+  }
+  window.DataByteScreen = Object.freeze({owner:'os-nav.js',version:1,show,current:()=>current,closeAuxiliary});
+  show(window.DataByteSession?.starter?.() ? 'scanner' : 'starter');
+
+  function showScanner() {
     window.DataByteBattle?.returnToScanner?.();
   }
 
   function open(id) {
+    if (current === 'starter') return;
     if (id === 'scanner') return showScanner();
+    if (!['party','dex','items','mission'].includes(id)) return;
     const source = document.getElementById(id + 'View');
-    if (!source) return;
-    close();
-    moved = source;
+    if (!source || document.getElementById('captureModal')?.classList.contains('is-open')) return;
+    closeAuxiliary();
     body.appendChild(source);
     modal.classList.remove('hidden');
   }
