@@ -10,6 +10,10 @@
   function mission(){return profileGet(MISSION_KEY,{survey:0,rewarded:false})}
   function coins(){const value=Number(localStorage.getItem(COIN_KEY));if(!Number.isFinite(value)){localStorage.setItem(COIN_KEY,'3');return 3}return value}
   function addCoins(amount){const next=Math.max(0,coins()+amount);localStorage.setItem(COIN_KEY,String(next));window.dispatchEvent(new CustomEvent('databyte:coins-updated',{detail:{coins:next}}));return next}
+  const containerPrice=25;
+  function bytecoins(){const n=profileGet('bytecoins',0);return Number.isSafeInteger(n)&&n>=0?n:0}
+  function addBytecoins(amount){const next=bytecoins()+amount;if(!Number.isSafeInteger(amount)||!Number.isSafeInteger(next)||next<0)return false;profileSet('bytecoins',next);window.dispatchEvent(new CustomEvent('databyte:currency-updated',{detail:{bytecoins:next}}));return next}
+  function buyDataByteCoin(){if(bytecoins()<containerPrice)return false;if(!Number.isSafeInteger(coins()+1))return false;profileSet('bytecoins',bytecoins()-containerPrice);addCoins(1);window.dispatchEvent(new CustomEvent('databyte:currency-updated',{detail:{bytecoins:bytecoins()}}));return true}
   function spendCoin(){if(coins()<1)return false;addCoins(-1);return true}
   function roster(){return (window.THREE_BATTLE_DATA?.species||[]).filter(s=>s.id!=='placeholder');}
   function seen(){try{return JSON.parse(localStorage.getItem(SEEN_KEY)||'[]')}catch{return[]}}
@@ -17,7 +21,7 @@
   function markSeen(sprite){const items=seen();if(!items.includes(sprite.id)){items.push(sprite.id);localStorage.setItem(SEEN_KEY,JSON.stringify(items));const records=dex();records.push({id:sprite.id,name:sprite.name,rarity:sprite.rarity||'Common',alignment:sprite.alignment||'Unknown',scanCode:sprite.scanCode||'',firstSeen:new Date().toISOString(),captured:false});localStorage.setItem(DEX_KEY,JSON.stringify(records));const m=mission();m.survey=items.length;if(m.survey>=3&&!m.rewarded){m.rewarded=true;addCoins(2);window.dispatchEvent(new CustomEvent('databyte:mission-rewarded',{detail:{coins:2}}))}localStorage.setItem(MISSION_KEY,JSON.stringify(m));window.dispatchEvent(new CustomEvent('databyte:dex-updated'))}}
   function markCaptured(id){const records=dex(),record=records.find(item=>item.id===id);if(record){record.captured=true;record.capturedAt=new Date().toISOString();localStorage.setItem(DEX_KEY,JSON.stringify(records));window.dispatchEvent(new CustomEvent('databyte:dex-updated'))}}
   function scanCode(id){return window.DataByteDiscoveryCodes?.codeFor?.(id)||''}
-  function exportSave(){const session=window.DataByteSession,active=session.slots();return {version:1,exportedAt:new Date().toISOString(),starter:session.starter(),party:active.filter(Boolean),slots:active,repository:session.repository(),seen:seen(),dex:dex(),coins:coins(),mission:mission(),inventory:window.DataByteInventory?.read?.()||JSON.parse(localStorage.getItem('vl_three_battle_inventory')||'{}'),xp:Number(localStorage.getItem('vl_three_battle_xp')||0),itemsUsed:Number(localStorage.getItem('vl_three_battle_items_used')||0)}}
+  function exportSave(){const session=window.DataByteSession,active=session.slots();return {version:1,exportedAt:new Date().toISOString(),starter:session.starter(),party:active.filter(Boolean),slots:active,repository:session.repository(),seen:seen(),dex:dex(),coins:coins(),bytecoins:bytecoins(),mission:mission(),inventory:window.DataByteInventory?.read?.()||JSON.parse(localStorage.getItem('vl_three_battle_inventory')||'{}'),xp:Number(localStorage.getItem('vl_three_battle_xp')||0),itemsUsed:Number(localStorage.getItem('vl_three_battle_items_used')||0)}}
   // Profile fields are validated before the instance owner commits any imported data.
   function prepareProfileImport(save){
     const valid=new Set(roster().map(item=>item.id)),next={};
@@ -26,9 +30,10 @@
       if(!Array.isArray(value))return null;
       next[key]=value.filter(item=>valid.has(key==='seen'?item:item?.id));
     }
-    for(const [key,value] of [['coins',save.coins],['xp',save.xp],['items_used',save.itemsUsed]]){
+    for(const [key,value] of [['coins',save.coins],['bytecoins',save.bytecoins??0],['xp',save.xp],['items_used',save.itemsUsed]]){
       if(value===undefined)continue;
       if(typeof value!=='number'||!Number.isFinite(value)||value<0)return null;
+      if(key==='bytecoins'&&!Number.isSafeInteger(value))return null;
       next[key]=value;
     }
     if(save.mission!==undefined){
@@ -42,9 +47,9 @@
     const session=window.DataByteSession;
     if(!session.__instanceStorage)return false;
     session.resetInstances();
-    ['seen','dex','coins','missions','inventory','xp','items_used','region','event_reward','discovery_codes','pending_code','reward_history'].forEach(profileRemove);
+    ['seen','dex','coins','bytecoins','missions','inventory','xp','items_used','region','event_reward','discovery_codes','pending_code','reward_history'].forEach(profileRemove);
     return true;
   }
   // The facade owns profile/roster services. Instance APIs are installed once by instance-storage.js.
-  window.DataByteSession={roster,seen,dex,markSeen,markCaptured,coins,addCoins,spendCoin,scanCode,mission,profileGet,profileSet,profileRemove,spriteProgress,addSpriteXp,exportSave,prepareProfileImport,commitProfileImport,resetSave,evolve:()=>({ok:false,reason:"upgrade-owner-unavailable"})};
+  window.DataByteSession={roster,seen,dex,markSeen,markCaptured,coins,addCoins,spendCoin,bytecoins,addBytecoins,buyDataByteCoin,containerPrice,scanCode,mission,profileGet,profileSet,profileRemove,spriteProgress,addSpriteXp,exportSave,prepareProfileImport,commitProfileImport,resetSave,evolve:()=>({ok:false,reason:"upgrade-owner-unavailable"})};
 })();
