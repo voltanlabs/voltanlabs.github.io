@@ -131,7 +131,7 @@ const manifest = {
       "name": "status",
       "path": "/three-battle/status-effects.js",
       "role": "runtime-implementation",
-      "relatedRuntime": "/three-battle/battle-status.js"
+      "relatedRuntime": "/three-battle/main.js"
     }
   ],
   "notes": [

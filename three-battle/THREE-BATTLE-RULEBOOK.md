@@ -168,7 +168,8 @@ Regions are selected through the World Map and live inside the map system.
 - Positive and negative effects can exist on both the player and enemy.
 - Multiple different effects can be active at the same time.
 - Reapplying an existing effect refreshes duration and increases stacks up to that effect’s stack limit.
-- Damage-over-time effects tick at the defined turn boundary and can defeat a target.
+- Damage-over-time effects tick at the end of the affected actor’s completed action and can defeat that actor. A self-applied effect skips its application boundary; an opposing effect first ticks at the target’s next completed action. Frozen blocked actions, consumed items and failed active-battle Downloads complete that actor’s turn; switching or ending the encounter does not create an extra tick.
+- Charged is consumed on a successful damaging attack. Guard’s one-response stability protection is separate from its duration-based damage reduction. Status definitions and state transitions belong to `DataByteStatusRuntime`; the HUD only displays snapshots. Declared but previously unused corruption defense and recurring drained stability modifiers remain inactive pending an explicit balance decision.
 - Tick moves report their effect application after the attack, then report later tick damage; application does not also tick immediately.
 - Tick effects stack only up to their definition's maximum and refresh duration when reapplied.
 - Current effects include burn, freeze, shock, corruption, shield, boost, charged, guarded, misdirected, bound, infected, glitched, focused, and drained.

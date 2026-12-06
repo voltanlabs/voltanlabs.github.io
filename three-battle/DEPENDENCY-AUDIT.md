@@ -17,3 +17,7 @@ The three storage wrappers are no longer HTML entries or precache dependencies. 
 ## Download ownership follow-up
 
 Four Download/reward wrappers are no longer entry or precache scripts. Regression coverage includes duplicate and stale reservations, fainted and busy player, defeated enemy eligibility, no coins, stability collapse, pressure bounds, read-only reward summary and delayed UI success. See [Download consolidation](DOWNLOAD-OWNERSHIP-CONSOLIDATION.md).
+
+### Status lifecycle ownership transfer (Phase 6.3)
+
+The status effects owner is `status-effects.js / DataByteStatusRuntime`; `main.js` coordinates action boundaries and exact-instance HP persistence, and `battle-render.js` renders snapshots. `move-effects.js` and `battle-status.js` are retained as retirement evidence, not loaded, imported or precached. See [the consolidation record](STATUS-OWNERSHIP-CONSOLIDATION.md). Release 98 (PWA 0.1.18) contains 40 direct script entries. The prior deployed source graph remains historical until a fresh live report is obtained.

@@ -1,6 +1,6 @@
 # Three.js Runtime Ownership Map v1.0
 
-Status: storage and Download ownership consolidated from the Phase 6.3 baseline; other responsibilities remain an observed audit, not a certification of architectural compliance.
+Status: storage, Download and status ownership consolidated from the Phase 6.3 baseline; other responsibilities remain an observed audit, not a certification of architectural compliance.
 Audited source: 7b380b2e8361495d7fc59892a6f6aee45647355e
 Gameplay authority: [THREE-BATTLE-RULEBOOK.md](./THREE-BATTLE-RULEBOOK.md).
 Production entry: `three-battle/index.html`. The original v4 runtime is a separate historical architecture. Preserve its documentation and save namespace.
@@ -13,7 +13,7 @@ Production entry: `three-battle/index.html`. The original v4 runtime is a separa
 | Damage and configuration | battle-rules.js / playerDamage, enemyDamage, configurationMatchup | confirmed exports |
 | Enemy decisions | battle-ai.js / chooseEnemyMove | imported by main |
 | Battle state | battle-state.js / createBattleState | imported by main |
-| Battle status | battle-status.js; status-effects.js | boundary requires audit |
+| Battle status | status-effects.js / DataByteStatusRuntime | canonical definitions, application, modifiers, duration, stacks, action blocking and HP ticks; renderer reads snapshots |
 | Battle rendering | battle-render.js / renderBattleView | imported by main |
 | Profile boundary | session.js / DataByteSession | profile services and save export; instance APIs installed by instance-storage.js |
 | Instance persistence and stats | instance-storage.js / instance API installation | active implementation; refresh species metadata by stable ID; authored species bases with persistent offsets, starter-origin combat stage gates, migrate derived stats and HP fraction once; preserve UID and numeric progression |
@@ -38,14 +38,14 @@ Production entry: `three-battle/index.html`. The original v4 runtime is a separa
 | Species gameplay coverage | ../studio/tools/audit-species-gameplay.mjs → ../studio/databytesprites/species-gameplay-audit.json | deterministic read-only measurement of selected production data owners; not a second gameplay catalog or live battle certification |
 | Configuration chart | studio/databytesprites/type-chart.json; data/type-chart.generated.js | documented source and offline fallback |
 | Public Dex | ../assets/public-dex.js | separate read-only consumer of species.json; compare effective game sprites |
-| Offline deployment | pwa.js, sw.js, manifest.json | release 97 / PWA 0.1.17; exact HTML and roster request precache URL regression coverage; live offline upgrade not yet verified |
+| Offline deployment | pwa.js, sw.js, manifest.json | release 98 / PWA 0.1.18; exact HTML and roster request precache URL regression coverage; live offline upgrade not yet verified |
 
 ## Confirmed architecture risks
 
 - Download wrappers are unloaded and uncached, retained for retirement evidence. See [Download consolidation record](DOWNLOAD-OWNERSHIP-CONSOLIDATION.md).
 - Storage compatibility wrappers are now unloaded and uncached, retained in place for retirement evidence. See [storage consolidation record](STORAGE-OWNERSHIP-CONSOLIDATION.md).
 - Storage mutations resolve exact UID first, then only a unique species ID. Presentation consumers and other subsystems still need independent identity audits.
-- Battle status, turn timers, and encounter composition still require independent audits. Download failure/animation callbacks guard against replacement encounters; other battle timers are outside this transfer.
+- Status wrappers are unloaded and uncached; see [status consolidation record](STATUS-OWNERSHIP-CONSOLIDATION.md). Turn timers and encounter composition still require independent audits. Download failure/animation callbacks guard against replacement encounters; other battle timers are outside this transfer.
 - roster-loader.js uses synchronous requests and prefers bundled sprite values over catalog sprite values. Public Dex may differ from effective game art. Do not replace art until F: source comparison.
 - Phase 6.3 aligns the PWA badge, registration query and entry/precache URLs. Browser offline transition and fresh install still require playtesting.
 - Legacy Studio runtime manifest describes v4, not this entry point. Do not activate v4 modules to satisfy its diagnostics.
@@ -53,48 +53,45 @@ Production entry: `three-battle/index.html`. The original v4 runtime is a separa
 ## Observed HTML script order
 
 1. `data/runtime-data.js` (classic)
-2. `status-effects.js?v=status-runtime-2` (classic)
+2. `status-effects.js?v=status-owner-1` (classic)
 3. `authored-moves.js?v=authored-family-moves-1` (classic)
 4. `move-catalog.js?v=v28-move-fallback-1` (classic)
-5. `move-effects.js?v=download-owner-1` (classic)
-6. `roster-loader.js?v=v28-species-stats-1` (classic)
-7. `session.js?v=storage-owner-1` (classic)
-8. `species-progression.js?v=version-stage-1` (classic)
-9. `instance-storage.js?v=storage-owner-1` (classic)
-10. `evolution-gate.js?v=material-upgrade-1` (classic)
-11. `progression.js?v=progression-balance-1` (classic)
-12. `inventory.js?v=material-upgrade-1` (classic)
-13. `environment.js?v=signal-environments` (classic)
-14. `combat-effects.js?v=combat-motion-3` (classic)
-15. `feedback.js?v=download-owner-1` (classic)
-16. `capture-control.js?v=download-owner-1` (classic)
-17. `encounter-code.js?v=code-identity-1` (classic)
-18. `stability-normalizer.js?v=stability-floor-1` (classic)
-19. `encounter-levels.js?v=admin-signal-level-1` (classic)
-20. `battle-levels.js?v=admin-signal-level-2` (classic)
-21. `battle-rewards.js?v=download-owner-1` (classic)
-22. `missions.js?v=profile-missions-1` (classic)
-23. `main.js?v=download-owner-1` (module)
-24. `move-info.js?v=long-press-info-3` (classic)
-25. `recovery.js?v=signal-reboot-3` (classic)
-26. `encounter.js?v=download-owner-1` (classic)
-27. `dex-ui.js?v=dex-instance-count-1` (classic)
-28. `dex-details.js?v=v28-metadata-1` (classic)
-29. `regions.js?v=region-level-gates-1` (classic)
-30. `region-encounters.js?v=v28-regions-1` (classic)
-31. `events.js?v=profile-events-1` (classic)
-32. `reward-history.js?v=material-upgrade-1` (classic)
-33. `world-map.js?v=region-level-gates-1` (classic)
-34. `discovery-codes.js?v=permanent-species-codes-1` (classic)
-35. `starter.js?v=starter-preview-1` (classic)
-36. `slots-ui.js?v=version-stage-1` (classic)
-37. `switch-ui.js?v=switch-instance-4` (classic)
-38. `os-nav.js?v=items-popup` (classic)
-39. `save-tools.js?v=save-safety-1` (classic)
-40. `pwa.js?v=release-0.1.17` (classic)
-41. `scanner-effect.js?v=particle-portal-9` (module)
-
-This is document order, not guaranteed execution order: module scripts defer, and callbacks can install overrides later. Imported dependencies and dynamic requests require a separate graph audit.
+5. `roster-loader.js?v=v28-species-stats-1` (classic)
+6. `session.js?v=storage-owner-1` (classic)
+7. `species-progression.js?v=version-stage-1` (classic)
+8. `instance-storage.js?v=storage-owner-1` (classic)
+9. `evolution-gate.js?v=material-upgrade-1` (classic)
+10. `progression.js?v=progression-balance-1` (classic)
+11. `inventory.js?v=material-upgrade-1` (classic)
+12. `environment.js?v=signal-environments` (classic)
+13. `combat-effects.js?v=combat-motion-3` (classic)
+14. `feedback.js?v=download-owner-1` (classic)
+15. `capture-control.js?v=download-owner-1` (classic)
+16. `encounter-code.js?v=code-identity-1` (classic)
+17. `stability-normalizer.js?v=stability-floor-1` (classic)
+18. `encounter-levels.js?v=admin-signal-level-1` (classic)
+19. `battle-levels.js?v=admin-signal-level-2` (classic)
+20. `battle-rewards.js?v=download-owner-1` (classic)
+21. `missions.js?v=profile-missions-1` (classic)
+22. `main.js?v=status-owner-1` (module)
+23. `move-info.js?v=long-press-info-3` (classic)
+24. `recovery.js?v=signal-reboot-3` (classic)
+25. `encounter.js?v=download-owner-1` (classic)
+26. `dex-ui.js?v=dex-instance-count-1` (classic)
+27. `dex-details.js?v=v28-metadata-1` (classic)
+28. `regions.js?v=region-level-gates-1` (classic)
+29. `region-encounters.js?v=v28-regions-1` (classic)
+30. `events.js?v=profile-events-1` (classic)
+31. `reward-history.js?v=material-upgrade-1` (classic)
+32. `world-map.js?v=region-level-gates-1` (classic)
+33. `discovery-codes.js?v=permanent-species-codes-1` (classic)
+34. `starter.js?v=starter-preview-1` (classic)
+35. `slots-ui.js?v=version-stage-1` (classic)
+36. `switch-ui.js?v=switch-instance-4` (classic)
+37. `os-nav.js?v=items-popup` (classic)
+38. `save-tools.js?v=save-safety-1` (classic)
+39. `pwa.js?v=release-0.1.18` (classic)
+40. `scanner-effect.js?v=particle-portal-9` (module)
 
 ## Change gates
 
