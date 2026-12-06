@@ -46,6 +46,13 @@
   };
   const statOffsetsFor = item => {
     if (statKeys.every(key => Number.isInteger(item?.statOffsets?.[key]) && Math.abs(item.statOffsets[key]) <= 6)) return { ...item.statOffsets };
+    // Recover legacy variation against the original Configuration base when it is valid.
+    if (item?.statsVersion === 3) {
+      const configuration = item.primaryConfiguration || item.configurations?.[0] || item.configuration || 'Default';
+      const base = statBases[configuration] || statBases.Default;
+      const offsets = Object.fromEntries(statKeys.map((key, i) => [key, item.statRolls?.[key] - base[i]]));
+      if (statKeys.every(key => Number.isInteger(offsets[key]) && Math.abs(offsets[key]) <= 6)) return offsets;
+    }
     const text = `${item?.id || ''}:${item?.uid || ''}`; let seed = 0;
     for (const char of text) seed = (seed * 31 + char.charCodeAt(0)) >>> 0;
     return { attack: seed % 13 - 6, defense: ((seed >>> 4) % 13) - 6, speed: ((seed >>> 8) % 13) - 6 };
