@@ -14,6 +14,11 @@
     Seismic: ['Fault Line', 'Quake Rush', 'Tremor Bite', 'Rift Crash', 'Aftershock', 'Stone Guard', 'Core Break', 'Tectonic Roar'],
     Spam: ['Packet Flood', 'Junk Burst', 'Buffer Crash', 'Thread Swarm', 'Overflow', 'Cache Guard', 'Viral Loop', 'System Flood'],
     Cipher: ['Code Lash', 'Key Burst', 'Hash Crash', 'Lock Thread', 'Decode Drain', 'Cipher Guard', 'Root Access', 'Master Key'],
+    Neural: ['Neural Pulse', 'Synapse Strike', 'Mind Link', 'Cortex Crash', 'Thought Drain', 'Neural Ward', 'Mind Overload', 'Cognition Break'],
+    Temporal: ['Time Tap', 'Clock Pulse', 'Delay Strike', 'Epoch Rush', 'Time Drain', 'Chrono Ward', 'Timeline Break', 'Era Collapse'],
+    Celestial: ['Star Pulse', 'Comet Strike', 'Orbit Rush', 'Nova Burst', 'Astral Drain', 'Cosmic Ward', 'Galaxy Break', 'Zenith Nova'],
+    Malware: ['Bug Bite', 'Corrupt Packet', 'Virus Rush', 'Trojan Strike', 'Data Drain', 'Quarantine Ward', 'Kernel Crash', 'System Corruption'],
+    Quantum: ['Qubit Pulse', 'Phase Strike', 'Entangle Rush', 'Quantum Burst', 'State Drain', 'Phase Ward', 'Probability Break', 'Wave Collapse'],
     Unassigned: ['Signal Pulse', 'Buffer Tap', 'Data Drift', 'Packet Guard', 'Cache Burst', 'Open Channel', 'Sync Break', 'Core Ping']
   };
   const configurations = Object.keys(names);
@@ -23,14 +28,14 @@
     name,
     moveType: index === 5 ? 'defense' : 'attack',
     configuration,
-    powerClass: index < 2 ? 'standard' : index < 6 ? 'signature' : 'mastery',
+    powerClass: index < 3 ? 'standard' : index < 6 ? 'signature' : 'mastery',
     power: index === 5 ? 0 : 28 + (index * 4),
     accuracy: Math.max(82, 98 - index * 2),
     stabilityEffect: index === 5 ? 4 : -1,
     downloadEffect: 3 + (index % 5),
     statusEffect: index === 5 ? { id: 'guarded', chance: 100, durationTurns: 1, target: 'self' } : { id: effects[index % effects.length], chance: 15 + (index * 5), durationTurns: 2, target: effects[index % effects.length] === 'charged' ? 'self' : 'enemy' },
     alignmentInteractions: { Pristine: index % 3, Stained: (index + 1) % 3, Null: (index + 2) % 3 },
-    learnVersion: index < 2 ? 'Kilobyte' : index < 6 ? 'Megabyte' : 'Gigabyte',
+    learnVersion: index < 3 ? 'Kilobyte' : index < 6 ? 'Megabyte' : 'Gigabyte',
     tags: [configuration.toLowerCase(), index === 5 ? 'support' : 'signature'],
     description: `${name} channels ${configuration} through the surrounding signal field.`,
     learnedBy: ['*'],
