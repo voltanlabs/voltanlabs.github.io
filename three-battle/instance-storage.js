@@ -29,7 +29,24 @@
   const captureHpRange = item => ({ 1: [60, 100], 2: [90, 140], 3: [120, 180] }[stageFor(item)] || [60, 100]);
   const levelFor = item => Math.max(1, Math.min(100, Number(item?.level) || 1));
   const hpFor = item => { const base = Math.max(1, Number(item?.captureHp) || 60), levelGrowth = Math.round((levelFor(item) - 1) * HP_LEVEL_GROWTH), formBonus = Math.max(0, stageFor(item) - 1) * HP_FORM_BONUS; return Math.max(1, Math.round(base + levelGrowth + formBonus)); };
-  const statRollsFor = item => { if (item?.statRolls) return { ...item.statRolls }; const configuration = item?.primaryConfiguration || item?.configurations?.[0] || item?.configuration || 'Default', base = statBases[configuration] || statBases.Default, text = `${item?.id || ''}:${item?.uid || ''}`; let seed = 0; for (const char of text) seed = (seed * 31 + char.charCodeAt(0)) >>> 0; return { attack: base[0] + (seed % 13) - 6, defense: base[1] + ((seed >>> 4) % 13) - 6, speed: base[2] + ((seed >>> 8) % 13) - 6 }; };
+  const statKeys = ['attack', 'defense', 'speed'];
+  const baseStatsFor = item => {
+    const source = session.roster?.().find(entry => entry.id === item?.id);
+    const authored = source?.battleStats || item?.battleStats;
+    if (statKeys.every(key => Number.isInteger(authored?.[key]) && authored[key] > 0) && statKeys.reduce((sum, key) => sum + authored[key], 0) === 180) return authored;
+    const configuration = item?.primaryConfiguration || item?.configurations?.[0] || item?.configuration || 'Default';
+    return Object.fromEntries(statKeys.map((key, i) => [key, (statBases[configuration] || statBases.Default)[i]]));
+  };
+  const statOffsetsFor = item => {
+    if (statKeys.every(key => Number.isInteger(item?.statOffsets?.[key]) && Math.abs(item.statOffsets[key]) <= 6)) return { ...item.statOffsets };
+    const text = `${item?.id || ''}:${item?.uid || ''}`; let seed = 0;
+    for (const char of text) seed = (seed * 31 + char.charCodeAt(0)) >>> 0;
+    return { attack: seed % 13 - 6, defense: ((seed >>> 4) % 13) - 6, speed: ((seed >>> 8) % 13) - 6 };
+  };
+  const statRollsFor = item => {
+    const base = baseStatsFor(item), offsets = statOffsetsFor(item);
+    return Object.fromEntries(statKeys.map(key => [key, base[key] + offsets[key]]));
+  };
   const statsFor = item => { const rolls = statRollsFor(item), stageBonus = (stageFor(item) - 1) * 18, growth = (levelFor(item) - 1) * 0.85, wildCap = item?.wildInstance === true ? value => Math.min(WILD_STAT_CEILING, value) : value => value; return { attack: Math.max(1, wildCap(Math.round(rolls.attack + stageBonus + growth))), defense: Math.max(1, wildCap(Math.round(rolls.defense + stageBonus + growth))), speed: Math.max(1, wildCap(Math.round(rolls.speed + stageBonus + growth))), crit: Math.max(0, Math.min(50, Number(item?.stats?.crit ?? item?.crit ?? Math.floor(Math.random() * 51)))) }; };
   const progressionFor = item => { const current = Math.max(1, Number(item?.captureHp) || Math.min(100, Number(item?.maxHp) || 100)), maxHp = hpFor({ ...item, captureHp: current }); return { maxHp, hp: Math.min(maxHp, Math.max(0, Number(item?.hp ?? maxHp))) }; };
   const createWildInstance = source => { const level = Math.max(1, Math.min(100, Number(source?.level) || 1)), [minimumHp, maximumHp] = captureHpRange(source), captureHp = minimumHp + Math.floor(Math.random() * (maximumHp - minimumHp + 1)), xp = Math.max(Number(source?.xp) || 0, 50 * (level - 1) * level), wild = normalizeInstance({ ...source, uid: `wild-${source?.id || 'signal'}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`, captureHp, maxHp: captureHp, hp: captureHp, level, xp, byteOrigins: {}, wildInstance: true }); wild.hp = wild.maxHp; return wild; };
@@ -37,7 +54,7 @@
     const source = session.roster?.().find(entry => entry.id === item.id);
     if (!source?.metadataSource) return item;
     const next = { ...item };
-    for (const key of ['dex','name','alignments','configurations','primaryConfiguration','secondaryConfiguration','configurationStatus','classification','lore','description','encounterRegion','metadataSource']) next[key] = source[key];
+    for (const key of ['dex','name','alignments','configurations','primaryConfiguration','secondaryConfiguration','configurationStatus','classification','lore','description','encounterRegion','metadataSource','battleStats']) next[key] = source[key];
     if (source.alignments.length === 1 || !source.alignments.includes(next.alignment)) next.alignment = source.alignment;
     // Numeric versions are saved progression state, not the authored label.
     if (!(Number(next.version) >= 1)) next.version = source.version;
@@ -87,9 +104,10 @@
     } else {
       next.hp = Math.min(next.maxHp, Math.max(0, Number(next.hp ?? next.maxHp)));
     }
+    next.statOffsets = statOffsetsFor(next);
     next.statRolls = statRollsFor(next);
     next.stats = statsFor(next);
-    next.statsVersion = 3;
+    next.statsVersion = 4;
     next.appliedVersionStage = currentStage;
     return syncSpeciesMetadata(next);
   };
@@ -197,7 +215,7 @@
     window.dispatchEvent(new CustomEvent('databyte:party-updated', { detail: { id: uid(item), xp: item.xp, level: item.level } }));
     return result;
   }
-  function capture(sprite) { const active = party(), stored = repository(), instanceUid = makeUid(sprite.id), captureHp = Math.max(1, Number(sprite?.captureHp) || Math.min(100, Number(sprite?.maxHp) || 100)), currentHp = Math.max(0, Number(sprite?.hp ?? sprite?.maxHp ?? captureHp)), item = normalizeInstance({ ...sprite, uid: instanceUid, id: sprite.id, name: sprite.name, sprite: sprite.sprite, hp: currentHp, captureHp, maxHp: Number(sprite?.maxHp) || captureHp, stats: { ...(sprite?.stats || {}) }, statRolls: sprite?.statRolls ? { ...sprite.statRolls } : undefined, wildInstance: false, byteOrigins: {} }); const empty = slots().findIndex(entry => !entry); if (empty < 0) { stored.push(item); save(active, stored); window.dispatchEvent(new CustomEvent('databyte:party-updated')); return { ok: true, location: 'repository', items: active, repository: stored, uid: item.uid }; } const next = slots(); next[empty] = item; save(next, stored); window.dispatchEvent(new CustomEvent('databyte:party-updated')); return { ok: true, location: 'party', items: next.filter(Boolean), uid: item.uid }; }
+  function capture(sprite) { const active = party(), stored = repository(), instanceUid = makeUid(sprite.id), captureHp = Math.max(1, Number(sprite?.captureHp) || Math.min(100, Number(sprite?.maxHp) || 100)), currentHp = Math.max(0, Number(sprite?.hp ?? sprite?.maxHp ?? captureHp)), item = normalizeInstance({ ...sprite, uid: instanceUid, id: sprite.id, name: sprite.name, sprite: sprite.sprite, hp: currentHp, captureHp, maxHp: Number(sprite?.maxHp) || captureHp, stats: { ...(sprite?.stats || {}) }, statOffsets: sprite?.statOffsets ? { ...sprite.statOffsets } : undefined, statRolls: sprite?.statRolls ? { ...sprite.statRolls } : undefined, wildInstance: false, byteOrigins: {} }); const empty = slots().findIndex(entry => !entry); if (empty < 0) { stored.push(item); save(active, stored); window.dispatchEvent(new CustomEvent('databyte:party-updated')); return { ok: true, location: 'repository', items: active, repository: stored, uid: item.uid }; } const next = slots(); next[empty] = item; save(next, stored); window.dispatchEvent(new CustomEvent('databyte:party-updated')); return { ok: true, location: 'party', items: next.filter(Boolean), uid: item.uid }; }
   function store(id) { const active = slots(), stored = repository(), index = active.findIndex(item => item && (uid(item) === id || item.id === id)); if (index < 0 || index === 0) return false; stored.push(active[index]); active[index] = null; save(active, stored); if (starter() === uid(stored[stored.length - 1])) setStarter(active.find(Boolean)?.uid || ''); window.dispatchEvent(new CustomEvent('databyte:party-updated')); return true; }
   function storeSlot(index) { if (index === 0) return false; const active = slots(), item = active[index]; if (!item) return false; const stored = repository(); stored.push(item); active[index] = null; save(active, stored); window.dispatchEvent(new CustomEvent('databyte:party-updated')); return true; }
   function deploy(id) { const active = slots(), stored = repository(), index = stored.findIndex(item => uid(item) === id || item.id === id); if (index < 0) return false; const next = stored.splice(index, 1)[0], empty = active.findIndex(item => !item); if (empty < 0) return false; active[empty] = next; save(active, stored); window.dispatchEvent(new CustomEvent('databyte:party-updated')); return true; }
@@ -254,7 +272,7 @@
     const item = matches[0], wasLead = starter() === instanceId || (starter() === expectedSpeciesId && uid(active[0]) === instanceId);
     const hpRatio = Number(item.maxHp) > 0 ? Math.max(0, Math.min(1, Number(item.hp || 0) / Number(item.maxHp))) : 1;
     const upgraded = normalizeInstance({ ...item, ...source, uid: item.uid, sprite: source.sprite.startsWith('./') ? source.sprite : './data/sprites/' + source.sprite,
-      xp: item.xp, byteOrigins: item.byteOrigins, captureHp: item.captureHp, hp: item.hp, statRolls: item.statRolls, stats: item.stats, scanCode: session.scanCode(source.id),
+      xp: item.xp, byteOrigins: item.byteOrigins, captureHp: item.captureHp, hp: item.hp, statOffsets: item.statOffsets, statRolls: item.statRolls, stats: item.stats, scanCode: session.scanCode(source.id),
       wildInstance: false, upgrade: stage, version: stage });
     upgraded.hp = Math.round(upgraded.maxHp * hpRatio);
     Object.assign(item, upgraded);
