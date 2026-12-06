@@ -28,7 +28,14 @@
   const HP_LEVEL_GROWTH = 0.85, HP_FORM_BONUS = 50;
   const captureHpRange = item => ({ 1: [60, 100], 2: [90, 140], 3: [120, 180] }[stageFor(item)] || [60, 100]);
   const levelFor = item => Math.max(1, Math.min(100, Number(item?.level) || 1));
-  const hpFor = item => { const base = Math.max(1, Number(item?.captureHp) || 60), levelGrowth = Math.round((levelFor(item) - 1) * HP_LEVEL_GROWTH), formBonus = Math.max(0, stageFor(item) - 1) * HP_FORM_BONUS; return Math.max(1, Math.round(base + levelGrowth + formBonus)); };
+  // Starter origin is persistent; selecting a captured Gigabyte as lead does not restrict it.
+  const combatStageFor = item => {
+    const stage = stageFor(item);
+    if (item?.starterOrigin !== true || !['gem-n-eye', '6-ela'].includes(item.id)) return stage;
+    const level = levelFor(item);
+    return Math.min(stage, level >= 65 ? 3 : level >= 30 ? 2 : 1);
+  };
+  const hpFor = item => { const base = Math.max(1, Number(item?.captureHp) || 60), levelGrowth = Math.round((levelFor(item) - 1) * HP_LEVEL_GROWTH), formBonus = Math.max(0, combatStageFor(item) - 1) * HP_FORM_BONUS; return Math.max(1, Math.round(base + levelGrowth + formBonus)); };
   const statKeys = ['attack', 'defense', 'speed'];
   const baseStatsFor = item => {
     const source = session.roster?.().find(entry => entry.id === item?.id);
@@ -47,7 +54,7 @@
     const base = baseStatsFor(item), offsets = statOffsetsFor(item);
     return Object.fromEntries(statKeys.map(key => [key, base[key] + offsets[key]]));
   };
-  const statsFor = item => { const rolls = statRollsFor(item), stageBonus = (stageFor(item) - 1) * 18, growth = (levelFor(item) - 1) * 0.85, wildCap = item?.wildInstance === true ? value => Math.min(WILD_STAT_CEILING, value) : value => value; return { attack: Math.max(1, wildCap(Math.round(rolls.attack + stageBonus + growth))), defense: Math.max(1, wildCap(Math.round(rolls.defense + stageBonus + growth))), speed: Math.max(1, wildCap(Math.round(rolls.speed + stageBonus + growth))), crit: Math.max(0, Math.min(50, Number(item?.stats?.crit ?? item?.crit ?? Math.floor(Math.random() * 51)))) }; };
+  const statsFor = item => { const rolls = statRollsFor(item), stageBonus = (combatStageFor(item) - 1) * 18, growth = (levelFor(item) - 1) * 0.85, wildCap = item?.wildInstance === true ? value => Math.min(WILD_STAT_CEILING, value) : value => value; return { attack: Math.max(1, wildCap(Math.round(rolls.attack + stageBonus + growth))), defense: Math.max(1, wildCap(Math.round(rolls.defense + stageBonus + growth))), speed: Math.max(1, wildCap(Math.round(rolls.speed + stageBonus + growth))), crit: Math.max(0, Math.min(50, Number(item?.stats?.crit ?? item?.crit ?? Math.floor(Math.random() * 51)))) }; };
   const progressionFor = item => { const current = Math.max(1, Number(item?.captureHp) || Math.min(100, Number(item?.maxHp) || 100)), maxHp = hpFor({ ...item, captureHp: current }); return { maxHp, hp: Math.min(maxHp, Math.max(0, Number(item?.hp ?? maxHp))) }; };
   const createWildInstance = source => { const level = Math.max(1, Math.min(100, Number(source?.level) || 1)), [minimumHp, maximumHp] = captureHpRange(source), captureHp = minimumHp + Math.floor(Math.random() * (maximumHp - minimumHp + 1)), xp = Math.max(Number(source?.xp) || 0, 50 * (level - 1) * level), wild = normalizeInstance({ ...source, uid: `wild-${source?.id || 'signal'}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`, captureHp, maxHp: captureHp, hp: captureHp, level, xp, byteOrigins: {}, wildInstance: true }); wild.hp = wild.maxHp; return wild; };
   const syncSpeciesMetadata = item => {
@@ -93,7 +100,7 @@
     next.level = session.spriteProgress?.(next)?.level || 1;
     next.captureHp = Math.max(1, Number(next.captureHp) || Math.min(100, Number(next.maxHp) || 100));
     const previousStage = next.appliedVersionStage ?? (next.statsVersion === 3 ? window.DataByteProgressionData?.legacyStageFor?.(next) : null);
-    const currentStage = stageFor(next);
+    const currentStage = combatStageFor(next);
     const oldMaxHp = Number(next.maxHp), oldHp = Number(next.hp);
     next.maxHp = progressionFor(next).maxHp;
     // Migrate only instances whose applied stage changed; preserve HP fraction,
@@ -175,7 +182,7 @@
     if (!item && source) {
       const active = slots(), stored = repository();
       if (active.filter(Boolean).length >= 5) return false;
-    const captureHp = 60 + Math.floor(Math.random() * 41), addedBase = { ...source, uid: makeUid(source.id), sprite: './data/sprites/' + (source.sprite || 'placeholder.png'), hp: captureHp, captureHp, maxHp: captureHp, xp: 0, byteOrigins: {}, level: 1 };
+    const captureHp = 60 + Math.floor(Math.random() * 41), addedBase = { ...source, starterOrigin: true, uid: makeUid(source.id), sprite: './data/sprites/' + (source.sprite || 'placeholder.png'), hp: captureHp, captureHp, maxHp: captureHp, xp: 0, byteOrigins: {}, level: 1 };
     const added = normalizeInstance({ ...addedBase, stats: { crit: Math.floor(Math.random() * 51) } });
       added.hp = added.maxHp;
       active.unshift(added); save(active, stored); id = added.uid;
