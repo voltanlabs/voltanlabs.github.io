@@ -16,7 +16,7 @@ Production entry: `three-battle/index.html`. The original v4 runtime is a separa
 | Battle status | battle-status.js; status-effects.js | boundary requires audit |
 | Battle rendering | battle-render.js / renderBattleView | imported by main |
 | Profile boundary | session.js / DataByteSession | documented owner; overrides below |
-| Instance persistence and stats | instance-storage.js / session overrides | active implementation; refresh species metadata by stable ID; migrate derived stage stats and HP fraction once, preserve UID and numeric progression |
+| Instance persistence and stats | instance-storage.js / session overrides | active implementation; refresh species metadata by stable ID; authored species bases with persistent offsets, starter-origin combat stage gates, migrate derived stats and HP fraction once; preserve UID and numeric progression |
 | Individual Byte accumulation | instance-storage.js / addSpriteBytes, byteProgress; addSpriteXp compatibility alias | active owner; total in xp, per-Configuration origins in byteOrigins, unknown derived; battle settlement supplies canonical source species ID |
 | Canonical Version classification and wild ADMIN gating | species-progression.js / DataByteProgressionData.stageFor, wildMinAdminLevel | active; roster identity owns stage; explicit graph remains separate; unchained higher tiers use existing family gates |
 | Version Upgrade timing and eligibility | species-progression.js / DataByteProgressionData.ownedUpgradeFor | retains XP thresholds; routes Landline to the repository combination; material and Configuration branch plans implemented but draft rules disabled |
@@ -31,12 +31,12 @@ Production entry: `three-battle/index.html`. The original v4 runtime is a separa
 | Reward attribution display/history | main.js / showRewardScreen; reward-history.js / record | displays and records actual Byte awards separately from ADMIN XP and material loot; no independent reward calculation for new entries |
 | Reward presentation | reward-flow.js | polling compatibility layer; conflict |
 | Coin spending | capture-coins.js / spendCoin wrapper | compatibility guard plus modal observer |
-| Species data | data/runtime-data.js + roster-loader.js + data/species.json | catalog metadata wins; bundled sprite/color retained; V28 reconciliation script owns authored metadata projection |
+| Species data | data/runtime-data.js + roster-loader.js + data/species.json | catalog metadata wins; bundled sprite/color retained; V28 reconciliation script owns authored metadata projection; Phase 6.3 battleStats are authored in the production catalog |
 | Move data | data/moves.json, authored-moves.js, move-catalog.js | measured precedence: Signal Strike, specific catalog assignments, authored runtime assignments, primary Configuration pool, generic fallback, first four unique names; learnVersion not enforced |
 | Species gameplay coverage | ../studio/tools/audit-species-gameplay.mjs → ../studio/databytesprites/species-gameplay-audit.json | deterministic read-only measurement of selected production data owners; not a second gameplay catalog or live battle certification |
 | Configuration chart | studio/databytesprites/type-chart.json; data/type-chart.generated.js | documented source and offline fallback |
 | Public Dex | ../assets/public-dex.js | separate read-only consumer of species.json; compare effective game sprites |
-| Offline deployment | pwa.js, sw.js, manifest.json | version alignment pending |
+| Offline deployment | pwa.js, sw.js, manifest.json | release 95 / PWA 0.1.15; exact HTML and roster request precache URL regression coverage; live offline upgrade not yet verified |
 
 ## Confirmed architecture risks
 
@@ -45,7 +45,7 @@ Production entry: `three-battle/index.html`. The original v4 runtime is a separa
 - instance-storage.js has other species ID fallbacks; Version Upgrade and Byte awards resolve exact UID first and reject ambiguous species IDs. Other duplicate-species operations remain a separate audit.
 - capture-coins.js wraps spending and polls installation every 250 ms, plus observes modal mutations. Verify single-spend transaction ownership before retirement.
 - roster-loader.js uses synchronous requests and prefers bundled sprite values over catalog sprite values. Public Dex may differ from effective game art. Do not replace art until F: source comparison.
-- pwa.js badge 0.1.5 differs from registration query release-0.1.14. Audit actual service worker cache before changing release.
+- Phase 6.3 aligns the PWA badge, registration query and entry/precache URLs. Browser offline transition and fresh install still require playtesting.
 - Legacy Studio runtime manifest describes v4, not this entry point. Do not activate v4 modules to satisfy its diagnostics.
 
 ## Observed HTML script order
@@ -57,10 +57,10 @@ Production entry: `three-battle/index.html`. The original v4 runtime is a separa
 5. `move-effects.js?v=battle-flow-2` (classic)
 6. `battle-guards.js?v=fainted-capture-1` (classic)
 7. `reward-flow.js?v=reward-flow-1` (classic)
-8. `roster-loader.js?v=v28-metadata-1` (classic)
+8. `roster-loader.js?v=v28-species-stats-1` (classic)
 9. `session.js?v=material-upgrade-1` (classic)
 10. `species-progression.js?v=version-stage-1` (classic)
-11. `instance-storage.js?v=version-stage-1` (classic)
+11. `instance-storage.js?v=species-stats-1` (classic)
 12. `evolution-gate.js?v=material-upgrade-1` (classic)
 13. `party-handoff.js?v=preserve-hp-handoff-1` (classic)
 14. `storage-sync.js?v=party-xp-merge-2` (classic)
@@ -96,7 +96,7 @@ Production entry: `three-battle/index.html`. The original v4 runtime is a separa
 44. `switch-ui.js?v=switch-instance-4` (classic)
 45. `os-nav.js?v=items-popup` (classic)
 46. `save-tools.js?v=save-safety-1` (classic)
-47. `pwa.js?v=release-0.1.14` (classic)
+47. `pwa.js?v=release-0.1.15` (classic)
 48. `scanner-effect.js?v=particle-portal-9` (module)
 
 This is document order, not guaranteed execution order: module scripts defer, and callbacks can install overrides later. Imported dependencies and dynamic requests require a separate graph audit.

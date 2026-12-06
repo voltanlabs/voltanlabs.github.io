@@ -377,7 +377,7 @@
       "name": "Species gameplay data audit",
       "path": "/studio/databytesprites/species-gameplay-audit.json",
       "collection": "file",
-      "status": "current; measured isolated runtime data owners, not gameplay certification"
+      "status": "current; 83 authored stat profiles, 0 default profiles and 0 canonical Version mismatches; isolated runtime data owners, not gameplay certification"
     },
     {
       "id": "version-upgrade-audit-source",
@@ -437,7 +437,7 @@
       {
         "name": "Instance persistence and stats",
         "implementation": "instance-storage.js / session overrides",
-        "status": "active; canonical stage stat and HP fraction migration preserves UID, numeric progression and Bytes"
+        "status": "active; authored species bases, persistent offsets and starter-origin combat stages; stage/HP fraction migration preserves UID, numeric progression and Bytes"
       },
       {
         "name": "Individual Byte accumulation",
@@ -497,7 +497,7 @@
       {
         "name": "Species data",
         "implementation": "data/runtime-data.js + roster-loader.js + data/species.json",
-        "status": "merged; existing sprite wins"
+        "status": "merged; existing sprite wins; all 83 playable species have authored battleStats in production catalog"
       },
       {
         "name": "Move data",
@@ -517,7 +517,7 @@
       {
         "name": "Offline deployment",
         "implementation": "pwa.js, sw.js, manifest.json",
-        "status": "version alignment pending"
+        "status": "release 95 / PWA 0.1.15; exact HTML and roster request cache URL coverage; live offline upgrade not certified"
       }
     ]
   }
