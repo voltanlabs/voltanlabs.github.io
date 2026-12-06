@@ -37,17 +37,23 @@
     version: '0.3.0'
   })));
   const catalog = [...(window.THREE_BATTLE_DATA?.moves || []), ...(window.THREE_BATTLE_AUTHORED_MOVES || []), ...extras];
+  const tiers = { Kilobyte: 1, Megabyte: 2, Gigabyte: 3 };
   function movesForSpecies(id, species = {}) {
-    const config = species.primaryConfiguration || species.configuration || species.configurations?.[0] || 'Unassigned';
-    const pool = extras.filter(move => move.configuration === config);
-    const basic = window.THREE_BATTLE_DATA?.moves?.find(move => move.id === 'signal-strike') || catalog[0];
-    const existing = (window.THREE_BATTLE_DATA?.moves || []).filter(move => move.id !== 'signal-strike' && move.learnedBy?.includes?.(id));
-    const authored = (window.THREE_BATTLE_AUTHORED_MOVES || []).filter(move => move.learnedBy?.includes?.(id) || (move.learnedBy?.includes?.('*') && move.configuration === config));
-    const selected = [], seen = new Set(), seenNames = new Set();
-    // Preserve the existing generic signal moves if a canonical configuration lacks authored moves.
-    const generic = extras.filter(move => move.configuration === 'Unassigned');
-    [...existing, ...authored, ...pool, ...generic].forEach(move => { const name = String(move?.name || '').trim().toLowerCase(); if (move && !seen.has(move.id) && !seenNames.has(name) && selected.length < 3) { seen.add(move.id); seenNames.add(name); selected.push(move); } });
-    return [basic, ...selected];
+    const configs = [...new Set((species.configurations?.length ? species.configurations : [species.primaryConfiguration || species.configuration, species.secondaryConfiguration]).filter(Boolean))];
+    const stage = tiers[species.version] || 1;
+    const basic = window.THREE_BATTLE_DATA?.moves?.find(move => move.id === 'signal-strike');
+    const eligible = move => configs.includes(move.configuration) && Boolean(tiers[move.learnVersion]) && tiers[move.learnVersion] <= stage;
+    const existing = (window.THREE_BATTLE_DATA?.moves || []).filter(move => move.learnedBy?.includes(id));
+    const authored = (window.THREE_BATTLE_AUTHORED_MOVES || []).filter(move => move.learnedBy?.includes(id) || move.learnedBy?.includes('*'));
+    const pool = extras.filter(eligible);
+    const selected = basic ? [basic] : [], seen = new Set(selected.map(m => m.id)), seenNames = new Set(selected.map(m => m.name.toLowerCase()));
+    for (const move of [...existing, ...authored, ...pool]) {
+      const name = String(move.name || '').trim().toLowerCase();
+      if (selected.length >= 4) break;
+      if (!eligible(move) || seen.has(move.id) || seenNames.has(name)) continue;
+      seen.add(move.id); seenNames.add(name); selected.push(move);
+    }
+    return selected;
   }
   window.THREE_BATTLE_MOVE_CATALOG = catalog;
   window.THREE_BATTLE_MOVE_FOR_SPECIES = movesForSpecies;
