@@ -72,18 +72,25 @@
     window.dispatchEvent(new CustomEvent('databyte:capture-bonus-awarded', { detail: details }));
     return details;
   }
-  function settle(state, outcome = 'defeat') {
+  // Presentation can read settled rewards without initiating a second settlement.
+  function summary(state, outcome = 'defeat') {
     if (!state || (outcome === 'captured' && state.captureSucceeded !== true)) return null;
-    const victory = settleVictory(state);
-    if (!victory || outcome !== 'captured') return victory;
-    const bonus = settleCaptureBonus(state);
-    if (!bonus) return victory;
+    const victory = state.__victoryRewardDetails;
+    if (!victory || outcome !== 'captured') return victory || null;
+    const bonus = state.__captureBonusDetails;
+    if (!bonus) return null;
     const byteOrigins = { ...victory.byteOrigins };
     for (const [key, amount] of Object.entries(bonus.byteOrigins)) byteOrigins[key] = (byteOrigins[key] || 0) + amount;
     return { ...victory, bonusXp: bonus.xp, xp: victory.xp + bonus.xp, spriteBytes: victory.spriteBytes + bonus.spriteBytes,
       byteOrigins, unknownBytes: victory.unknownBytes + bonus.unknownBytes,
       byteAwardReason: victory.byteAwardReason || bonus.byteAwardReason, outcome: 'captured' };
   }
+  function settle(state, outcome = 'defeat') {
+    if (!state || (outcome === 'captured' && state.captureSucceeded !== true)) return null;
+    if (!settleVictory(state)) return null;
+    if (outcome === 'captured') settleCaptureBonus(state);
+    return summary(state, outcome);
+  }
   function awardDefeat(state) { return settleVictory(state); }
-  window.DataByteBattleRewards = { awardDefeat, settle, settleVictory, settleCaptureBonus, captureBonusFor, xpForEnemy };
+  window.DataByteBattleRewards = { awardDefeat, settle, settleVictory, settleCaptureBonus, summary, captureBonusFor, xpForEnemy };
 })();

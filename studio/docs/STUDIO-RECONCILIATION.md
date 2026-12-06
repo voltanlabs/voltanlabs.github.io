@@ -153,3 +153,7 @@ Rebuild from a complete canonical static-source master report using `node studio
 ## Three.js storage ownership consolidation
 
 The production ownership registry and direct-entry inventory reflect removal of three storage wrappers from the active HTML and cache. The earlier graph baseline is preserved; a fresh live master report is still required to verify deployment and observed reachability. The v4 registry, archived executable recovery references and historical reports are unchanged. See /three-battle/STORAGE-OWNERSHIP-CONSOLIDATION.md.
+
+## Three.js Download ownership consolidation
+
+Production ownership and source descriptors now identify capture-control.js / DataByteDownload as the transaction and chance owner. The static species gameplay audit invokes that API directly instead of extracting main.js source. The direct entry inventory removes four compatibility scripts; historical source remains retained and fresh live master report verification remains pending. See /three-battle/DOWNLOAD-OWNERSHIP-CONSOLIDATION.md.

@@ -1,6 +1,8 @@
 // Battle state factory. State transitions remain in the engine; this keeps the shape consistent.
 export function createBattleState({ maxStability = 100, message = '' } = {}) {
   return {
+    encounterReady: false,
+    battleStarted: false,
     busy: false,
     over: false,
     resultShown: false,

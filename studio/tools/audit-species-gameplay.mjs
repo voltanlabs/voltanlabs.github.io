@@ -26,7 +26,7 @@ class XMLHttpRequest {
  send(){const data={'./data/species.json':catalog,'./data/moves.json':moves}[this.path];assert.ok(data,'Unexpected request '+this.path);this.status=200;this.responseText=JSON.stringify(data);}
 }
 const context=vm.createContext({window,document,localStorage,XMLHttpRequest,CustomEvent:class{},Math:math,console,creatures:{enemy:{}},state:{}});
-const scripts=['data/runtime-data.js','status-effects.js','authored-moves.js','move-catalog.js','roster-loader.js','session.js','species-progression.js','instance-storage.js','stability-normalizer.js','encounter-levels.js','regions.js','region-encounters.js','discovery-codes.js'];
+const scripts=['data/runtime-data.js','status-effects.js','authored-moves.js','move-catalog.js','roster-loader.js','session.js','species-progression.js','instance-storage.js','capture-control.js','stability-normalizer.js','encounter-levels.js','regions.js','region-encounters.js','discovery-codes.js'];
 const html=await read('three-battle/index.html');
 let prior=-1;
 for(const path of scripts){
@@ -42,9 +42,7 @@ assert.deepEqual([...effective.map(s=>s.id)].sort(),[...catalogIds].sort(),'Effe
 const statusIds=new Set(Object.keys(window.DataByteStatusRuntime.definitions));
 const authored=window.THREE_BATTLE_AUTHORED_MOVES;
 const main=await read('three-battle/main.js');
-const captureSource=main.match(/^function captureChance\(\)\{[^\n]+\}$/m)?.[0];
-assert.ok(captureSource,'Capture function changed; review audit extraction');
-vm.runInContext(captureSource,context,{filename:'main.js:captureChance'});
+assert.equal(typeof window.DataByteDownload?.chance,'function','Download owner unavailable');
 assert.ok(main.includes('window.THREE_BATTLE_MOVE_FOR_SPECIES?.(id,species)'),'Battle move resolver changed; review audit');
 const statSource=await read('three-battle/instance-storage.js');
 const basesSource=statSource.match(/const statBases = (\{[^\n]+\});/)?.[1];
@@ -53,7 +51,7 @@ const bases=vm.runInNewContext('('+basesSource+')');
 function captureChance(encounter,hp,pressure,stability){
  context.creatures.enemy={...encounter,hp,maxHp:100};
  context.state={capturePressure:pressure,maxStability:encounter.maxStability,stability};
- return vm.runInContext('captureChance()',context);
+ return window.DataByteDownload.chance(context.state,context.creatures.enemy);
 }
 const records=[];
 for(const c of [...effective].sort((a,b)=>a.dex.localeCompare(b.dex))){
@@ -119,7 +117,7 @@ const summary={productionSpecies:records.length,canonicalSpecies:registry.specie
  lowHpMaxPressureAt95BothBounds:records.filter(r=>r.download.lowHpMaxPressureChanceAtLevelBounds.every(x=>x===95)).length,
  catalogSpeciesMoveSets:moves.speciesMoveSets.length,canonicalVersionCounts:tally(records.map(r=>r.version)),runtimeStageCounts:tally(records.map(r=>r.runtimeStage)),moveOriginCounts:tally(records.flatMap(r=>r.moves.map(m=>m.origin)))};
 const audit={schemaVersion:'1.0.0',scope:'production-static-species-gameplay-audit',sourceVersion:registry.sourceVersion,executionVerified:false,gameplayReadinessVerified:false,
- sources:{catalog:'/three-battle/data/species.json',registry:'/studio/databytesprites/species-registry.v28.json',moves:'/three-battle/data/moves.json',authoredMoves:'/three-battle/authored-moves.js',moveResolver:'/three-battle/move-catalog.js',stats:'/three-battle/instance-storage.js',progression:'/three-battle/species-progression.js',regions:'/three-battle/region-encounters.js',download:'/three-battle/main.js'},
+ sources:{catalog:'/three-battle/data/species.json',registry:'/studio/databytesprites/species-registry.v28.json',moves:'/three-battle/data/moves.json',authoredMoves:'/three-battle/authored-moves.js',moveResolver:'/three-battle/move-catalog.js',stats:'/three-battle/instance-storage.js',progression:'/three-battle/species-progression.js',regions:'/three-battle/region-encounters.js',download:'/three-battle/capture-control.js'},
  methodology:['Isolated deterministic VM runs selected production data owners in HTML order; no browser, saves or battle turns touched. Code encounters use a fully unlocked fixture profile; this proves exact identity and data composition, not accessibility from a fresh profile.','Stats sample is a fixed-UID level-one instance with 80 capture HP and zero crit; it is not an authored species stat or a wild range.','Moves are the four selected by the runtime resolver for each species; learnVersion is compared with authored Version, not assumed enforced. Universal Signal Strike is exempt from off-Configuration flag.','Download samples hold stability at maximum and compare full HP/zero pressure against 1% HP/35 pressure at regional level endpoints; not encounter probabilities.','Canonical rarity is separate from inherited production rarity. Regional selection weights by runtime stage, not rarity. No data from external games was used.'],
  summary,records};
 // Keep a readable summary and one compact line per species to avoid excessive duplication.

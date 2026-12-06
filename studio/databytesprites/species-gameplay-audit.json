@@ -13,7 +13,7 @@
     "stats": "/three-battle/instance-storage.js",
     "progression": "/three-battle/species-progression.js",
     "regions": "/three-battle/region-encounters.js",
-    "download": "/three-battle/main.js"
+    "download": "/three-battle/capture-control.js"
   },
   "methodology": [
     "Isolated deterministic VM runs selected production data owners in HTML order; no browser, saves or battle turns touched. Code encounters use a fully unlocked fixture profile; this proves exact identity and data composition, not accessibility from a fresh profile.",

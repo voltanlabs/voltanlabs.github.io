@@ -45,7 +45,8 @@ This is the working rulebook for the standalone `three-battle` game. It is the s
 - Regional species replacement uses the selected species' authored runtime capture chance, or the rarity fallback when absent. Only region and level are retained; the scan code is derived from the selected species ID; stability retains the existing minimum of 100.
 - Base rarity chances are Common 85%, Uncommon 76%, Rare 66%, Epic 56%, Legendary 46%, and Mythic 36%, before modifiers and final bounds.
 - Final capture chance is bounded between 5% and 95%.
-- A capture attempt spends one DataByteCoin. Failed captures reduce stability and may allow the enemy to act if battle is still active.
+- A Download attempt spends one DataByteCoin, only after a valid encounter-bound reservation commits. Failed attempts reduce stability by 15 and pressure by 5; zero stability closes the signal and prohibits further attempts. Active battle failures allow the enemy to act; discovery and post-victory failures may retry if coins and stability remain. No attempt is allowed before scanner handoff, during another action, after return/escape, or while the active player is fainted. A healthy player may Download a defeated enemy at 0 HP.
+- The Download owner (capture-control.js) calculates odds and mutates pressure. Accepted nonterminal move actions add 4 pressure, authored move effects add their existing amount, and Signal Boost adds 12; pressure is bounded to 0–35. Raw/rejected clicks do not award pressure. Existing chance formula and reward amounts remain unchanged.
 - A successful capture is added to the first empty party slot; if full, it goes to the repository.
 
 ## 4. XP and level progression
@@ -193,7 +194,7 @@ Regions are selected through the World Map and live inside the map system.
 - A successful Download adds a 25% bonus (rounded as before, minimum 5) to the profile and the original recipient, not a later selected lead.
 - Each encounter snapshots its source species ID and reward inputs. First settlement locks the exact recipient UID and base amount. The Byte owner resolves source Configurations from the production catalog, never the recipient or move Configuration.
 - A failed Download does not award a bonus or duplicate an already settled base reward, coins, or items. Player defeat grants no battle rewards.
-- Victory and successful Download bonus settlement are individually guarded against repeat settlement in the encounter. The successful Download commits rewards before delayed presentation; a stale presentation timer cannot award a new encounter.
+- Victory and successful Download bonus settlement are individually guarded against repeat settlement in the encounter. The successful Download commits rewards before presentation; a stale or repeated animation callback cannot commit against a new encounter. The reward screen reads the settled summary without initiating another reward settlement.
 - The reward screen and history distinguish ADMIN XP from actual awarded sprite Bytes, with Configuration shares and unknown origin where applicable. Old history is not retroactively attributed. Missing or ambiguous recipient does not redirect Bytes to a different owned instance.
 
 ## 14. Items and recovery
