@@ -61,7 +61,7 @@ test('victory and capture rewards settle once and target the original active UID
   addCoins:n=>calls.coins+=n},DataByteProgression:{addXp:n=>calls.xp+=n},DataByteInventory:{add:()=>calls.items++},dispatchEvent(){}};
  vm.runInNewContext(read(resolve(root,'battle-rewards.js')),{window,CustomEvent:class{}});
  const api=window.DataByteBattleRewards,state={enemy:{id:'crowupt',level:10,rarity:'Rare'},outcome:'victory'};
- const v=api.settleVictory(state);api.settleVictory(state);
+ assert.equal(api.summary(state),null);const v=api.settleVictory(state);api.settleVictory(state);assert.equal(api.summary(state).xp,v.xp);
  assert.equal(v.xp,45);
  assert.equal(api.settleCaptureBonus(state),null);
  assert.equal(api.settle({outcome:'defeat'},'defeat'),null);
@@ -72,7 +72,7 @@ test('victory and capture rewards settle once and target the original active UID
  assert.equal(c.xp,Math.max(5,Math.round(v.xp*.25)));
  assert.equal(calls.xp,v.xp+c.xp);
  assert.deepEqual(calls.instance,[['second',v.xp,'crowupt'],['second',c.xp,'crowupt']]);
- assert.equal(api.settle(state,'captured').spriteBytes,v.xp+c.xp);
+ assert.equal(api.summary(state,'captured').spriteBytes,v.xp+c.xp);assert.equal(api.settle(state,'captured').spriteBytes,v.xp+c.xp);
  assert.equal(api.settle(state,'captured').byteOrigins.Acoustic,v.xp+c.xp);
  assert.equal(calls.instance.length,2);
 });
@@ -162,7 +162,7 @@ test('scanner redeems only at completed handoff, and cancellation preserves the 
  const elements={scanBtn:element(),scanProgress:element(),scannerView:element(),scannerStatus:element(),arenaView:element(),controlView:element(),encounterView:element()};
  const $=id=>elements[id];
  let interval,handoff;
- Object.assign(context,{...elements,$,session,creatures:{enemy:{}},scanTimer:null,scanHandoffTimer:null,
+ Object.assign(context,{...elements,$,session,state:{encounterReady:false},syncDownloadControl(){},creatures:{enemy:{}},scanTimer:null,scanHandoffTimer:null,
   reset:code=>{const r=session.createCodeEncounter(code);if(!r.ok)return r;context.creatures.enemy=r.encounter;},
   setInterval:fn=>{interval=fn;return 1},clearInterval:()=>{interval=null},
   setTimeout:fn=>{handoff=fn;return 2},clearTimeout:()=>{handoff=null}
@@ -412,19 +412,74 @@ test('live battle rewards use canonical source Configuration and preserve totals
  assert.equal(s.slots()[0].xp,166);assert.equal(s.slots()[2].xp,68);
 });
 
-test('successful Download settles immediately, cannot spend or reward twice, and ignores stale result timers',()=>{
- const calls={spend:0,capture:0,mark:0,settle:0,display:0},timers=[];
- const enemy={id:'crowuption'},state={rewardEnemy:{id:'crowuption'},stability:100};
- const session={coins:()=>3,spendCoin:()=>{calls.spend++;return true},capture:()=>{calls.capture++;return {ok:true,location:'repository'}},markCaptured:id=>{assert.equal(id,'crowuption');calls.mark++}};
- const context=vm.createContext({session,state,creatures:{enemy},captureChance:()=>100,window:{DataByteBattleRewards:{settle:(current,kind)=>{
-  assert.equal(current,state);assert.equal(kind,'captured');assert.equal(current.captureSucceeded,true);assert.equal(current.over,true);calls.settle++;
- }}},setTimeout:fn=>timers.push(fn),showRewardScreen:()=>calls.display++});
- const main=read(resolve(root,'main.js'));vm.runInContext(main.slice(main.indexOf('function saveParty()'),main.indexOf('function renderParty()')),context);
- assert.equal(vm.runInContext('saveParty()',context).ok,true);
- assert.equal(calls.settle,1);assert.equal(calls.display,0);
- assert.equal(vm.runInContext('saveParty()',context).reason,'already-downloaded');
- assert.equal(calls.spend,1);assert.equal(calls.capture,1);assert.equal(calls.mark,1);
- context.state={rewardEnemy:{id:'leovolt'}};timers[0]();assert.equal(calls.display,0);
+function downloadFixture({roll=0,balance=3,storageOk=true}={}){
+ const calls={spend:0,capture:0,mark:0,settle:0};
+ const state={encounterReady:true,stability:100,maxStability:100,capturePressure:0},player={id:'leovolt',uid:'owned-lead',hp:60},enemy={id:'crowuption',uid:'wild-1',hp:60,maxHp:100,rarity:'Rare'};
+ const session={coins:()=>balance,spendCoin:()=>{if(!balance)return false;balance--;calls.spend++;return true},capture:()=>{calls.capture++;return {ok:storageOk,location:'repository'}},markCaptured:id=>{assert.equal(id,enemy.id);calls.mark++}};
+ const math=Object.create(Math);math.random=()=>roll;
+ const window={DataByteBattleRewards:{settle:(current,kind)=>{assert.equal(current,state);assert.equal(kind,'captured');assert.equal(current.captureSucceeded,true);assert.equal(current.over,true);calls.settle++}}};
+ const context=vm.createContext({window,Math:math,console,state,session,creatures:{player,enemy}});
+ vm.runInContext(read(resolve(root,'capture-control.js')),context);
+ const main=read(resolve(root,'main.js'));vm.runInContext(main.slice(main.indexOf('function saveParty(token)'),main.indexOf('function syncDownloadControl')),context);
+ const owner=window.DataByteDownload,begin=()=>owner.begin(state,player,enemy,session),attempt=token=>owner.attempt(state,player,enemy,session,token);
+ return {state,session,player,enemy,calls,owner,begin,attempt,context};
+}
+test('successful Download settles immediately and cannot spend or reward twice',()=>{
+ const f=downloadFixture(),{state,calls,begin,attempt,context}=f;
+ const reservation=begin();assert.equal(reservation.ok,true);assert.equal(state.busy,true);
+ assert.equal(begin().reason,'busy');
+ context.token=reservation.token;
+ assert.equal(vm.runInContext('saveParty(token)',context).ok,true);
+ assert.equal(state.captureLocation,'repository');assert.equal(state.busy,false);
+ assert.equal(attempt(reservation.token).reason,'already-downloaded');
+ assert.equal(begin().reason,'already-downloaded');
+ assert.deepEqual(calls,{spend:1,capture:1,mark:1,settle:1});
+});
+test('Download rejects hidden, busy, fainted, escaped and stale encounters without spending; victory is eligible',()=>{
+ const f=downloadFixture(),{state,player,enemy,session,owner,begin,attempt,calls}=f;
+ state.encounterReady=false;assert.equal(begin().reason,'no-encounter');
+ state.encounterReady=true;state.busy=true;assert.equal(begin().reason,'busy');
+ state.busy=false;player.hp=0;assert.equal(begin().reason,'player-fainted');
+ player.hp=60;state.over=true;state.outcome='defeat';assert.equal(begin().reason,'battle-over');
+ state.outcome='victory';const victory=begin();assert.equal(victory.ok,true);
+ owner.cancel(state);assert.equal(attempt(victory.token).reason,'invalid-attempt');
+ state.encounterReady=true;state.over=false;state.outcome=null;const stale=begin();
+ enemy.uid='new-wild';assert.equal(attempt(stale.token).reason,'stale-attempt');
+ assert.equal(calls.spend,0);assert.equal(state.busy,false);
+ state.stability=0;assert.equal(begin().reason,'signal-closed');
+ state.stability=100;state.over=true;state.outcome='victory';enemy.hp=0;
+ assert.equal(attempt(begin().token).ok,true);assert.equal(calls.spend,1);
+ assert.equal(session.coins(),2);
+});
+test('failed Download consumes exactly one coin per reservation, reduces pressure and stability, and closes collapsed signals',()=>{
+ const {state,owner,enemy,calls,begin,attempt}=downloadFixture({roll:.999});
+ state.stability=30;state.capturePressure=20;
+ const first=begin();assert.equal(owner.addPressure(state,4),20);
+ assert.equal(attempt(first.token).reason,'signal-broke-free');
+ assert.equal(state.stability,15);assert.equal(state.capturePressure,15);
+ assert.equal(attempt(first.token).reason,'invalid-attempt');assert.equal(calls.spend,1);
+ const second=begin();assert.equal(attempt(second.token).reason,'signal-collapsed');
+ assert.equal(state.over,true);assert.equal(state.outcome,'escaped');assert.equal(state.stability,0);
+ assert.equal(begin().reason,'signal-closed');assert.equal(calls.spend,2);assert.equal(calls.settle,0);
+ assert.equal(owner.chance(state,enemy),5);
+});
+test('Download coin eligibility is rechecked before commit, and pressure stays bounded',()=>{
+ const a=downloadFixture({balance:0});assert.equal(a.begin().reason,'no-coins');assert.equal(a.calls.spend,0);
+ const b=downloadFixture({balance:1}),r=b.begin();b.session.spendCoin();
+ assert.equal(b.attempt(r.token).reason,'no-coins');assert.equal(b.calls.capture,0);assert.equal(b.state.busy,false);
+ assert.equal(b.owner.addPressure(b.state,99),35);assert.equal(b.owner.addPressure(b.state,-100),0);
+ const c=downloadFixture({storageOk:false});assert.equal(c.attempt(c.begin().token).reason,'storage-failed');assert.equal(c.begin().reason,'signal-closed');assert.equal(c.calls.settle,0);
+});
+test('Download wrappers are not active and pressure has a single mutation owner',()=>{
+ const sw=read(resolve(root,'sw.js'));
+ for(const name of ['capture-pressure.js','capture-coins.js','battle-guards.js','reward-flow.js']){
+  assert.equal(entries.some(entry=>entry.includes(name)),false);assert.equal(sw.includes(name),false);
+ }
+ const main=read(resolve(root,'main.js')),effects=read(resolve(root,'move-effects.js'));
+ assert.doesNotMatch(main,/state\.capturePressure\s*=/);
+ assert.doesNotMatch(effects,/state\.capturePressure\s*=/);
+ assert.match(main,/if\(!current\(\)\)return;\s*const result=saveParty\(reservation.token\)/);
+ assert.doesNotMatch(main,/SIGNAL STORED/);
 });
 test('reward history retains actual Byte source and recipient without reattributing older history',()=>{
  const existing={name:'Old signal',result:'Victory',xp:100};let stored=[existing];
@@ -816,4 +871,31 @@ test('version-one save round trip restores profile, inventory, instance identity
  assert.equal(restored.slots[1],null);assert.equal(restored.slots[2].hp,0);
  for(const bad of [{...save,version:99},{...save,coins:-1},{...save,repository:[a]},{...save,party:[{id:'unknown'}]}])assert.equal(t.importSave(bad).ok,false);
  assert.equal(JSON.stringify(t.exportSave().party),JSON.stringify(restored.party));assert.equal(t.coins(),7);
+});
+
+test('Download prompt never spends before its animation, blocks stale callbacks, and presents only one success outcome',()=>{
+ const f=downloadFixture(),{state,context,calls,owner}=f,timers=[],shown=[];
+ const elements={};
+ const element=()=>({classList:{add(){},remove(){}},addEventListener(){},textContent:'',disabled:false});
+ const modal=element();let content='';
+ Object.defineProperty(modal,'innerHTML',{get:()=>content,set:v=>{
+  content=v;delete elements.captureWinBtn;delete elements.captureRetryBtn;
+  if(v.includes('id="captureWinBtn"'))elements.captureWinBtn=element();
+  if(v.includes('id="captureRetryBtn"'))elements.captureRetryBtn=element();
+ }});
+ modal.querySelector=()=>element();
+ Object.assign(elements,{captureModal:modal,battleOutcome:element(),arenaView:element()});
+ Object.assign(context,{$:id=>elements[id],document:{},render(){},setTimeout:fn=>timers.push(fn),showRewardScreen:kind=>shown.push(kind),showEscapeScreen:()=>shown.push('escape'),returnToScanner:()=>owner.cancel(state),canonicalEnemyTurn:()=>shown.push('enemy'),battleTurnDelay:()=>1});
+ const main=read(resolve(root,'main.js'));vm.runInContext(main.slice(main.indexOf('function showOutcome()'),main.indexOf('function beginScan()')),context);
+ assert.equal(vm.runInContext('showOutcome()',context).ok,true);
+ const click=elements.captureWinBtn.onclick;click();click();
+ assert.equal(timers.length,1);assert.equal(calls.spend,0);
+ timers.shift()();assert.equal(calls.spend,1);assert.deepEqual(shown,['captured']);
+ click();assert.equal(timers.length,0);
+ // A reset before animation completion must not spend against the replacement encounter.
+ const g=downloadFixture(),gstate=g.state;
+ Object.assign(context,{state:gstate,session:g.session,creatures:{player:g.player,enemy:g.enemy}});context.window.DataByteDownload=g.owner;
+ assert.equal(vm.runInContext('showOutcome()',context).ok,true);
+ elements.captureWinBtn.onclick();g.owner.cancel(gstate);
+ context.state={encounterReady:true};timers.shift()();assert.equal(g.calls.spend,0);
 });

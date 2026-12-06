@@ -25,4 +25,4 @@ Evidence: HTML direct entries, static relative imports, service-worker precache,
 
 Run the existing Three.js regression workflow, production data and roster/stage audits, and Studio integrity checks. Browser smoke tests should cover starter selection, switching, repository handoff, Signal Reboot, save export/import and offline upgrade. CI is not evidence of live deployment.
 
-Remaining approved sequence: Download, status, battle transactions, encounter, presentation, and final Studio/ownership gates. No combat tuning, roster change, or draft activation in this pass.
+Follow-up: [Download consolidation](DOWNLOAD-OWNERSHIP-CONSOLIDATION.md). Remaining sequence: status, battle transactions, encounter, presentation, and final Studio/ownership gates. No combat tuning, roster change, or draft activation in this pass.

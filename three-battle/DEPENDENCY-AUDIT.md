@@ -13,3 +13,7 @@ Next: test actual instance storage with duplicate species, save namespace isolat
 ## Storage ownership follow-up
 
 The three storage wrappers are no longer HTML entries or precache dependencies. Regression tests cover exact UID precedence, ambiguity rejection, slot holes, repository handoff, recovery and full version 1 save round trips. Historical findings above are not current certification. See [storage consolidation](STORAGE-OWNERSHIP-CONSOLIDATION.md).
+
+## Download ownership follow-up
+
+Four Download/reward wrappers are no longer entry or precache scripts. Regression coverage includes duplicate and stale reservations, fainted and busy player, defeated enemy eligibility, no coins, stability collapse, pressure bounds, read-only reward summary and delayed UI success. See [Download consolidation](DOWNLOAD-OWNERSHIP-CONSOLIDATION.md).

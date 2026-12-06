@@ -486,13 +486,13 @@
       },
       {
         "name": "Reward presentation",
-        "implementation": "reward-flow.js",
-        "status": "polling compatibility layer; conflict"
+        "implementation": "main.js / showRewardScreen; battle-rewards.js / summary",
+        "status": "reads settled rewards; no polling or markup replacement"
       },
       {
-        "name": "Coin spending",
-        "implementation": "capture-coins.js / spendCoin wrapper",
-        "status": "compatibility guard plus modal observer"
+        "name": "Download transaction",
+        "implementation": "capture-control.js / DataByteDownload; session.js / spendCoin",
+        "status": "one encounter-bound reservation; canonical chance, pressure, spend and settlement through owners"
       },
       {
         "name": "Species data",
@@ -517,7 +517,7 @@
       {
         "name": "Offline deployment",
         "implementation": "pwa.js, sw.js, manifest.json",
-        "status": "release 96 / PWA 0.1.16; exact HTML and roster request cache URL coverage; live offline upgrade not certified"
+        "status": "release 97 / PWA 0.1.17; exact HTML and roster request cache URL coverage; live offline upgrade not certified"
       }
     ]
   }

@@ -122,8 +122,8 @@ const manifest = {
     {
       "id": "capture",
       "name": "capture",
-      "path": "/three-battle/capture-coins.js",
-      "role": "runtime-wrapper",
+      "path": "/three-battle/capture-control.js",
+      "role": "runtime-implementation",
       "relatedRuntime": "/three-battle/main.js"
     },
     {
