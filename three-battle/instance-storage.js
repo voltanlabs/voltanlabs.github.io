@@ -129,12 +129,10 @@
     recoverUpgrade();
     let list; try { list = JSON.parse(localStorage.getItem(key) || '[]'); } catch { list = []; }
     if (!Array.isArray(list)) list = [];
-    let changed = false; const used = new Set();
-    // A repeated explicit Landline UID is ambiguous, not another captured Landline.
-    const landlineUids = new Set(list.filter(item => item?.id === 'landline' && item.uid).map(item => item.uid));
+    let changed = false; const used = new Set(list.filter(item => item?.uid).map(item => item.uid));
     list = list.filter(Boolean).map((item, index) => {
       const next = { ...item };
-      if (!next.uid || (used.has(next.uid) && !landlineUids.has(next.uid))) { next.uid = `${next.id || 'databyte'}-${prefix}-${index + 1}`; changed = true; }
+      if (!next.uid) { const base = `${next.id || 'databyte'}-${prefix}-${index + 1}`; next.uid = base; let suffix = 1; while (used.has(next.uid)) next.uid = base + '-' + suffix++; changed = true; }
       const normalized = normalizeInstance(next); if (JSON.stringify(normalized) !== JSON.stringify(next)) changed = true;
       Object.assign(next, normalized);
       used.add(next.uid); return next;
@@ -168,10 +166,12 @@
       }
     }
     list = Array.from({ length: 5 }, (_, index) => list[index] || null);
-    const latest = new Map(legacy.map(item => [uid(item), item]));
+    const latest = new Map();
+    for (const item of legacy) latest.set(uid(item), latest.has(uid(item)) ? null : item);
     const normalized = list.map((item, index) => item ? normalizeInstance({ ...item, ...latest.get(uid(item)), uid: item.uid || `${item.id || 'databyte'}-slot-${index + 1}` }) : null);
-    localStorage.setItem(SLOTS_KEY, JSON.stringify(normalized));
-    localStorage.setItem(PARTY_KEY, JSON.stringify(normalized.filter(Boolean)));
+    const mirror = JSON.stringify(normalized), compact = JSON.stringify(normalized.filter(Boolean));
+    if (localStorage.getItem(SLOTS_KEY) !== mirror) localStorage.setItem(SLOTS_KEY, mirror);
+    if (localStorage.getItem(PARTY_KEY) !== compact) localStorage.setItem(PARTY_KEY, compact);
     return normalized;
   };
   const save = (active, stored) => {
@@ -181,38 +181,67 @@
     localStorage.setItem(PARTY_KEY, JSON.stringify(normalized.filter(Boolean)));
     localStorage.setItem(REPO_KEY, JSON.stringify(stored.filter(Boolean)));
   };
-  const find = (id, includeRepository = true) => [...party(), ...(includeRepository ? repository() : [])].find(item => uid(item) === id || item.id === id);
+  // Resolve globally before filtering by location. Exact UID wins; ambiguous IDs fail closed.
+  function resolveInstance(id, active, stored) {
+    const all = [...active, ...stored].filter(Boolean);
+    if (!id) return { item: null, reason: 'not-found' };
+    const exact = all.filter(item => uid(item) === id), matches = exact.length ? exact : all.filter(item => item.id === id);
+    return matches.length === 1 ? { item: matches[0] } : { item: null, reason: matches.length ? 'ambiguous-instance' : 'not-found' };
+  }
+  const changed = () => window.dispatchEvent(new CustomEvent('databyte:party-updated'));
   function starter() { return localStorage.getItem('vl_three_battle_starter') || ''; }
-  function setStarter(id) {
-    const item = find(id), source = session.roster?.().find(entry => entry.id === id);
-    if (item && Number(item.hp ?? 100) <= 0) return false;
-    if (!item && source) {
-      const active = slots(), stored = repository();
-      if (active.filter(Boolean).length >= 5) return false;
-    const captureHp = 60 + Math.floor(Math.random() * 41), addedBase = { ...source, starterOrigin: true, uid: makeUid(source.id), sprite: './data/sprites/' + (source.sprite || 'placeholder.png'), hp: captureHp, captureHp, maxHp: captureHp, xp: 0, byteOrigins: {}, level: 1 };
-    const added = normalizeInstance({ ...addedBase, stats: { crit: Math.floor(Math.random() * 51) } });
-      added.hp = added.maxHp;
-      active.unshift(added); save(active, stored); id = added.uid;
-    } else if (item) {
-      id = uid(item);
-      const active = slots(), index = active.findIndex(entry => uid(entry) === id);
-      if (index > 0) { [active[0], active[index]] = [active[index], active[0]]; save(active, repository()); }
+  function publishLead(active) {
+    const item = active[0];
+    if (item) localStorage.setItem('vl_three_battle_starter', uid(item));
+    else localStorage.removeItem('vl_three_battle_starter');
+    window.dispatchEvent(new CustomEvent('databyte:starter-updated', { detail: { id: item?.id || '', uid: uid(item) } }));
+    changed();
+  }
+  function setStarter(id, allowCreate = true) {
+    const active = slots(), stored = repository(), result = resolveInstance(id, active, stored);
+    let item = result.item;
+    if (!item) {
+      if (!allowCreate || result.reason !== 'not-found') return false;
+      const source = session.roster?.().find(entry => entry.id === id);
+      if (!source || active.every(Boolean)) return false;
+      const captureHp = 60 + Math.floor(Math.random() * 41);
+      item = normalizeInstance({ ...source, starterOrigin: true, uid: makeUid(source.id), sprite: './data/sprites/' + (source.sprite || 'placeholder.png'), hp: captureHp, captureHp, maxHp: captureHp, xp: 0, byteOrigins: {}, level: 1, stats: { crit: Math.floor(Math.random() * 51) } });
+      item.hp = item.maxHp;
+      active[active.findIndex(entry => !entry)] = item;
+      session.markSeen?.(source);
+    } else {
+      if (Number(item.hp ?? 100) <= 0) return false;
+      const repoIndex = stored.indexOf(item);
+      if (repoIndex >= 0) {
+        const empty = active.findIndex(entry => !entry);
+        if (empty < 0) return false;
+        active[empty] = stored.splice(repoIndex, 1)[0];
+      }
     }
-    localStorage.setItem('vl_three_battle_starter', id || '');
-    if (source) session.markSeen?.(source);
-    window.dispatchEvent(new CustomEvent('databyte:starter-updated', { detail: { id: find(id)?.id || source?.id || id, uid: id } }));
-    window.dispatchEvent(new CustomEvent('databyte:party-updated'));
+    const index = active.indexOf(item);
+    if (index > 0) [active[0], active[index]] = [active[index], active[0]];
+    save(active, stored); publishLead(active);
     return true;
   }
-  function setLead(id) { const item = find(id); return item && Number(item.hp ?? 100) > 0 ? setStarter(uid(item)) : false; }
-  function updateHp(id, hp) { const active = party(), stored = repository(), item = [...active, ...stored].find(entry => uid(entry) === id || entry.id === id); if (!item) return false; item.hp = Math.max(0, Number(hp) || 0); if (item.hp > 0) item.recoveryRounds = 0; save(active, stored); window.dispatchEvent(new CustomEvent('databyte:party-updated')); return true; }
+  function setLead(id) { return setStarter(id, false); }
+  function updateHp(id, hp) {
+    const active = slots(), stored = repository(), { item } = resolveInstance(id, active, stored);
+    if (!item) return false;
+    item.hp = Math.min(item.maxHp, Math.max(0, Number(hp) || 0));
+    if (item.hp > 0) item.recoveryRounds = 0;
+    save(active, stored); changed(); return true;
+  }
+  function recoverAll() {
+    const active = slots(), stored = repository();
+    for (const item of [...active, ...stored].filter(Boolean)) { item.hp = item.maxHp; item.recoveryRounds = 0; }
+    save(active, stored); changed(); return true;
+  }
   function addSpriteBytes(id, amount, sourceSpeciesId) {
     const gain = Number(amount);
     if (!Number.isSafeInteger(gain) || gain <= 0) return { ok: false, reason: 'invalid-xp' };
-    const active = session.slots(), stored = repository(), all = [...active, ...stored].filter(Boolean);
-    const exact = all.filter(item => uid(item) === id), matches = exact.length ? exact : all.filter(item => item.id === id);
-    if (matches.length !== 1) return { ok: false, reason: matches.length ? 'ambiguous-instance' : 'not-found' };
-    const item = matches[0], before = session.spriteProgress(item), progress = byteProgress(item);
+    const active = slots(), stored = repository(), { item, reason } = resolveInstance(id, active, stored);
+    if (!item) return { ok: false, reason };
+    const before = session.spriteProgress(item), progress = byteProgress(item);
     const total = progress.total + gain;
     // Half-Bytes from odd dual-Configuration awards are represented exactly in the safe range.
     if (total > Number.MAX_SAFE_INTEGER / 2 || total - progress.total <= 0) return { ok: false, reason: 'xp-overflow' };
@@ -229,13 +258,57 @@
     window.dispatchEvent(new CustomEvent('databyte:party-updated', { detail: { id: uid(item), xp: item.xp, level: item.level } }));
     return result;
   }
-  function capture(sprite) { const active = party(), stored = repository(), instanceUid = makeUid(sprite.id), captureHp = Math.max(1, Number(sprite?.captureHp) || Math.min(100, Number(sprite?.maxHp) || 100)), currentHp = Math.max(0, Number(sprite?.hp ?? sprite?.maxHp ?? captureHp)), item = normalizeInstance({ ...sprite, uid: instanceUid, id: sprite.id, name: sprite.name, sprite: sprite.sprite, hp: currentHp, captureHp, maxHp: Number(sprite?.maxHp) || captureHp, stats: { ...(sprite?.stats || {}) }, statOffsets: sprite?.statOffsets ? { ...sprite.statOffsets } : undefined, statRolls: sprite?.statRolls ? { ...sprite.statRolls } : undefined, wildInstance: false, byteOrigins: {} }); const empty = slots().findIndex(entry => !entry); if (empty < 0) { stored.push(item); save(active, stored); window.dispatchEvent(new CustomEvent('databyte:party-updated')); return { ok: true, location: 'repository', items: active, repository: stored, uid: item.uid }; } const next = slots(); next[empty] = item; save(next, stored); window.dispatchEvent(new CustomEvent('databyte:party-updated')); return { ok: true, location: 'party', items: next.filter(Boolean), uid: item.uid }; }
-  function store(id) { const active = slots(), stored = repository(), index = active.findIndex(item => item && (uid(item) === id || item.id === id)); if (index < 0 || index === 0) return false; stored.push(active[index]); active[index] = null; save(active, stored); if (starter() === uid(stored[stored.length - 1])) setStarter(active.find(Boolean)?.uid || ''); window.dispatchEvent(new CustomEvent('databyte:party-updated')); return true; }
-  function storeSlot(index) { if (index === 0) return false; const active = slots(), item = active[index]; if (!item) return false; const stored = repository(); stored.push(item); active[index] = null; save(active, stored); window.dispatchEvent(new CustomEvent('databyte:party-updated')); return true; }
-  function deploy(id) { const active = slots(), stored = repository(), index = stored.findIndex(item => uid(item) === id || item.id === id); if (index < 0) return false; const next = stored.splice(index, 1)[0], empty = active.findIndex(item => !item); if (empty < 0) return false; active[empty] = next; save(active, stored); window.dispatchEvent(new CustomEvent('databyte:party-updated')); return true; }
-  function swapSlots(a, b) { const active = slots(); if (a === b || (a === 0 && active[b] && Number(active[b].hp ?? 100) <= 0) || (b === 0 && active[a] && Number(active[a].hp ?? 100) <= 0)) return false; [active[a], active[b]] = [active[b], active[a]]; save(active, repository()); setStarter(active[0]?.uid || ''); return true; }
-  function assignSlot(index, id) { const active = slots(), stored = repository(), repoIndex = stored.findIndex(item => uid(item) === id || item.id === id); if (repoIndex < 0 || (index === 0 && Number(stored[repoIndex].hp ?? 100) <= 0)) return false; const old = active[index]; active[index] = stored.splice(repoIndex, 1)[0]; if (old) stored.push(old); save(active, stored); if (index === 0) setStarter(active[0].uid); return true; }
-  function deleteInstance(id) { const active = slots(), stored = repository(), key = id, exists = [...active, ...stored].some(item => item && (uid(item) === key || item.id === id)); if (!exists) return false; const wasLead = starter() === key, nextActive = active.map(item => item && (uid(item) === key || item.id === id) ? null : item), nextStored = stored.filter(item => !(uid(item) === key || item.id === id)); save(nextActive, nextStored); if (wasLead) { const replacement = nextActive.find(item => item && Number(item.hp ?? 100) > 0); if (replacement) setStarter(uid(replacement)); else localStorage.removeItem('vl_three_battle_starter'); } window.dispatchEvent(new CustomEvent('databyte:party-updated')); return true; }
+  function capture(sprite) { const active = slots(), stored = repository(), instanceUid = makeUid(sprite.id), captureHp = Math.max(1, Number(sprite?.captureHp) || Math.min(100, Number(sprite?.maxHp) || 100)), currentHp = Math.max(0, Number(sprite?.hp ?? sprite?.maxHp ?? captureHp)), item = normalizeInstance({ ...sprite, uid: instanceUid, id: sprite.id, name: sprite.name, sprite: sprite.sprite, hp: currentHp, captureHp, maxHp: Number(sprite?.maxHp) || captureHp, stats: { ...(sprite?.stats || {}) }, statOffsets: sprite?.statOffsets ? { ...sprite.statOffsets } : undefined, statRolls: sprite?.statRolls ? { ...sprite.statRolls } : undefined, wildInstance: false, byteOrigins: {} }); const empty = active.findIndex(entry => !entry); if (empty < 0) { stored.push(item); save(active, stored); window.dispatchEvent(new CustomEvent('databyte:party-updated')); return { ok: true, location: 'repository', items: active.filter(Boolean), repository: stored, uid: item.uid }; } const next = active; next[empty] = item; save(next, stored); window.dispatchEvent(new CustomEvent('databyte:party-updated')); return { ok: true, location: 'party', items: next.filter(Boolean), uid: item.uid }; }
+  const validSlot = index => Number.isInteger(index) && index >= 0 && index < 5;
+  function store(id) {
+    const active = slots(), stored = repository(), { item } = resolveInstance(id, active, stored), index = active.indexOf(item);
+    if (!item || index <= 0) return false;
+    stored.push(item); active[index] = null; save(active, stored); changed(); return true;
+  }
+  function storeSlot(index) {
+    if (!validSlot(index) || index === 0) return false;
+    const active = slots(), stored = repository(), item = active[index];
+    if (!item || resolveInstance(uid(item), active, stored).item !== item) return false;
+    stored.push(item); active[index] = null; save(active, stored); changed(); return true;
+  }
+  function deploy(id) {
+    const active = slots(), stored = repository(), { item } = resolveInstance(id, active, stored), index = stored.indexOf(item), empty = active.findIndex(entry => !entry);
+    if (!item || index < 0 || empty < 0 || (empty === 0 && item.hp <= 0)) return false;
+    active[empty] = stored.splice(index, 1)[0]; save(active, stored);
+    if (empty === 0) publishLead(active); else changed();
+    return true;
+  }
+  function swapSlots(a, b) {
+    if (!validSlot(a) || !validSlot(b) || a === b) return false;
+    const active = slots(), stored = repository();
+    if (!active[a] && !active[b]) return false;
+    if ((a === 0 && (!active[b] || active[b].hp <= 0)) || (b === 0 && (!active[a] || active[a].hp <= 0))) return false;
+    [active[a], active[b]] = [active[b], active[a]]; save(active, stored);
+    if (a === 0 || b === 0) publishLead(active); else changed();
+    return true;
+  }
+  function assignSlot(index, id) {
+    if (!validSlot(index)) return false;
+    const active = slots(), stored = repository(), { item } = resolveInstance(id, active, stored), repoIndex = stored.indexOf(item);
+    if (!item || repoIndex < 0 || (index === 0 && item.hp <= 0)) return false;
+    const old = active[index]; active[index] = stored.splice(repoIndex, 1)[0];
+    if (old) stored.push(old); save(active, stored);
+    if (index === 0) publishLead(active); else changed();
+    return true;
+  }
+  function deleteInstance(id) {
+    const active = slots(), stored = repository(), { item } = resolveInstance(id, active, stored);
+    if (!item) return false;
+    const index = active.indexOf(item), wasLead = index === 0 || starter() === uid(item);
+    if (index >= 0) active[index] = null; else stored.splice(stored.indexOf(item), 1);
+    if (wasLead) {
+      const replacement = active.findIndex(entry => entry && entry.hp > 0);
+      if (replacement > 0) [active[0], active[replacement]] = [active[replacement], active[0]];
+    }
+    save(active, stored);
+    if (wasLead) publishLead(active); else changed();
+    return true;
+  }
   // Only distinct, additional repository instances qualify; lowest Bytes first, then UID.
   function combinationPlan(instanceId, active, stored, rule) {
     const all = [...active, ...stored].filter(Boolean), counts = new Map();
@@ -307,7 +380,48 @@
     window.dispatchEvent(new CustomEvent('databyte:party-updated'));
     return { ok: true, from: expectedSpeciesId, to: instanceId, speciesTo: upgraded.id, xp: upgraded.xp, upgrade: stage, ruleId: branch?.ruleId || material?.ruleId || rule?.combination?.ruleId || null, ...(material ? { consumedMaterial: { id: material.materialId, quantity: material.quantity } } : {}), consumed: combination?.consumed.map(entry => entry.uid) || [] };
   }
-  function importSave(payload) { let data = payload; try { if (typeof payload === 'string') data = JSON.parse(payload); } catch { return { ok: false, reason: 'invalid-json' }; } if (!data || !Array.isArray(data.party) || !Array.isArray(data.repository)) return { ok: false, reason: 'invalid-save' }; const normalize = (list, prefix) => { const used = new Set(); return list.filter(Boolean).map((item, index) => { const next = { ...item, uid: item.uid || `${item.id || 'databyte'}-${prefix}-${index + 1}` }; while (used.has(next.uid)) next.uid = makeUid(next.id); used.add(next.uid); return normalizeInstance(next); }); }; const active = normalize(data.party, 'import-party').slice(0, 5), stored = normalize(data.repository, 'import-repo').filter(item => !active.some(entry => uid(entry) === uid(item))); const placement = Array(5).fill(null), placed = new Set(); if (Array.isArray(data.slots)) for (let i = 0; i < 5; i++) { const match = active.find(item => item.uid === data.slots[i]?.uid && !placed.has(item.uid)); if (match) { placement[i] = match; placed.add(match.uid); } } for (const item of active) if (!placed.has(item.uid)) placement[placement.indexOf(null)] = item; save(placement, stored); window.DataByteInventory?.replace?.(data.inventory); const requested = data.starter || ''; const lead = active.find(item => uid(item) === requested || item.id === requested); if (lead && Number(lead.hp ?? 100) > 0) localStorage.setItem('vl_three_battle_starter', uid(lead)); else localStorage.removeItem('vl_three_battle_starter'); window.dispatchEvent(new CustomEvent('databyte:party-updated')); window.dispatchEvent(new CustomEvent('databyte:dex-updated')); return { ok: true }; }
-    session.party = party; session.repository = repository; session.slots = slots; session.starter = starter; session.setStarter = setStarter; session.setLead = setLead; session.updateHp = updateHp; session.addSpriteBytes = addSpriteBytes; session.addSpriteXp = addSpriteBytes; session.byteProgress = byteProgress; session.capture = capture; session.store = store; session.storeSlot = storeSlot; session.deploy = deploy; session.swapSlots = swapSlots; session.assignSlot = assignSlot; session.deleteInstance = deleteInstance; session.importSave = importSave; session.identity = uid; session.createInstanceStats = statsFor; session.createWildInstance = createWildInstance; session.refreshInstance = normalizeInstance; session.previewCombination = previewCombination; session.recoverVersionUpgrade = recoverUpgrade; session.commitVersionUpgrade = commitVersionUpgrade; session.__instanceStorage = true;
+  function importSave(payload) {
+    let data = payload;
+    try { if (typeof payload === 'string') data = JSON.parse(payload); } catch { return { ok: false, reason: 'invalid-json' }; }
+    if (!data || (data.version !== undefined && data.version !== 1) || !Array.isArray(data.party) || !Array.isArray(data.repository) || data.party.length > 5) return { ok: false, reason: 'invalid-save' };
+    const valid = new Set(session.roster().map(item => item.id)), all = [...data.party, ...data.repository].filter(Boolean);
+    if (all.some(item => typeof item !== 'object' || !valid.has(item.id) || (item.uid !== undefined && (typeof item.uid !== 'string' || !item.uid)))) return { ok: false, reason: 'invalid-instance' };
+    const explicit = all.filter(item => item.uid).map(item => item.uid);
+    if (new Set(explicit).size !== explicit.length) return { ok: false, reason: 'ambiguous-instance' };
+    const profile = session.prepareProfileImport(data);
+    if (!profile) return { ok: false, reason: 'invalid-profile' };
+    if (data.inventory !== undefined && (!data.inventory || typeof data.inventory !== 'object' || Array.isArray(data.inventory))) return { ok: false, reason: 'invalid-inventory' };
+    const used = new Set(explicit);
+    const normalize = (list, prefix) => list.filter(Boolean).map((item, index) => {
+      let id = item.uid;
+      if (!id) { const base = item.id + '-' + prefix + '-' + (index + 1); id = base; let suffix = 1; while (used.has(id)) id = base + '-' + suffix++; used.add(id); }
+      return normalizeInstance({ ...item, uid: id });
+    });
+    const active = normalize(data.party, 'import-party'), stored = normalize(data.repository, 'import-repo'), placement = Array(5).fill(null), placed = new Set();
+    if (Array.isArray(data.slots)) for (let i = 0; i < 5; i++) {
+      const slot = data.slots[i];
+      if (!slot) continue;
+      const match = active.find(item => item.uid === slot.uid && !placed.has(item.uid)) || (!slot.uid && active.find(item => item.id === slot.id && !placed.has(item.uid)));
+      if (match) { placement[i] = match; placed.add(match.uid); }
+    }
+    for (const item of active) if (!placed.has(item.uid)) placement[placement.indexOf(null)] = item;
+    const { item: lead } = resolveInstance(data.starter, placement, stored);
+    if (lead && placement.includes(lead) && placement[0] !== lead) {
+      const index = placement.indexOf(lead); [placement[0], placement[index]] = [placement[index], placement[0]];
+    }
+    save(placement, stored);
+    session.commitProfileImport(profile);
+    if (data.inventory !== undefined) window.DataByteInventory?.replace?.(data.inventory);
+    publishLead(placement);
+    for (const name of ['dex','coins','progression','inventory']) window.dispatchEvent(new CustomEvent('databyte:' + name + '-updated'));
+    return { ok: true };
+  }
+  function resetInstances() { [UPGRADE_JOURNAL, PARTY_KEY, SLOTS_KEY, REPO_KEY, 'vl_three_battle_starter'].forEach(key => localStorage.removeItem(key)); }
+  function reconcileProfile() {
+    const active = slots(), occupied = new Set(active.filter(Boolean).map(uid)), stored = repository(), clean = stored.filter(item => !occupied.has(uid(item)));
+    if (clean.length !== stored.length) save(active, clean);
+  }
+    session.party = party; session.repository = repository; session.slots = slots; session.starter = starter; session.setStarter = setStarter; session.setLead = setLead; session.updateHp = updateHp; session.addSpriteBytes = addSpriteBytes; session.addSpriteXp = addSpriteBytes; session.byteProgress = byteProgress; session.capture = capture; session.store = store; session.storeSlot = storeSlot; session.deploy = deploy; session.swapSlots = swapSlots; session.assignSlot = assignSlot; session.deleteInstance = deleteInstance; session.importSave = importSave; session.identity = uid; session.createInstanceStats = statsFor; session.createWildInstance = createWildInstance; session.refreshInstance = normalizeInstance; session.previewCombination = previewCombination; session.recoverVersionUpgrade = recoverUpgrade; session.commitVersionUpgrade = commitVersionUpgrade; session.recoverAll = recoverAll; session.resetInstances = resetInstances; session.findInstance = (id, includeRepository = true) => { const active = slots(), { item } = resolveInstance(id, active, repository()); return item && (includeRepository || active.includes(item)) ? item : null; }; session.__instanceStorage = true;
   recoverUpgrade();
+  reconcileProfile();
 })();

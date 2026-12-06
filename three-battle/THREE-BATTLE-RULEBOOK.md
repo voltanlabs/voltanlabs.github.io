@@ -31,7 +31,8 @@ This is the working rulebook for the standalone `three-battle` game. It is the s
 - The lead is the first active party slot and cannot be a fainted instance.
 - Repository instances retain their own HP, XP, level, stats, crit, form, and UID.
 - A delete operation permanently removes that one instance from party or repository.
-- Deleting a nonexistent UID returns failure and changes nothing.
+- Deleting a nonexistent UID returns failure and changes nothing. Exact UID takes precedence globally; a legacy species ID may resolve only when exactly one instance matches. An ambiguous request cannot mutate any instance.
+- Instance storage owns slot, party and repository mirrors, lead selection, HP recovery and instance import. Signal Reboot restores all owned instances without compacting slot holes. Version 1 exports preserve the same namespace and restore exported profile and inventory fields.
 
 ## 3. Capture and wild instances
 

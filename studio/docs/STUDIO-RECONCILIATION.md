@@ -149,3 +149,7 @@ The legacy coverageScore measures knowledge metadata, not inventory completeness
 ## Production inventory 1.1.0
 
 Rebuild from a complete canonical static-source master report using `node studio/tools/reconstruct-production-source-inventory.mjs <master-report.json> <source-commit>`. Direct order is preserved; imported modules and vendor/generated classifications are explicit. Static imports do not certify execution or exclusive ownership.
+
+## Three.js storage ownership consolidation
+
+The production ownership registry and direct-entry inventory reflect removal of three storage wrappers from the active HTML and cache. The earlier graph baseline is preserved; a fresh live master report is still required to verify deployment and observed reachability. The v4 registry, archived executable recovery references and historical reports are unchanged. See /three-battle/STORAGE-OWNERSHIP-CONSOLIDATION.md.

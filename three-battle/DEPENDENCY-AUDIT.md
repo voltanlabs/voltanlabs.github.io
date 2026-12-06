@@ -9,3 +9,7 @@ Coverage: HTML entry references, recursive static relative imports, module synta
 Confirmed source findings in sw.js: activation deletes all caches except its own current cache, including unrelated origin caches; failed asset requests can fall back to HTML; precache query versions differ from HTML (dex-ui, dex-details, pwa, styles). pwa badge and registration versions also differ. Do not change caches until scope and offline regression tests exist.
 
 Next: test actual instance storage with duplicate species, save namespace isolation, capture spending and reward UI transitions; then consolidate owners. No runtime behavior changed by this milestone.
+
+## Storage ownership follow-up
+
+The three storage wrappers are no longer HTML entries or precache dependencies. Regression tests cover exact UID precedence, ambiguity rejection, slot holes, repository handoff, recovery and full version 1 save round trips. Historical findings above are not current certification. See [storage consolidation](STORAGE-OWNERSHIP-CONSOLIDATION.md).
