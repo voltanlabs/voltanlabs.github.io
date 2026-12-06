@@ -65,7 +65,15 @@ for(const c of [...effective].sort((a,b)=>a.dex.localeCompare(b.dex))){
  fixture.random=0.999999;const high=s.createCodeEncounter(code);
  assert.ok(low.ok&&high.ok&&low.encounter.id===c.id&&high.encounter.id===c.id,'Code encounter unavailable at unlocked profile: '+c.id);
  const a=low.encounter,b=high.encounter;
- const moveset=window.THREE_BATTLE_MOVE_FOR_SPECIES(c.id,c).slice(0,4);
+ const moveset=window.THREE_BATTLE_MOVE_FOR_SPECIES(c.id,c);
+ assert.equal(moveset.length,4,'Incomplete move set: '+c.id);
+ assert.equal(new Set(moveset.map(m=>m.id)).size,4,'Duplicate move ID: '+c.id);
+ assert.equal(new Set(moveset.map(m=>m.name.trim().toLowerCase())).size,4,'Duplicate move name: '+c.id);
+ for(const m of moveset){
+  assert.ok(tiers[m.learnVersion]&&tiers[m.learnVersion]<=canonicalStage,'Invalid move Version: '+c.id+'/'+m.id);
+  assert.ok(m.id==='signal-strike'||c.configurations.includes(m.configuration),'Invalid move Configuration: '+c.id+'/'+m.id);
+  assert.ok(!m.statusEffect||statusIds.has(m.statusEffect.id),'Undefined move status: '+c.id+'/'+m.id);
+ }
  const moveRows=moveset.map(m=>{
   const origin=window.THREE_BATTLE_DATA.moves.includes(m)?'catalog':authored.includes(m)?'authored-runtime':'generated-fallback';
   const explicit=m.learnedBy?.includes(c.id)===true;
@@ -118,7 +126,7 @@ const summary={productionSpecies:records.length,canonicalSpecies:registry.specie
  catalogSpeciesMoveSets:moves.speciesMoveSets.length,canonicalVersionCounts:tally(records.map(r=>r.version)),runtimeStageCounts:tally(records.map(r=>r.runtimeStage)),moveOriginCounts:tally(records.flatMap(r=>r.moves.map(m=>m.origin)))};
 const audit={schemaVersion:'1.0.0',scope:'production-static-species-gameplay-audit',sourceVersion:registry.sourceVersion,executionVerified:false,gameplayReadinessVerified:false,
  sources:{catalog:'/three-battle/data/species.json',registry:'/studio/databytesprites/species-registry.v28.json',moves:'/three-battle/data/moves.json',authoredMoves:'/three-battle/authored-moves.js',moveResolver:'/three-battle/move-catalog.js',stats:'/three-battle/instance-storage.js',progression:'/three-battle/species-progression.js',regions:'/three-battle/region-encounters.js',download:'/three-battle/capture-control.js'},
- methodology:['Isolated deterministic VM runs selected production data owners in HTML order; no browser, saves or battle turns touched. Code encounters use a fully unlocked fixture profile; this proves exact identity and data composition, not accessibility from a fresh profile.','Stats sample is a fixed-UID level-one instance with 80 capture HP and zero crit; it is not an authored species stat or a wild range.','Moves are the four selected by the runtime resolver for each species; learnVersion is compared with authored Version, not assumed enforced. Universal Signal Strike is exempt from off-Configuration flag.','Download samples hold stability at maximum and compare full HP/zero pressure against 1% HP/35 pressure at regional level endpoints; not encounter probabilities.','Canonical rarity is separate from inherited production rarity. Regional selection weights by runtime stage, not rarity. No data from external games was used.'],
+ methodology:['Isolated deterministic VM runs selected production data owners in HTML order; no browser, saves or battle turns touched. Code encounters use a fully unlocked fixture profile; this proves exact identity and data composition, not accessibility from a fresh profile.','Stats sample is a fixed-UID level-one instance with 80 capture HP and zero crit; it is not an authored species stat or a wild range.','Moves are the four selected by the runtime resolver for each species; Four distinct moves, declared eligible Version, Configuration compatibility and defined statuses are enforced. Universal Signal Strike is exempt from off-Configuration flag.','Download samples hold stability at maximum and compare full HP/zero pressure against 1% HP/35 pressure at regional level endpoints; not encounter probabilities.','Canonical rarity is separate from inherited production rarity. Regional selection weights by runtime stage, not rarity. No data from external games was used.'],
  summary,records};
 // Keep a readable summary and one compact line per species to avoid excessive duplication.
 const header=JSON.stringify({...audit,records:[]},null,2);

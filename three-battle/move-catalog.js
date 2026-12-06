@@ -14,6 +14,11 @@
     Seismic: ['Fault Line', 'Quake Rush', 'Tremor Bite', 'Rift Crash', 'Aftershock', 'Stone Guard', 'Core Break', 'Tectonic Roar'],
     Spam: ['Packet Flood', 'Junk Burst', 'Buffer Crash', 'Thread Swarm', 'Overflow', 'Cache Guard', 'Viral Loop', 'System Flood'],
     Cipher: ['Code Lash', 'Key Burst', 'Hash Crash', 'Lock Thread', 'Decode Drain', 'Cipher Guard', 'Root Access', 'Master Key'],
+    Neural: ['Neural Pulse', 'Synapse Strike', 'Mind Link', 'Cortex Crash', 'Thought Drain', 'Neural Ward', 'Mind Overload', 'Cognition Break'],
+    Temporal: ['Time Tap', 'Clock Pulse', 'Delay Strike', 'Epoch Rush', 'Time Drain', 'Chrono Ward', 'Timeline Break', 'Era Collapse'],
+    Celestial: ['Star Pulse', 'Comet Strike', 'Orbit Rush', 'Nova Burst', 'Astral Drain', 'Cosmic Ward', 'Galaxy Break', 'Zenith Nova'],
+    Malware: ['Bug Bite', 'Corrupt Packet', 'Virus Rush', 'Trojan Strike', 'Data Drain', 'Quarantine Ward', 'Kernel Crash', 'System Corruption'],
+    Quantum: ['Qubit Pulse', 'Phase Strike', 'Entangle Rush', 'Quantum Burst', 'State Drain', 'Phase Ward', 'Probability Break', 'Wave Collapse'],
     Unassigned: ['Signal Pulse', 'Buffer Tap', 'Data Drift', 'Packet Guard', 'Cache Burst', 'Open Channel', 'Sync Break', 'Core Ping']
   };
   const configurations = Object.keys(names);
@@ -23,31 +28,37 @@
     name,
     moveType: index === 5 ? 'defense' : 'attack',
     configuration,
-    powerClass: index < 2 ? 'standard' : index < 6 ? 'signature' : 'mastery',
+    powerClass: index < 3 ? 'standard' : index < 6 ? 'signature' : 'mastery',
     power: index === 5 ? 0 : 28 + (index * 4),
     accuracy: Math.max(82, 98 - index * 2),
     stabilityEffect: index === 5 ? 4 : -1,
     downloadEffect: 3 + (index % 5),
     statusEffect: index === 5 ? { id: 'guarded', chance: 100, durationTurns: 1, target: 'self' } : { id: effects[index % effects.length], chance: 15 + (index * 5), durationTurns: 2, target: effects[index % effects.length] === 'charged' ? 'self' : 'enemy' },
     alignmentInteractions: { Pristine: index % 3, Stained: (index + 1) % 3, Null: (index + 2) % 3 },
-    learnVersion: index < 2 ? 'Kilobyte' : index < 6 ? 'Megabyte' : 'Gigabyte',
+    learnVersion: index < 3 ? 'Kilobyte' : index < 6 ? 'Megabyte' : 'Gigabyte',
     tags: [configuration.toLowerCase(), index === 5 ? 'support' : 'signature'],
     description: `${name} channels ${configuration} through the surrounding signal field.`,
     learnedBy: ['*'],
     version: '0.3.0'
   })));
   const catalog = [...(window.THREE_BATTLE_DATA?.moves || []), ...(window.THREE_BATTLE_AUTHORED_MOVES || []), ...extras];
+  const tiers = { Kilobyte: 1, Megabyte: 2, Gigabyte: 3 };
   function movesForSpecies(id, species = {}) {
-    const config = species.primaryConfiguration || species.configuration || species.configurations?.[0] || 'Unassigned';
-    const pool = extras.filter(move => move.configuration === config);
-    const basic = window.THREE_BATTLE_DATA?.moves?.find(move => move.id === 'signal-strike') || catalog[0];
-    const existing = (window.THREE_BATTLE_DATA?.moves || []).filter(move => move.id !== 'signal-strike' && move.learnedBy?.includes?.(id));
-    const authored = (window.THREE_BATTLE_AUTHORED_MOVES || []).filter(move => move.learnedBy?.includes?.(id) || (move.learnedBy?.includes?.('*') && move.configuration === config));
-    const selected = [], seen = new Set(), seenNames = new Set();
-    // Preserve the existing generic signal moves if a canonical configuration lacks authored moves.
-    const generic = extras.filter(move => move.configuration === 'Unassigned');
-    [...existing, ...authored, ...pool, ...generic].forEach(move => { const name = String(move?.name || '').trim().toLowerCase(); if (move && !seen.has(move.id) && !seenNames.has(name) && selected.length < 3) { seen.add(move.id); seenNames.add(name); selected.push(move); } });
-    return [basic, ...selected];
+    const configs = [...new Set((species.configurations?.length ? species.configurations : [species.primaryConfiguration || species.configuration, species.secondaryConfiguration]).filter(Boolean))];
+    const stage = tiers[species.version] || 1;
+    const basic = window.THREE_BATTLE_DATA?.moves?.find(move => move.id === 'signal-strike');
+    const eligible = move => configs.includes(move.configuration) && Boolean(tiers[move.learnVersion]) && tiers[move.learnVersion] <= stage;
+    const existing = (window.THREE_BATTLE_DATA?.moves || []).filter(move => move.learnedBy?.includes(id));
+    const authored = (window.THREE_BATTLE_AUTHORED_MOVES || []).filter(move => move.learnedBy?.includes(id) || move.learnedBy?.includes('*'));
+    const pool = extras.filter(eligible).sort((a, b) => tiers[b.learnVersion] - tiers[a.learnVersion]);
+    const selected = basic ? [basic] : [], seen = new Set(selected.map(m => m.id)), seenNames = new Set(selected.map(m => m.name.toLowerCase()));
+    for (const move of [...existing, ...authored, ...pool]) {
+      const name = String(move.name || '').trim().toLowerCase();
+      if (selected.length >= 4) break;
+      if (!eligible(move) || seen.has(move.id) || seenNames.has(name)) continue;
+      seen.add(move.id); seenNames.add(name); selected.push(move);
+    }
+    return selected;
   }
   window.THREE_BATTLE_MOVE_CATALOG = catalog;
   window.THREE_BATTLE_MOVE_FOR_SPECIES = movesForSpecies;
