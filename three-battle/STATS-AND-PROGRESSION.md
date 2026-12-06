@@ -9,19 +9,19 @@ Every captured DataByte is an individual instance with its own unique ID.
 - Wild level, level-appropriate XP, attack, defense, speed, stat rolls, and critical chance all carry into the caught instance unchanged.
 - Critical chance is randomly rolled from 0–50% when the wild instance is generated and never increases with level.
 - Critical chance never increases from leveling or evolution.
-- Attack, defense, and speed use the species configuration plus an individual variation roll.
+- All 83 playable species have authored Attack/Defense/Speed bases totaling 180. Each owned instance keeps an independent deterministic offset of -6 to +6 per stat. Upgrades use the target species base plus the original offsets; legacy version-3 offsets are recovered against the old Configuration base when valid, otherwise derived deterministically. Configuration profiles are a compatibility fallback only.
 
 ## HP progression
 
-Owned instances have no hard max-HP cap. Each instance starts with a 60–100 capture HP roll, gains 0.85 HP per level after level 1, and gains a flat +50 max HP bonus per evolution. Current HP remains percentage-based during progression and evolution.
+Owned instances have no hard max-HP cap. Starter instances start with a 60–100 capture HP roll; wild captures retain their stage-based HP roll. Each instance gains 0.85 HP per level after level 1, and gains a flat +50 max HP bonus per effective combat stage above stage 1. Current HP remains percentage-based during progression and evolution.
 
 ## Level growth
 
 Sprite level uses the existing XP curve and is capped at level 100.
 
-- Max HP uses `capture HP + round((level - 1) × 0.85) + ((form stage - 1) × 50)`.
+- Max HP uses `capture HP + round((level - 1) × 0.85) + ((combat stage - 1) × 50)`.
 - Attack, defense, and speed each gain 0.85 points per level, rounded for display and battle.
-- Evolution adds a stage bonus to attack, defense, and speed while preserving the instance's original variation.
+- Combat stage adds +18 to each stat for each stage above 1, preserving the instance's offsets. Gem-N-Eye and 6.ela selected as starters remain canonically Gigabyte; their combat stage is 1 through level 29, 2 through level 64, and 3 from level 65. Wild/captured instances retain canonical combat stage.
 - Wild encounter stat generation uses a temporary 160-point ceiling before capture. Owned instances have no 160-point ceiling: leveling and evolution may raise attack, defense, and speed above 160.
 - XP is the sole source of truth for owned level. The total XP curve is `50 × (level - 1) × level`; saved level fields are repaired from XP instead of increasing XP to match a stale level.
 - Current HP is preserved as a percentage when leveling or evolving, preventing free healing.
@@ -40,7 +40,7 @@ The XP values are calculated from the level curve: `50 × (level - 1) × level`.
 
 ## Healing and battle
 
-Healing is capped by the instance's current `maxHp`, not a universal 100 HP value. Battle damage reads the instance's attack, defense, speed, and fixed crit chance. Evolution and storage preserve the instance's rolls through its unique ID.
+Healing is capped by the instance's current `maxHp`, not a universal 100 HP value. Battle damage reads the instance's attack, defense, speed, and fixed crit chance. Evolution and storage preserve the instance's offsets, crit and capture HP through its unique ID.
 
 ### Canonical battle rules
 
