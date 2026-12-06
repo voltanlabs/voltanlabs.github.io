@@ -158,6 +158,7 @@ test('queued code resolves exact species, never hashes or substitutes, and respe
 test('scanner redeems only at completed handoff, and cancellation preserves the pending code',()=>{
  const species=[{id:'leovolt',name:'Leovolt',sprite:'leovolt.png',alignment:'Pristine'}];
  const {window,context}=codeRuntime(species),session=window.DataByteSession,codes=window.DataByteDiscoveryCodes;
+ window.DataByteScreen={show(){return true}};
  const element=()=>({classList:{add(){},remove(){}},style:{},dataset:{}});
  const elements={scanBtn:element(),scanProgress:element(),scannerView:element(),scannerStatus:element(),arenaView:element(),controlView:element(),encounterView:element()};
  const $=id=>elements[id];
@@ -887,6 +888,7 @@ test('Download prompt never spends before its animation, blocks stale callbacks,
  modal.querySelector=()=>element();
  Object.assign(elements,{captureModal:modal,battleOutcome:element(),arenaView:element()});
  Object.assign(context,{$:id=>elements[id],document:{},render(){},setTimeout:fn=>timers.push(fn),showRewardScreen:kind=>shown.push(kind),showEscapeScreen:()=>shown.push('escape'),returnToScanner:()=>owner.cancel(state),canonicalEnemyTurn:()=>shown.push('enemy'),battleTurnDelay:()=>1});
+ context.window.DataByteScreen={closeAuxiliary(){}};
  const main=read(resolve(root,'main.js'));vm.runInContext(main.slice(main.indexOf('function showOutcome()'),main.indexOf('function beginScan()')),context);
  assert.equal(vm.runInContext('showOutcome()',context).ok,true);
  const click=elements.captureWinBtn.onclick;click();click();
@@ -1129,4 +1131,44 @@ test('arena presentation reads actual region and enemy level, not a name hash or
  window.DataByteEnvironment.sync('grove');assert.equal(arena.dataset.environment,'forest');
  window.DataByteBattleLevels.sync();assert.equal(enemyLevel.textContent,'LV 52');
  window.DataByteBattle.creatures.enemy.level=4;window.DataByteBattleLevels.sync();assert.equal(enemyLevel.textContent,'LV 4');
+});
+
+test('screen owner gates starter, routes exactly one primary screen and restores auxiliary panels',()=>{
+ let lead='',nav,modal,worldClosed=0,switchClosed=0,returns=0;
+ function el(){
+  const classes=new Set();
+  return {children:[],style:{},classList:{add:k=>classes.add(k),remove:k=>classes.delete(k),contains:k=>classes.has(k),toggle:(k,yes)=>yes?classes.add(k):classes.delete(k)},
+   appendChild(child){child.parent?.removeChild(child);this.children.push(child);child.parent=this},
+   removeChild(child){this.children=this.children.filter(c=>c!==child);child.parent=null},
+   insertBefore(child){this.appendChild(child)},replaceChildren(){for(const child of [...this.children])this.removeChild(child)}};
+ }
+ const ids=Object.fromEntries(['app','starterView','scannerView','encounterView','arenaView','controlView','partyView','dexView','itemsView','missionView'].map(id=>[id,el()]));
+ const body=el(),dialogBody=el(),closeBtn=el();
+ ids.app.querySelector=()=>null;ids.app.appendChild(ids.itemsView);
+ const document={body,getElementById:id=>ids[id],createElement:tag=>{
+  if(tag==='nav')return nav=el();
+  modal=el();modal.querySelector=selector=>selector==='.os-modal-body'?dialogBody:closeBtn;return modal;
+ }};
+ const window={DataByteSession:{starter:()=>lead},DataByteWorldMap:{close(){worldClosed++}},DataByteSwitchUI:{close(){switchClosed++}},DataByteBattle:{returnToScanner(){returns++}}};
+ vm.runInNewContext(read(resolve(root,'os-nav.js')),{window,document});
+ const ui=window.DataByteScreen,visible=()=>['starterView','scannerView','encounterView','arenaView','controlView'].filter(id=>!ids[id].classList.contains('hidden'));
+ assert.equal(ui.owner,'os-nav.js');assert.equal(ui.current(),'starter');assert.deepEqual(visible(),['starterView']);assert.equal(ui.show('battle'),false);
+ const select=id=>nav.onclick({target:{closest:()=>({dataset:{os:id}})}});
+ select('scanner');assert.equal(returns,0);lead='lead-uid';assert.equal(ui.show('scanner'),true);assert.deepEqual(visible(),['scannerView']);
+ select('items');assert.equal(dialogBody.children[0],ids.itemsView);
+ ui.show('discovery');assert.equal(ids.itemsView.parent,ids.app);assert.ok(modal.classList.contains('hidden'));assert.deepEqual(visible(),['encounterView']);
+ ui.show('battle');assert.deepEqual(visible(),['arenaView','controlView']);select('items');assert.equal(dialogBody.children[0],ids.itemsView);
+ ui.closeAuxiliary();assert.equal(ids.itemsView.parent,ids.app);assert.ok(worldClosed>0&&switchClosed>0);
+ select('scanner');assert.equal(returns,1);ui.show('scanner');assert.deepEqual(visible(),['scannerView']);
+ assert.equal(ui.show('invalid'),false);
+});
+
+test('encounter and starter delegate route changes; retired observer and stale switch dialog stay removed',()=>{
+ const main=read(resolve(root,'main.js')),encounter=read(resolve(root,'encounter.js')),starter=read(resolve(root,'starter.js')),switchUi=read(resolve(root,'switch-ui.js'));
+ assert.doesNotMatch(encounter,/MutationObserver|dataset\.seen|classList\.(add|remove)\('hidden'\)/);
+ assert.match(encounter,/enterBattle\?\.\(\)/);assert.match(encounter,/showCapturePrompt/);
+ assert.match(starter,/DataByteScreen\.show\('scanner'\)/);assert.doesNotMatch(starter,/scanner\.classList/);
+ assert.match(main,/DataByteScreen\.show\('discovery'\)/);assert.match(main,/DataByteScreen\.show\('battle'\)/);
+ assert.match(switchUi,/activeModal !== modal/);assert.match(switchUi,/if \(activeModal \|\|/);assert.match(main,/function showBattleResult[^]*?DataByteScreen\.closeAuxiliary/);
+ assert.ok(entries.findIndex(x=>x.startsWith('./os-nav.js'))<entries.findIndex(x=>x.startsWith('./starter.js')));
 });

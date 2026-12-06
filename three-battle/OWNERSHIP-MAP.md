@@ -1,6 +1,6 @@
 # Three.js Runtime Ownership Map v1.0
 
-Status: storage, Download, status, battle lifecycle and encounter ownership consolidated from the Phase 6.3 baseline; other responsibilities remain an observed audit, not a certification of architectural compliance.
+Status: storage, Download, status, battle lifecycle, encounter and primary screen ownership consolidated from the Phase 6.3 baseline; other responsibilities remain an observed audit, not a certification of architectural compliance.
 Audited source: 7b380b2e8361495d7fc59892a6f6aee45647355e
 Gameplay authority: [THREE-BATTLE-RULEBOOK.md](./THREE-BATTLE-RULEBOOK.md).
 Production entry: `three-battle/index.html`. The original v4 runtime is a separate historical architecture. Preserve its documentation and save namespace.
@@ -14,6 +14,7 @@ Production entry: `three-battle/index.html`. The original v4 runtime is a separa
 | Enemy decisions | battle-ai.js / chooseEnemyMove | imported by main |
 | Battle state and transaction lifecycle | battle-state.js / createBattleState.transaction | sole lifecycle flag writer, one-use action token, cancellable response, terminal and replacement transitions |
 | Battle status | status-effects.js / DataByteStatusRuntime | canonical definitions, application, modifiers, duration, stacks, action blocking and HP ticks; renderer reads snapshots |
+| Primary screen and OS panel routing | os-nav.js / DataByteScreen | sole starter/scanner/discovery/arena/control visibility owner; closes auxiliary panels and encounter-bound switch/map dialogs on route transitions; main requests routes after accepted transactions |
 | Battle rendering | battle-render.js / renderBattleView | imported by main |
 | Profile boundary | session.js / DataByteSession | profile services and save export; instance APIs installed by instance-storage.js |
 | Instance persistence and stats | instance-storage.js / instance API installation | active implementation; refresh species metadata by stable ID; authored species bases with persistent offsets, starter-origin combat stage gates, migrate derived stats and HP fraction once; preserve UID and numeric progression |
@@ -40,7 +41,7 @@ Production entry: `three-battle/index.html`. The original v4 runtime is a separa
 | Species gameplay coverage | ../studio/tools/audit-species-gameplay.mjs → ../studio/databytesprites/species-gameplay-audit.json | deterministic read-only measurement of selected production data owners; not a second gameplay catalog or live battle certification |
 | Configuration chart | studio/databytesprites/type-chart.json; data/type-chart.generated.js | documented source and offline fallback |
 | Public Dex | ../assets/public-dex.js | separate read-only consumer of species.json; compare effective game sprites |
-| Offline deployment | pwa.js, sw.js, manifest.json | release 100 / PWA 0.1.20; exact HTML and roster request precache URL regression coverage; live offline upgrade not yet verified |
+| Offline deployment | pwa.js, sw.js, manifest.json | release 101 / PWA 0.1.21; exact HTML and roster request precache URL regression coverage; live offline upgrade not yet verified |
 
 ## Confirmed architecture risks
 
@@ -72,25 +73,27 @@ Production entry: `three-battle/index.html`. The original v4 runtime is a separa
 16. `battle-levels.js?v=encounter-owner-1` (classic)
 17. `battle-rewards.js?v=download-owner-1` (classic)
 18. `missions.js?v=profile-missions-1` (classic)
-19. `main.js?v=encounter-owner-1` (module)
+19. `main.js?v=screen-owner-1` (module)
 20. `move-info.js?v=long-press-info-3` (classic)
 21. `recovery.js?v=signal-reboot-3` (classic)
-22. `encounter.js?v=download-owner-1` (classic)
+22. `encounter.js?v=screen-owner-1` (classic)
 23. `dex-ui.js?v=dex-instance-count-1` (classic)
 24. `dex-details.js?v=v28-metadata-1` (classic)
 25. `regions.js?v=encounter-owner-1` (classic)
 26. `region-encounters.js?v=encounter-owner-1` (classic)
 27. `events.js?v=profile-events-1` (classic)
 28. `reward-history.js?v=material-upgrade-1` (classic)
-29. `world-map.js?v=encounter-owner-1` (classic)
+29. `world-map.js?v=screen-owner-1` (classic)
 30. `discovery-codes.js?v=permanent-species-codes-1` (classic)
-31. `starter.js?v=starter-preview-1` (classic)
-32. `slots-ui.js?v=turn-owner-1` (classic)
-33. `switch-ui.js?v=turn-owner-1` (classic)
-34. `os-nav.js?v=turn-owner-1` (classic)
+31. `os-nav.js?v=screen-owner-1` (classic)
+32. `starter.js?v=screen-owner-1` (classic)
+33. `slots-ui.js?v=turn-owner-1` (classic)
+34. `switch-ui.js?v=screen-owner-1` (classic)
 35. `save-tools.js?v=save-safety-1` (classic)
-36. `pwa.js?v=release-0.1.20` (classic)
+36. `pwa.js?v=release-0.1.21` (classic)
 37. `scanner-effect.js?v=particle-portal-9` (module)
+
+Primary routing transfer: [screen ownership record](SCREEN-OWNERSHIP-CONSOLIDATION.md).
 
 ## Change gates
 

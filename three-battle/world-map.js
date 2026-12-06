@@ -1,5 +1,7 @@
 (function () {
+  function close() { document.getElementById('worldMapModal')?.classList.remove('is-open'); }
   function open() {
+    if (window.DataByteScreen?.current() !== 'scanner') return;
     const regions = window.DataByteRegions?.regions || [];
     let modal = document.getElementById('worldMapModal');
     if (!modal) { modal = document.createElement('div'); modal.id = 'worldMapModal'; modal.className = 'capture-modal'; document.body.appendChild(modal); }
@@ -24,6 +26,6 @@
     button.id = 'mapBtn'; button.className = 'ghost'; button.type = 'button'; button.textContent = 'WORLD MAP'; button.onclick = open;
     (scanner.querySelector('#scannerTools') || scanner).appendChild(button);
   }
-  window.DataByteWorldMap = { open };
+  window.DataByteWorldMap = { open, close };
   install(); window.addEventListener('DOMContentLoaded', install); window.addEventListener('databyte:dex-updated', install);
 })();

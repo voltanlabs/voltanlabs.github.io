@@ -1,7 +1,6 @@
 (function(){
-  const arena=document.getElementById('arenaView');
   const encounter=document.getElementById('encounterView');
-  if(!arena||!encounter)return;
+  if(!encounter)return;
   function spriteUrl(value){
     const sprite=String(value||'').trim();
     if(!sprite||/(^|\/)placeholder\.png(?:[?#].*)?$/i.test(sprite))return './data/sprites/placeholder.png';
@@ -31,6 +30,6 @@
     image.classList.toggle('is-placeholder',!hasSprite);
   }
   window.addEventListener('databyte:encounter-ready',renderDiscovery);
-  document.getElementById('battleBtn')?.addEventListener('click',()=>{if(!window.DataByteBattle?.enterBattle?.())return;encounter.classList.add('hidden');arena.classList.remove('hidden');document.getElementById('controlView').classList.remove('hidden');});
-  document.getElementById('captureBtn')?.addEventListener('click',()=>{const result=window.DataByteBattle?.showCapturePrompt?.('discovery');if(result?.ok)encounter.classList.add('hidden')});
+  document.getElementById('battleBtn')?.addEventListener('click',()=>window.DataByteBattle?.enterBattle?.());
+  document.getElementById('captureBtn')?.addEventListener('click',()=>window.DataByteBattle?.showCapturePrompt?.('discovery'));
 })();

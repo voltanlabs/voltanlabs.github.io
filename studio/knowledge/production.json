@@ -480,6 +480,11 @@
         "status": "canonical regular/code composition; region and ADMIN gates, regional level band, authored rarity and stability; session aliases only"
       },
       {
+        "name": "Primary screen and OS panel routing",
+        "implementation": "os-nav.js / DataByteScreen",
+        "status": "sole primary visibility owner; starter, scan, discovery and arena/control routes; restores auxiliary panels and closes switch/map dialogs"
+      },
+      {
         "name": "Reward settlement",
         "implementation": "battle-rewards.js / DataByteBattleRewards",
         "status": "active; snapshot of encounter source and first recipient UID; one-time victory and Download bonus; delegates attributed Bytes to instance-storage.js"
@@ -517,7 +522,7 @@
       {
         "name": "Offline deployment",
         "implementation": "pwa.js, sw.js, manifest.json",
-        "status": "release 100 / PWA 0.1.20; exact HTML and roster request cache URL coverage; live offline upgrade not certified"
+        "status": "release 101 / PWA 0.1.21; exact HTML and roster request cache URL coverage; live offline upgrade not certified"
       }
     ]
   }

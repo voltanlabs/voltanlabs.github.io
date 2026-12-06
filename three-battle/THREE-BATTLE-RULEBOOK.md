@@ -236,3 +236,7 @@ Regions are selected through the World Map and live inside the map system.
 - Whether the third-form +18 bonus should remain additive without an owned-stat ceiling; current rule says yes.
 
 When any open decision is resolved, update this rulebook and the relevant implementation in the same change.
+
+### Screen transition contract
+
+Starter, scanner, discovery, and battle are exclusive primary routes; battle includes the arena and command deck together. Only the screen owner changes primary visibility. Scan handoff and battle entry request a route only after lifecycle acceptance. Direct Download keeps the discovery visible beneath the prompt; returning to scanner cancels pending encounter work and closes auxiliary panels. Forced replacement and terminal outcomes close auxiliary panels without independently settling rewards. No combat, progression, or storage balance changes.
