@@ -76,10 +76,14 @@ for(const c of [...effective].sort((a,b)=>a.dex.localeCompare(b.dex))){
    configurationOutsideSpecies:!c.configurations.includes(m.configuration)&&m.id!=='signal-strike',
    statusEffect:m.statusEffect?.id??null,statusDefined:!m.statusEffect||statusIds.has(m.statusEffect.id)};
  });
- const baseKey=Object.hasOwn(bases,c.primaryConfiguration)?c.primaryConfiguration:'Default';
+ const keys=['attack','defense','speed'];
+ const declared=keys.every(k=>Number.isInteger(c.battleStats?.[k])&&c.battleStats[k]>0)&&keys.reduce((n,k)=>n+c.battleStats[k],0)===180;
+ assert.ok(declared,'Invalid authored stat budget: '+c.id);
+ const baseKey=declared?null:Object.hasOwn(bases,c.primaryConfiguration)?c.primaryConfiguration:'Default';
  fixture.random=0;
  // Repeat at a fixed UID independent of time to make the report deterministic.
  const owned=s.refreshInstance({...c,uid:'audit-'+c.id,xp:0,captureHp:80,hp:80,stats:{crit:0}});
+ assert.ok(keys.every(k=>Math.abs(owned.statRolls[k]-c.battleStats[k])<=6),'Runtime stat profile mismatch: '+c.id);
  const stableSample={level:owned.level,maxHp:owned.maxHp,stats:owned.stats};
  const flags=[];
  if(canonicalStage!==stage)flags.push('runtime-stage-differs-from-canon');
@@ -94,7 +98,7 @@ for(const c of [...effective].sort((a,b)=>a.dex.localeCompare(b.dex))){
  if(c.runtime?.stability!==a.maxStability)flags.push('stability-normalized');
  records.push({id:c.id,dex:c.dex,name:c.name,code,version:c.version,runtimeStage:stage,configurations:c.configurations,alignments:c.alignments,activeAlignment:c.alignment,
   rarity:{production:c.rarity,canonical:canonical.rarity??null,source:'production-catalog'},
-  stats:{declared:Boolean(c.battleStats),source:'procedural-instance-roll',configurationBase:baseKey,attackDefenseSpeedBase:bases[baseKey],fixedUidLevelOneSample:stableSample},
+  stats:{declared,source:declared?'authored-species-profile':'procedural-instance-roll',configurationBase:baseKey,attackDefenseSpeedBase:declared?keys.map(k=>c.battleStats[k]):bases[baseKey],fixedUidLevelOneSample:stableSample},
   moves:moveRows,abilityDeclaration:c.abilities??null,
   encounter:{region:region.id,minimumSeen:region.needed,minimumLeadLevel:region.neededLevel,minimumAdminLevel:p.wildMinAdminLevel(c),wildLevelRange:[a.level,b.level],exactCodeVerified:a.scanCode===code&&b.scanCode===code},
   download:{declaredChance:c.runtime?.captureChance??null,declaredStability:c.runtime?.stability??null,effectiveStability:a.maxStability,fullHpNoPressureChanceAtLevelBounds:[captureChance(a,100,0,a.maxStability),captureChance(b,100,0,b.maxStability)],lowHpMaxPressureChanceAtLevelBounds:[captureChance(a,1,35,a.maxStability),captureChance(b,1,35,b.maxStability)]},
