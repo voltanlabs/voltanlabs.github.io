@@ -437,12 +437,17 @@
       {
         "name": "Instance persistence and stats",
         "implementation": "instance-storage.js / session overrides",
-        "status": "active implementation"
+        "status": "active; canonical stage stat and HP fraction migration preserves UID, numeric progression and Bytes"
       },
       {
         "name": "Individual Byte accumulation",
         "implementation": "instance-storage.js / addSpriteBytes, byteProgress; addSpriteXp compatibility alias",
         "status": "active owner; cumulative xp with Configuration subtotals and derived unknown remainder; battle source wired"
+      },
+      {
+        "name": "Canonical Version classification and wild ADMIN gating",
+        "implementation": "species-progression.js / DataByteProgressionData.stageFor, wildMinAdminLevel",
+        "status": "active; 83 of 83 canonical stages match; independent of explicit upgrade graph; unchained stages use existing timing gates"
       },
       {
         "name": "Version Upgrade timing and eligibility",

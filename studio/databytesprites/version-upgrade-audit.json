@@ -702,9 +702,9 @@
     }
   ],
   "reviewNotes": [
-    "Existing XP thresholds and wild ADMIN gates are retained except the conflicting single-Landline XP transition.",
+    "Existing XP thresholds and chain-based wild ADMIN gates are retained; the conflicting single-Landline XP transition is disabled. Unchained canonical Megabyte/Gigabyte species now use the existing tier timing gates.",
     "Retained runtime edges are observed production rules, not newly confirmed canon requirements.",
-    "Canonical Version labels and runtime stage are distinct; no new linear routes inferred from shared family IDs, collections, lore, or Version labels.",
+    "Canonical Version labels determine runtime stage independently of explicit upgrade routes; no new linear routes inferred from shared family IDs, collections, lore, or Version labels.",
     "Pair separation, alternate alignment and material-source relationships are not executable upgrade rules without explicit transaction requirements.",
     "V31 confirms seven stored Landlines consumed on confirmation; selected UID survives. The Landline combination is implemented; the conflicting single-instance XP path remains blocked.",
     "Chickandidate trial paths require 5,000 Acoustic or Spam Bytes respectively; explicit player choice, direct Kilobyte-to-Gigabyte, no consumption. Final balancing and species activation remain pending.",

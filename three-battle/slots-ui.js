@@ -25,7 +25,7 @@
     const source = roster.find(entry => entry.id === item.id) || item;
     const hp = Number(item.hp ?? 100);
     const maxHp = Number(item.maxHp ?? 100);
-    const upgrade = item.upgrade || item.version || source.upgrade || source.version || 1;
+    const version = source.version || item.canonicalVersion || ['','Kilobyte','Megabyte','Gigabyte'][window.DataByteProgressionData?.stageFor?.(item) || 1];
     const progress = session()?.spriteProgress?.(item) || { xp: 0, level: 1, nextXp: 100 };
     return {
       ...source,
@@ -33,7 +33,7 @@
       location,
       hp,
       maxHp,
-      upgrade,
+      version,
       xp: progress.xp,
       level: progress.level,
       nextXp: progress.nextXp,
@@ -64,7 +64,7 @@
         <span>HP <b>${detail.hp} / ${detail.maxHp}</b></span>
         <span>TYPE <b>${detail.configurations?.join(' / ') || detail.primaryConfiguration || detail.type || detail.configuration || 'Unassigned'}</b></span>
         <span>ALIGNMENT <b>${detail.alignment || 'Unassigned'}</b></span>
-        <span>UPGRADE <b>${detail.upgrade}</b></span>
+        <span>VERSION <b>${detail.version}</b></span>
         <span>LEVEL <b>${detail.level}</b></span>
         <span>EXPERIENCE <b>${detail.xp}${detail.nextXp === null ? ' XP · MAX' : ` / ${detail.nextXp} XP`}</b></span>
       </div>

@@ -69,7 +69,30 @@
       || new Set(configs).size !== configs.length || configs.some(key => typeof key !== 'string' || !/^[A-Z][A-Za-z]*$/.test(key))) return [];
     return configs;
   };
-  const normalizeInstance = item => { const next = { ...item }; next.xp = totalBytes(next.xp); next.byteOrigins = byteOriginsFor(next); next.level = session.spriteProgress?.(next)?.level || 1; next.captureHp = Math.max(1, Number(next.captureHp) || Math.min(100, Number(next.maxHp) || 100)); next.maxHp = progressionFor(next).maxHp; next.hp = Math.min(next.maxHp, Math.max(0, Number(next.hp ?? next.maxHp))); next.statRolls = statRollsFor(next); next.stats = statsFor(next); next.statsVersion = 3; return syncSpeciesMetadata(next); };
+  const normalizeInstance = item => {
+    const next = { ...item };
+    next.xp = totalBytes(next.xp);
+    next.byteOrigins = byteOriginsFor(next);
+    next.level = session.spriteProgress?.(next)?.level || 1;
+    next.captureHp = Math.max(1, Number(next.captureHp) || Math.min(100, Number(next.maxHp) || 100));
+    const previousStage = next.appliedVersionStage ?? (next.statsVersion === 3 ? window.DataByteProgressionData?.legacyStageFor?.(next) : null);
+    const currentStage = stageFor(next);
+    const oldMaxHp = Number(next.maxHp), oldHp = Number(next.hp);
+    next.maxHp = progressionFor(next).maxHp;
+    // Migrate only instances whose applied stage changed; preserve HP fraction,
+    // including a fainted sprite, and never heal again on repeat refresh.
+    const stageChanged = previousStage != null && previousStage !== currentStage;
+    if (stageChanged && oldMaxHp > 0 && Number.isFinite(oldHp)) {
+      next.hp = Math.round(next.maxHp * Math.max(0, Math.min(1, oldHp / oldMaxHp)));
+    } else {
+      next.hp = Math.min(next.maxHp, Math.max(0, Number(next.hp ?? next.maxHp)));
+    }
+    next.statRolls = statRollsFor(next);
+    next.stats = statsFor(next);
+    next.statsVersion = 3;
+    next.appliedVersionStage = currentStage;
+    return syncSpeciesMetadata(next);
+  };
   const read = (key, prefix) => {
     recoverUpgrade();
     let list; try { list = JSON.parse(localStorage.getItem(key) || '[]'); } catch { list = []; }
@@ -136,6 +159,7 @@
       if (active.filter(Boolean).length >= 5) return false;
     const captureHp = 60 + Math.floor(Math.random() * 41), addedBase = { ...source, uid: makeUid(source.id), sprite: './data/sprites/' + (source.sprite || 'placeholder.png'), hp: captureHp, captureHp, maxHp: captureHp, xp: 0, byteOrigins: {}, level: 1 };
     const added = normalizeInstance({ ...addedBase, stats: { crit: Math.floor(Math.random() * 51) } });
+      added.hp = added.maxHp;
       active.unshift(added); save(active, stored); id = added.uid;
     } else if (item) {
       id = uid(item);

@@ -96,11 +96,19 @@
     if (id === 'landline' && nextId === 'octocable') return { from, nextId, combination };
     return { from, nextId, required: evolutionXpFor(chain[0], from), requiredLevel: evolutionLevelFor(chain[0], from) };
   }
-  function stageFor(item) {
+  // Retained only to recover the stage used to calculate legacy saved stats.
+  function legacyStageFor(item) {
     if (Number(item?.version) >= 1) return Math.min(3, Number(item.version));
     const material = materialRules.find(r => r.executionEnabled && (r.sourceId === item?.id || r.nextId === item?.id));
     if (material) return material.sourceId === item.id ? material.fromStage : material.targetStage;
     return stageBySpecies[item?.id] || configurationBranches.find(rule => rule.executionEnabled && rule.nextId === item?.id)?.targetStage || 1;
+  }
+  const canonicalStages = new Map([['Kilobyte', 1], ['Megabyte', 2], ['Gigabyte', 3]]);
+  function stageFor(item) {
+    // The current roster's permanent species ID owns classification, not a saved
+    // numeric upgrade counter or membership in an explicit upgrade graph.
+    const source = window.DataByteSession?.roster?.().find(entry => entry.id === item?.id);
+    return canonicalStages.get(source?.version) || canonicalStages.get(item?.version) || canonicalStages.get(item?.canonicalVersion) || legacyStageFor(item);
   }
   function adminLevel(xp) {
     const value = Math.max(0, Number(xp) || 0);
@@ -115,11 +123,11 @@
     const material = materialRules.find(r => r.executionEnabled && (r.sourceId === item?.id || r.nextId === item?.id));
     if (material) return evolutionLevelFor(material.sourceId, stage - 2);
     if (branch) return evolutionLevelFor(branch.sourceId, branch.targetStage - 2);
-    if (!chain || stage <= 1) return 1;
-    return evolutionLevelFor(chain[0], stage - 2) || 1;
+    if (stage <= 1) return 1;
+    return evolutionLevelFor(chain?.[0] || item?.id, stage - 2) || 1;
   }
   function wildEligible(item, profileXp) {
     return adminLevel(profileXp) >= wildMinAdminLevel(item);
   }
-  window.DataByteProgressionData = { chains, stageBySpecies, stageFor, adminLevel, timingByFamily, evolutionLevels, familyTiming, evolutionLevelFor, evolutionXpFor, chainFor, ownedUpgradeFor, configurationBranches, configurationBranchPlans, branchConfirmation, materialRules, materialRuleFor, materialConfirmation, simultaneousPathEligibility, wildMinAdminLevel, wildEligible };
+  window.DataByteProgressionData = { chains, stageBySpecies, stageFor, legacyStageFor, adminLevel, timingByFamily, evolutionLevels, familyTiming, evolutionLevelFor, evolutionXpFor, chainFor, ownedUpgradeFor, configurationBranches, configurationBranchPlans, branchConfirmation, materialRules, materialRuleFor, materialConfirmation, simultaneousPathEligibility, wildMinAdminLevel, wildEligible };
 })();

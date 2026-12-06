@@ -655,3 +655,69 @@ test('material consumption survives interrupted journal write and inventory roun
  }
  restored.s.resetSave();assert.equal(restored.inv.count('frigidjinn-coolant'),0);
 });
+
+test('Phase 6.2 canonical stages and exact code gates agree for all 83 without inferring routes',()=>{
+ const live=JSON.parse(read(resolve(root,'data/species.json'))).species;
+ const {window,localStorage}=codeRuntime(live),s=window.DataByteSession,p=window.DataByteProgressionData;
+ const tiers={Kilobyte:1,Megabyte:2,Gigabyte:3},counts=[0,0,0,0];
+ s.party=()=>[{uid:'fixture-lead',level:100}];s.starter=()=> 'fixture-lead';s.seen=()=>live.map(e=>e.id);
+ const formerMismatch=live.filter(e=>p.legacyStageFor(e)!==tiers[e.version]);
+ assert.equal(formerMismatch.length,17);
+ for(const e of live){
+  const stage=tiers[e.version],minimum=p.wildMinAdminLevel(e),chain=p.chainFor(e);
+  counts[stage]++;
+  assert.equal(p.stageFor({...e,version:1,canonicalVersion:'Kilobyte'}),stage,e.id);
+  assert.equal(minimum,stage===1?1:p.evolutionLevelFor(chain?.[0]||e.id,stage-2),e.id);
+  s.profileSet('vl_three_battle_region',e.encounterRegion);
+  const code=window.DataByteDiscoveryCodes.codeFor(e.id),xp=50*(minimum-1)*minimum;
+  if(xp){localStorage.setItem('test-xp',String(xp-1));assert.match(s.createCodeEncounter(code).message,new RegExp('ADMIN level '+minimum));}
+  localStorage.setItem('test-xp',String(xp));const r=s.createCodeEncounter(code);
+  assert.equal(r.ok,true,e.id);assert.equal(r.encounter.id,e.id);assert.equal(r.encounter.evolutionStage,stage);
+  if(!chain)assert.equal(p.ownedUpgradeFor(e.id).reason,'no-evolution-data');
+ }
+ assert.deepEqual(counts,[0,24,29,30]);
+ assert.equal(p.wildMinAdminLevel(live.find(e=>e.id==='gem-n-eye')),88);
+ // Every region has enough stage-one candidates to avoid a locked/cross-region
+ // fallback even when both the lead and previous encounter are excluded.
+ localStorage.setItem('test-xp','0');
+ for(const [region,pool] of Object.entries(window.DataByteRegions.speciesByRegion)){
+  const base=pool.filter(e=>p.stageFor(e)===1);assert.ok(base.length>=3,region);
+  s.profileSet('vl_three_battle_region',region);
+  for(let i=0;i<20;i++){const e=s.createEncounter(base[0].id,base[1].id);assert.equal(e.evolutionStage,1);assert.ok(base.slice(2).some(x=>x.id===e.id));}
+ }
+});
+
+test('Phase 6.2 old stored stages migrate once with identity, Bytes, rolls and HP fraction intact',()=>{
+ const live=JSON.parse(read(resolve(root,'data/species.json'))).species;
+ const {window,localStorage}=upgradeRuntime(live),s=window.DataByteSession;
+ const fixture=(id,uid,hp)=>({...live.find(e=>e.id===id),uid,version:1,upgrade:1,xp:100,byteOrigins:{Acoustic:50,Spam:50},level:2,captureHp:80,maxHp:81,hp,statsVersion:3,statRolls:{attack:60,defense:61,speed:62},stats:{attack:61,defense:62,speed:63,crit:13}});
+ const mb=fixture('prankcaller','saved-mb',40),gb=fixture('diskdaddy','saved-gb',0);
+ assert.ok(mb.id&&gb.id);
+ localStorage.setItem('vl_three_battle_party',JSON.stringify([mb]));
+ localStorage.setItem('vl_three_battle_slots',JSON.stringify([mb,null,null,null,null]));
+ localStorage.setItem('vl_three_battle_repository',JSON.stringify([gb]));
+ localStorage.setItem('vl_three_battle_starter',mb.uid);
+ for(let i=0;i<3;i++){
+  const a=s.slots()[0],b=s.repository()[0];
+  for(const [x,old,stage] of [[a,mb,2],[b,gb,3]]){
+   assert.equal(x.uid,old.uid);assert.equal(x.id,old.id);assert.equal(x.version,1);assert.equal(x.upgrade,1);
+   assert.equal(x.xp,100);assert.equal(x.level,2);assert.equal(x.captureHp,80);
+   assert.equal(JSON.stringify(x.byteOrigins),JSON.stringify(old.byteOrigins));assert.equal(JSON.stringify(x.statRolls),JSON.stringify(old.statRolls));
+   assert.equal(x.stats.crit,13);assert.equal(x.appliedVersionStage,stage);assert.equal(x.maxHp,81+(stage-1)*50);
+   assert.equal(x.hp,Math.round(x.maxHp*old.hp/old.maxHp));assert.equal(x.stats.attack,61+(stage-1)*18);
+   assert.equal(s.evolutionPreview(x.uid).reason,'no-evolution-data');
+  }
+  assert.equal(s.starter(),mb.uid);
+ }
+});
+
+test('Phase 6.2 Gigabyte zodiac starter selection is exempt from wild ADMIN gating',()=>{
+ const live=JSON.parse(read(resolve(root,'data/species.json'))).species;
+ for(const id of ['gem-n-eye','6-ela']){
+  const {window}=upgradeRuntime(live),s=window.DataByteSession,p=window.DataByteProgressionData;
+  const source=live.find(e=>e.id===id);assert.ok(source,id);
+  assert.equal(p.wildEligible(source,0),false);assert.equal(s.setStarter(id),true);
+  const selected=s.slots()[0];assert.equal(selected.id,id);assert.equal(selected.appliedVersionStage,3);
+  assert.equal(selected.level,1);assert.equal(selected.xp,0);assert.equal(selected.hp,selected.maxHp);assert.equal(selected.maxHp,selected.captureHp+100);
+ }
+});

@@ -16,8 +16,9 @@ Production entry: `three-battle/index.html`. The original v4 runtime is a separa
 | Battle status | battle-status.js; status-effects.js | boundary requires audit |
 | Battle rendering | battle-render.js / renderBattleView | imported by main |
 | Profile boundary | session.js / DataByteSession | documented owner; overrides below |
-| Instance persistence and stats | instance-storage.js / session overrides | active implementation; refresh species metadata by stable ID without changing UID or numeric progression |
+| Instance persistence and stats | instance-storage.js / session overrides | active implementation; refresh species metadata by stable ID; migrate derived stage stats and HP fraction once, preserve UID and numeric progression |
 | Individual Byte accumulation | instance-storage.js / addSpriteBytes, byteProgress; addSpriteXp compatibility alias | active owner; total in xp, per-Configuration origins in byteOrigins, unknown derived; battle settlement supplies canonical source species ID |
+| Canonical Version classification and wild ADMIN gating | species-progression.js / DataByteProgressionData.stageFor, wildMinAdminLevel | active; roster identity owns stage; explicit graph remains separate; unchained higher tiers use existing family gates |
 | Version Upgrade timing and eligibility | species-progression.js / DataByteProgressionData.ownedUpgradeFor | retains XP thresholds; routes Landline to the repository combination; material and Configuration branch plans implemented but draft rules disabled |
 | Version Upgrade transaction | evolution-gate.js / evolutionPreview, evolve | exact UID and explicit branch selection; delegates repository eligibility and journaled combination/branch/material persistence to instance-storage.js / previewCombination, commitVersionUpgrade |
 | Party handoff | party-handoff.js / setStarter | compatibility override; direct writes |
@@ -58,8 +59,8 @@ Production entry: `three-battle/index.html`. The original v4 runtime is a separa
 7. `reward-flow.js?v=reward-flow-1` (classic)
 8. `roster-loader.js?v=v28-metadata-1` (classic)
 9. `session.js?v=material-upgrade-1` (classic)
-10. `species-progression.js?v=material-upgrade-1` (classic)
-11. `instance-storage.js?v=material-upgrade-1` (classic)
+10. `species-progression.js?v=version-stage-1` (classic)
+11. `instance-storage.js?v=version-stage-1` (classic)
 12. `evolution-gate.js?v=material-upgrade-1` (classic)
 13. `party-handoff.js?v=preserve-hp-handoff-1` (classic)
 14. `storage-sync.js?v=party-xp-merge-2` (classic)
@@ -91,7 +92,7 @@ Production entry: `three-battle/index.html`. The original v4 runtime is a separa
 40. `world-map.js?v=region-level-gates-1` (classic)
 41. `discovery-codes.js?v=permanent-species-codes-1` (classic)
 42. `starter.js?v=starter-preview-1` (classic)
-43. `slots-ui.js?v=material-upgrade-1` (classic)
+43. `slots-ui.js?v=version-stage-1` (classic)
 44. `switch-ui.js?v=switch-instance-4` (classic)
 45. `os-nav.js?v=items-popup` (classic)
 46. `save-tools.js?v=save-safety-1` (classic)
