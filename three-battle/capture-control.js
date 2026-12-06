@@ -33,24 +33,24 @@
   function begin(state, player, enemy, session) {
     const reason = eligibility(state, player, enemy, session);
     if (reason) return { ok: false, reason };
-    const token = Object.freeze({});
+    const token = state.transaction?.begin('download');
+    if (!token) return { ok: false, reason: 'busy' };
     reservations.set(state, { token, player: identity(player), enemy: identity(enemy), committing: false });
-    state.busy = true;
     return { ok: true, token };
   }
   function cancel(state) {
     if (!state) return;
     const reservation = reservations.get(state);
     if (reservation && !reservation.committing) {
-      reservations.delete(state); state.busy = false;
+      reservations.delete(state); state.transaction.release(reservation.token);
     }
-    state.encounterReady = false;
+    state.transaction?.close();
   }
   function attempt(state, player, enemy, session, token) {
     if (state?.captureSucceeded) return { ok: false, reason: 'already-downloaded' };
     const reservation = state && reservations.get(state);
-    if (!reservation || reservation.token !== token || reservation.committing) return { ok: false, reason: 'invalid-attempt' };
-    const release = () => { reservations.delete(state); state.busy = false; };
+    if (!reservation || reservation.token !== token || reservation.committing || !state.transaction?.current(token)) return { ok: false, reason: 'invalid-attempt' };
+    const release = () => { reservations.delete(state); state.transaction.release(reservation.token); };
     const reason = eligibility(state, player, enemy, session, true);
     if (reason || reservation.player !== identity(player) || reservation.enemy !== identity(enemy)) {
       release(); return { ok: false, reason: reason || 'stale-attempt' };
@@ -63,25 +63,24 @@
         state.stability = Math.max(0, (state.stability ?? 100) - 15);
         state.capturePressure = Math.max(0, clamp(Number(state.capturePressure) || 0, 0, 35) - 5);
         if (!state.stability) {
-          state.downloadClosed = true; state.over = true;
-          if (state.outcome !== 'victory') state.outcome = 'escaped';
+          state.downloadClosed = true; state.transaction.finish('escaped', token);
         }
         return { ok: false, reason: state.stability ? 'signal-broke-free' : 'signal-collapsed', chance: probability, coins: coins(session), stability: state.stability };
       }
       const result = session.capture(enemy);
       if (!result?.ok) {
-        state.downloadClosed = true;
+        state.downloadClosed = true; state.transaction.finish('interrupted', token);
         return { ok: false, reason: 'storage-failed' };
       }
       state.captureSucceeded = true;
       state.captureLocation = result.location || 'party';
-      state.over = true;
+      state.transaction.finish('captured', token);
       session.markCaptured?.(enemy.id);
       window.DataByteBattleRewards.settle(state, 'captured');
       return { ...result, chance: probability, coins: coins(session), stability: state.stability };
     } catch (error) {
       // An interrupted persistent write cannot safely be replayed as another attempt.
-      state.downloadClosed = true;
+      state.downloadClosed = true; state.transaction.finish('interrupted', token);
       console.error('Download transaction could not complete.', error);
       return { ok: false, reason: 'storage-failed' };
     } finally { release(); }

@@ -162,8 +162,8 @@ test('scanner redeems only at completed handoff, and cancellation preserves the 
  const elements={scanBtn:element(),scanProgress:element(),scannerView:element(),scannerStatus:element(),arenaView:element(),controlView:element(),encounterView:element()};
  const $=id=>elements[id];
  let interval,handoff;
- Object.assign(context,{...elements,$,session,state:{encounterReady:false},syncDownloadControl(){},creatures:{enemy:{}},scanTimer:null,scanHandoffTimer:null,
-  reset:code=>{const r=session.createCodeEncounter(code);if(!r.ok)return r;context.creatures.enemy=r.encounter;},
+ Object.assign(context,{...elements,$,session,state:createBattleState(),syncDownloadControl(){},creatures:{enemy:{}},scanTimer:null,scanHandoffTimer:null,
+  reset:code=>{const r=session.createCodeEncounter(code);if(!r.ok)return r;context.creatures.enemy=r.encounter;context.state=createBattleState();},
   setInterval:fn=>{interval=fn;return 1},clearInterval:()=>{interval=null},
   setTimeout:fn=>{handoff=fn;return 2},clearTimeout:()=>{handoff=null}
  });
@@ -412,9 +412,10 @@ test('live battle rewards use canonical source Configuration and preserve totals
  assert.equal(s.slots()[0].xp,166);assert.equal(s.slots()[2].xp,68);
 });
 
-function downloadFixture({roll=0,balance=3,storageOk=true}={}){
+const {createBattleState}=await import('data:text/javascript;base64,'+Buffer.from(read(resolve(root,'battle-state.js'))).toString('base64'));
+function downloadFixture({roll=0,balance=3,storageOk=true,timers=null}={}){
  const calls={spend:0,capture:0,mark:0,settle:0};
- const state={encounterReady:true,stability:100,maxStability:100,capturePressure:0},player={id:'leovolt',uid:'owned-lead',hp:60},enemy={id:'crowuption',uid:'wild-1',hp:60,maxHp:100,rarity:'Rare'};
+ const state=createBattleState(timers?{setTimer:fn=>timers.push(fn),clearTimer:()=>{}}:{});state.transaction.ready();const player={id:'leovolt',uid:'owned-lead',hp:60},enemy={id:'crowuption',uid:'wild-1',hp:60,maxHp:100,rarity:'Rare'};
  const session={coins:()=>balance,spendCoin:()=>{if(!balance)return false;balance--;calls.spend++;return true},capture:()=>{calls.capture++;return {ok:storageOk,location:'repository'}},markCaptured:id=>{assert.equal(id,enemy.id);calls.mark++}};
  const math=Object.create(Math);math.random=()=>roll;
  const window={DataByteBattleRewards:{settle:(current,kind)=>{assert.equal(current,state);assert.equal(kind,'captured');assert.equal(current.captureSucceeded,true);assert.equal(current.over,true);calls.settle++}}};
@@ -443,13 +444,13 @@ test('Download rejects hidden, busy, fainted, escaped and stale encounters witho
  player.hp=60;state.over=true;state.outcome='defeat';assert.equal(begin().reason,'battle-over');
  state.outcome='victory';const victory=begin();assert.equal(victory.ok,true);
  owner.cancel(state);assert.equal(attempt(victory.token).reason,'invalid-attempt');
- state.encounterReady=true;state.over=false;state.outcome=null;const stale=begin();
- enemy.uid='new-wild';assert.equal(attempt(stale.token).reason,'stale-attempt');
- assert.equal(calls.spend,0);assert.equal(state.busy,false);
- state.stability=0;assert.equal(begin().reason,'signal-closed');
- state.stability=100;state.over=true;state.outcome='victory';enemy.hp=0;
- assert.equal(attempt(begin().token).ok,true);assert.equal(calls.spend,1);
- assert.equal(session.coins(),2);
+ const g=downloadFixture(),stale=g.begin();
+ g.enemy.uid='new-wild';assert.equal(g.attempt(stale.token).reason,'stale-attempt');
+ assert.equal(g.calls.spend,0);assert.equal(g.state.busy,false);
+ g.state.stability=0;assert.equal(g.begin().reason,'signal-closed');
+ g.state.stability=100;g.state.over=true;g.state.outcome='victory';g.enemy.hp=0;
+ assert.equal(g.attempt(g.begin().token).ok,true);assert.equal(g.calls.spend,1);
+ assert.equal(g.session.coins(),2);
 });
 test('failed Download consumes exactly one coin per reservation, reduces pressure and stability, and closes collapsed signals',()=>{
  const {state,owner,enemy,calls,begin,attempt}=downloadFixture({roll:.999});
@@ -874,7 +875,7 @@ test('version-one save round trip restores profile, inventory, instance identity
 });
 
 test('Download prompt never spends before its animation, blocks stale callbacks, and presents only one success outcome',()=>{
- const f=downloadFixture(),{state,context,calls,owner}=f,timers=[],shown=[];
+ const timers=[],shown=[],f=downloadFixture({timers}),{state,context,calls,owner}=f;
  const elements={};
  const element=()=>({classList:{add(){},remove(){}},addEventListener(){},textContent:'',disabled:false});
  const modal=element();let content='';
@@ -893,7 +894,7 @@ test('Download prompt never spends before its animation, blocks stale callbacks,
  timers.shift()();assert.equal(calls.spend,1);assert.deepEqual(shown,['captured']);
  click();assert.equal(timers.length,0);
  // A reset before animation completion must not spend against the replacement encounter.
- const g=downloadFixture(),gstate=g.state;
+ const g=downloadFixture({timers}),gstate=g.state;
  Object.assign(context,{state:gstate,session:g.session,creatures:{player:g.player,enemy:g.enemy}});context.window.DataByteDownload=g.owner;
  assert.equal(vm.runInContext('showOutcome()',context).ok,true);
  elements.captureWinBtn.onclick();g.owner.cancel(gstate);
@@ -943,13 +944,13 @@ test('status owner preserves modifiers, guard, independent glitch mirrors and re
  api.clear(state,'playerStatus');assert.equal(state.status,null);assert.equal(state.guarding,false);assert.equal(api.playerLeak(state),0);
 });
 test('canonical enemy freeze advances duration even when the attack is blocked',()=>{
- const {api,context,state}=statusFixture(),creatures={player:{name:'Player',hp:100},enemy:{name:'Enemy',hp:100}};
- Object.assign(state,{encounterReady:true});
+ const {api,context}=statusFixture(),state=createBattleState(),creatures={player:{name:'Player',hp:100},enemy:{name:'Enemy',hp:100}};
+ state.transaction.ready();state.transaction.enter();
  api.applyMove(state,'player',{id:'freeze'},()=>0);
- Object.assign(context,{Status:api,state,creatures,render(){},setTimeout:fn=>fn(),battleTurnDelay:()=>1,enemyProfile:()=>({move:'Hit',min:1,max:1,status:'glitched',glitch:0}),mapMove:x=>x,chooseEnemyMove:()=>null,resolveMoves:()=>[],tickTurnEnd:key=>api.advanceTurn(state,key,creatures.enemy)});
- const main=read(resolve(root,'main.js'));vm.runInContext(main.slice(main.indexOf('function canonicalEnemyTurn()'),main.indexOf('function canonicalBattleAct(')),context);
- vm.runInContext('canonicalEnemyTurn()',context);assert.equal(state.enemyStatus[0].duration,1);assert.equal(state.busy,false);
- vm.runInContext('canonicalEnemyTurn()',context);assert.equal(state.enemyStatus.length,0);assert.equal(creatures.player.hp,100);
+ Object.assign(context,{Status:api,state,creatures,render(){},runTurn:(token,fn)=>fn(),enemyProfile:()=>({move:'Hit',min:1,max:1,status:'glitched',glitch:0}),mapMove:x=>x,chooseEnemyMove:()=>null,resolveMoves:()=>[],tickTurnEnd:key=>api.advanceTurn(state,key,creatures.enemy)});
+ const main=read(resolve(root,'main.js'));vm.runInContext(main.slice(main.indexOf('function canonicalEnemyTurn('),main.indexOf('function canonicalBattleAct(')),context);
+ context.token=state.transaction.begin('move');vm.runInContext('canonicalEnemyTurn(token)',context);assert.equal(state.enemyStatus[0].duration,1);assert.equal(state.busy,false);
+ context.token=state.transaction.begin('move');vm.runInContext('canonicalEnemyTurn(token)',context);assert.equal(state.enemyStatus.length,0);assert.equal(creatures.player.hp,100);
 });
 test('canonical status damage persists the selected duplicate-species UID and reports fainting once',()=>{
  const {api,context,state}=statusFixture(),calls=[],creatures={player:{name:'Player',hp:2},enemy:{name:'Enemy',hp:100}};
@@ -957,7 +958,7 @@ test('canonical status damage persists the selected duplicate-species UID and re
  api.applyMove(state,'enemy',{id:'burn'},()=>0);
  Object.assign(context,{Status:api,state,creatures,session:{starter:()=> 'second',findInstance:key=>({uid:key,id:'shared-species'}),updateHp:(...args)=>calls.push(args)},battlePlayerFainted:()=>{calls.push('fainted');state.over=true},battleEnemyFainted:()=>assert.fail('wrong side')});
  const main=read(resolve(root,'main.js'));
- vm.runInContext(main.slice(main.indexOf('function currentPlayerRecord()'),main.indexOf('function consumeItemTurn()'))+main.slice(main.indexOf('function tickTurnEnd('),main.indexOf('function battleTurnDelay()')),context);
+ vm.runInContext(main.slice(main.indexOf('function currentPlayerRecord()'),main.indexOf('function runTurn('))+main.slice(main.indexOf('function tickTurnEnd('),main.indexOf('function battleTurnDelay()')),context);
  vm.runInContext("tickTurnEnd('playerStatus');tickTurnEnd('playerStatus')",context);
  assert.deepEqual(calls,[['second',0],'fainted']);assert.match(state.message,/Move resolved.*suffered 2 burn damage/);
 });
@@ -979,4 +980,87 @@ test('status wrappers are retired from the active graph and precache; gameplay s
  }
  assert.doesNotMatch(main,/state\.(playerStatus|enemyStatus|guarding|enemyGuarding|status)\s*=(?!=)/);
  assert.doesNotMatch(owner,/document\.|setInterval\(|setTimeout\(/);
+});
+
+function battleTurnFixture(){
+ const timers=[],cancelled=[],state=createBattleState({setTimer:fn=>{timers.push(fn);return timers.length},clearTimer:id=>cancelled.push(id)});
+ state.transaction.ready();state.transaction.enter();
+ return {state,timers,cancelled,tx:state.transaction};
+}
+test('battle lifecycle admits one action and one pending response, and invalidates replayed callbacks',()=>{
+ const {state,tx,timers,cancelled}=battleTurnFixture();let replies=0;
+ const first=tx.begin('move');assert.ok(first);assert.equal(first.id,1);
+ for(const kind of ['move','item','switch','download','retaliation'])assert.equal(tx.begin(kind),null);
+ assert.equal(tx.later(first,()=>{replies++;tx.release(first)},5),true);
+ assert.equal(tx.later(first,()=>assert.fail('duplicate response'),5),false);
+ timers[0]();timers[0]();assert.equal(replies,1);assert.equal(state.busy,false);
+ const second=tx.begin('item');assert.equal(second.id,2);assert.equal(tx.release(first),false);
+ tx.later(second,()=>assert.fail('stale response'),5);tx.close();
+ assert.equal(cancelled.length,1);timers[1]();assert.equal(state.encounterReady,false);assert.equal(state.busy,false);
+ assert.equal(tx.ready(),false);assert.equal(tx.begin('move'),null);
+});
+test('battle outcomes are exclusive; forced replacement and optional victory Download are deliberate transitions',()=>{
+ const {state,tx}=battleTurnFixture();let token=tx.begin('move');
+ assert.equal(tx.finish('defeat',token),true);assert.equal(tx.finish('victory',token),false);
+ assert.equal(tx.begin('move'),null);assert.equal(tx.begin('download'),null);
+ const replacement=tx.begin('replacement');assert.ok(replacement);assert.equal(tx.resume(token),false);
+ assert.equal(tx.resume(replacement),true);assert.equal(state.over,false);assert.equal(state.outcome,null);
+ token=tx.begin('move');assert.equal(tx.finish('victory',token),true);assert.equal(tx.begin('replacement'),null);
+ const download=tx.begin('download');assert.ok(download);assert.equal(tx.finish('captured',download),true);
+ assert.equal(state.outcome,'victory');assert.equal(state.over,true);assert.equal(tx.finish('defeat',token),false);
+});
+test('canonical player moves and battle items share a lock; lethal hits settle before a conflicting status tick',()=>{
+ const {api,context}=statusFixture(),{state,tx,timers}=battleTurnFixture(),calls={damage:0,spend:0,tick:0,victory:0,enemy:0};
+ const creatures={player:{uid:'p',name:'Player',hp:30,maxHp:100,stats:{}},enemy:{name:'Enemy',hp:100,maxHp:100,stats:{}}};
+ Object.assign(context,{state,creatures,Status:api,render(){},battleTurnDelay:()=>1,playerMoveAccuracy:()=>100,playerDamage:()=>{calls.damage++;return 10},playerAttackMultiplier:()=>1,enemyIncomingMultiplier:()=>1,battleFeedback:()=> 'Hit',applyMoveEffects(){},persistPlayerHp(){},
+  battleEnemyFainted:()=>{assert.equal(tx.finish('victory'),true);calls.victory++},tickTurnEnd:()=>{calls.tick++;return {defeated:false}},canonicalEnemyTurn:token=>{calls.enemy++;tx.release(token)},showBattleResult(){}});
+ context.window.DataByteDownload={addPressure(){}};context.window.DataByteInventory={use:()=>{calls.spend++;return true}};
+ const src=read(resolve(root,'main.js'));
+ vm.runInContext(src.slice(src.indexOf('function runTurn('),src.indexOf('let scene'))+src.slice(src.indexOf('function canonicalBattleAct('),src.indexOf('function canonicalReset(')),context);
+ assert.equal(vm.runInContext('canonicalBattleAct({power:10,name:"Hit"})',context),true);
+ assert.equal(vm.runInContext('canonicalBattleAct({power:10,name:"Hit"})',context),false);
+ assert.equal(vm.runInContext('consumeItemTurn("patch")',context),false);
+ assert.equal(calls.damage,1);assert.equal(calls.spend,0);assert.equal(timers.length,1);
+ timers[0]();timers[0]();assert.equal(calls.enemy,1);
+ assert.equal(vm.runInContext('consumeItemTurn("patch")',context),true);assert.equal(creatures.player.hp,55);
+ assert.equal(vm.runInContext('consumeItemTurn("patch")',context),false);assert.equal(calls.spend,1);timers[1]();
+ creatures.enemy.hp=1;const ticks=calls.tick;
+ vm.runInContext('canonicalBattleAct({power:10,name:"Hit"})',context);
+ assert.equal(calls.victory,1);assert.equal(calls.tick,ticks);assert.equal(timers.length,2);
+});
+test('switch choice revalidates encounter and acquires lock before changing persistent lead',()=>{
+ const {api,context}=statusFixture(),{state,tx,timers}=battleTurnFixture();let lead='a',writes=0;
+ Object.assign(context,{state,Status:api,creatures:{player:{name:'B'}},session:{starter:()=>lead,party:()=>[{uid:'a',hp:100},{uid:'b',hp:80},{uid:'c',hp:0}],setStarter:k=>{writes++;lead=k;return true}},render(){},battleTurnDelay:()=>1,canonicalEnemyTurn:token=>tx.release(token)});
+ const src=read(resolve(root,'main.js'));
+ vm.runInContext(src.slice(src.indexOf('function runTurn('),src.indexOf('function consumeItemTurn('))+src.slice(src.indexOf('function canonicalSwitchTurn('),src.indexOf('window.DataByteBattle.switchTurn=')),context);
+ assert.equal(vm.runInContext('canonicalSwitchTurn("b",{})',context),false);
+ assert.equal(vm.runInContext('canonicalSwitchTurn("c",state)',context),false);
+ const token=tx.begin('move');assert.equal(vm.runInContext('canonicalSwitchTurn("b",state)',context),false);assert.equal(writes,0);tx.release(token);
+ assert.equal(vm.runInContext('canonicalSwitchTurn("b",state)',context),true);assert.equal(writes,1);assert.equal(timers.length,1);
+ assert.equal(vm.runInContext('canonicalSwitchTurn("a",state)',context),false);assert.equal(writes,1);
+ tx.close();timers[0]();assert.equal(state.busy,false);
+});
+test('battle lifecycle owns state flags; UI delegates navigation, item consumption and switching',()=>{
+ const main=read(resolve(root,'main.js')),capture=read(resolve(root,'capture-control.js')),inventory=read(resolve(root,'inventory.js')),switchUi=read(resolve(root,'switch-ui.js')),navigation=read(resolve(root,'os-nav.js'));
+ for(const source of [main,capture])assert.doesNotMatch(source,/state\.(busy|over|resultShown|battleStarted|encounterReady|outcome)\s*=(?!=)/);
+ assert.match(inventory,/battle\?\.useItem\?\.\(id\)/);
+ assert.match(switchUi,/switchTurn\?\.\(key,state\)/);assert.doesNotMatch(switchUi,/session\.setStarter\(/);
+ assert.match(navigation,/DataByteBattle\?\.returnToScanner/);
+ assert.doesNotMatch(main,/setTimeout\(canonicalEnemyTurn/);
+});
+
+test('enemy response resolves only the accepted token, with misses, lethal damage and escape precedence',()=>{
+ const {api,context}=statusFixture(),{state,tx}=battleTurnFixture(),calls={damage:0,save:0,ticks:0,defeat:0,escape:0};
+ const creatures={player:{name:'Lead',hp:100,stats:{}},enemy:{id:'wild',name:'Wild',hp:100,stats:{}}};
+ let accuracy=1,roll=.9,hitDamage=30;
+ context.Math.random=()=>roll;
+ Object.assign(context,{state,creatures,Status:api,render(){},runTurn:(token,fn)=>fn(),enemyProfile:()=>({move:'Strike',min:10,max:10,status:'shock',glitch:0,drain:5}),mapMove:x=>x,chooseEnemyMove:()=>({name:'Strike',power:10}),resolveMoves:()=>[],enemyMoveAccuracy:()=>accuracy,enemyDamage:()=>{calls.damage++;return hitDamage},playerIncomingMultiplier:()=>1,enemyAttackMultiplier:()=>1,battleFeedback:()=> 'Strike',applyMoveEffects(){},persistPlayerHp:()=>calls.save++,tickTurnEnd:()=>{calls.ticks++;return {defeated:false}},battlePlayerFainted:()=>{calls.defeat++;tx.finish('defeat')},showEscapeScreen:()=>calls.escape++});
+ const src=read(resolve(root,'main.js'));vm.runInContext(src.slice(src.indexOf('function canonicalEnemyTurn('),src.indexOf('function canonicalBattleAct(')),context);
+ context.token=tx.begin('move');vm.runInContext('canonicalEnemyTurn(token);canonicalEnemyTurn(token)',context);
+ assert.equal(calls.damage,0);assert.equal(calls.ticks,1);assert.equal(state.busy,false);assert.equal(state.stability,98);
+ accuracy=100;context.token=tx.begin('move');vm.runInContext('canonicalEnemyTurn(token)',context);
+ assert.equal(creatures.player.hp,70);assert.equal(calls.save,1);assert.equal(calls.ticks,2);
+ hitDamage=100;state.stability=5;context.token=tx.begin('move');vm.runInContext('canonicalEnemyTurn(token)',context);
+ assert.equal(state.outcome,'escaped');assert.equal(calls.escape,1);assert.equal(calls.defeat,0);assert.equal(calls.ticks,2);
+ assert.equal(calls.damage,2);assert.equal(calls.save,2);
 });

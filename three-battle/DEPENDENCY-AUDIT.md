@@ -21,3 +21,7 @@ Four Download/reward wrappers are no longer entry or precache scripts. Regressio
 ### Status lifecycle ownership transfer (Phase 6.3)
 
 The status effects owner is `status-effects.js / DataByteStatusRuntime`; `main.js` coordinates action boundaries and exact-instance HP persistence, and `battle-render.js` renders snapshots. `move-effects.js` and `battle-status.js` are retained as retirement evidence, not loaded, imported or precached. See [the consolidation record](STATUS-OWNERSHIP-CONSOLIDATION.md). Release 98 (PWA 0.1.18) contains 40 direct script entries. The prior deployed source graph remains historical until a fresh live report is obtained.
+
+### Battle transaction ownership transfer (Phase 6.3)
+
+The existing imported `battle-state.js` now owns one-use action reservations, lifecycle transitions and battle callback cancellation. `main.js` invokes the owner and resolves a single action with the existing damage, status, Download, inventory and reward owners; scanner progress timers and cosmetic animation timers are not battle responses. `os-nav.js`, `switch-ui.js`, `slots-ui.js` and `inventory.js` delegate or guard their actions. Release 99 / PWA 0.1.19 retains 40 HTML entries and the same static dependency edges. See [battle transaction record](BATTLE-TRANSACTION-CONSOLIDATION.md).

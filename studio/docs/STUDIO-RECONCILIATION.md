@@ -161,3 +161,7 @@ Production ownership and source descriptors now identify capture-control.js / Da
 ### Phase 6.3 status ownership
 
 The production source inventory reconciles one removed HTML entry (`move-effects.js`) and one removed import (`battle-status.js`) against the existing observed graph. The production knowledge and generated game-data descriptor point to `status-effects.js / DataByteStatusRuntime` and its coordinating caller in `main.js`; no authored species, move or status values were rebalanced. The inventory is reconciled source evidence, not a fresh deployed execution report. The historical Studio/v4 registry remains unchanged.
+
+### Phase 6.3 battle transactions
+
+The production knowledge registry identifies `battle-state.js / createBattleState.transaction` as the encounter lifecycle and lock owner. The existing graph is unchanged: 40 direct entries, no new compatibility layer or imported module. Source registry retains the previous observed baseline; release 99 / PWA 0.1.19 requires a fresh deployed report and live playtest. Legacy Studio/v4 documentation remains historical.

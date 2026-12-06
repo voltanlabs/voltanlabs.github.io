@@ -4,6 +4,13 @@
 
   const session = () => window.DataByteSession;
   const list = () => document.getElementById('partyList');
+  const partyEditable = () => window.DataByteBattle?.partyEditable?.() !== false;
+  function guardPartyEdit() {
+    if (partyEditable()) return true;
+    const status = document.getElementById('partySwitchStatus');
+    if (status) status.textContent = 'Return to the scanner before changing your team. Use Battle Switch during an encounter.';
+    return false;
+  }
 
   function ensureModal() {
     let modal = document.getElementById('partyInfoModal');
@@ -76,6 +83,7 @@
     modal.classList.add('is-open');
     modal.querySelector('[data-party-close]').onclick = closeModal;
     modal.querySelector('[data-party-lead]')?.addEventListener('click', () => {
+      if (!guardPartyEdit()) return;
       const slots = session().slots();
       const index = slots.findIndex(entry => entry && (entry.uid || entry.id) === (detail.uid || detail.id));
       if (index > 0) session().swapSlots(0, index);
@@ -84,16 +92,19 @@
       render();
     });
     modal.querySelector('[data-party-store]')?.addEventListener('click', () => {
+      if (!guardPartyEdit()) return;
       if (isLead || slotIndex === null) return;
       session().storeSlot(slotIndex);
       closeModal();
       render();
     });
     modal.querySelector('[data-party-delete]')?.addEventListener('click', () => {
+      if (!guardPartyEdit()) return;
       if (!window.confirm(`Delete ${detail.name} permanently?`)) return;
       if (session().deleteInstance?.(detail.uid || detail.id)) { closeModal(); render(); }
     });
     modal.querySelector('[data-party-deploy]')?.addEventListener('click', () => {
+      if (!guardPartyEdit()) return;
       const emptyIndex = session().slots().findIndex(entry => !entry);
       if (emptyIndex < 0) {
         modal.querySelector('.party-info-actions').insertAdjacentHTML('afterend', '<p class="party-info-message">Your team is full. Use Switch DataBytes to replace a team slot.</p>');
@@ -125,6 +136,7 @@
   }
 
   function openUpgrade(detail, location, targetId) {
+    if (!guardPartyEdit()) return;
     const plan = session().evolutionPreview?.(detail.uid || detail.id, targetId);
     if (!targetId && plan?.branches?.length) return openBranchChoices(detail, location, plan);
     if (targetId && !plan?.ok) return openBranchChoices(detail, location, session().evolutionPreview(detail.uid || detail.id));
@@ -150,6 +162,7 @@
     modal.classList.add('is-open');
     modal.querySelectorAll('[data-upgrade-close]').forEach(button => button.onclick = () => modal.classList.remove('is-open'));
     modal.querySelector('[data-upgrade-confirm]')?.addEventListener('click', () => {
+      if (!guardPartyEdit()) return;
       const result = session().evolve?.(plan.id, plan.current.id, plan.confirmation, plan.branch ? plan.nextId : undefined);
       if (!result?.ok) {
         modal.querySelector('[data-upgrade-error]').textContent = result?.reason === 'upgrade-recovery-pending' ? 'Upgrade saved; reload to complete recovery.' : 'Upgrade could not be completed. Close and reopen this signal to refresh eligibility.';
@@ -174,6 +187,7 @@
   }
 
   function swapSelection(next) {
+    if (!guardPartyEdit()) return;
     if (!selected) {
       selected = next;
       render();
@@ -211,7 +225,7 @@
       + (repo.length ? repo.map(item => card(item, 'repo')).join('') : '<span class="party-empty">No stored signals yet.</span>')
       + '<button class="party-card party-empty-slot" data-party-key="repo-empty" type="button"><span><b>Empty Repository Slot</b><small>Use switch mode to deposit a team signal</small></span></button>';
     describeSelection();
-    host.querySelector('#partySwitchToggle').onclick = () => { switchMode = !switchMode; selected = null; render(); };
+    host.querySelector('#partySwitchToggle').onclick = () => { if (!guardPartyEdit()) return; switchMode = !switchMode; selected = null; render(); };
     host.querySelectorAll('[data-party-key]').forEach(button => button.onclick = () => {
       const key = button.dataset.partyKey;
       const isRepo = key.startsWith('repo-') && key !== 'repo-empty';

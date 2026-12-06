@@ -416,8 +416,8 @@
       },
       {
         "name": "Battle state",
-        "implementation": "battle-state.js / createBattleState",
-        "status": "imported by main"
+        "implementation": "battle-state.js / createBattleState.transaction",
+        "status": "canonical encounter lifecycle, action lock, timer cancellation and outcome transitions"
       },
       {
         "name": "Battle status",
@@ -517,7 +517,7 @@
       {
         "name": "Offline deployment",
         "implementation": "pwa.js, sw.js, manifest.json",
-        "status": "release 98 / PWA 0.1.18; exact HTML and roster request cache URL coverage; live offline upgrade not certified"
+        "status": "release 99 / PWA 0.1.19; exact HTML and roster request cache URL coverage; live offline upgrade not certified"
       }
     ]
   }

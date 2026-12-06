@@ -179,7 +179,9 @@ Regions are selected through the World Map and live inside the map system.
 ## 12. Battle flow
 
 - A battle begins after the discovery record is opened and the player chooses Battle Signal.
-- Each turn is player action → enemy response, except when a battle ends, a capture succeeds, or a status prevents an action.
+- Each turn is player action → enemy response, except when a battle ends or a Download succeeds. A blocked move still consumes the actor’s action boundary. The encounter lifecycle admits one player action at a time; its token licenses exactly one delayed response and is invalidated on return to scanner or replacement encounter.
+- A direct lethal hit or zero-stability escape resolves before any additional actor-end status tick, so the same action cannot produce contradictory victory and defeat outcomes. Forced replacement resumes only a genuine defeat with a surviving signal; a victory can optionally transition through Download without re-awarding base rewards.
+- Battle items consume inventory inside the accepted action. Voluntary switching acquires the same lock before changing the active UID. Party management mutations are unavailable once a signal is locked; use Battle Switch or return to the scanner.
 - If the enemy reaches 0 HP, victory rewards are settled once.
 - If the player reaches 0 HP, the player must choose a healthy replacement.
 - If no healthy party replacement exists, the battle ends and returns to the scanner.

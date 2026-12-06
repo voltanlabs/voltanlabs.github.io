@@ -19,3 +19,5 @@ Lifecycle corrections: self-effects skip the application boundary; opposing effe
 Release: PWA 0.1.18 / cache 98; 40 direct script entries. The reconciled Studio source graph preserves its earlier observed baseline; a fresh public deployment and offline upgrade test are separate validation gates.
 
 Validation: six regression tests cover stacking/turn boundary, modifiers and read-only queries, enemy freeze, exact UID/fainting, HUD snapshots and retirement. Run the full runtime regression suite, production game-data descriptor check, species gameplay audit and public shared loader/header workflows. GitHub CI is the complete repository check; reduced scratch fixtures do not contain assets/vendor files. Further battle transaction/timer ownership, encounter composition and remaining UI mutation audits are separate milestones.
+
+Follow-up: [battle transaction ownership](BATTLE-TRANSACTION-CONSOLIDATION.md) gives the existing battle-state module ownership of action admission, outcome transitions and timer invalidation. Status definitions and numeric effects remain unchanged.
