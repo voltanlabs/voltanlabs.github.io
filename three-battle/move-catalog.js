@@ -50,7 +50,7 @@
     const eligible = move => configs.includes(move.configuration) && Boolean(tiers[move.learnVersion]) && tiers[move.learnVersion] <= stage;
     const existing = (window.THREE_BATTLE_DATA?.moves || []).filter(move => move.learnedBy?.includes(id));
     const authored = (window.THREE_BATTLE_AUTHORED_MOVES || []).filter(move => move.learnedBy?.includes(id) || move.learnedBy?.includes('*'));
-    const pool = extras.filter(eligible);
+    const pool = extras.filter(eligible).sort((a, b) => tiers[b.learnVersion] - tiers[a.learnVersion]);
     const selected = basic ? [basic] : [], seen = new Set(selected.map(m => m.id)), seenNames = new Set(selected.map(m => m.name.toLowerCase()));
     for (const move of [...existing, ...authored, ...pool]) {
       const name = String(move.name || '').trim().toLowerCase();
