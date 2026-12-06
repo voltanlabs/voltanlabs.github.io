@@ -3,7 +3,7 @@
   "scope": "production-observed-source",
   "entry": "/three-battle/index.html",
   "baseline": "3ca4653fbf82272c1e9f5017741a4ee23fecbde4",
-  "description": "Direct HTML scripts and statically observed imports. Dynamic requests and global references are outside this graph. Not execution or exclusive ownership certification. Storage ownership pass reconciles three removed HTML entries against the prior observed graph; fresh deployed static report pending. Download ownership pass reconciles four additional removed entries; previous observed graph baseline retained until fresh live report. Status ownership removes one direct entry and one imported module; fresh live report pending.",
+  "description": "Direct HTML scripts and statically observed imports. Dynamic requests and global references are outside this graph. Not execution or exclusive ownership certification. Storage ownership pass reconciles three removed HTML entries against the prior observed graph; fresh deployed static report pending. Download ownership pass reconciles four additional removed entries; previous observed graph baseline retained until fresh live report. Status ownership removes one direct entry and one imported module; fresh live report pending. Battle lifecycle transfer changes no static graph edges or entry count.",
   "ownershipAuthority": "/three-battle/OWNERSHIP-MAP.md",
   "sourceFiles": [
     {

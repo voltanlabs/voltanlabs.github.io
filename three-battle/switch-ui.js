@@ -4,7 +4,7 @@
   const close = modal => modal?.remove();
   function open() {
     const session = window.DataByteSession, battle = window.DataByteBattle, state = battle?.getState?.(), active = session?.starter?.();
-    if (!session || state?.busy || state?.over) return;
+    if (!session || !state?.battleStarted || !state.encounterReady || state.busy || state.over) return;
     const choices = session.party?.().filter(item => (item.uid || item.id) !== active && Number(item.hp ?? 100) > 0) || [];
     const modal = document.createElement('div');
     modal.className = 'capture-modal is-open';
@@ -13,9 +13,8 @@
     modal.querySelector('[data-switch-cancel]').onclick = () => close(modal);
     modal.querySelectorAll('[data-switch-key]').forEach(choice => choice.onclick = () => {
       const key = choice.dataset.switchKey, record = session.party().find(item => (item.uid || item.id) === key);
-      if (!record || !session.setStarter(key)) return;
+      if (!record || !battle?.switchTurn?.(key,state)) return;
       close(modal);
-      battle?.switchTurn?.();
     });
   }
   button.addEventListener('click', open);

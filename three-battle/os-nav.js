@@ -26,14 +26,7 @@
 
   function showScanner() {
     close();
-    ['encounterView', 'arenaView', 'controlView'].forEach(id => document.getElementById(id)?.classList.add('hidden'));
-    document.getElementById('scannerView')?.classList.remove('hidden');
-    const scan = document.getElementById('scanBtn');
-    if (scan) scan.disabled = false;
-    const progress = document.getElementById('scanProgress');
-    if (progress) progress.style.width = '0%';
-    const status = document.getElementById('scannerStatus');
-    if (status) status.textContent = 'No active signal locked. Start a scan to discover a DataByte.';
+    window.DataByteBattle?.returnToScanner?.();
   }
 
   function open(id) {

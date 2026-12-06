@@ -1,6 +1,6 @@
 # Three.js Runtime Ownership Map v1.0
 
-Status: storage, Download and status ownership consolidated from the Phase 6.3 baseline; other responsibilities remain an observed audit, not a certification of architectural compliance.
+Status: storage, Download, status and battle lifecycle ownership consolidated from the Phase 6.3 baseline; other responsibilities remain an observed audit, not a certification of architectural compliance.
 Audited source: 7b380b2e8361495d7fc59892a6f6aee45647355e
 Gameplay authority: [THREE-BATTLE-RULEBOOK.md](./THREE-BATTLE-RULEBOOK.md).
 Production entry: `three-battle/index.html`. The original v4 runtime is a separate historical architecture. Preserve its documentation and save namespace.
@@ -9,10 +9,10 @@ Production entry: `three-battle/index.html`. The original v4 runtime is a separa
 
 | Responsibility | Observed implementation / API | Status |
 |---|---|---|
-| Battle coordination | main.js / DataByteBattle | confirmed entry; inspect turn callers |
+| Battle coordination | main.js / DataByteBattle | executes one accepted move, switch or item and delegates the lifecycle, domain effects and persistence |
 | Damage and configuration | battle-rules.js / playerDamage, enemyDamage, configurationMatchup | confirmed exports |
 | Enemy decisions | battle-ai.js / chooseEnemyMove | imported by main |
-| Battle state | battle-state.js / createBattleState | imported by main |
+| Battle state and transaction lifecycle | battle-state.js / createBattleState.transaction | sole lifecycle flag writer, one-use action token, cancellable response, terminal and replacement transitions |
 | Battle status | status-effects.js / DataByteStatusRuntime | canonical definitions, application, modifiers, duration, stacks, action blocking and HP ticks; renderer reads snapshots |
 | Battle rendering | battle-render.js / renderBattleView | imported by main |
 | Profile boundary | session.js / DataByteSession | profile services and save export; instance APIs installed by instance-storage.js |
@@ -38,14 +38,14 @@ Production entry: `three-battle/index.html`. The original v4 runtime is a separa
 | Species gameplay coverage | ../studio/tools/audit-species-gameplay.mjs → ../studio/databytesprites/species-gameplay-audit.json | deterministic read-only measurement of selected production data owners; not a second gameplay catalog or live battle certification |
 | Configuration chart | studio/databytesprites/type-chart.json; data/type-chart.generated.js | documented source and offline fallback |
 | Public Dex | ../assets/public-dex.js | separate read-only consumer of species.json; compare effective game sprites |
-| Offline deployment | pwa.js, sw.js, manifest.json | release 98 / PWA 0.1.18; exact HTML and roster request precache URL regression coverage; live offline upgrade not yet verified |
+| Offline deployment | pwa.js, sw.js, manifest.json | release 99 / PWA 0.1.19; exact HTML and roster request precache URL regression coverage; live offline upgrade not yet verified |
 
 ## Confirmed architecture risks
 
 - Download wrappers are unloaded and uncached, retained for retirement evidence. See [Download consolidation record](DOWNLOAD-OWNERSHIP-CONSOLIDATION.md).
 - Storage compatibility wrappers are now unloaded and uncached, retained in place for retirement evidence. See [storage consolidation record](STORAGE-OWNERSHIP-CONSOLIDATION.md).
 - Storage mutations resolve exact UID first, then only a unique species ID. Presentation consumers and other subsystems still need independent identity audits.
-- Status wrappers are unloaded and uncached; see [status consolidation record](STATUS-OWNERSHIP-CONSOLIDATION.md). Turn timers and encounter composition still require independent audits. Download failure/animation callbacks guard against replacement encounters; other battle timers are outside this transfer.
+- Status wrappers are unloaded and uncached; see [status consolidation record](STATUS-OWNERSHIP-CONSOLIDATION.md). Battle lifecycle and timers are consolidated; see [battle transaction record](BATTLE-TRANSACTION-CONSOLIDATION.md). Encounter composition still requires its own audit. Download failure/animation callbacks guard against replacement encounters; other battle timers are outside this transfer.
 - roster-loader.js uses synchronous requests and prefers bundled sprite values over catalog sprite values. Public Dex may differ from effective game art. Do not replace art until F: source comparison.
 - Phase 6.3 aligns the PWA badge, registration query and entry/precache URLs. Browser offline transition and fresh install still require playtesting.
 - Legacy Studio runtime manifest describes v4, not this entry point. Do not activate v4 modules to satisfy its diagnostics.
@@ -62,18 +62,18 @@ Production entry: `three-battle/index.html`. The original v4 runtime is a separa
 8. `instance-storage.js?v=storage-owner-1` (classic)
 9. `evolution-gate.js?v=material-upgrade-1` (classic)
 10. `progression.js?v=progression-balance-1` (classic)
-11. `inventory.js?v=material-upgrade-1` (classic)
+11. `inventory.js?v=turn-owner-1` (classic)
 12. `environment.js?v=signal-environments` (classic)
 13. `combat-effects.js?v=combat-motion-3` (classic)
 14. `feedback.js?v=download-owner-1` (classic)
-15. `capture-control.js?v=download-owner-1` (classic)
+15. `capture-control.js?v=turn-owner-1` (classic)
 16. `encounter-code.js?v=code-identity-1` (classic)
 17. `stability-normalizer.js?v=stability-floor-1` (classic)
 18. `encounter-levels.js?v=admin-signal-level-1` (classic)
 19. `battle-levels.js?v=admin-signal-level-2` (classic)
 20. `battle-rewards.js?v=download-owner-1` (classic)
 21. `missions.js?v=profile-missions-1` (classic)
-22. `main.js?v=status-owner-1` (module)
+22. `main.js?v=turn-owner-1` (module)
 23. `move-info.js?v=long-press-info-3` (classic)
 24. `recovery.js?v=signal-reboot-3` (classic)
 25. `encounter.js?v=download-owner-1` (classic)
@@ -86,11 +86,11 @@ Production entry: `three-battle/index.html`. The original v4 runtime is a separa
 32. `world-map.js?v=region-level-gates-1` (classic)
 33. `discovery-codes.js?v=permanent-species-codes-1` (classic)
 34. `starter.js?v=starter-preview-1` (classic)
-35. `slots-ui.js?v=version-stage-1` (classic)
-36. `switch-ui.js?v=switch-instance-4` (classic)
-37. `os-nav.js?v=items-popup` (classic)
+35. `slots-ui.js?v=turn-owner-1` (classic)
+36. `switch-ui.js?v=turn-owner-1` (classic)
+37. `os-nav.js?v=turn-owner-1` (classic)
 38. `save-tools.js?v=save-safety-1` (classic)
-39. `pwa.js?v=release-0.1.18` (classic)
+39. `pwa.js?v=release-0.1.19` (classic)
 40. `scanner-effect.js?v=particle-portal-9` (module)
 
 ## Change gates
