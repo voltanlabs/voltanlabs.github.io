@@ -25,3 +25,7 @@ The status effects owner is `status-effects.js / DataByteStatusRuntime`; `main.j
 ### Battle transaction ownership transfer (Phase 6.3)
 
 The existing imported `battle-state.js` now owns one-use action reservations, lifecycle transitions and battle callback cancellation. `main.js` invokes the owner and resolves a single action with the existing damage, status, Download, inventory and reward owners; scanner progress timers and cosmetic animation timers are not battle responses. `os-nav.js`, `switch-ui.js`, `slots-ui.js` and `inventory.js` delegate or guard their actions. Release 99 / PWA 0.1.19 retains 40 HTML entries and the same static dependency edges. See [battle transaction record](BATTLE-TRANSACTION-CONSOLIDATION.md).
+
+### Encounter ownership transfer (Phase 6.3)
+
+`region-encounters.js / DataByteEncounters.prepare` composes both scan paths; `regions.js / select` validates and persists region choice, and instance-storage retains HP/stat creation. Three former patch scripts are retained but removed from production HTML and precache. Release 100 / PWA 0.1.20 has 37 direct entries, three fewer than release 99; prior observed deployment baseline remains historical. See [encounter ownership record](ENCOUNTER-OWNERSHIP-CONSOLIDATION.md).

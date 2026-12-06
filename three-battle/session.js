@@ -17,12 +17,6 @@
   function markSeen(sprite){const items=seen();if(!items.includes(sprite.id)){items.push(sprite.id);localStorage.setItem(SEEN_KEY,JSON.stringify(items));const records=dex();records.push({id:sprite.id,name:sprite.name,rarity:sprite.rarity||'Common',alignment:sprite.alignment||'Unknown',scanCode:sprite.scanCode||'',firstSeen:new Date().toISOString(),captured:false});localStorage.setItem(DEX_KEY,JSON.stringify(records));const m=mission();m.survey=items.length;if(m.survey>=3&&!m.rewarded){m.rewarded=true;addCoins(2);window.dispatchEvent(new CustomEvent('databyte:mission-rewarded',{detail:{coins:2}}))}localStorage.setItem(MISSION_KEY,JSON.stringify(m));window.dispatchEvent(new CustomEvent('databyte:dex-updated'))}}
   function markCaptured(id){const records=dex(),record=records.find(item=>item.id===id);if(record){record.captured=true;record.capturedAt=new Date().toISOString();localStorage.setItem(DEX_KEY,JSON.stringify(records));window.dispatchEvent(new CustomEvent('databyte:dex-updated'))}}
   function scanCode(id){return window.DataByteDiscoveryCodes?.codeFor?.(id)||''}
-  function rarity(){const roll=Math.random();return roll<.08?'Rare':roll<.28?'Uncommon':'Common'}
-  function createEncounter(playerId, currentId){
-    const pool=roster().filter(s=>s.id!==playerId && s.id!==currentId);
-    const list=pool.length?pool:roster().filter(s=>s.id!==playerId);
-    let base=list[Math.floor(Math.random()*Math.max(1,list.length))];base=base||{id:'scorpyone',name:'Scorpyone',sprite:'scorpyone.png',color:0xff6689};const runtime=base.runtime||{};return {...base,rarity:base.rarity||rarity(),captureChance:Number(runtime.captureChance)||undefined,maxStability:Number(runtime.stability)||undefined,stability:Number(runtime.stability)||undefined,scanCode:scanCode(base.id)};
-  }
   function exportSave(){const session=window.DataByteSession,active=session.slots();return {version:1,exportedAt:new Date().toISOString(),starter:session.starter(),party:active.filter(Boolean),slots:active,repository:session.repository(),seen:seen(),dex:dex(),coins:coins(),mission:mission(),inventory:window.DataByteInventory?.read?.()||JSON.parse(localStorage.getItem('vl_three_battle_inventory')||'{}'),xp:Number(localStorage.getItem('vl_three_battle_xp')||0),itemsUsed:Number(localStorage.getItem('vl_three_battle_items_used')||0)}}
   // Profile fields are validated before the instance owner commits any imported data.
   function prepareProfileImport(save){
@@ -52,5 +46,5 @@
     return true;
   }
   // The facade owns profile/roster services. Instance APIs are installed once by instance-storage.js.
-  window.DataByteSession={roster,createEncounter,seen,dex,markSeen,markCaptured,coins,addCoins,spendCoin,scanCode,mission,profileGet,profileSet,profileRemove,spriteProgress,addSpriteXp,exportSave,prepareProfileImport,commitProfileImport,resetSave,evolve:()=>({ok:false,reason:"upgrade-owner-unavailable"})};
+  window.DataByteSession={roster,seen,dex,markSeen,markCaptured,coins,addCoins,spendCoin,scanCode,mission,profileGet,profileSet,profileRemove,spriteProgress,addSpriteXp,exportSave,prepareProfileImport,commitProfileImport,resetSave,evolve:()=>({ok:false,reason:"upgrade-owner-unavailable"})};
 })();

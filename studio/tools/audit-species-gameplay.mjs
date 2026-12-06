@@ -26,7 +26,7 @@ class XMLHttpRequest {
  send(){const data={'./data/species.json':catalog,'./data/moves.json':moves}[this.path];assert.ok(data,'Unexpected request '+this.path);this.status=200;this.responseText=JSON.stringify(data);}
 }
 const context=vm.createContext({window,document,localStorage,XMLHttpRequest,CustomEvent:class{},Math:math,console,creatures:{enemy:{}},state:{}});
-const scripts=['data/runtime-data.js','status-effects.js','authored-moves.js','move-catalog.js','roster-loader.js','session.js','species-progression.js','instance-storage.js','capture-control.js','stability-normalizer.js','encounter-levels.js','regions.js','region-encounters.js','discovery-codes.js'];
+const scripts=['data/runtime-data.js','status-effects.js','authored-moves.js','move-catalog.js','roster-loader.js','session.js','species-progression.js','instance-storage.js','capture-control.js','regions.js','region-encounters.js','discovery-codes.js'];
 const html=await read('three-battle/index.html');
 let prior=-1;
 for(const path of scripts){

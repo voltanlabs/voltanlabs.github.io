@@ -22,7 +22,6 @@
     bay: [45, 85]
   };
   const stageWeights = { 1: 50, 2: 30, 3: 20 };
-  let regionBySpecies = {};
   let pools = {};
   function rarity(region) {
     let roll = Math.random() * 100;
@@ -31,7 +30,7 @@
     }
     return 'Common';
   }
-  function encounterLevel(region, adminLevel) {
+  function encounterLevel(region) {
     const [minimum, maximum] = levelBands[region] || levelBands.grove;
     return minimum + Math.floor(Math.random() * (maximum - minimum + 1));
   }
@@ -49,27 +48,29 @@
   }
   function buildPools() {
     const roster = window.DataByteSession?.roster?.() || [];
-    regionBySpecies = {};
     pools = Object.fromEntries(regionOrder.map(region => [region, []]));
     roster.forEach(sprite => {
       const region = assignRegion(sprite);
-      regionBySpecies[sprite.id] = region;
       pools[region].push(sprite);
     });
     if (window.DataByteRegions) window.DataByteRegions.speciesByRegion = { ...pools };
   }
-  function pickEncounter(region, adminLevel, playerId, currentId) {
-    const eligible = (pools[region] || []).filter(sprite => sprite.id !== playerId && sprite.id !== currentId);
-    const unlocked = eligible.filter(sprite => window.DataByteProgressionData?.wildEligible?.(sprite, window.DataByteProgression?.xp?.() || 0) ?? ((window.DataByteProgressionData?.stageFor?.(sprite) || 1) === 1));
-    const available = unlocked.length ? unlocked : eligible.filter(sprite => (window.DataByteProgressionData?.stageFor?.(sprite) || 1) === 1);
+  function pickEncounter(region, xp, playerId, currentId) {
+    const progression = window.DataByteProgressionData;
+    const eligible = (pools[region] || []).filter(sprite =>
+      sprite.id !== playerId && progression.wildEligible(sprite, xp));
+    const distinct = eligible.filter(sprite => sprite.id !== currentId);
+    // Prefer a new species, but repeat an eligible regional signal if necessary.
+    const available = distinct.length ? distinct : eligible;
     if (!available.length) return null;
-    const weighted = available.map(sprite => ({ sprite, weight: stageWeights[window.DataByteProgressionData?.stageFor?.(sprite) || 1] || 1 }));
+    const weighted = available.map(sprite => ({ sprite, weight: stageWeights[progression.stageFor(sprite)] || 1 }));
     const total = weighted.reduce((sum, entry) => sum + entry.weight, 0);
     let roll = Math.random() * total;
     return weighted.find(entry => (roll -= entry.weight) < 0)?.sprite || available[0];
   }
   function makeEncounter(selected, region, level) {
-    const stability = Math.max(100, Number(selected.runtime?.stability) || 100);
+    const authored = Number(selected.runtime?.stability);
+    const stability = Number.isFinite(authored) ? Math.max(100, authored) : 100;
     const scanCode = window.DataByteDiscoveryCodes?.codeFor?.(selected.id) || '';
     return {
       ...selected,
@@ -83,49 +84,46 @@
       scanCode
     };
   }
-  function createCodeEncounter(code) {
-    const result = window.DataByteDiscoveryCodes?.resolve(code);
-    if (!result?.ok) return result || { ok: false, message: 'Discovery Code registry unavailable.' };
-    const region = window.DataByteRegions?.current?.();
-    const target = assignRegion(result.species);
-    if (!region || region.id !== target) {
-      const name = window.DataByteRegions?.regions?.find(item => item.id === target)?.name || target;
-      return { ok: false, message: `This signal belongs to ${name}. Change region and retry, or clear the code.` };
-    }
-    if (!window.DataByteRegions?.access?.(region)?.allowed) return { ok: false, message: 'This region is locked. Meet its discovery and lead-level requirements first.' };
-    const progression = window.DataByteProgressionData;
+  // Composition has no persistence, UI or global encounter-state side effects.
+  // Both entry paths share region access, progression, metadata and level policy.
+  function prepare({ playerId, currentId, code } = {}) {
+    const regions = window.DataByteRegions, progression = window.DataByteProgressionData;
+    const region = regions?.current?.();
+    if (!region || !progression?.wildEligible || !window.DataByteDiscoveryCodes)
+      return { ok: false, message: 'Encounter owners unavailable. Reload and retry.' };
     const xp = window.DataByteProgression?.xp?.() || 0;
-    if (!progression?.wildEligible?.(result.species, xp)) {
-      const minimum = progression?.wildMinAdminLevel?.(result.species);
-      return { ok: false, message: minimum ? `This signal requires ADMIN level ${minimum}. Clear the code or retry after leveling up.` : 'Species progression data unavailable.' };
+    let selected;
+    if (code) {
+      const result = window.DataByteDiscoveryCodes.resolve(code);
+      if (!result.ok) return result;
+      const target = assignRegion(result.species);
+      if (region.id !== target) {
+        const name = regions.regions.find(item => item.id === target)?.name || target;
+        return { ok: false, message: `This signal belongs to ${name}. Change region and retry, or clear the code.` };
+      }
+      selected = result.species;
     }
-    const adminLevel = progression.adminLevel(xp);
-    const encounter = makeEncounter(result.species, target, encounterLevel(target, adminLevel));
-    return { ok: true, encounter };
+    if (!regions.access(region).allowed)
+      return { ok: false, message: 'This region is locked. Meet its discovery and lead-level requirements first.' };
+    if (selected && !progression.wildEligible(selected, xp))
+      return { ok: false, message: `This signal requires ADMIN level ${progression.wildMinAdminLevel(selected)}. Clear the code or retry after leveling up.` };
+    if (!selected) {
+      buildPools();
+      selected = pickEncounter(region.id, xp, playerId, currentId);
+    }
+    if (!selected) return { ok: false, message: 'No eligible wild signals in this region. Change your lead or region and retry.' };
+    return { ok: true, encounter: makeEncounter(selected, region.id, encounterLevel(region.id)) };
   }
-  function install() {
-    const session = window.DataByteSession;
-    if (!session || session.createCodeEncounter === createCodeEncounter) return;
-    const original = session.createEncounter;
-    buildPools();
-    const wrapped = function (playerId, currentId) {
-      const region = session.profileGet?.('vl_three_battle_region', 'grove') || 'grove';
-      if (!pools[region]?.length) buildPools();
-      const base = original(playerId, currentId);
-      const adminLevel = window.DataByteProgressionData?.adminLevel?.(window.DataByteProgression?.xp?.() || 0) || window.__threeBattleAdminLevel || 1;
-      const selected = pickEncounter(region, adminLevel, playerId, currentId) ||
-        (window.DataByteSession?.roster?.() || []).find(sprite => sprite.id !== playerId && sprite.id !== currentId &&
-          (window.DataByteProgressionData?.stageFor?.(sprite) || 1) === 1);
-      const level = encounterLevel(region, adminLevel);
-      window.__threeBattleEncounterLevel = level;
-      const encounter = !selected ? { ...base, region, rarity: rarity(region), level } : makeEncounter(selected, region, level);
-      window.__threeBattleEncounterCode = encounter.scanCode || '';
-      return encounter;
-    };
-    wrapped.__regionAware = true;
-    session.createEncounter = wrapped;
-    session.createCodeEncounter = createCodeEncounter;
+  function createEncounter(playerId, currentId) {
+    return prepare({ playerId, currentId }).encounter || null;
   }
-  install();
-  window.addEventListener('DOMContentLoaded', install);
+  function createCodeEncounter(code) {
+    return prepare({ code });
+  }
+  buildPools();
+  window.DataByteEncounters = Object.freeze({ owner: 'region-encounters.js', version: '2', prepare, createEncounter, createCodeEncounter });
+  // Compatibility views delegate to the same owner, never wrap or reroll.
+  const session = window.DataByteSession;
+  session.createEncounter = createEncounter;
+  session.createCodeEncounter = createCodeEncounter;
 })();

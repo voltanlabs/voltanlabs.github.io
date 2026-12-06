@@ -12,10 +12,8 @@
     }).join('')}</div><button class="ghost" data-map-close>CLOSE</button></div>`;
     modal.classList.add('is-open');
     modal.querySelectorAll('[data-map-region]').forEach(button => button.addEventListener('click', () => {
-      window.DataByteSession?.profileSet?.('vl_three_battle_region', button.dataset.mapRegion);
+      if (!window.DataByteRegions?.select?.(button.dataset.mapRegion)) { open(); return; }
       modal.classList.remove('is-open');
-      window.DataByteRegions?.render?.();
-      window.dispatchEvent(new CustomEvent('databyte:region-updated', { detail: window.DataByteRegions?.current?.() }));
     }));
     modal.querySelector('[data-map-close]').onclick = () => modal.classList.remove('is-open');
   }
