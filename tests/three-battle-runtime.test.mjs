@@ -41,6 +41,19 @@ test('service worker precache paths exist',()=>{
  assert.ok(core);
  for(const m of core[1].matchAll(/['"]([^'"]+)['"]/g))assert.ok(existsSync(resolve(root,clean(m[1]))),m[1]);
 });
+test('service worker precaches exact HTML entry and roster request URLs',()=>{
+ const source=read(resolve(root,'sw.js'));
+ const core=new Set([...source.match(/const CORE\s*=\s*\[([\s\S]*?)\];/)[1].matchAll(/['"]([^'"]+)['"]/g)].map(m=>m[1]));
+ const styles=[...html.matchAll(/<link\b[^>]*href=["'](\.\/[^"']+\.css(?:\?[^"']*)?)["']/g)].map(m=>m[1]);
+ const roster=read(resolve(root,'roster-loader.js'));
+ const requests=[...roster.matchAll(/\.open\(['"]GET['"],\s*['"]([^'"]+)['"]/g)].map(m=>m[1]);
+ assert.equal(requests.length,2);
+ for(const url of [...entries,...styles,...requests])assert.ok(core.has(url),'Missing exact precache URL: '+url);
+ const pwa=read(resolve(root,'pwa.js'));
+ const release=pwa.match(/const VERSION = '([^']+)'/)[1];
+ assert.ok(entries.includes('./pwa.js?v=release-'+release));
+ assert.ok(pwa.includes('./sw.js?v=release-'+release));
+});
 test('victory and capture rewards settle once and target the original active UID and source',()=>{
  const calls={xp:0,coins:0,items:0,instance:[]};let active='second';
  const window={DataByteSession:{party:()=>[{id:'same',uid:'first'},{id:'same',uid:'second'}],starter:()=>active,
