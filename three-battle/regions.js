@@ -19,6 +19,13 @@
     const needed = Math.max(0, Number(region?.needed) || 0), neededLevel = Math.max(1, Number(region?.neededLevel) || 1);
     return { allowed: seen >= needed && level >= neededLevel, seen, level, needed, neededLevel };
   }
+  function select(id) {
+    const region = regions.find(item => item.id === id);
+    if (!region || !access(region).allowed) return false;
+    window.DataByteSession.profileSet(KEY, id);
+    window.dispatchEvent(new CustomEvent('databyte:region-updated', { detail: region }));
+    return true;
+  }
   function render() {
     const button = document.getElementById('mapBtn');
     if (button) button.textContent = `WORLD MAP · ${current().name}`;
@@ -27,7 +34,7 @@
   // for older callers without creating a second region picker.
   function open() { window.DataByteWorldMap?.open?.(); }
   function install() { render(); }
-  window.DataByteRegions = { regions, current, open, render, leadLevel, access, speciesByRegion: {} };
+  window.DataByteRegions = { regions, current, select, open, render, leadLevel, access, speciesByRegion: {} };
   window.addEventListener('DOMContentLoaded', install);
   window.addEventListener('databyte:region-updated', render);
 })();

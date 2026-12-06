@@ -165,3 +165,7 @@ The production source inventory reconciles one removed HTML entry (`move-effects
 ### Phase 6.3 battle transactions
 
 The production knowledge registry identifies `battle-state.js / createBattleState.transaction` as the encounter lifecycle and lock owner. The existing graph is unchanged: 40 direct entries, no new compatibility layer or imported module. Source registry retains the previous observed baseline; release 99 / PWA 0.1.19 requires a fresh deployed report and live playtest. Legacy Studio/v4 documentation remains historical.
+
+### Phase 6.3 encounter composition consolidation
+
+Production knowledge identifies `region-encounters.js / DataByteEncounters.prepare` as sole scan composition owner and `regions.js / select` as region selection owner. The three retired wrappers remain historical files, unloaded and uncached; source inventory reconciles 37 direct entries against the prior observed baseline. Release 100 / PWA 0.1.20 preserves the gameplay audit snapshot and all permanent code mappings; fresh deployment and offline verification are separate. See [encounter ownership record](../../three-battle/ENCOUNTER-OWNERSHIP-CONSOLIDATION.md).

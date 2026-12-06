@@ -1,18 +1,13 @@
 (function () {
-  const themes = [['forest', 'PRISTINE GROVE'], ['rift', 'STAINED SIGNAL RIFT'], ['cave', 'NULL DATA CAVERN']];
-  let last = '';
-  let selected = null;
-  function sync() {
+  // Presentation reads the composed encounter region, never hashes a species name.
+  function sync(regionId) {
     const arena = document.getElementById('arenaView');
-    const name = document.getElementById('enemyName')?.textContent?.trim() || '';
-    if (!arena || !name || name === last && !selected) return;
-    last = name;
-    let hash = 0; for (const char of name) hash = (hash * 31 + char.charCodeAt(0)) >>> 0;
-    const [theme, label] = selected || themes[hash % themes.length];
-    arena.dataset.environment = theme;
-    arena.setAttribute('aria-label', `Three dimensional battle arena · ${label}`);
+    const regions = window.DataByteRegions;
+    const region = regions?.regions.find(item => item.id === regionId) || regions?.current();
+    if (!arena || !region) return;
+    arena.dataset.environment = region.environment;
+    arena.setAttribute('aria-label', `Three dimensional battle arena · ${region.name.toUpperCase()}`);
   }
   window.DataByteEnvironment = { sync };
-  window.addEventListener('databyte:region-updated', event => { selected = [event.detail?.environment, event.detail?.name]; last = ''; sync(); });
-  window.addEventListener('DOMContentLoaded', () => { sync(); setInterval(sync, 250); });
+  window.addEventListener('DOMContentLoaded', () => sync());
 })();

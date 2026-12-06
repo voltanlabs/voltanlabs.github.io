@@ -476,8 +476,8 @@
       },
       {
         "name": "Encounter selection",
-        "implementation": "session.js, encounter-levels.js, region-encounters.js",
-        "status": "competing layers; trace final call"
+        "implementation": "region-encounters.js / DataByteEncounters.prepare",
+        "status": "canonical regular/code composition; region and ADMIN gates, regional level band, authored rarity and stability; session aliases only"
       },
       {
         "name": "Reward settlement",
@@ -517,7 +517,7 @@
       {
         "name": "Offline deployment",
         "implementation": "pwa.js, sw.js, manifest.json",
-        "status": "release 99 / PWA 0.1.19; exact HTML and roster request cache URL coverage; live offline upgrade not certified"
+        "status": "release 100 / PWA 0.1.20; exact HTML and roster request cache URL coverage; live offline upgrade not certified"
       }
     ]
   }

@@ -103,7 +103,7 @@ function codeRuntime(species){
  const localStorage={getItem:k=>local.get(k)??null,setItem:(k,v)=>local.set(k,String(v)),removeItem:k=>local.delete(k)};
  const window={THREE_BATTLE_DATA:{species},DataByteProgression:{xp:()=>Number(localStorage.getItem('test-xp'))||0},addEventListener:(name,fn)=>(listeners[name]??=[]).push(fn),dispatchEvent(){}};
  const context=vm.createContext({window,localStorage,document:{getElementById:()=>null,addEventListener(){}},CustomEvent:class{}});
- for(const file of ['session.js','species-progression.js','encounter-code.js','stability-normalizer.js','encounter-levels.js','regions.js','region-encounters.js','discovery-codes.js'])vm.runInContext(read(resolve(root,file)),context);
+ for(const file of ['session.js','species-progression.js','regions.js','region-encounters.js','discovery-codes.js'])vm.runInContext(read(resolve(root,file)),context);
  for(const fn of listeners.DOMContentLoaded||[])fn();
  return {window,localStorage,context};
 }
@@ -1063,4 +1063,70 @@ test('enemy response resolves only the accepted token, with misses, lethal damag
  hitDamage=100;state.stability=5;context.token=tx.begin('move');vm.runInContext('canonicalEnemyTurn(token)',context);
  assert.equal(state.outcome,'escaped');assert.equal(calls.escape,1);assert.equal(calls.defeat,0);assert.equal(calls.ticks,2);
  assert.equal(calls.damage,2);assert.equal(calls.save,2);
+});
+
+test('encounter composition has one owner, no wrappers, and no cross-region or locked-form fallback',()=>{
+ const species=[
+  {id:'leovolt',name:'Leovolt',encounterRegion:'grove',rarity:'Rare'},
+  {id:'kindlekid',name:'KindleKid',encounterRegion:'grove',rarity:'Common',runtime:{stability:80}},
+  {id:'leothor',name:'Leothor',encounterRegion:'grove',version:'Megabyte'},
+  {id:'scorpyone',name:'Scorpyone',encounterRegion:'rift',rarity:'Epic'}
+ ];
+ const {window,context,localStorage}=codeRuntime(species),s=window.DataByteSession,owner=window.DataByteEncounters;
+ const codes=window.DataByteDiscoveryCodes,regions=window.DataByteRegions;
+ assert.equal(s.createEncounter,owner.createEncounter);assert.equal(s.createCodeEncounter,owner.createCodeEncounter);
+ for(const name of ['encounter-code.js','encounter-levels.js','stability-normalizer.js']){
+  assert.ok(!entries.some(e=>clean(e)==='./'+name));
+  assert.ok(!read(resolve(root,'sw.js')).includes(name));
+ }
+ const main=read(resolve(root,'main.js'));
+ assert.doesNotMatch(main,/encounterPool|__threeBattleEncounter|__threeBattleAdminLevel|session\.createEncounter\(/);
+ codes.queue('VL-DB001');
+ const repeat=owner.prepare({playerId:'leovolt',currentId:'kindlekid'});
+ assert.equal(repeat.ok,true);assert.equal(repeat.encounter.id,'kindlekid');assert.equal(repeat.encounter.region,'grove');
+ assert.equal(repeat.encounter.rarity,'Common');assert.equal(repeat.encounter.stability,100);
+ assert.equal(codes.pending(),'VL-DB001');assert.equal(s.seen().length,0);
+ assert.equal(window.__threeBattleEncounterLevel,undefined);
+ species.splice(1,1);
+ const empty=owner.prepare({playerId:'leovolt'});
+ assert.equal(empty.ok,false);assert.match(empty.message,/No eligible wild signals/);
+ assert.equal(s.createEncounter('leovolt'),null);
+ assert.equal(regions.select('rift'),false);assert.equal(regions.current().id,'grove');
+ s.profileSet('region','rift');assert.equal(owner.prepare().ok,false);
+ assert.match(owner.prepare().message,/region is locked/i);
+ s.party=()=>[{uid:'lead',level:10}];s.starter=()=> 'lead';s.seen=()=>Array(8).fill('fixture');
+ assert.equal(regions.select('rift'),true);
+ vm.runInContext('Math.random=()=>0',context);
+ const low=owner.prepare();assert.equal(low.encounter.id,'scorpyone');assert.equal(low.encounter.level,10);assert.equal(low.encounter.rarity,'Epic');
+ vm.runInContext('Math.random=()=>0.999999',context);
+ assert.equal(owner.prepare().encounter.level,35);
+ assert.equal(codes.pending(),'VL-DB001');
+ assert.equal(localStorage.getItem('vl_three_battle_discovery_codes'),null);
+});
+
+test('regional weighted selection preserves authored rarity and stage weights',()=>{
+ const species=[
+  {id:'leovolt',name:'Leovolt',encounterRegion:'grove',version:'Kilobyte',rarity:'Legendary'},
+  {id:'leothor',name:'Leothor',encounterRegion:'grove',version:'Megabyte',rarity:'Epic'},
+  {id:'leozues',name:'Leozues',encounterRegion:'grove',version:'Gigabyte',rarity:'Rare'}
+ ];
+ const {window,context,localStorage}=codeRuntime(species),owner=window.DataByteEncounters;
+ localStorage.setItem('test-xp','495000');
+ for(const [roll,id,rarity] of [[0.499999,'leovolt','Legendary'],[0.5,'leothor','Epic'],[0.799999,'leothor','Epic'],[0.8,'leozues','Rare']]){
+  vm.runInContext('Math.random=()=>'+roll,context);
+  const r=owner.prepare();assert.equal(r.encounter.id,id);assert.equal(r.encounter.rarity,rarity);
+ }
+});
+
+test('arena presentation reads actual region and enemy level, not a name hash or global level',()=>{
+ const arena={dataset:{},setAttribute(key,value){this[key]=value}},enemyLevel={};
+ const document={getElementById:id=>({arenaView:arena,enemyLevel,enemyName:{textContent:'LEOVOLT'}}[id]||null)};
+ const regions=[{id:'grove',name:'Pristine Grove',environment:'forest'},{id:'bay',name:'Signal Bay',environment:'bay'}];
+ const window={addEventListener(){},DataByteRegions:{regions,current:()=>regions[0]},DataByteSession:{},DataByteBattle:{creatures:{enemy:{level:52}}}};
+ const context=vm.createContext({window,document});
+ for(const name of ['environment.js','battle-levels.js'])vm.runInContext(read(resolve(root,name)),context);
+ window.DataByteEnvironment.sync('bay');assert.equal(arena.dataset.environment,'bay');assert.match(arena['aria-label'],/SIGNAL BAY/);
+ window.DataByteEnvironment.sync('grove');assert.equal(arena.dataset.environment,'forest');
+ window.DataByteBattleLevels.sync();assert.equal(enemyLevel.textContent,'LV 52');
+ window.DataByteBattle.creatures.enemy.level=4;window.DataByteBattleLevels.sync();assert.equal(enemyLevel.textContent,'LV 4');
 });
