@@ -5,11 +5,11 @@ function buildScannerField() {
   if (!portal || portal.querySelector('canvas.scanner-canvas')) return;
   const scannerView = document.querySelector('.scanner-view');
 
-  portal.querySelectorAll('.portal-core, :scope > i, :scope > b').forEach((node) => node.remove());
+
   const canvas = document.createElement('canvas');
   canvas.className = 'scanner-canvas';
   canvas.setAttribute('aria-hidden', 'true');
-  portal.appendChild(canvas);
+
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 30);
@@ -160,11 +160,22 @@ function buildScannerField() {
     renderer.render(scene, camera);
     window.requestAnimationFrame(animate);
   }
+  portal.appendChild(canvas);
   resize();
+  animate();
+  portal.querySelectorAll('.portal-core, :scope > i, :scope > b').forEach(node => node.remove());
   window.addEventListener('resize', resize);
   if (window.ResizeObserver) new ResizeObserver(resize).observe(portal);
-  window.requestAnimationFrame(animate);
 }
 
-if (document.readyState === 'loading') window.addEventListener('DOMContentLoaded', buildScannerField);
-else buildScannerField();
+function initializeScanner() {
+  try { buildScannerField(); }
+  catch (error) {
+    document.querySelector('.scanner-portal canvas.scanner-canvas')?.remove();
+    console.warn('Scanner WebGL unavailable; retaining static portal.', error);
+  } finally {
+    document.documentElement.classList.add('dd-ready');
+  }
+}
+if (document.readyState === 'loading') window.addEventListener('DOMContentLoaded', initializeScanner, {once:true});
+else initializeScanner();
