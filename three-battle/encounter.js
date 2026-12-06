@@ -30,15 +30,7 @@
     image.classList.toggle('is-pixelated',!owned);
     image.classList.toggle('is-placeholder',!hasSprite);
   }
-  const observer=new MutationObserver(()=>{
-    if(!arena.classList.contains('hidden')&&!encounter.dataset.seen){
-      renderDiscovery();
-      arena.classList.add('hidden'); document.getElementById('controlView')?.classList.add('hidden'); encounter.classList.remove('hidden'); encounter.dataset.seen='true';
-    }
-  });
-  observer.observe(arena,{attributes:true,attributeFilter:['class']});
-  window.addEventListener('databyte:encounter-ready',()=>{renderDiscovery();encounter.classList.remove('hidden');encounter.dataset.seen='true'});
+  window.addEventListener('databyte:encounter-ready',renderDiscovery);
   document.getElementById('battleBtn')?.addEventListener('click',()=>{if(!window.DataByteBattle?.enterBattle?.())return;encounter.classList.add('hidden');arena.classList.remove('hidden');document.getElementById('controlView').classList.remove('hidden');});
-  function returnToScanner(){encounter.classList.add('hidden');encounter.dataset.seen='';arena.classList.add('hidden');document.getElementById('controlView')?.classList.add('hidden');const scanner=document.getElementById('scannerView');scanner.classList.remove('hidden');document.getElementById('scanBtn').disabled=false;document.getElementById('scanProgress').style.width='0%';document.getElementById('scannerStatus').textContent='No active signal locked. Start a scan to discover a DataByte.';}
   document.getElementById('captureBtn')?.addEventListener('click',()=>{const result=window.DataByteBattle?.showCapturePrompt?.('discovery');if(result?.ok)encounter.classList.add('hidden')});
 })();
