@@ -132,15 +132,16 @@ function showOutcome(){
     modal.innerHTML=content;
     modal.classList.add('is-open');
     modal.querySelector('[data-capture-close]')?.addEventListener('click',finish);
+    modal.querySelector('[data-capture-resume]')?.addEventListener('click',()=>{if(!current())return;modal.classList.remove('is-open');render()});
   };
   function prompt(retry=false){
     if(!current())return;
     const balance=session.coins?.()??0, noCoins=balance<1;
     const label=retry?'DOWNLOAD FAILED':mode==='discovery'?'SIGNAL LOCKED':'SIGNAL DESTABILIZED';
-    const copy=noCoins?'No DataByteCoins remain. Return to the scanner for another signal.':retry?'Try the Download again while the signal is unstable.':'Launch a DataByteCoin to attempt Download.';
+    const copy=noCoins?(mode==='discovery'?'No DataByteCoins remain. You can still battle this signal for rewards.':state.outcome==='victory'?'No DataByteCoins remain. Claim your battle rewards.':'No DataByteCoins remain. You can still continue the battle.'):retry?'Try the Download again while the signal is unstable.':'Launch a DataByteCoin to attempt Download.';
     const id=retry?'captureRetryBtn':'captureWinBtn';
     const actions=noCoins?'':`<button id="${id}" class="scan-button">${retry?'TRY AGAIN':'DOWNLOAD SIGNAL'}</button>`;
-    open(`<div class="capture-card"><span class="eyebrow">${label}</span><h2></h2><p>${copy}</p><div class="outcome-actions">${actions}<button class="ghost" data-capture-close>CONTINUE SCANNING</button></div><small class="capture-coin-balance">DataByteCoins available: ${balance}</small></div>`);
+    open(`<div class="capture-card"><span class="eyebrow">${label}</span><h2></h2><p>${copy}</p><div class="outcome-actions">${actions}${state.outcome!=='victory'?`<button class="ghost" data-capture-resume>${mode==='discovery'?'RETURN TO DISCOVERY':'RESUME BATTLE'}</button>`:''}<button class="ghost" data-capture-close>${state.outcome==='victory'?'CLAIM REWARDS':'ABANDON SIGNAL'}</button></div><small class="capture-coin-balance">DataByteCoins available: ${balance}</small></div>`);
     modal.querySelector('h2').textContent=creatures.enemy.name+(retry?' broke free':'');
     const button=$(id);
     if(button)button.onclick=()=>{
