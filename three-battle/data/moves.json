@@ -311,7 +311,7 @@
         "signal-strike",
         "solar-flare",
         "thermal-cinder-charge",
-        "thermal-magma-circuit"
+        "seismic-rift-crash"
       ]
     },
     {
@@ -320,7 +320,7 @@
         "signal-strike",
         "solar-flare",
         "thermal-radiant-horn",
-        "thermal-core-ignition"
+        "seismic-core-break"
       ]
     },
     {
@@ -365,7 +365,7 @@
         "signal-strike",
         "market-crash",
         "financial-compound-strike",
-        "financial-dividend-drain"
+        "seismic-rift-crash"
       ]
     },
     {
@@ -374,7 +374,7 @@
         "signal-strike",
         "market-crash",
         "financial-asset-shield",
-        "financial-vault-break"
+        "seismic-core-break"
       ]
     },
     {
@@ -392,7 +392,7 @@
         "signal-strike",
         "acoustic-feedback-roar",
         "acoustic-harmonic-link",
-        "acoustic-sonic-ward"
+        "spam-thread-swarm"
       ]
     },
     {
@@ -446,7 +446,7 @@
         "signal-strike",
         "acoustic-feedback-roar",
         "acoustic-harmonic-link",
-        "acoustic-sonic-ward"
+        "neural-cortex-crash"
       ]
     },
     {
@@ -473,7 +473,7 @@
         "signal-strike",
         "signal-scramble",
         "analog-tape-loop",
-        "analog-phase-knob"
+        "temporal-epoch-rush"
       ]
     },
     {
@@ -482,7 +482,7 @@
         "signal-strike",
         "signal-scramble",
         "analog-signal-drift",
-        "analog-master-clock"
+        "temporal-timeline-break"
       ]
     },
     {
@@ -536,7 +536,7 @@
         "signal-strike",
         "spam-thread-swarm",
         "spam-overflow",
-        "spam-cache-guard"
+        "malware-trojan-strike"
       ]
     },
     {
@@ -599,7 +599,7 @@
         "signal-strike",
         "malware-trojan-strike",
         "malware-data-drain",
-        "malware-quarantine-ward"
+        "quantum-quantum-burst"
       ]
     },
     {
@@ -626,7 +626,7 @@
         "signal-strike",
         "screen-guard",
         "alloy-magnetic-snare",
-        "alloy-steel-veil"
+        "neural-cortex-crash"
       ]
     },
     {
@@ -635,7 +635,7 @@
         "signal-strike",
         "screen-guard",
         "alloy-titan-pin",
-        "alloy-foundry-pulse"
+        "neural-mind-overload"
       ]
     },
     {
@@ -644,7 +644,7 @@
         "signal-strike",
         "mirror-feint",
         "spectral-prism-shift",
-        "spectral-haunt-loop"
+        "cipher-lock-thread"
       ]
     },
     {
@@ -653,7 +653,7 @@
         "signal-strike",
         "mirror-feint",
         "spectral-wisp-lance",
-        "spectral-veil-break"
+        "cipher-root-access"
       ]
     },
     {
@@ -671,7 +671,7 @@
         "signal-strike",
         "signal-bloom",
         "aether-cloud-thread",
-        "aether-skyline-pulse"
+        "acoustic-echo-burst"
       ]
     },
     {
@@ -734,7 +734,7 @@
         "signal-strike",
         "organic-pack-rally",
         "organic-root-lock",
-        "organic-bark-guard"
+        "neural-cortex-crash"
       ]
     },
     {
@@ -761,7 +761,7 @@
         "signal-strike",
         "organic-pack-rally",
         "organic-root-lock",
-        "organic-bark-guard"
+        "cipher-lock-thread"
       ]
     },
     {
@@ -824,7 +824,7 @@
         "signal-strike",
         "shell-clamp",
         "mystic-mystic-undertow",
-        "mystic-depth-spiral"
+        "cipher-root-access"
       ]
     },
     {
@@ -842,7 +842,7 @@
         "signal-strike",
         "cipher-lock-thread",
         "cipher-decode-drain",
-        "cipher-cipher-guard"
+        "malware-trojan-strike"
       ]
     },
     {
@@ -869,7 +869,7 @@
         "signal-strike",
         "shell-clamp",
         "mystic-moon-current",
-        "mystic-oracle-surge"
+        "celestial-nova-burst"
       ]
     },
     {
@@ -878,7 +878,7 @@
         "signal-strike",
         "shell-clamp",
         "mystic-mystic-undertow",
-        "mystic-depth-spiral"
+        "celestial-galaxy-break"
       ]
     },
     {
@@ -896,7 +896,7 @@
         "signal-strike",
         "spectral-prism-shift",
         "spectral-haunt-loop",
-        "spectral-mirror-maze"
+        "acoustic-feedback-roar"
       ]
     },
     {
