@@ -45,8 +45,9 @@
     if (state.outcome !== 'victory' && state.captureSucceeded !== true) return null;
     const context = rewardContext(state);
     state.__victoryRewardSettled = true;
-    const xp = context.baseXp, attribution = applyXp(context, xp), coins = 1;
-    window.DataByteSession?.addCoins?.(coins);
+    const xp = context.baseXp, attribution = applyXp(context, xp);
+    const defeated = state.outcome === 'victory';
+    const bytecoins = defeated ? Math.max(10, Math.floor(xp / 2)) : 0;
     const item = ['patch', 'repair', 'boost'][Math.floor(Math.random() * 3)];
     window.DataByteInventory?.add?.(item, 1);
     let material = null;
@@ -54,7 +55,10 @@
     if (state.outcome === 'victory' && rule?.sourceEvent === 'defeat' && Math.random() < rule.dropProbability && window.DataByteInventory?.awardMaterial?.(rule.materialId)) {
       material = { id: rule.materialId, name: rule.materialName, quantity: 1 };
     }
-    const details = { ...context, ...attribution, xp, coins, item, ...(material ? { material } : {}), outcome: 'defeat' };
+    const coins = defeated && Math.random() < 0.10 ? 1 : 0;
+    if (bytecoins) window.DataByteSession?.addBytecoins?.(bytecoins);
+    if (coins) window.DataByteSession?.addCoins?.(coins);
+    const details = { ...context, ...attribution, xp, coins, bytecoins, item, ...(material ? { material } : {}), outcome: 'defeat' };
     state.__victoryRewardDetails = details;
     window.DataByteRewardHistory?.record?.('Victory', xp, details);
     window.dispatchEvent(new CustomEvent('databyte:battle-rewarded', { detail: details }));
@@ -94,3 +98,4 @@
   function awardDefeat(state) { return settleVictory(state); }
   window.DataByteBattleRewards = { awardDefeat, settle, settleVictory, settleCaptureBonus, summary, captureBonusFor, xpForEnemy };
 })();
+

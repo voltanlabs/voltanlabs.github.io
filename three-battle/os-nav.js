@@ -59,6 +59,7 @@
     if (!source || document.getElementById('captureModal')?.classList.contains('is-open')) return;
     closeAuxiliary();
     body.appendChild(source);
+    if(id==='items')window.DataByteInventory?.render?.();
     modal.classList.remove('hidden');
   }
 

@@ -1,5 +1,5 @@
 (function () {
-  const VERSION = '0.1.26';
+  const VERSION = '0.1.27';
   function addVersionBadge() {
     const topbar = document.querySelector('.topbar');
     if (!topbar || document.getElementById('appVersion')) return;
@@ -26,10 +26,11 @@
       refreshing = true;
       window.location.reload();
     });
-    navigator.serviceWorker.register('./sw.js?v=release-0.1.26').then(function (registration) {
+    navigator.serviceWorker.register('./sw.js?v=release-0.1.27').then(function (registration) {
       registration.update();
     }).catch(function (error) {
       console.warn('DataByte offline shell unavailable.', error);
     });
   });
 })();
+
