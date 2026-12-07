@@ -68,7 +68,7 @@
       <h2>${detail.name}</h2>
       <p>${detail.description}</p>
       <div class="party-info-stats">
-        <span>HP <b>${detail.hp} / ${detail.maxHp}</b></span>
+        <span>HEALTH ${healthIndicator(detail)}</span>
         <span>TYPE <b>${detail.configurations?.join(' / ') || detail.primaryConfiguration || detail.type || detail.configuration || 'Unassigned'}</b></span>
         <span>ALIGNMENT <b>${detail.alignment || 'Unassigned'}</b></span>
         <span>VERSION <b>${detail.version}</b></span>
@@ -237,12 +237,19 @@
     render();
   }
 
+  function healthIndicator(item) {
+    const max = Number(item.maxHp), hp = Number(item.hp);
+    if (!Number.isFinite(max) || max <= 0 || !Number.isFinite(hp)) return '<small>HP unavailable</small>';
+    const current = Math.max(0, Math.min(max, hp)), percent = current / max * 100;
+    const status = current === 0 ? 'fainted' : percent <= 25 ? 'critical' : percent <= 50 ? 'injured' : 'healthy';
+    return `<small class="party-health ${status}">HP ${current} / ${max} · ${status.toUpperCase()}<span class="party-health-track" aria-hidden="true"><i style="width:${percent}%"></i></span></small>`;
+  }
   function card(item, location, index) {
     const key = location === 'party' ? `slot-${index}` : `repo-${item.uid || item.id}`;
     const isSelected = selected?.key === key;
     const lead = location === 'party' && index === 0;
     return `<button class="party-card ${lead ? 'is-lead' : ''} ${isSelected ? 'is-selected' : ''}" data-party-key="${key}" type="button">
-      <img src="${spriteUrl(item)}" alt="${item.name}"><span><b>${item.name}</b><small>${lead ? 'LEAD · ' : ''}LV ${session()?.spriteProgress?.(item)?.level || item.level || 1} · ${location === 'party' ? `SLOT ${index + 1}` : 'STORED SIGNAL'}</small></span>
+      <img src="${spriteUrl(item)}" alt="${item.name}"><span><b>${item.name}</b><small>${lead ? 'LEAD · ' : ''}LV ${session()?.spriteProgress?.(item)?.level || item.level || 1} · ${location === 'party' ? `SLOT ${index + 1}` : 'STORED SIGNAL'}</small>${healthIndicator(item)}</span>
     </button>`;
   }
 

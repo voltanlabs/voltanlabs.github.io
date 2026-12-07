@@ -30,6 +30,7 @@
     image.classList.toggle('is-placeholder',!hasSprite);
   }
   window.addEventListener('databyte:encounter-ready',renderDiscovery);
+  document.getElementById('abandonSignalBtn')?.addEventListener('click',()=>window.DataByteBattle?.returnToScanner?.());
   document.getElementById('battleBtn')?.addEventListener('click',()=>window.DataByteBattle?.enterBattle?.());
   document.getElementById('captureBtn')?.addEventListener('click',()=>window.DataByteBattle?.showCapturePrompt?.('discovery'));
 })();
