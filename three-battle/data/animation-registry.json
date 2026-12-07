@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "species": {
+    "leovolt": {
+      "revision": "V5",
+      "manifest": "../assets/spritesheets/leovolt-gameplay/Leovolt_Gameplay_Atlas.json"
+    },
+    "leothor": {
+      "revision": "V1",
+      "manifest": "../assets/spritesheets/leothor-gameplay/Leothor_Gameplay_Atlas.json"
+    },
+    "leozues": {
+      "revision": "V1",
+      "manifest": "../assets/spritesheets/leozeus-gameplay/Leozeus_Gameplay_Atlas.json"
+    }
+  }
+}

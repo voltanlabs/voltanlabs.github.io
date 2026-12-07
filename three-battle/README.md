@@ -28,3 +28,9 @@ The retired non-canonical enemy loop has been removed. The page uses the canonic
 ## Runtime architecture audit
 
 See [Runtime Ownership Map v1.0](./OWNERSHIP-MAP.md) for the observed current owners, compatibility overrides, script order and unresolved architecture risks. The rulebook remains the gameplay authority.
+
+## Sprite animation core
+
+`sprite-animation.js` owns atlas loading, frame selection, duration, loop and handoff playback, and CanvasTexture lifetime. The data registry at `data/animation-registry.json` maps stable species IDs to their approved suites in `../assets/spritesheets/`. The battle coordinator requests visual cues only after accepted actions; animation does not determine damage, capture, rewards or turn progression. Static portraits remain in all collection/Dex screens and support unregistered sprites, failed asset loads and reduced-motion users. The rest/idle/sit/sleep and switch-out clips are registered for future choreography; no new screen or turn timing is imposed. The PWA caches the registry, module, and all referenced gameplay atlases.
+
+To add a species, register its reviewed atlas manifest and update the service worker asset list and tests. Run `node --test tests/three-battle-runtime.test.mjs tests/leo-visual-references.test.mjs tests/sprite-animation.test.mjs` before release. Browser appearance, mobile performance and full offline installation require live playtesting.

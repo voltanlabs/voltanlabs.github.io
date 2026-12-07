@@ -22,11 +22,16 @@ test('approved Leo references are the exact live portraits',()=>{
     assert.ok(read('three-battle/sw.js').toString().includes('./data/sprites/'+r.gameSprite.split('/').pop()));
   }
 });
-test('reviewed V5 atlas matches its declared layout and timing',()=>{
-  const a=manifest.animation, m=json(a.manifest);
-  assert.equal(a.status,'reviewed-not-runtime-bound');
-  assert.deepEqual(dimensions(read(a.characterAtlas)),[m.columns*m.cellWidth,m.rows*m.cellHeight]);
-  assert.deepEqual(dimensions(read(a.effectsAtlas)),[m.columns*m.cellWidth,m.rows*m.cellHeight]);
+test('all registered Leo atlases match layout and timing and are cached',()=>{
+  const registry=json(manifest.animationRegistry);
+  assert.deepEqual(Object.keys(registry.species),['leovolt','leothor','leozues']);
+  const sw=read('three-battle/sw.js').toString();
+  for(const [id,a] of Object.entries(registry.species)){
+  const m=json(a.manifest.replace(/^\.\.\//,'')),folder=a.manifest.slice(0,a.manifest.lastIndexOf('/')+1);
+  assert.equal(m.sprite,id);
+  for(const file of [a.manifest,folder+m.atlas,folder+m.effectsAtlas])assert.ok(sw.includes(file),file);
+  assert.deepEqual(dimensions(read((folder+m.atlas).replace(/^\.\.\//,''))),[m.columns*m.cellWidth,m.rows*m.cellHeight]);
+  assert.deepEqual(dimensions(read((folder+m.effectsAtlas).replace(/^\.\.\//,''))),[m.columns*m.cellWidth,m.rows*m.cellHeight]);
   assert.deepEqual(m.origin,{x:128,y:231});
   assert.equal(m.facing,'left');
   const clips=Object.values(m.animations);
@@ -40,5 +45,6 @@ test('reviewed V5 atlas matches its declared layout and timing',()=>{
     assert.ok(c.durationsMs.every(ms=>Number.isFinite(ms)&&ms>0));
     assert.ok(c.events.every(e=>Number.isInteger(e.frame)&&e.frame>=0&&e.frame<c.frameCount));
     assert.ok(c.onComplete===null||m.animations[c.onComplete]);
+  }
   }
 });

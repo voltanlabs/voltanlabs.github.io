@@ -40,14 +40,5 @@
       "tailBoltStages": 3
     }
   ],
-  "animation": {
-    "speciesId": "leovolt",
-    "status": "reviewed-not-runtime-bound",
-    "revision": "V5",
-    "manifest": "/assets/spritesheets/leovolt-gameplay/Leovolt_Gameplay_Atlas.json",
-    "characterAtlas": "/assets/spritesheets/leovolt-gameplay/Leovolt_Gameplay_Atlas.png",
-    "effectsAtlas": "/assets/spritesheets/leovolt-gameplay/Leovolt_Gameplay_FX.png",
-    "clipCount": 21,
-    "frameCount": 115
-  }
+  "animationRegistry": "/three-battle/data/animation-registry.json"
 }

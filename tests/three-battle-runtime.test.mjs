@@ -887,7 +887,7 @@ test('Download prompt never spends before its animation, blocks stale callbacks,
  }});
  modal.querySelector=()=>element();
  Object.assign(elements,{captureModal:modal,battleOutcome:element(),arenaView:element()});
- Object.assign(context,{$:id=>elements[id],document:{},render(){},setTimeout:fn=>timers.push(fn),showRewardScreen:kind=>shown.push(kind),showEscapeScreen:()=>shown.push('escape'),returnToScanner:()=>owner.cancel(state),canonicalEnemyTurn:()=>shown.push('enemy'),battleTurnDelay:()=>1});
+ Object.assign(context,{visual(){},$:id=>elements[id],document:{},render(){},setTimeout:fn=>timers.push(fn),showRewardScreen:kind=>shown.push(kind),showEscapeScreen:()=>shown.push('escape'),returnToScanner:()=>owner.cancel(state),canonicalEnemyTurn:()=>shown.push('enemy'),battleTurnDelay:()=>1});
  context.window.DataByteScreen={closeAuxiliary(){}};
  const main=read(resolve(root,'main.js'));vm.runInContext(main.slice(main.indexOf('function showOutcome()'),main.indexOf('function beginScan()')),context);
  assert.equal(vm.runInContext('showOutcome()',context).ok,true);
@@ -1014,7 +1014,7 @@ test('battle outcomes are exclusive; forced replacement and optional victory Dow
 test('canonical player moves and battle items share a lock; lethal hits settle before a conflicting status tick',()=>{
  const {api,context}=statusFixture(),{state,tx,timers}=battleTurnFixture(),calls={damage:0,spend:0,tick:0,victory:0,enemy:0};
  const creatures={player:{uid:'p',name:'Player',hp:30,maxHp:100,stats:{}},enemy:{name:'Enemy',hp:100,maxHp:100,stats:{}}};
- Object.assign(context,{state,creatures,Status:api,render(){},battleTurnDelay:()=>1,playerMoveAccuracy:()=>100,playerDamage:()=>{calls.damage++;return 10},playerAttackMultiplier:()=>1,enemyIncomingMultiplier:()=>1,battleFeedback:()=> 'Hit',applyMoveEffects(){},persistPlayerHp(){},
+ Object.assign(context,{visual(){},moveAnimation:()=>'claw-swipe',state,creatures,Status:api,render(){},battleTurnDelay:()=>1,playerMoveAccuracy:()=>100,playerDamage:()=>{calls.damage++;return 10},playerAttackMultiplier:()=>1,enemyIncomingMultiplier:()=>1,battleFeedback:()=> 'Hit',applyMoveEffects(){},persistPlayerHp(){},
   battleEnemyFainted:()=>{assert.equal(tx.finish('victory'),true);calls.victory++},tickTurnEnd:()=>{calls.tick++;return {defeated:false}},canonicalEnemyTurn:token=>{calls.enemy++;tx.release(token)},showBattleResult(){}});
  context.window.DataByteDownload={addPressure(){}};context.window.DataByteInventory={use:()=>{calls.spend++;return true}};
  const src=read(resolve(root,'main.js'));
@@ -1056,7 +1056,7 @@ test('enemy response resolves only the accepted token, with misses, lethal damag
  const creatures={player:{name:'Lead',hp:100,stats:{}},enemy:{id:'wild',name:'Wild',hp:100,stats:{}}};
  let accuracy=1,roll=.9,hitDamage=30;
  context.Math.random=()=>roll;
- Object.assign(context,{state,creatures,Status:api,render(){},runTurn:(token,fn)=>fn(),enemyProfile:()=>({move:'Strike',min:10,max:10,status:'shock',glitch:0,drain:5}),mapMove:x=>x,chooseEnemyMove:()=>({name:'Strike',power:10}),resolveMoves:()=>[],enemyMoveAccuracy:()=>accuracy,enemyDamage:()=>{calls.damage++;return hitDamage},playerIncomingMultiplier:()=>1,enemyAttackMultiplier:()=>1,battleFeedback:()=> 'Strike',applyMoveEffects(){},persistPlayerHp:()=>calls.save++,tickTurnEnd:()=>{calls.ticks++;return {defeated:false}},battlePlayerFainted:()=>{calls.defeat++;tx.finish('defeat')},showEscapeScreen:()=>calls.escape++});
+ Object.assign(context,{visual(){},moveAnimation:()=>'claw-swipe',state,creatures,Status:api,render(){},runTurn:(token,fn)=>fn(),enemyProfile:()=>({move:'Strike',min:10,max:10,status:'shock',glitch:0,drain:5}),mapMove:x=>x,chooseEnemyMove:()=>({name:'Strike',power:10}),resolveMoves:()=>[],enemyMoveAccuracy:()=>accuracy,enemyDamage:()=>{calls.damage++;return hitDamage},playerIncomingMultiplier:()=>1,enemyAttackMultiplier:()=>1,battleFeedback:()=> 'Strike',applyMoveEffects(){},persistPlayerHp:()=>calls.save++,tickTurnEnd:()=>{calls.ticks++;return {defeated:false}},battlePlayerFainted:()=>{calls.defeat++;tx.finish('defeat')},showEscapeScreen:()=>calls.escape++});
  const src=read(resolve(root,'main.js'));vm.runInContext(src.slice(src.indexOf('function canonicalEnemyTurn('),src.indexOf('function canonicalBattleAct(')),context);
  context.token=tx.begin('move');vm.runInContext('canonicalEnemyTurn(token);canonicalEnemyTurn(token)',context);
  assert.equal(calls.damage,0);assert.equal(calls.ticks,1);assert.equal(state.busy,false);assert.equal(state.stability,98);
