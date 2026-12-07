@@ -38,7 +38,7 @@ Production entry: `three-battle/index.html`. The original v4 runtime is a separa
 | Download chance, eligibility, pressure and transaction | capture-control.js / DataByteDownload | encounter-bound one-use attempt; calls session.spendCoin, instance-storage.capture and battle-rewards.settle once; no wrapper |
 | Currency and containers | session.js / coins, spendCoin, addCoins, bytecoins, addBytecoins, buyDataByteCoin | sole balance owner; scanner-only purchases; Download controls spending |
 | Species data | data/runtime-data.js + roster-loader.js + data/species.json | catalog metadata wins; bundled sprite/color retained; V28 reconciliation script owns authored metadata projection; Phase 6.3 battleStats are authored in the production catalog |
-| Move data | data/moves.json, authored-moves.js, move-catalog.js | measured precedence: Signal Strike, specific catalog assignments, authored runtime assignments, primary Configuration pool, generic fallback, first four unique names; learnVersion not enforced |
+| Move data | data/moves.json, authored-moves.js, move-catalog.js | measured precedence: Signal Strike, specific catalog assignments, authored runtime assignments, eligible Configuration pool, first four unique names; learnVersion enforced |
 | Species gameplay coverage | ../studio/tools/audit-species-gameplay.mjs → ../studio/databytesprites/species-gameplay-audit.json | deterministic read-only measurement of selected production data owners; not a second gameplay catalog or live battle certification |
 | Configuration chart | studio/databytesprites/type-chart.json; data/type-chart.generated.js | documented source and offline fallback |
 | Public Dex | ../assets/public-dex.js | separate read-only consumer of species.json; compare effective game sprites |
@@ -59,7 +59,7 @@ Production entry: `three-battle/index.html`. The original v4 runtime is a separa
 1. `data/runtime-data.js` (classic)
 2. `status-effects.js?v=status-owner-1` (classic)
 3. `authored-moves.js?v=authored-family-moves-1` (classic)
-4. `move-catalog.js?v=v28-move-fallback-1` (classic)
+4. `move-catalog.js?v=move-details-1` (classic)
 5. `roster-loader.js?v=v28-species-stats-1` (classic)
 6. `session.js?v=economy-1` (classic)
 7. `species-progression.js?v=version-stage-1` (classic)
@@ -74,7 +74,7 @@ Production entry: `three-battle/index.html`. The original v4 runtime is a separa
 16. `battle-levels.js?v=encounter-owner-1` (classic)
 17. `battle-rewards.js?v=economy-1` (classic)
 18. `missions.js?v=profile-missions-1` (classic)
-19. `main.js?v=economy-1` (module)
+19. `main.js?v=move-details-1` (module)
 20. `move-info.js?v=long-press-info-3` (classic)
 21. `recovery.js?v=signal-reboot-3` (classic)
 22. `encounter.js?v=screen-owner-1` (classic)
@@ -102,3 +102,6 @@ Retain one owner per responsibility, separate presentation and calculations, avo
 
 
 Advanced Bytes: slots-ui.js renders the exact owned UID’s read-only byteProgress and spriteProgress from the existing instance/session owners, plus evolutionPreview eligibility. No new progression storage or mutation path.
+
+
+Move details: main.js renders one command deck using catalog descriptions and status-effects.js definitions; mobile uses the same visible text and long-press details. No attack balance change.
