@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "family": "leo-family",
+  "alignment": "Pristine",
+  "configuration": "Voltricity",
+  "canvas": {
+    "width": 1024,
+    "height": 1024,
+    "format": "RGBA PNG",
+    "maxArtworkExtent": 896,
+    "groundBaselineY": 960,
+    "horizontalAlignment": "center"
+  },
+  "references": [
+    {
+      "speciesId": "leovolt",
+      "displayName": "Leovolt",
+      "reference": "/three-battle/data/sprites/leovolt.png",
+      "gameSprite": "/three-battle/data/sprites/leovolt.png",
+      "sha256": "a1452bd40efc71734dde8ff433f360630511d74e7e7130f1b50f830435388b3c",
+      "status": "approved",
+      "tailBoltStages": 1
+    },
+    {
+      "speciesId": "leothor",
+      "displayName": "Leothor",
+      "reference": "/three-battle/data/sprites/leothor.png",
+      "gameSprite": "/three-battle/data/sprites/leothor.png",
+      "sha256": "b600e31b47bee20fcf84a23860faab3ee220789cfc50d104174436dffeacc2a6",
+      "status": "approved",
+      "tailBoltStages": 2
+    },
+    {
+      "speciesId": "leozues",
+      "displayName": "Leozeus",
+      "reference": "/three-battle/data/sprites/leozues.png",
+      "gameSprite": "/three-battle/data/sprites/leozues.png",
+      "sha256": "e3c63b855c07375577f24a5d5836456442ff2154b3b303e6217ae422090b4ecc",
+      "status": "approved",
+      "tailBoltStages": 3
+    }
+  ],
+  "animation": {
+    "speciesId": "leovolt",
+    "status": "reviewed-not-runtime-bound",
+    "revision": "V5",
+    "manifest": "/assets/spritesheets/leovolt-gameplay/Leovolt_Gameplay_Atlas.json",
+    "characterAtlas": "/assets/spritesheets/leovolt-gameplay/Leovolt_Gameplay_Atlas.png",
+    "effectsAtlas": "/assets/spritesheets/leovolt-gameplay/Leovolt_Gameplay_FX.png",
+    "clipCount": 21,
+    "frameCount": 115
+  }
+}
