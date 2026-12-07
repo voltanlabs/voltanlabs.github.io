@@ -37,8 +37,9 @@
   function use(id = 'patch') { const next = read(); if (!Object.hasOwn(defaults,id) || !next[id]) return false; next[id] -= 1; save(next, true); return true; }
   function render() {
     const list = document.getElementById('itemsList'); if (!list) return;
-    const coins = window.DataByteSession?.coins?.() ?? 0;
-    list.innerHTML = `<div class="coin-balance"><span><strong>DATABYTECOINS</strong><small>Capture currency</small></span><b>◈ ${coins}</b></div>` + [['patch', 'REPAIR PATCH', 'Restore 25 HP'], ['boost', 'SIGNAL BOOST', 'Increase capture pressure'], ['repair', 'REPAIR PULSE', 'Restore 35 HP']].map(([id, name, copy]) => `<button class="ghost" data-item-id="${id}"><span><strong>${name}</strong><small>${copy}</small></span><b>×${count(id)}</b></button>`).join('');
+    const session = window.DataByteSession, coins = session?.coins?.() ?? 0, bytecoins = session?.bytecoins?.() ?? 0, price = session?.containerPrice;
+    list.innerHTML = `<div class="coin-balance"><span><strong>DATABYTECOINS</strong><small>Download containers</small></span><b>◈ ${coins}</b></div><div class="coin-balance"><span><strong>BYTECOINS</strong><small>Battle currency</small></span><b>${bytecoins}</b></div><button class="ghost" data-buy-container type="button" ${bytecoins<price||window.DataByteScreen?.current()!=='scanner'?'disabled':''}>BUY DATABYTECOIN · ${price} BYTECOINS</button>` + [['patch', 'REPAIR PATCH', 'Restore 25 HP'], ['boost', 'SIGNAL BOOST', 'Increase capture pressure'], ['repair', 'REPAIR PULSE', 'Restore 35 HP']].map(([id, name, copy]) => `<button class="ghost" data-item-id="${id}"><span><strong>${name}</strong><small>${copy}</small></span><b>×${count(id)}</b></button>`).join('');
+    const buy=list.querySelector('[data-buy-container]');if(buy)buy.onclick=()=>{session.buyDataByteCoin();render()};
     for (const rule of materials()) {
       if (!materialRule(rule.materialId)) continue;
       const line = document.createElement('p');
@@ -50,7 +51,7 @@
   }
   function install() { if (document.getElementById('itemsList')) render(); }
   window.DataByteInventory = { read, count, add, use, render, replace, awardMaterial, prepareMaterialConsumption };
-  install(); window.addEventListener('DOMContentLoaded', install); window.addEventListener('databyte:progression-updated', render); window.addEventListener('databyte:coins-updated', render); window.addEventListener('databyte:dex-updated', render); window.addEventListener('databyte:mission-rewarded', render); window.addEventListener('databyte:inventory-updated', render);
+  install(); window.addEventListener('DOMContentLoaded', install); window.addEventListener('databyte:progression-updated', render); window.addEventListener('databyte:coins-updated', render); window.addEventListener('databyte:currency-updated', render); window.addEventListener('databyte:dex-updated', render); window.addEventListener('databyte:mission-rewarded', render); window.addEventListener('databyte:inventory-updated', render);
 })();
 (function(){
   function closePicker(){document.getElementById('healPicker')?.remove()}

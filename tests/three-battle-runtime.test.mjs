@@ -55,11 +55,11 @@ test('service worker precaches exact HTML entry and roster request URLs',()=>{
  assert.ok(pwa.includes('./sw.js?v=release-'+release));
 });
 test('victory and capture rewards settle once and target the original active UID and source',()=>{
- const calls={xp:0,coins:0,items:0,instance:[]};let active='second';
+ const calls={xp:0,coins:0,bytecoins:0,items:0,instance:[]};let active='second';
  const window={DataByteSession:{party:()=>[{id:'same',uid:'first'},{id:'same',uid:'second'}],starter:()=>active,
   addSpriteBytes:(id,xp,source)=>{calls.instance.push([id,xp,source]);return {ok:true,awardedOrigins:{Acoustic:xp},awardedUnknown:0}},
-  addCoins:n=>calls.coins+=n},DataByteProgression:{addXp:n=>calls.xp+=n},DataByteInventory:{add:()=>calls.items++},dispatchEvent(){}};
- vm.runInNewContext(read(resolve(root,'battle-rewards.js')),{window,CustomEvent:class{}});
+  addCoins:n=>calls.coins+=n,addBytecoins:n=>calls.bytecoins+=n},DataByteProgression:{addXp:n=>calls.xp+=n},DataByteInventory:{add:()=>calls.items++},dispatchEvent(){}};
+ vm.runInNewContext(read(resolve(root,'battle-rewards.js')),{window,Math:Object.assign(Object.create(Math),{random:()=>0.05}),CustomEvent:class{}});
  const api=window.DataByteBattleRewards,state={enemy:{id:'crowupt',level:10,rarity:'Rare'},outcome:'victory'};
  assert.equal(api.summary(state),null);const v=api.settleVictory(state);api.settleVictory(state);assert.equal(api.summary(state).xp,v.xp);
  assert.equal(v.xp,45);
@@ -68,7 +68,7 @@ test('victory and capture rewards settle once and target the original active UID
  assert.equal(api.settle({enemy:{id:'crowupt'},captureSucceeded:false},'captured'),null);
  active='first';state.enemy={id:'leovolt',level:90};state.captureSucceeded=true;
  const c=api.settleCaptureBonus(state);api.settleCaptureBonus(state);
- assert.equal(calls.coins,1);assert.equal(calls.items,1);
+ assert.equal(calls.coins,1);assert.equal(calls.bytecoins,22);assert.equal(calls.items,1);
  assert.equal(c.xp,Math.max(5,Math.round(v.xp*.25)));
  assert.equal(calls.xp,v.xp+c.xp);
  assert.deepEqual(calls.instance,[['second',v.xp,'crowupt'],['second',c.xp,'crowupt']]);
@@ -862,14 +862,14 @@ test('version-one save round trip restores profile, inventory, instance identity
  const first=upgradeRuntime(live),s=first.window.DataByteSession;
  vm.runInContext(read(resolve(root,'inventory.js')),first.context); 
  const source=live[0],a=s.refreshInstance({...source,uid:'save-a',xp:100,captureHp:80,hp:15}),b=s.refreshInstance({...source,uid:'save-b',xp:50,captureHp:80,hp:0});
- const payload={version:1,party:[a,b],slots:[a,null,b,null,null],repository:[],starter:a.uid,seen:[source.id],dex:[{id:source.id,captured:true}],coins:7,mission:{survey:3,rewarded:true},xp:123,itemsUsed:8,inventory:{patch:9}};
+ const payload={version:1,party:[a,b],slots:[a,null,b,null,null],repository:[],starter:a.uid,seen:[source.id],dex:[{id:source.id,captured:true}],coins:7,bytecoins:31,mission:{survey:3,rewarded:true},xp:123,itemsUsed:8,inventory:{patch:9}};
  assert.equal(s.importSave(payload).ok,true);
  const save=s.exportSave();
  const second=upgradeRuntime(live),t=second.window.DataByteSession;
  vm.runInContext(read(resolve(root,'inventory.js')),second.context);
  assert.equal(t.importSave(JSON.stringify(save)).ok,true);
  const restored=t.exportSave();
- for(const key of ['party','slots','repository','starter','seen','dex','coins','mission','xp','itemsUsed','inventory'])assert.equal(JSON.stringify(restored[key]),JSON.stringify(save[key]),key);
+ for(const key of ['party','slots','repository','starter','seen','dex','coins','bytecoins','mission','xp','itemsUsed','inventory'])assert.equal(JSON.stringify(restored[key]),JSON.stringify(save[key]),key);
  assert.equal(restored.slots[1],null);assert.equal(restored.slots[2].hp,0);
  for(const bad of [{...save,version:99},{...save,coins:-1},{...save,repository:[a]},{...save,party:[{id:'unknown'}]}])assert.equal(t.importSave(bad).ok,false);
  assert.equal(JSON.stringify(t.exportSave().party),JSON.stringify(restored.party));assert.equal(t.coins(),7);
@@ -1171,4 +1171,39 @@ test('encounter and starter delegate route changes; retired observer and stale s
  assert.match(main,/DataByteScreen\.show\('discovery'\)/);assert.match(main,/DataByteScreen\.show\('battle'\)/);
  assert.match(switchUi,/activeModal !== modal/);assert.match(switchUi,/if \(activeModal \|\|/);assert.match(main,/function showBattleResult[^]*?DataByteScreen\.closeAuxiliary/);
  assert.ok(entries.findIndex(x=>x.startsWith('./os-nav.js'))<entries.findIndex(x=>x.startsWith('./starter.js')));
+});
+
+
+test('fresh wallet, scanner purchase, exact price and zero balances are independent',()=>{
+ const {window}=upgradeRuntime(JSON.parse(read(resolve(root,'data/species.json'))).species),s=window.DataByteSession;
+ assert.equal(s.coins(),3);assert.equal(s.bytecoins(),0);
+ assert.equal(s.buyDataByteCoin(),false);
+ assert.equal(s.addBytecoins(25),25);
+ window.DataByteScreen={current:()=> 'battle'};
+ assert.equal(s.buyDataByteCoin(),false);
+ window.DataByteScreen={current:()=> 'scanner'};
+ assert.equal(s.buyDataByteCoin(),true);
+ assert.equal(s.coins(),4);assert.equal(s.bytecoins(),0);
+ assert.equal(s.buyDataByteCoin(),false);
+ for(let i=0;i<4;i++)assert.equal(s.spendCoin(),true);
+ assert.equal(s.coins(),0);assert.equal(s.spendCoin(),false);
+ assert.equal(s.addCoins(0.5),false);assert.equal(s.addBytecoins(-1),false);
+ assert.equal(s.resetSave(),true);assert.equal(s.coins(),3);assert.equal(s.bytecoins(),0);
+});
+test('victory currency and optional container are independent of direct Download and settled once',()=>{
+ const {window,context}=upgradeRuntime(JSON.parse(read(resolve(root,'data/species.json'))).species),s=window.DataByteSession;
+ vm.runInContext(read(resolve(root,'battle-rewards.js')),context);
+ const r=window.DataByteBattleRewards, enemy={id:'leovolt',level:1};
+ vm.runInContext('Math.random=()=>0.1',context);
+ const v={enemy,outcome:'victory'};
+ assert.equal(r.settleVictory(v).coins,0);assert.equal(r.settleVictory(v).bytecoins,10);
+ assert.equal(s.bytecoins(),10);assert.equal(s.coins(),3);
+ vm.runInContext('Math.random=()=>0.099999',context);
+ const bonus={enemy,outcome:'victory'};
+ assert.equal(r.settleVictory(bonus).coins,1);assert.equal(s.coins(),4);
+ assert.equal(s.spendCoin(),true);bonus.captureSucceeded=true;
+ assert.equal(r.settle(bonus,'captured').coins,1);assert.equal(s.coins(),3);
+ const direct={enemy,captureSucceeded:true};
+ assert.equal(s.spendCoin(),true);assert.equal(r.settle(direct,'captured').coins,0);
+ assert.equal(r.summary(direct,'captured').bytecoins,0);assert.equal(s.coins(),2);assert.equal(s.bytecoins(),20);
 });

@@ -6,7 +6,7 @@
     const name = reward.sourceName || document.getElementById('enemyName')?.textContent?.trim() || 'Unknown Signal';
     const captured = /captured/i.test(text), bonus = /capture bonus/i.test(text), coins = Number(reward.coins ?? 0), item = reward.item || '';
     const xp = Number.isFinite(Number(xpOverride)) ? Number(xpOverride) : (window.DataByteBattleRewards?.xpForEnemy?.(window.DataByteBattle?.getState?.(), captured ? 'captured' : 'defeat') ?? (captured ? 50 : 25));
-    const entry = { name, result: bonus ? 'Capture Bonus' : (captured ? 'Captured' : 'Victory'), xp, coins, item, at: new Date().toISOString() };
+    const entry = { name, result: bonus ? 'Capture Bonus' : (captured ? 'Captured' : 'Victory'), xp, coins, bytecoins: Number(reward.bytecoins ?? 0), item, at: new Date().toISOString() };
     if (Object.hasOwn(reward, 'spriteBytes')) Object.assign(entry, { sourceSpeciesId: reward.sourceSpeciesId, lead: reward.lead,
       leadName: reward.leadName, spriteBytes: reward.spriteBytes, byteOrigins: reward.byteOrigins, unknownBytes: reward.unknownBytes,
       byteAwardReason: reward.byteAwardReason });
@@ -29,7 +29,8 @@
         if (item.unknownBytes > 0) origins.push(`${item.unknownBytes} unknown origin`);
         copy += ` · +${item.spriteBytes} Bytes${item.leadName?` to ${item.leadName}`:''}${origins.length?` (${origins.join(' / ')})`:''}`;
       }
-      if (item.coins) copy += ` · +${item.coins} Coin`;
+      if (item.bytecoins) copy += ` · +${item.bytecoins} Bytecoins`;
+      if (item.coins) copy += ` · +${item.coins} DataByteCoin`;
       if (item.item) copy += ` · ${item.item}`;
       if (item.material) copy += ` · ${item.material.name} ×${item.material.quantity}`;
       line.appendChild(document.createTextNode(copy)); host.appendChild(line);
