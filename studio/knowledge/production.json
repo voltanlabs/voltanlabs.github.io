@@ -1,7 +1,7 @@
 {
-  "schemaVersion": "3.1.3",
+  "schemaVersion": "3.1.4",
   "description": "Production knowledge registry; historical v4 validation remains separately scoped.",
-  "baseline": "586056ba03ece10509139dc7c088f44625cbfd42",
+  "baseline": "1a14ff8ffb0548a5de675bdf282984ecb2b70cdd",
   "modules": [
     {
       "id": "dashboard",
@@ -31,11 +31,14 @@
       "id": "runtime-visualizer",
       "name": "Runtime Visualizer",
       "category": "Studio Operations",
-      "status": "legacy-review",
+      "status": "production-static-and-legacy-review",
       "entry": "/studio/runtime/",
       "keywords": [
         "historical v4",
-        "reconciliation"
+        "reconciliation",
+        "production source graph",
+        "animation assets",
+        "gameplay source contracts"
       ]
     },
     {
@@ -47,7 +50,13 @@
       "keywords": [
         "Data Discovery",
         "Three.js",
-        "83 catalog entries"
+        "83 catalog entries",
+        "Bytecoins",
+        "DataByteCoins",
+        "Advanced Bytes",
+        "Configuration Bytes",
+        "sprite animation",
+        "Version Upgrade"
       ]
     },
     {
@@ -386,6 +395,69 @@
       "path": "/studio/databytesprites/version-upgrade-audit.json",
       "collection": "file",
       "status": "current"
+    },
+    {
+      "id": "production-wallet",
+      "recordType": "documentation",
+      "name": "Bytecoins and DataByteCoins wallet",
+      "path": "/three-battle/session.js",
+      "collection": "file",
+      "status": "current",
+      "description": "Canonical currency and container balance owner; scanner purchases and save profile boundary."
+    },
+    {
+      "id": "production-rewards",
+      "recordType": "documentation",
+      "name": "Battle reward settlement",
+      "path": "/three-battle/battle-rewards.js",
+      "collection": "file",
+      "status": "current",
+      "description": "Canonical battle settlement and attributed Bytes rewards."
+    },
+    {
+      "id": "production-advanced-bytes",
+      "recordType": "documentation",
+      "name": "Advanced Bytes",
+      "path": "/three-battle/slots-ui.js",
+      "collection": "file",
+      "status": "current",
+      "description": "Exact UID progression ledger presentation and responsive viewport."
+    },
+    {
+      "id": "production-byte-owner",
+      "recordType": "documentation",
+      "name": "Configuration Bytes and instance persistence",
+      "path": "/three-battle/instance-storage.js",
+      "collection": "file",
+      "status": "current",
+      "description": "Canonical individual Bytes, origins, UID and storage owner."
+    },
+    {
+      "id": "production-animation-registry",
+      "recordType": "documentation",
+      "name": "Sprite animation registry",
+      "path": "/three-battle/data/animation-registry.json",
+      "collection": "file",
+      "status": "current",
+      "description": "Canonical registered species animation manifest references."
+    },
+    {
+      "id": "production-animation-player",
+      "recordType": "documentation",
+      "name": "Sprite animation playback",
+      "path": "/three-battle/sprite-animation.js",
+      "collection": "file",
+      "status": "current",
+      "description": "Presentation-only atlas playback and static fallback."
+    },
+    {
+      "id": "production-regression",
+      "recordType": "documentation",
+      "name": "Runtime regression tests",
+      "path": "/tests/three-battle-runtime.test.mjs",
+      "collection": "file",
+      "status": "current",
+      "description": "Behavioral fixtures and static source contracts; not live gameplay certification."
     }
   ],
   "repositoryOnlySources": [
