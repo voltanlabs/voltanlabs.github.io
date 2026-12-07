@@ -512,7 +512,7 @@
       if (!window.VoltanProductionRuntime) throw new Error("Production inspector unavailable");
       const graph = await window.VoltanProductionRuntime.inspect();
       const unchecked = graph.nodes.filter(n=>n.status!=="reachable").length;
-      report.productionSource = {...graph,status:graph.failures.length||graph.duplicateEntries.length?"failed":!graph.entries.length||unchecked?"incomplete":"passed",reachableCount:graph.nodes.filter(n=>n.status==="reachable").length};
+      report.productionSource = {...graph,status:graph.failures.length||graph.duplicateEntries.length||graph.animationAssets?.status==="failed"||graph.systems?.some(s=>s.status==="review-required")?"failed":!graph.entries.length||unchecked?"incomplete":"passed",reachableCount:graph.nodes.filter(n=>n.status==="reachable").length};
     } catch(error) {
       report.productionSource = {status:"unavailable",error:String(error),executionVerified:false};
     }
