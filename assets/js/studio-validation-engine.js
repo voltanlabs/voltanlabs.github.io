@@ -4,7 +4,7 @@
 (function () {
   const SOURCE_REGISTRY = "/studio/diagnostics/sources.json";
   const RULES_MANIFEST = "/studio/validation/rules.json";
-  const ENGINE_VERSION = "1.14.0";
+  const ENGINE_VERSION = "1.15.0";
   let latestReport = null;
 
   function asArray(value) { return Array.isArray(value) ? value : []; }
@@ -302,6 +302,19 @@
     });
   }
 
+  function reconcileProductionImports(edges, graph, inventory) {
+    if (!Array.isArray(graph?.edges) || !Array.isArray(graph?.nodes) || !Array.isArray(inventory)) return edges;
+    const paths = new Map(inventory.map(row=>[row.id,row.path]));
+    const reachable = new Set(graph.nodes.filter(n=>n.status==="reachable").map(n=>n.url));
+    const localPath = value => {const u=new URL(value,location.origin);return u.origin===location.origin?u.pathname:null;};
+    const observed = new Set(graph.edges.filter(e=>reachable.has(e.from)&&reachable.has(e.to)).map(e=>JSON.stringify([localPath(e.from),localPath(e.to)])));
+    return edges.map(edge=>{
+      if(edge.status!=="permitted-unverified" || edge.sourcePath!=="/studio/databytesprites/source-files.production.json" || !paths.has(edge.from))return edge;
+      if(!observed.has(JSON.stringify([paths.get(edge.from),edge.target])))return edge;
+      return {...edge,status:"verified-file",targetPath:edge.target,verification:{status:"verified-file",reason:"production-static-import",executionVerified:false}};
+    });
+  }
+
   async function verifyDependencyFiles(edges, request = fetch) {
     const targets = [...new Set(edges.filter(e => e.status === "permitted-unverified" && /^\/(?!\/)[A-Za-z0-9_./-]+\.(json|png)$/i.test(e.target) && !e.target.split("/").includes("..")).map(e => e.target))];
     const evidence = new Map();
@@ -463,7 +476,17 @@
     const sources = await Promise.all(asArray(sourceRegistry.sources).filter(source => source.verification !== "git-history-only" && source.scope !== "historical-review").map(loadSource));
     const loaded = sources.filter((source) => source.ok && source.data);
     const model = buildRepositoryModel(loaded, rules);
-    const dependencyExplorer = await verifyDependencyFiles(buildDependencyExplorer(model));
+    let productionSource;
+    try {
+      if (!window.VoltanProductionRuntime) throw new Error("Production inspector unavailable");
+      const graph = await window.VoltanProductionRuntime.inspect();
+      const unchecked = graph.nodes.filter(n=>n.status!=="reachable").length;
+      productionSource = {...graph,status:graph.failures.length||graph.duplicateEntries.length||graph.animationAssets?.status==="failed"||graph.systems?.some(s=>s.status==="review-required")?"failed":!graph.entries.length||unchecked?"incomplete":"passed",reachableCount:graph.nodes.filter(n=>n.status==="reachable").length};
+    } catch(error) {
+      productionSource = {status:"unavailable",error:String(error),executionVerified:false};
+    }
+
+    const dependencyExplorer = reconcileProductionImports(await verifyDependencyFiles(buildDependencyExplorer(model)), productionSource, loaded.find(s=>s.id==="production-source-files")?.data?.sourceFiles);
     const fileFindings = [...new Map(dependencyExplorer.filter(e=>e.verification && e.status === "unresolved").map(e=>[e.target,e])).values()].map(e=>finding("warning","cross-index-references",`File reference failed verification: ${e.target}`,{target:e.target,path:e.sourcePath,verification:e.verification}));
     const findings = dedupeFindings([...fileFindings, ...validateAvailability(sources), ...validateSchema(loaded), ...validateDocumentationDrift(sources, rules), ...validateRequiredFields(loaded, rules), ...validateDuplicateIds(model), ...validateReferences(model), ...validateMechanicsGraph(loaded), ...validateRuntime(loaded), ...validateOrphans(loaded, model)]);
     const coverage = buildKnowledgeCoverage(loaded, model);
@@ -508,14 +531,7 @@
     renderSummary(latestReport);
     renderSources(latestReport);
     const report = latestReport;
-    try {
-      if (!window.VoltanProductionRuntime) throw new Error("Production inspector unavailable");
-      const graph = await window.VoltanProductionRuntime.inspect();
-      const unchecked = graph.nodes.filter(n=>n.status!=="reachable").length;
-      report.productionSource = {...graph,status:graph.failures.length||graph.duplicateEntries.length||graph.animationAssets?.status==="failed"||graph.systems?.some(s=>s.status==="review-required")?"failed":!graph.entries.length||unchecked?"incomplete":"passed",reachableCount:graph.nodes.filter(n=>n.status==="reachable").length};
-    } catch(error) {
-      report.productionSource = {status:"unavailable",error:String(error),executionVerified:false};
-    }
+    report.productionSource = productionSource;
     const inventory = loaded.find(s=>s.id==="production-source-files");
     report.productionCoverage = measureProductionCoverage(report.productionSource, inventory?.data?.sourceFiles);
     const panel=document.getElementById("productionValidationStatus");
