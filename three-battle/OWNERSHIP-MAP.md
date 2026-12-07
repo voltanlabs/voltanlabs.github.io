@@ -1,7 +1,7 @@
 # Three.js Runtime Ownership Map v1.0
 
 Status: storage, Download, status, battle lifecycle, encounter and primary screen ownership consolidated from the Phase 6.3 baseline; other responsibilities remain an observed audit, not a certification of architectural compliance.
-Audited source: 7b380b2e8361495d7fc59892a6f6aee45647355e
+Audited source: d64acf818dfc328d26a6e6070848d688ba672cd8
 Gameplay authority: [THREE-BATTLE-RULEBOOK.md](./THREE-BATTLE-RULEBOOK.md).
 Production entry: `three-battle/index.html`. The original v4 runtime is a separate historical architecture. Preserve its documentation and save namespace.
 
@@ -42,7 +42,7 @@ Production entry: `three-battle/index.html`. The original v4 runtime is a separa
 | Species gameplay coverage | ../studio/tools/audit-species-gameplay.mjs → ../studio/databytesprites/species-gameplay-audit.json | deterministic read-only measurement of selected production data owners; not a second gameplay catalog or live battle certification |
 | Configuration chart | studio/databytesprites/type-chart.json; data/type-chart.generated.js | documented source and offline fallback |
 | Public Dex | ../assets/public-dex.js | separate read-only consumer of species.json; compare effective game sprites |
-| Offline deployment | pwa.js, sw.js, manifest.json | release 106 / PWA 0.1.26; exact HTML and roster request precache URL regression coverage; live offline upgrade not yet verified |
+| Offline deployment | pwa.js, sw.js, manifest.json | release 111 / PWA 0.1.31; exact HTML and roster request precache URL regression coverage; live offline upgrade not yet verified |
 
 ## Confirmed architecture risks
 
@@ -58,7 +58,7 @@ Production entry: `three-battle/index.html`. The original v4 runtime is a separa
 
 1. `data/runtime-data.js` (classic)
 2. `status-effects.js?v=status-owner-1` (classic)
-3. `authored-moves.js?v=authored-family-moves-1` (classic)
+3. `authored-moves.js?v=authored-family-moves-2` (classic)
 4. `move-catalog.js?v=move-details-1` (classic)
 5. `roster-loader.js?v=v28-species-stats-1` (classic)
 6. `session.js?v=economy-1` (classic)
@@ -87,12 +87,12 @@ Production entry: `three-battle/index.html`. The original v4 runtime is a separa
 29. `world-map.js?v=screen-owner-1` (classic)
 30. `discovery-codes.js?v=permanent-species-codes-1` (classic)
 31. `os-nav.js?v=economy-1` (classic)
-32. `starter.js?v=screen-owner-1` (classic)
-33. `slots-ui.js?v=advanced-bytes-1` (classic)
+32. `starter.js?v=startup-ready-1` (classic)
+33. `slots-ui.js?v=advanced-bytes-2` (classic)
 34. `switch-ui.js?v=screen-owner-1` (classic)
 35. `save-tools.js?v=save-safety-1` (classic)
-36. `pwa.js?v=release-0.1.21` (classic)
-37. `scanner-effect.js?v=particle-portal-9` (module)
+36. `pwa.js?v=release-0.1.31` (classic)
+37. `scanner-effect.js?v=particle-portal-10` (module)
 
 Primary routing transfer: [screen ownership record](SCREEN-OWNERSHIP-CONSOLIDATION.md).
 
@@ -101,7 +101,7 @@ Primary routing transfer: [screen ownership record](SCREEN-OWNERSHIP-CONSOLIDATI
 Retain one owner per responsibility, separate presentation and calculations, avoid polling-based layout fixes, preserve save namespace and UID, update rulebook with gameplay changes. Before refactoring, test duplicate-species XP/HP/evolution, capture spending, reward settlement, forced switching, recovery, import/export, and offline cache upgrades. Do not alter authored balance while transferring ownership without approval.
 
 
-Advanced Bytes: slots-ui.js renders the exact owned UID’s read-only byteProgress and spriteProgress from the existing instance/session owners, plus evolutionPreview eligibility. No new progression storage or mutation path.
+Advanced Bytes: slots-ui.js renders the exact owned UID’s read-only byteProgress and spriteProgress from the existing instance/session owners, plus evolutionPreview eligibility. No new progression storage or mutation path. Advanced Bytes uses a viewport-bound card with a persistent header and internally scrollable body (v0.1.31).
 
 
 Move details: main.js renders one command deck using catalog descriptions and status-effects.js definitions; desktop shows inline descriptions; at widths up to 650px the intentional four-button compact layout hides inline descriptions while long-press retains complete details. No attack balance change.
