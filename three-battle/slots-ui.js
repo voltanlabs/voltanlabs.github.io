@@ -76,12 +76,14 @@
         <span>EXPERIENCE <b>${detail.xp}${detail.nextXp === null ? ' XP · MAX' : ` / ${detail.nextXp} XP`}</b></span>
       </div>
       <div class="party-info-actions">
+        <button class="ghost" data-advanced-bytes type="button">ADVANCED BYTES</button>
         ${detail.location === 'party' ? `<button class="ghost" data-party-lead type="button" ${isFainted ? 'disabled' : ''}>${isFainted ? 'FAINTED CANNOT LEAD' : session().starter() === (detail.uid || detail.id) ? 'CURRENT LEAD' : 'SET AS LEAD'}</button><button class="ghost" data-party-store type="button" ${isLead ? 'disabled' : ''}>${isLead ? 'LEAD CANNOT BE STORED' : 'SEND TO REPOSITORY'}</button>` : '<button class="scan-button" data-party-deploy type="button">SEND TO TEAM</button>'}<button class="ghost danger-action" data-party-delete type="button">DELETE</button>
         ${canUpgrade ? '<button class="scan-button" data-party-upgrade type="button">'+(upgradePlan.combination?'COMBINE':upgradePlan.branches?'CHOOSE UPGRADE':'UPGRADE')+'</button>' : ''}
       </div>
     </div>`;
     modal.classList.add('is-open');
     modal.querySelector('[data-party-close]').onclick = closeModal;
+    modal.querySelector('[data-advanced-bytes]').onclick = () => openAdvancedBytes(detail.uid, location, slotIndex);
     modal.querySelector('[data-party-lead]')?.addEventListener('click', () => {
       if (!guardPartyEdit()) return;
       const slots = session().slots();
@@ -115,6 +117,36 @@
       render();
     });
     modal.querySelector('[data-party-upgrade]')?.addEventListener('click', () => openUpgrade(detail, location));
+  }
+
+  // Read the selected instance's canonical ledger and eligibility; never award or infer Bytes.
+  function openAdvancedBytes(uid, location, slotIndex) {
+    const item = session().findInstance(uid);
+    if (!item || item.uid !== uid) { closeModal(); return; }
+    const progress = session().byteProgress(item), level = session().spriteProgress(item);
+    const plan = session().evolutionPreview(uid);
+    const modal = ensureModal();
+    modal.innerHTML = '<div class="capture-card party-info-card"><button class="party-info-close ghost" data-bytes-back type="button">BACK</button><span class="eyebrow">DATABYTE // ADVANCED BYTES</span><h2 data-bytes-name></h2><p data-bytes-total></p><p data-bytes-type></p><div class="party-info-stats" data-byte-origins></div><h3>VersionUpgrade progress</h3><div data-byte-upgrades></div></div>';
+    modal.querySelector('[data-bytes-name]').textContent = item.name;
+    modal.querySelector('[data-bytes-total]').textContent = 'Total: ' + progress.total + ' Bytes · Level ' + level.level + (level.nextXp === null ? ' · MAX LEVEL' : ' · Next level: ' + level.nextXp + ' Bytes');
+    modal.querySelector('[data-bytes-type]').textContent = 'Creature Configuration: ' + (item.configurations?.join(' / ') || 'Unassigned') + '. Earned Configuration Bytes reflect encounter sources, not your creature type.';
+    const ledger = modal.querySelector('[data-byte-origins]');
+    const configurations = [...new Set([...session().roster().flatMap(source => source.configurations || []), ...Object.keys(progress.origins)])].sort();
+    for (const configuration of configurations) {
+      const row = document.createElement('span'), value = document.createElement('b');
+      row.textContent = configuration + ' '; value.textContent = String(progress.origins[configuration] || 0);
+      row.appendChild(value); ledger.appendChild(row);
+    }
+    const unknown = document.createElement('p'); unknown.textContent = 'Unknown origin: ' + progress.unknown + ' Bytes'; ledger.appendChild(unknown);
+    const upgrades = modal.querySelector('[data-byte-upgrades]');
+    const add = text => { const line = document.createElement('p'); line.textContent = text; upgrades.appendChild(line); };
+    if (plan.branches?.length) for (const branch of plan.branches) add(branch.next.name + ': ' + branch.bytes + ' / ' + branch.minimumBytes + ' ' + branch.configuration + ' Bytes · ' + (branch.ok ? 'Ready' : 'Locked'));
+    else if (plan.material) add(plan.next.name + ': ' + plan.available + ' / ' + plan.quantity + ' ' + plan.materialName + ' · ' + (plan.ok ? 'Ready' : 'Locked'));
+    else if (plan.combination) add(plan.next.name + ': stored combination · ' + (plan.ok ? 'Ready' : 'Requirements not met'));
+    else if (plan.next && Number.isFinite(plan.required)) add(plan.next.name + ': ' + plan.xp + ' / ' + plan.required + ' total Bytes · ' + (plan.ok ? 'Ready' : 'Locked'));
+    else add('No available VersionUpgrade.');
+    modal.querySelector('[data-bytes-back]').onclick = () => { const current = session().findInstance(uid); if (current?.uid === uid) openInfo(current, location, slotIndex); else closeModal(); };
+    modal.classList.add('is-open');
   }
 
   function openBranchChoices(detail, location, plan) {

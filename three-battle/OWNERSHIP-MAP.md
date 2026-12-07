@@ -88,7 +88,7 @@ Production entry: `three-battle/index.html`. The original v4 runtime is a separa
 30. `discovery-codes.js?v=permanent-species-codes-1` (classic)
 31. `os-nav.js?v=economy-1` (classic)
 32. `starter.js?v=screen-owner-1` (classic)
-33. `slots-ui.js?v=turn-owner-1` (classic)
+33. `slots-ui.js?v=advanced-bytes-1` (classic)
 34. `switch-ui.js?v=screen-owner-1` (classic)
 35. `save-tools.js?v=save-safety-1` (classic)
 36. `pwa.js?v=release-0.1.21` (classic)
@@ -100,3 +100,5 @@ Primary routing transfer: [screen ownership record](SCREEN-OWNERSHIP-CONSOLIDATI
 
 Retain one owner per responsibility, separate presentation and calculations, avoid polling-based layout fixes, preserve save namespace and UID, update rulebook with gameplay changes. Before refactoring, test duplicate-species XP/HP/evolution, capture spending, reward settlement, forced switching, recovery, import/export, and offline cache upgrades. Do not alter authored balance while transferring ownership without approval.
 
+
+Advanced Bytes: slots-ui.js renders the exact owned UID’s read-only byteProgress and spriteProgress from the existing instance/session owners, plus evolutionPreview eligibility. No new progression storage or mutation path.

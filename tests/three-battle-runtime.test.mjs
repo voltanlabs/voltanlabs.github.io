@@ -1207,3 +1207,22 @@ test('victory currency and optional container are independent of direct Download
  assert.equal(s.spendCoin(),true);assert.equal(r.settle(direct,'captured').coins,0);
  assert.equal(r.summary(direct,'captured').bytecoins,0);assert.equal(s.coins(),2);assert.equal(s.bytecoins(),20);
 });
+
+test('Advanced Bytes reads canonical exact UID, displays fractional origins and returns to details without mutation',()=>{
+ const source=read(resolve(root,'slots-ui.js'));
+ const body=source.slice(source.indexOf('  function openAdvancedBytes('),source.indexOf('  function openBranchChoices('));
+ const selected={uid:'owned-2',name:'Leovolt',configurations:['Voltricity']};
+ const nodes=new Map(),node=()=>({textContent:'',children:[],appendChild(child){this.children.push(child)}});
+ const modal={querySelector:key=>{if(!nodes.has(key))nodes.set(key,node());return nodes.get(key)},classList:{add(){}}};
+ let returned=null,closed=0;
+ const api={findInstance:id=>id===selected.uid?selected:null,byteProgress:item=>{assert.equal(item,selected);return {total:12,origins:{Acoustic:4.5,Spam:4.5},unknown:3}},spriteProgress:()=>({level:1,nextXp:100}),evolutionPreview:id=>{assert.equal(id,selected.uid);return {branches:[{next:{name:'Example'},configuration:'Acoustic',bytes:4.5,minimumBytes:5,ok:false}]}},roster:()=>[{configurations:['Voltricity','Acoustic','Spam','Thermal']}]};
+ const context=vm.createContext({session:()=>api,ensureModal:()=>modal,document:{createElement:node},openInfo:(...args)=>returned=args,closeModal:()=>closed++});
+ vm.runInContext(body+'\nopenAdvancedBytes("owned-2","repository",null);',context);
+ const rows=nodes.get('[data-byte-origins]').children;
+ assert.equal(rows.find(x=>x.textContent==='Acoustic ').children[0].textContent,'4.5');
+ assert.equal(rows.find(x=>x.textContent==='Thermal ').children[0].textContent,'0');
+ assert.ok(rows.some(x=>x.textContent==='Unknown origin: 3 Bytes'));
+ assert.match(nodes.get('[data-byte-upgrades]').children[0].textContent,/4.5 \/ 5 Acoustic Bytes · Locked/);
+ nodes.get('[data-bytes-back]').onclick();assert.deepEqual(returned,[selected,'repository',null]);
+ vm.runInContext('openAdvancedBytes("missing","repository",null)',context);assert.equal(closed,1);
+});
