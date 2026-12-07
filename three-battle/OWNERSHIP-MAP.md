@@ -104,4 +104,4 @@ Retain one owner per responsibility, separate presentation and calculations, avo
 Advanced Bytes: slots-ui.js renders the exact owned UID’s read-only byteProgress and spriteProgress from the existing instance/session owners, plus evolutionPreview eligibility. No new progression storage or mutation path.
 
 
-Move details: main.js renders one command deck using catalog descriptions and status-effects.js definitions; mobile uses the same visible text and long-press details. No attack balance change.
+Move details: main.js renders one command deck using catalog descriptions and status-effects.js definitions; desktop shows inline descriptions; at widths up to 650px the intentional four-button compact layout hides inline descriptions while long-press retains complete details. No attack balance change.

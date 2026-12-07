@@ -1240,5 +1240,9 @@ test('command deck retains descriptions, live accuracy and canonical status expl
  assert.match(actions.innerHTML,/data-move-accuracy="0">98%/);
  assert.equal((source.match(/actions'\)\.innerHTML\s*=/g)||[]).length,1);
  const css=read(resolve(root,'styles.css'));
- assert.doesNotMatch(css,/\.action span\s*\{\s*display\s*:\s*none/);
+ const mobile=css.match(/@media\(max-width:650px\)\{\s*\.actions\{grid-template-columns:repeat\(4,minmax\(0,1fr\)\)[\s\S]*?\.action span\{display:none\}\s*\}/);
+ assert.ok(mobile,'Compact mobile command deck retains four buttons and hides inline descriptions');
+ const info=read(resolve(root,'move-info.js'));
+ assert.match(info,/button\.querySelector\('span'\)\?\.textContent/);
+ assert.match(info,/showInfo\(button\)/);
 });
