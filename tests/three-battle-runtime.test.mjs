@@ -1246,3 +1246,31 @@ test('command deck retains descriptions, live accuracy and canonical status expl
  assert.match(info,/button\.querySelector\('span'\)\?\.textContent/);
  assert.match(info,/showInfo\(button\)/);
 });
+
+test('wallet save round trip preserves zero containers and currency; invalid imports do not mutate balances',()=>{
+ const live=JSON.parse(read(resolve(root,'data/species.json'))).species;
+ const s=upgradeRuntime(live).window.DataByteSession;
+ for(let i=0;i<3;i++)assert.equal(s.spendCoin(),true);
+ assert.equal(s.addBytecoins(49),49);
+ const save=s.exportSave();
+ assert.equal(save.coins,0);assert.equal(save.bytecoins,49);
+ const restored=upgradeRuntime(live).window.DataByteSession;
+ assert.equal(restored.importSave(JSON.stringify(save)).ok,true);
+ assert.equal(restored.coins(),0);assert.equal(restored.bytecoins(),49);
+ for(const patch of [{coins:-1},{coins:0.5},{bytecoins:-1},{bytecoins:0.5}]){
+  assert.equal(restored.importSave(JSON.stringify({...save,...patch})).ok,false);
+  assert.equal(restored.coins(),0);assert.equal(restored.bytecoins(),49);
+ }
+ restored.buyDataByteCoin();
+ assert.equal(restored.coins(),1);assert.equal(restored.bytecoins(),24);
+ assert.equal(restored.buyDataByteCoin(),false);
+ assert.equal(restored.coins(),1);assert.equal(restored.bytecoins(),24);
+});
+test('Advanced Bytes has a bounded viewport and separate scroll body at desktop and mobile widths',()=>{
+ const css=read(resolve(root,'styles.css')),source=read(resolve(root,'slots-ui.js'));
+ assert.match(css,/\.capture-modal \.advanced-bytes-card\{[^}]*max-height:calc\(100dvh - 36px\)[^}]*overflow:hidden/);
+ assert.match(css,/\.advanced-bytes-body\{[^}]*min-height:0[^}]*overflow-y:auto/);
+ assert.match(css,/\.advanced-bytes-header \[data-bytes-back\]\{[^}]*position:static/);
+ assert.match(css,/@media\(max-width:650px\)\{\.capture-modal \.advanced-bytes-card\{max-height:calc\(100dvh - 24px\)/);
+ assert.match(source,/advanced-bytes-header[^]*?data-bytes-back[^]*?data-bytes-name[^]*?advanced-bytes-body[^]*?data-byte-origins/);
+});
