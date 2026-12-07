@@ -126,7 +126,7 @@
     const progress = session().byteProgress(item), level = session().spriteProgress(item);
     const plan = session().evolutionPreview(uid);
     const modal = ensureModal();
-    modal.innerHTML = '<div class="capture-card party-info-card"><button class="party-info-close ghost" data-bytes-back type="button">BACK</button><span class="eyebrow">DATABYTE // ADVANCED BYTES</span><h2 data-bytes-name></h2><p data-bytes-total></p><p data-bytes-type></p><div class="party-info-stats" data-byte-origins></div><h3>VersionUpgrade progress</h3><div data-byte-upgrades></div></div>';
+    modal.innerHTML = '<div class="capture-card party-info-card advanced-bytes-card"><div class="advanced-bytes-header"><button class="party-info-close ghost" data-bytes-back type="button">BACK</button><span class="eyebrow">DATABYTE // ADVANCED BYTES</span><h2 data-bytes-name></h2></div><div class="advanced-bytes-body"><p data-bytes-total></p><p data-bytes-type></p><div class="party-info-stats" data-byte-origins></div><h3>VersionUpgrade progress</h3><div data-byte-upgrades></div></div></div>';
     modal.querySelector('[data-bytes-name]').textContent = item.name;
     modal.querySelector('[data-bytes-total]').textContent = 'Total: ' + progress.total + ' Bytes · Level ' + level.level + (level.nextXp === null ? ' · MAX LEVEL' : ' · Next level: ' + level.nextXp + ' Bytes');
     modal.querySelector('[data-bytes-type]').textContent = 'Creature Configuration: ' + (item.configurations?.join(' / ') || 'Unassigned') + '. Earned Configuration Bytes reflect encounter sources, not your creature type.';
