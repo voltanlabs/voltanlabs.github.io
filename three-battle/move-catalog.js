@@ -37,7 +37,7 @@
     alignmentInteractions: { Pristine: index % 3, Stained: (index + 1) % 3, Null: (index + 2) % 3 },
     learnVersion: index < 3 ? 'Kilobyte' : index < 6 ? 'Megabyte' : 'Gigabyte',
     tags: [configuration.toLowerCase(), index === 5 ? 'support' : 'signature'],
-    description: `${name} channels ${configuration} through the surrounding signal field.`,
+    description: index === 5 ? `Restore HP with a ${configuration} defensive technique.` : `Strike the target with ${configuration} energy.`,
     learnedBy: ['*'],
     version: '0.3.0'
   })));
@@ -63,3 +63,4 @@
   window.THREE_BATTLE_MOVE_CATALOG = catalog;
   window.THREE_BATTLE_MOVE_FOR_SPECIES = movesForSpecies;
 })();
+

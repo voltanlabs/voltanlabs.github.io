@@ -1226,3 +1226,19 @@ test('Advanced Bytes reads canonical exact UID, displays fractional origins and 
  nodes.get('[data-bytes-back]').onclick();assert.deepEqual(returned,[selected,'repository',null]);
  vm.runInContext('openAdvancedBytes("missing","repository",null)',context);assert.equal(closed,1);
 });
+
+
+test('command deck retains descriptions, live accuracy and canonical status explanations',()=>{
+ const source=read(resolve(root,'main.js'));
+ const body=source.slice(source.indexOf('function renderMoves(){'),source.indexOf('\n',source.indexOf('function renderMoves(){')));
+ const actions={innerHTML:''},move={name:'Ember Ram',configuration:'Thermal',copy:'Strike the target with Thermal energy.',power:28,statusEffect:{id:'charged',chance:15,target:'self'}};
+ const window={};vm.runInNewContext(read(resolve(root,'status-effects.js')),{window});
+ const context=vm.createContext({moves:[],creatures:{player:{id:'kindlekid'}},resolveMoves:()=>[move],$:()=>actions,Status:window.DataByteStatusRuntime,playerMoveAccuracy:()=>98});
+ vm.runInContext(body+'\nrenderMoves();', context);
+ assert.match(actions.innerHTML,/Strike the target with Thermal energy/);
+ assert.match(actions.innerHTML,/15% Charge \(self\): Your next successful attack deals increased damage/);
+ assert.match(actions.innerHTML,/data-move-accuracy="0">98%/);
+ assert.equal((source.match(/actions'\)\.innerHTML\s*=/g)||[]).length,1);
+ const css=read(resolve(root,'styles.css'));
+ assert.doesNotMatch(css,/\.action span\s*\{\s*display\s*:\s*none/);
+});
