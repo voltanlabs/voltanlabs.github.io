@@ -1,5 +1,5 @@
 (function () {
-  const VERSION = '0.1.34';
+  const VERSION = '0.1.35';
   function addVersionBadge() {
     const topbar = document.querySelector('.topbar');
     if (!topbar || document.getElementById('appVersion')) return;
@@ -20,7 +20,7 @@
   if (!('serviceWorker' in navigator)) return;
   window.addEventListener('load', function () {
     // Registering checks for updates. A new controller must not interrupt a running game.
-    navigator.serviceWorker.register('./sw.js?v=release-0.1.34').catch(function (error) {
+    navigator.serviceWorker.register('./sw.js?v=release-0.1.35').catch(function (error) {
       console.warn('DataByte offline shell unavailable.', error);
     });
   });

@@ -42,7 +42,7 @@ Production entry: `three-battle/index.html`. The original v4 runtime is a separa
 | Species gameplay coverage | ../studio/tools/audit-species-gameplay.mjs → ../studio/databytesprites/species-gameplay-audit.json | deterministic read-only measurement of selected production data owners; not a second gameplay catalog or live battle certification |
 | Configuration chart | studio/databytesprites/type-chart.json; data/type-chart.generated.js | documented source and offline fallback |
 | Public Dex | ../assets/public-dex.js | separate read-only consumer of species.json; compare effective game sprites |
-| Offline deployment | pwa.js, sw.js, manifest.json | release 111 / PWA 0.1.31; exact HTML and roster request precache URL regression coverage; live offline upgrade not yet verified |
+| Offline deployment | pwa.js, sw.js, manifest.json | release 115 / PWA 0.1.35; exact HTML and roster request precache URL regression coverage; live offline upgrade not yet verified |
 
 ## Confirmed architecture risks
 
@@ -72,7 +72,7 @@ Production entry: `three-battle/index.html`. The original v4 runtime is a separa
 14. `feedback.js?v=download-owner-1` (classic)
 15. `capture-control.js?v=turn-owner-1` (classic)
 16. `battle-levels.js?v=encounter-owner-1` (classic)
-17. `battle-rewards.js?v=economy-1` (classic)
+17. `battle-rewards.js?v=reward-attribution-1` (classic)
 18. `missions.js?v=profile-missions-1` (classic)
 19. `main.js?v=move-details-1` (module)
 20. `move-info.js?v=long-press-info-3` (classic)
@@ -88,7 +88,7 @@ Production entry: `three-battle/index.html`. The original v4 runtime is a separa
 30. `discovery-codes.js?v=permanent-species-codes-1` (classic)
 31. `os-nav.js?v=economy-1` (classic)
 32. `starter.js?v=startup-ready-1` (classic)
-33. `slots-ui.js?v=advanced-bytes-2` (classic)
+33. `slots-ui.js?v=party-health-1` (classic)
 34. `switch-ui.js?v=screen-owner-1` (classic)
 35. `save-tools.js?v=save-safety-1` (classic)
 36. `pwa.js?v=release-0.1.31` (classic)

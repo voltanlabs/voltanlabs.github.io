@@ -58,9 +58,9 @@
     const coins = defeated && Math.random() < 0.10 ? 1 : 0;
     if (bytecoins) window.DataByteSession?.addBytecoins?.(bytecoins);
     if (coins) window.DataByteSession?.addCoins?.(coins);
-    const details = { ...context, ...attribution, xp, coins, bytecoins, item, ...(material ? { material } : {}), outcome: 'defeat' };
+    const details = { ...context, ...attribution, xp, coins, bytecoins, item, ...(material ? { material } : {}), outcome: defeated ? 'defeat' : 'captured' };
     state.__victoryRewardDetails = details;
-    window.DataByteRewardHistory?.record?.('Victory', xp, details);
+    window.DataByteRewardHistory?.record?.(defeated ? 'Victory' : 'Captured', xp, details);
     window.dispatchEvent(new CustomEvent('databyte:battle-rewarded', { detail: details }));
     return details;
   }
