@@ -1,5 +1,5 @@
 (function () {
-  const VERSION = '0.1.35';
+  const VERSION = '0.1.36';
   function addVersionBadge() {
     const topbar = document.querySelector('.topbar');
     if (!topbar || document.getElementById('appVersion')) return;
