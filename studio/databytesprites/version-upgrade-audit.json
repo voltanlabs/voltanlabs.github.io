@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "scope": "production-static-upgrade-audit",
-  "sourceVersion": "V31-Numbered",
+  "sourceVersion": "V32-Numbered",
   "progression": {
     "status": "confirmed-canon-partially-implemented",
     "terminology": {

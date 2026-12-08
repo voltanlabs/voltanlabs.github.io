@@ -237,6 +237,10 @@ Regions are selected through the World Map and live inside the map system.
 
 When any open decision is resolved, update this rulebook and the relevant implementation in the same change.
 
+### V32 authored metadata and moves
+
+V32 retains 128 permanent IDs and all V31 progression requirements. Nine lore descriptions updated; #036 ConTroll retains ID `troll`, sprite and code VL-DB036. The canonical registry preserves the exact source Moves fields, including blank reservations for Octocable, Fiberoptopus and DiskDaddy. ConTroller, DialUp, TapeSpin, Rewind, DoublePeck, Reshell, RockandCrow, RiffSpur, PartyPopper and Hendrance are authored names; not executable definitions until power, accuracy, Configuration, timing and effects are validated. DoublePeck hits twice, Reshell blocks the next attack, and Rewind allows an additional attack; these require deliberate lifecycle testing before implementation. Prior fallback move coverage remains unchanged. No draft activation.
+
 ### Chickandidate family readiness (2026-12-08)
 
 Status: draft preparation; no runtime activation or balance changes. Canonical IDs and permanent codes are reserved: Chickandidate #075 (Pristine / Organic / Kilobyte), Rockooster #076 (Stained / Acoustic / Gigabyte), HypeHen #077 (Pristine / Spam / Gigabyte). Both branches remain explicit-choice, non-consuming 5,000 attributed Byte trials in the existing progression owner.

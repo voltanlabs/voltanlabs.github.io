@@ -302,7 +302,7 @@ test('V31 canon enables only the implemented Landline combination',()=>{
  const registry=JSON.parse(read(resolve('studio/databytesprites/species-registry.v28.json')));
  const audit=JSON.parse(read(resolve('studio/databytesprites/version-upgrade-audit.json')));
  const live=JSON.parse(read(resolve(root,'data/species.json'))).species;
- assert.equal(registry.sourceVersion,'V31-Numbered');assert.equal(registry.species.length,128);
+ assert.equal(registry.sourceVersion,'V32-Numbered');assert.equal(registry.species.length,128);
  assert.equal(live.length,83);assert.equal(validateRoster(registry,live.map(s=>s.id)).errors.length,0);
  assert.deepEqual(audit.progression,registry.progression);assert.equal(audit.summary.confirmedCanonRequirements,4);
  assert.equal(audit.summary.fullyConfirmedRules,1);assert.equal(audit.summary.activatedProposedRules,1);assert.equal(audit.summary.implementedDisabledBranchRules,2);
