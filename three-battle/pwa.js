@@ -20,7 +20,7 @@
   if (!('serviceWorker' in navigator)) return;
   window.addEventListener('load', function () {
     // Registering checks for updates. A new controller must not interrupt a running game.
-    navigator.serviceWorker.register('./sw.js?v=release-0.1.35').catch(function (error) {
+    navigator.serviceWorker.register('./sw.js?v=release-0.1.36').catch(function (error) {
       console.warn('DataByte offline shell unavailable.', error);
     });
   });
