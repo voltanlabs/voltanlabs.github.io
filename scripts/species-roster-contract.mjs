@@ -36,7 +36,7 @@ export function validateRoster(doc, previousIds=[]){
  if(u.status==="confirmed"&&u.conditions==null&&u.kind!=="linear")fail("Missing confirmed upgrade conditions: "+u.id);
  }
  // V31 confirmed canon: validate the authored rule contract independently of runtime activation.
- if(doc.sourceVersion==="V31-Numbered"){
+ if(["V31-Numbered","V32-Numbered"].includes(doc.sourceVersion)){
   const p=doc.progression, origin=p?.byteOrigin, terms=p?.terminology;
   if(p?.status!=="confirmed-canon-partially-implemented"||p.executionEnabled!==false||doc.runtimeActivation!==false)fail("V31 blanket activation must remain disabled");
   if(terms?.currency!=="Bytecoins"||terms?.spriteContainer!=="DataByteCoins"||terms?.experience!=="Bytes"||terms?.upgrade!=="VersionUpgrade")fail("Invalid V31 terminology");
