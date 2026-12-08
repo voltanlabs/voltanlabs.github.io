@@ -1,5 +1,5 @@
 (function () {
-  const VERSION = '0.1.33';
+  const VERSION = '0.1.34';
   function addVersionBadge() {
     const topbar = document.querySelector('.topbar');
     if (!topbar || document.getElementById('appVersion')) return;
@@ -19,16 +19,8 @@
   addVersionBadge(); window.addEventListener('DOMContentLoaded', addVersionBadge);
   if (!('serviceWorker' in navigator)) return;
   window.addEventListener('load', function () {
-    const hadController = Boolean(navigator.serviceWorker.controller);
-    let refreshing = false;
-    navigator.serviceWorker.addEventListener('controllerchange', function () {
-      if (!hadController || refreshing) return;
-      refreshing = true;
-      window.location.reload();
-    });
-    navigator.serviceWorker.register('./sw.js?v=release-0.1.33').then(function (registration) {
-      registration.update();
-    }).catch(function (error) {
+    // Registering checks for updates. A new controller must not interrupt a running game.
+    navigator.serviceWorker.register('./sw.js?v=release-0.1.34').catch(function (error) {
       console.warn('DataByte offline shell unavailable.', error);
     });
   });
