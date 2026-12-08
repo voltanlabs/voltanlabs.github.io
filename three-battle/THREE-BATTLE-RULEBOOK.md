@@ -193,7 +193,7 @@ Regions are selected through the World Map and live inside the map system.
 ## 13. Rewards
 
 - The existing base reward scales with enemy level, rarity, and evolution stage. No amount or multiplier changes in this integration.
-- Victory immediately grants base ADMIN XP to the profile and the same amount of Bytes to the active owned DataByte. A successful direct Download retains the existing base reward plus Download bonus behavior.
+- Victory immediately grants base ADMIN XP to the profile and the same amount of Bytes to the active owned DataByte. A successful direct Download retains the existing base reward plus Download bonus behavior. Reward history records its base settlement as Captured, not Victory; a post-victory Download retains the original Victory and separate Capture Bonus records.
 - Fresh profiles start with 3 DataByteCoins and 0 Bytecoins. Actual battle victory grants Bytecoins equal to max(10, floor(base XP / 2)), a 10% chance of one additional DataByteCoin, and the existing field item. Direct Download does not grant currency or refund its container. A DataByteCoin costs 25 Bytecoins; purchases are scanner-only. session.js owns both balances; battle-rewards.js owns settlement. These economy values are provisional approved balancing values.
 - A successful Download adds a 25% bonus (rounded as before, minimum 5) to the profile and the original recipient, not a later selected lead.
 - Each encounter snapshots its source species ID and reward inputs. First settlement locks the exact recipient UID and base amount. The Byte owner resolves source Configurations from the production catalog, never the recipient or move Configuration.
