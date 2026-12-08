@@ -1284,3 +1284,15 @@ test('mobile encounter actions retain an accessible scroll path',()=>{
  assert.match(css,/\.encounter-actions #abandonSignalBtn\{grid-column:1\/-1\}/);
  assert.doesNotMatch(css,/\.encounter-panel\{height:calc\(100dvh - (?:150|260)px\)/);
 });
+
+
+test('PWA startup registers once and never reloads on service worker activation',async()=>{
+ const listeners={},workerListeners={};let reloads=0,registers=0,updates=0;
+ const window={addEventListener:(name,cb)=>{listeners[name]=cb},location:{reload:()=>reloads++}};
+ const navigator={serviceWorker:{controller:{},addEventListener:(name,cb)=>{workerListeners[name]=cb},register:async()=>{registers++;return {update:()=>updates++}}}};
+ const document={querySelector:()=>null,getElementById:()=>null};
+ vm.runInNewContext(read(resolve(root,'pwa.js')),{window,navigator,document,console});
+ listeners.load();await Promise.resolve();
+ workerListeners.controllerchange?.();workerListeners.controllerchange?.();
+ assert.equal(registers,1);assert.equal(updates,0);assert.equal(reloads,0);
+});
