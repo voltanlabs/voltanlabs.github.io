@@ -258,6 +258,28 @@ Recommended trial readiness sequence:
 3. Exercise exact-instance Byte attribution, simultaneous choice, cancelled/stale confirmation, retained UID and HP ratio, and journal recovery with isolated fixtures. Then perform a fresh-profile playtest, including early and later source access, before finalizing thresholds or toggling activation.
 4. Preserve the one-owner boundaries: species-progression.js owns eligibility; battle-rewards.js owns reward calculation; instance-storage.js owns Byte persistence and transaction commits; evolution-gate.js owns confirmation; region-encounters.js owns encounter composition; the canonical registry records authored rules only. No parallel runtime catalog or new owner.
 
+#### Draft gameplay preparation — trial profiles
+
+The following are proposed test values only, not additional canonical or runtime records. Attack/Defense/Speed each sum to 180; both branches use equal Epic rarity and capture chance for comparison. Existing canonical alignment and Configuration are unchanged.
+
+| Species | Attack | Defense | Speed | Rarity | Base Download chance | Proposed region |
+| --- | ---: | ---: | ---: | --- | ---: | --- |
+| Chickandidate #075 | 45 | 60 | 75 | Common | 88 | Grove |
+| Rockooster #076 | 85 | 40 | 55 | Epic | 62 | Rift |
+| HypeHen #077 | 55 | 55 | 70 | Epic | 62 | Bay |
+
+Rockooster is the offensive branch; HypeHen favors speed and resilience. Wild targets retain the ADMIN 65 gate. Region suggestions are for testing, not approved encounter assignments. Both Gigabyte targets may become owned before wild access via the existing provisional branch rules; evaluate stage bonus and move power before final approval.
+
+Actual existing move-catalog selection in an isolated fixture (no authored species moves added):
+- Chickandidate: Signal Strike, Vine Lash, Verdant Rush, Thorn Volley (all Kilobyte).
+- Rockooster: Signal Strike, Overtone Break, Final Cadence, Feedback Roar (Kilobyte, Gigabyte, Gigabyte, Megabyte).
+- HypeHen: Signal Strike, Viral Loop, System Flood, Thread Swarm (Kilobyte, Gigabyte, Gigabyte, Megabyte).
+- Both targets have matching fallback attack powers 52, 56 and 40 plus Signal Strike 35. These are coverage checks, not final signature-move approval.
+
+Isolated eligibility fixture checks passed: production flags disabled even with playable-looking fixture endpoints; 4,999.5 Acoustic below threshold versus 5,000 Spam eligible; both at 5,000 eligible simultaneously; unallocated total Bytes alone never qualify; absent HypeHen endpoint removes only that path. Fixture-only execution flags were enabled in memory, not in repository files. No transaction, recovery or live battle certification is implied.
+
+Artwork approval remains a release gate: two young chicks for Chickandidate, guitar-playing rock rooster for Rockooster, party-promoter hen for HypeHen. Require individual approved battle portraits and case-consistent asset paths; no placeholder activation. Final signature moves, accessibility, balance and full transaction testing remain pending.
+
 This is a static readiness assessment, not live playtest certification. The 83 production species and 45 draft records remain unchanged.
 
 ### Screen transition contract
