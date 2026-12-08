@@ -237,6 +237,29 @@ Regions are selected through the World Map and live inside the map system.
 
 When any open decision is resolved, update this rulebook and the relevant implementation in the same change.
 
+### Chickandidate family readiness (2026-12-08)
+
+Status: draft preparation; no runtime activation or balance changes. Canonical IDs and permanent codes are reserved: Chickandidate #075 (Pristine / Organic / Kilobyte), Rockooster #076 (Stained / Acoustic / Gigabyte), HypeHen #077 (Pristine / Spam / Gigabyte). Both branches remain explicit-choice, non-consuming 5,000 attributed Byte trials in the existing progression owner.
+
+Measured static reward comparison: evaluated the current battle-rewards.js xpForEnemy function over every integer wild level in each source region, using production rarity, canonical stage and equal Configuration attribution. Victory only; no Download bonus, losses, random scan frequency, travel, or battle duration. The last column is ceil(5000 / mean credited Bytes), an estimate of targeted wins, not an exact expected stopping time.
+
+| Source | Region | Minimum ADMIN | Credited Configuration | Bytes per win | Mean | Targeted wins |
+| --- | --- | ---: | --- | ---: | ---: | ---: |
+| CraChorus #121 | Rift | 30 | Acoustic (half) | 26.5–56.5 | 41.7 | 120 |
+| KeyboardWarrior #035 | Rift | 30 | Spam (full) | 40–84 | 61.8 | 81 |
+| Crowupt #019 / Primatichord #025 | Bay | 1 | Acoustic (full) | 85–145 | 115.2 | 44 |
+| PrankCaller #034 | Bay | 30 | Spam (full) | 102–174 | 138.3 | 37 |
+
+Rift requires eight discoveries and lead level 10; Bay requires 32 discoveries and lead level 45. ADMIN gates are additional. Permanent codes still require the correct unlocked region and ADMIN gate. The earliest existing sources for both branches are in Rift at ADMIN 30, correcting the implication that Acoustic cannot be earned until Bay. Equal Byte thresholds do not imply equal effort: early targeted Acoustic wins are about 48% more numerous than Spam wins. Do not change attribution shares or reward formulas just to compensate for one branch.
+
+Recommended trial readiness sequence:
+1. Keep both 5,000 thresholds disabled while validating comparable source access and battle effort. Consider a comparable early full-Acoustic source only after regional and roster review; do not relocate existing species implicitly.
+2. Prepare the three species together: reviewed battle-stat bases totaling 180 each, rarity, capture parameters, region, move coverage and approved sprite assets. No placeholder promotion or inferred canon. Validate both target forms under the existing Gigabyte timing/power rules and assess whether the direct owned stage jump needs an explicit additional requirement.
+3. Exercise exact-instance Byte attribution, simultaneous choice, cancelled/stale confirmation, retained UID and HP ratio, and journal recovery with isolated fixtures. Then perform a fresh-profile playtest, including early and later source access, before finalizing thresholds or toggling activation.
+4. Preserve the one-owner boundaries: species-progression.js owns eligibility; battle-rewards.js owns reward calculation; instance-storage.js owns Byte persistence and transaction commits; evolution-gate.js owns confirmation; region-encounters.js owns encounter composition; the canonical registry records authored rules only. No parallel runtime catalog or new owner.
+
+This is a static readiness assessment, not live playtest certification. The 83 production species and 45 draft records remain unchanged.
+
 ### Screen transition contract
 
 Starter, scanner, discovery, and battle are exclusive primary routes; battle includes the arena and command deck together. Only the screen owner changes primary visibility. Scan handoff and battle entry request a route only after lifecycle acceptance. Direct Download keeps the discovery visible beneath the prompt; returning to scanner cancels pending encounter work and closes auxiliary panels. Forced replacement and terminal outcomes close auxiliary panels without independently settling rewards. No combat, progression, or storage balance changes.
