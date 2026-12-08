@@ -1274,3 +1274,13 @@ test('Advanced Bytes has a bounded viewport and separate scroll body at desktop 
  assert.match(css,/@media\(max-width:650px\)\{\.capture-modal \.advanced-bytes-card\{max-height:calc\(100dvh - 24px\)/);
  assert.match(source,/advanced-bytes-header[^]*?data-bytes-back[^]*?data-bytes-name[^]*?advanced-bytes-body[^]*?data-byte-origins/);
 });
+
+// Structural guard for the mobile encounter layout; real viewport behavior needs browser testing.
+test('mobile encounter actions retain an accessible scroll path',()=>{
+ const css=read(resolve(root,'styles.css'));
+ assert.match(html,/id="abandonSignalBtn"/);
+ assert.match(css,/#app:has\(> #encounterView:not\(\.hidden\)\)\{overflow-y:auto;/);
+ assert.match(css,/\.encounter-panel\{height:auto;min-height:0;max-height:none;/);
+ assert.match(css,/\.encounter-actions #abandonSignalBtn\{grid-column:1\/-1\}/);
+ assert.doesNotMatch(css,/\.encounter-panel\{height:calc\(100dvh - (?:150|260)px\)/);
+});
