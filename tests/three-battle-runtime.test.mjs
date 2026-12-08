@@ -404,6 +404,8 @@ test('live battle rewards use canonical source Configuration and preserve totals
  const unknown={enemy:{id:'unknown-signal',level:1},outcome:'victory'};
  const u=rewards.settleVictory(unknown);assert.equal(u.unknownBytes,19);assert.equal(u.spriteBytes,19);
  assert.equal(adminXp,66+24+19);assert.equal(items,3);assert.equal(history.length,5);
+ assert.deepEqual(history.map(x=>x.kind),['Victory','Capture Bonus','Captured','Capture Bonus','Victory']);
+ assert.equal(history[2].details.outcome,'captured');assert.equal(history[2].details.bytecoins,0);
  assert.equal(history[1].details.lead,'lead');assert.equal(history[1].details.sourceSpeciesId,'crowuption');
  assert.equal(s.byteProgress(s.slots()[2]).unknown,44);
  // Ambiguous legacy species reference never falls back to the wrong duplicate.
